@@ -51,7 +51,8 @@ export const COMMITMENT_TYPES = [
 ] as const;
 export const COMMITMENT_STATUSES = ['verbal', 'written', 'signed', 'received', 'withdrawn'] as const;
 export const LIKENESS_PERMISSIONS = ['not_asked', 'asked', 'granted', 'declined'] as const;
-export const REGIONS = ['US', 'Canada', 'Mexico', 'South America', 'Europe', 'Oceania', 'APAC', 'Unknown'] as const;
+const UNKNOWN_REGION = 'Unknown';
+export const REGIONS = ['US', 'Canada', 'Mexico', 'South America', 'Europe', 'Oceania', 'APAC', UNKNOWN_REGION] as const;
 const SHOP_SEARCH_LIMIT = 8;
 
 export type ContactType = (typeof CONTACT_TYPES)[number];
@@ -61,18 +62,23 @@ export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 export type ActivityDirection = (typeof ACTIVITY_DIRECTIONS)[number];
 export type Region = (typeof REGIONS)[number];
 
-// Country is free text, so this keys on lowercased ISO-2 codes, English names and common variants.
-// Anything not listed (Caribbean, Central America, Africa, Middle East, blanks) is 'Unknown'.
+// Country is free text, so this keys on lowercased English names, common variants and ISO-2 codes.
+// ISO-2 codes that are also US state or territory postal codes (CA, CO, DE, IN...) are left out,
+// because a state typed into the country field would otherwise land in the wrong region.
+// US territories count as US. Anything not listed (Caribbean, Central America, Africa,
+// Middle East, blanks) is UNKNOWN_REGION.
 const REGION_BY_COUNTRY: Record<string, Region> = {
   us: 'US', usa: 'US', 'u.s.': 'US', 'u.s.a.': 'US', 'united states': 'US', 'united states of america': 'US', america: 'US',
-  ca: 'Canada', can: 'Canada', canada: 'Canada',
+  'puerto rico': 'US', guam: 'US', 'american samoa': 'US', 'us virgin islands': 'US', 'u.s. virgin islands': 'US',
+  'northern mariana islands': 'US',
+  can: 'Canada', canada: 'Canada',
   mx: 'Mexico', mex: 'Mexico', mexico: 'Mexico', 'méxico': 'Mexico',
 
-  ar: 'South America', argentina: 'South America',
+  argentina: 'South America',
   bo: 'South America', bolivia: 'South America',
   br: 'South America', brazil: 'South America', brasil: 'South America',
   cl: 'South America', chile: 'South America',
-  co: 'South America', colombia: 'South America', columbia: 'South America',
+  colombia: 'South America', columbia: 'South America',
   ec: 'South America', ecuador: 'South America',
   gy: 'South America', guyana: 'South America',
   py: 'South America', paraguay: 'South America',
@@ -86,7 +92,7 @@ const REGION_BY_COUNTRY: Record<string, Region> = {
   england: 'Europe', scotland: 'Europe', wales: 'Europe', 'northern ireland': 'Europe',
   ie: 'Europe', ireland: 'Europe',
   fr: 'Europe', france: 'Europe',
-  de: 'Europe', germany: 'Europe', deutschland: 'Europe',
+  germany: 'Europe', deutschland: 'Europe',
   es: 'Europe', spain: 'Europe', 'españa': 'Europe',
   pt: 'Europe', portugal: 'Europe',
   it: 'Europe', italy: 'Europe', italia: 'Europe',
@@ -99,8 +105,8 @@ const REGION_BY_COUNTRY: Record<string, Region> = {
   mc: 'Europe', monaco: 'Europe',
   ad: 'Europe', andorra: 'Europe',
   sm: 'Europe', 'san marino': 'Europe',
-  va: 'Europe', 'vatican city': 'Europe',
-  mt: 'Europe', malta: 'Europe',
+  'vatican city': 'Europe',
+  malta: 'Europe',
   no: 'Europe', norway: 'Europe',
   se: 'Europe', sweden: 'Europe',
   dk: 'Europe', denmark: 'Europe',
@@ -117,14 +123,14 @@ const REGION_BY_COUNTRY: Record<string, Region> = {
   hr: 'Europe', croatia: 'Europe',
   ba: 'Europe', 'bosnia and herzegovina': 'Europe', bosnia: 'Europe',
   rs: 'Europe', serbia: 'Europe',
-  me: 'Europe', montenegro: 'Europe',
+  montenegro: 'Europe',
   mk: 'Europe', 'north macedonia': 'Europe', macedonia: 'Europe',
-  al: 'Europe', albania: 'Europe',
+  albania: 'Europe',
   xk: 'Europe', kosovo: 'Europe',
   gr: 'Europe', greece: 'Europe',
   bg: 'Europe', bulgaria: 'Europe',
   ro: 'Europe', romania: 'Europe',
-  md: 'Europe', moldova: 'Europe',
+  moldova: 'Europe',
   ua: 'Europe', ukraine: 'Europe',
   by: 'Europe', belarus: 'Europe',
   cy: 'Europe', cyprus: 'Europe',
@@ -135,40 +141,38 @@ const REGION_BY_COUNTRY: Record<string, Region> = {
   pg: 'Oceania', 'papua new guinea': 'Oceania',
   sb: 'Oceania', 'solomon islands': 'Oceania',
   vu: 'Oceania', vanuatu: 'Oceania',
-  nc: 'Oceania', 'new caledonia': 'Oceania',
+  'new caledonia': 'Oceania',
   pf: 'Oceania', 'french polynesia': 'Oceania', tahiti: 'Oceania',
   ws: 'Oceania', samoa: 'Oceania',
-  as: 'Oceania', 'american samoa': 'Oceania',
   to: 'Oceania', tonga: 'Oceania',
   ki: 'Oceania', kiribati: 'Oceania',
   tv: 'Oceania', tuvalu: 'Oceania',
   nr: 'Oceania', nauru: 'Oceania',
-  fm: 'Oceania', micronesia: 'Oceania',
-  mh: 'Oceania', 'marshall islands': 'Oceania',
-  pw: 'Oceania', palau: 'Oceania',
-  gu: 'Oceania', guam: 'Oceania',
+  micronesia: 'Oceania',
+  'marshall islands': 'Oceania',
+  palau: 'Oceania',
   ck: 'Oceania', 'cook islands': 'Oceania',
 
   cn: 'APAC', china: 'APAC',
   hk: 'APAC', 'hong kong': 'APAC',
-  mo: 'APAC', macau: 'APAC', macao: 'APAC',
+  macau: 'APAC', macao: 'APAC',
   tw: 'APAC', taiwan: 'APAC',
   jp: 'APAC', japan: 'APAC',
   kr: 'APAC', 'south korea': 'APAC', korea: 'APAC', 'republic of korea': 'APAC',
   kp: 'APAC', 'north korea': 'APAC',
-  mn: 'APAC', mongolia: 'APAC',
+  mongolia: 'APAC',
   th: 'APAC', thailand: 'APAC',
   vn: 'APAC', vietnam: 'APAC', 'viet nam': 'APAC',
   kh: 'APAC', cambodia: 'APAC',
-  la: 'APAC', laos: 'APAC',
+  laos: 'APAC',
   mm: 'APAC', myanmar: 'APAC', burma: 'APAC',
   my: 'APAC', malaysia: 'APAC',
   sg: 'APAC', singapore: 'APAC',
-  id: 'APAC', indonesia: 'APAC', bali: 'APAC',
+  indonesia: 'APAC', bali: 'APAC',
   ph: 'APAC', philippines: 'APAC',
   bn: 'APAC', brunei: 'APAC',
   tl: 'APAC', 'timor-leste': 'APAC', 'east timor': 'APAC',
-  in: 'APAC', india: 'APAC',
+  india: 'APAC',
   pk: 'APAC', pakistan: 'APAC',
   bd: 'APAC', bangladesh: 'APAC',
   lk: 'APAC', 'sri lanka': 'APAC',
@@ -178,7 +182,7 @@ const REGION_BY_COUNTRY: Record<string, Region> = {
 };
 
 export function regionFor(country: string | null | undefined): Region {
-  return REGION_BY_COUNTRY[(country ?? '').trim().toLowerCase()] ?? 'Unknown';
+  return REGION_BY_COUNTRY[(country ?? '').trim().toLowerCase()] ?? UNKNOWN_REGION;
 }
 
 export interface CrmContact {
