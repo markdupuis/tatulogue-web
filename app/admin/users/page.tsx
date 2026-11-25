@@ -5,6 +5,16 @@ import Link from 'next/link';
 import AdminShell from '../../../components/admin/AdminShell';
 import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
+import {
+  AFFILIATE_CONFIRMED_HINT,
+  AFFILIATE_CONFIRMED_LABEL,
+  AFFILIATE_MANUAL_LABEL,
+  AFFILIATE_UNVERIFIED_HINT,
+  AFFILIATE_UNVERIFIED_LABEL,
+  USERS_AFFILIATE_PARAM,
+  USERS_UNVERIFIED_PARAM_VALUE,
+  USERS_VERIFIED_PARAM,
+} from '../../../lib/admin/affiliate-labels';
 import { appProfileUrl } from '../../../lib/admin/app-links';
 import {
   buildCrmContactFromUser,
@@ -19,7 +29,7 @@ import {
   sendPasswordReset,
   setManualAffiliate,
 } from '../../../lib/admin/queries';
-import type { TableColumn } from '../../../lib/admin/table-controls';
+import type { FilterRule, TableColumn } from '../../../lib/admin/table-controls';
 import type { AdminUser, AffiliateOption } from '../../../lib/admin/types';
 import { useTableControls } from '../../../lib/admin/useTableControls';
 
@@ -34,12 +44,42 @@ const TYPE_CHIP_COLORS: Record<string, string> = {
 
 const DEFAULT_TYPE_COLOR = 'text-white/40';
 
+const AFFILIATE_COLUMN_KEY = 'affiliate_code';
+const AFFILIATE_CHECK_COLUMN_KEY = 'affiliate_check';
+
+function getAffiliateCheck(user: AdminUser): string | null {
+  if (!user.affiliate_code) return null;
+  if (user.affiliate_source === 'manual') return AFFILIATE_MANUAL_LABEL;
+  return user.affiliate_confirmed ? AFFILIATE_CONFIRMED_LABEL : AFFILIATE_UNVERIFIED_LABEL;
+}
+
+// Lets the Affiliates page deep-link here (?affiliate=<code>&verified=no) by
+// pre-filling the same filter rules an admin could add by hand.
+function readAffiliateRulesFromUrl(): FilterRule[] {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get(USERS_AFFILIATE_PARAM);
+  if (!code) return [];
+  const rules: FilterRule[] = [
+    { id: crypto.randomUUID(), columnKey: AFFILIATE_COLUMN_KEY, operator: 'equals', value: code },
+  ];
+  if (params.get(USERS_VERIFIED_PARAM) === USERS_UNVERIFIED_PARAM_VALUE) {
+    rules.push({
+      id: crypto.randomUUID(),
+      columnKey: AFFILIATE_CHECK_COLUMN_KEY,
+      operator: 'equals',
+      value: AFFILIATE_UNVERIFIED_LABEL,
+    });
+  }
+  return rules;
+}
+
 const USER_COLUMNS: TableColumn<AdminUser>[] = [
   { key: 'username', label: 'Username', kind: 'text', getValue: (u) => u.username },
   { key: 'full_name', label: 'Name', kind: 'text', getValue: (u) => u.full_name },
   { key: 'email', label: 'Email', kind: 'text', getValue: (u) => u.email },
   { key: 'user_type', label: 'Type', kind: 'choice', getValue: (u) => u.user_type },
-  { key: 'affiliate_code', label: 'Affiliate', kind: 'choice', getValue: (u) => u.affiliate_code },
+  { key: AFFILIATE_COLUMN_KEY, label: 'Affiliate', kind: 'choice', getValue: (u) => u.affiliate_code },
+  { key: AFFILIATE_CHECK_COLUMN_KEY, label: 'Affiliate code check', kind: 'choice', getValue: getAffiliateCheck },
   { key: 'post_count', label: 'Posts', kind: 'number', getValue: (u) => u.post_count },
   { key: 'created_at', label: 'Joined', kind: 'date', getValue: (u) => u.created_at },
 ];
@@ -167,6 +207,12 @@ export default function UsersPage() {
   }, [users, search]);
   const table = useTableControls(searched, USER_COLUMNS);
   const filtered = table.rows;
+  const { setRules } = table;
+
+  useEffect(() => {
+    const urlRules = readAffiliateRulesFromUrl();
+    if (urlRules.length > 0) setRules(urlRules);
+  }, [setRules]);
 
   async function handleResetPassword(user: AdminUser) {
     if (!user.email) return;
@@ -352,8 +398,8 @@ export default function UsersPage() {
                               user.affiliate_source === 'manual'
                                 ? 'Set manually by an admin'
                                 : user.affiliate_confirmed
-                                ? 'Confirmed: matched the code detected on install'
-                                : 'Unconfirmed: entered code did not match (or nothing was) detected on install'
+                                ? `${AFFILIATE_CONFIRMED_LABEL}: ${AFFILIATE_CONFIRMED_HINT}`
+                                : `${AFFILIATE_UNVERIFIED_LABEL}: ${AFFILIATE_UNVERIFIED_HINT}`
                             }
                           >
                             {user.affiliate_code}

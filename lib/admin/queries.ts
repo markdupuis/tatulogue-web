@@ -550,10 +550,13 @@ export async function fetchAffiliateStats(): Promise<AffiliateStat[]> {
 
   if (affiliatesError || !affiliates) return [];
 
-  const { data: events, error: eventsError } = await supabase
-    .from('attribution_events')
-    .select('affiliate_code, event_type, confirmed')
-    .limit(ANALYTICS_ROW_CAP);
+  const [{ data: events, error: eventsError }, manualByCode] = await Promise.all([
+    supabase
+      .from('attribution_events')
+      .select('affiliate_code, event_type, confirmed')
+      .limit(ANALYTICS_ROW_CAP),
+    fetchManualAssignmentCounts(),
+  ]);
 
   const rows = eventsError || !events ? [] : events;
 
@@ -572,9 +575,26 @@ export async function fetchAffiliateStats(): Promise<AffiliateStat[]> {
       signups: signupRows.length,
       confirmedSignups,
       unconfirmedSignups: signupRows.length - confirmedSignups,
+      manualAssignments: manualByCode.get(a.code) ?? 0,
       conversionPct: clicks > 0 ? (signupRows.length / clicks) * 100 : 0,
     };
   });
+}
+
+// Admin overrides live in their own table and never write attribution_events
+// (see the manual_affiliate_overrides migration), so they are counted apart
+// from signups rather than folded into them.
+async function fetchManualAssignmentCounts(): Promise<Map<string, number>> {
+  const { data, error } = await supabase
+    .from('manual_affiliate_overrides')
+    .select('affiliate_code')
+    .limit(ANALYTICS_ROW_CAP);
+  const counts = new Map<string, number>();
+  if (error || !data) return counts;
+  for (const row of data as { affiliate_code: string }[]) {
+    counts.set(row.affiliate_code, (counts.get(row.affiliate_code) ?? 0) + 1);
+  }
+  return counts;
 }
 
 export async function createAffiliate(code: string, name: string): Promise<boolean> {
