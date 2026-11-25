@@ -22,6 +22,8 @@ import type {
 } from './types';
 
 const ANALYTICS_ROW_CAP = 10000;
+const FETCH_PAGE_SIZE = 1000;
+const ATTRIBUTION_EVENT_ORDER = ['created_at', 'id'];
 
 const SCREEN_NAMES: Record<string, string> = {
   splash_screen_view: 'Splash',
@@ -257,37 +259,12 @@ export async function fetchUsers(): Promise<AdminUser[]> {
     postCountByUser.set(row.author_id, (postCountByUser.get(row.author_id) ?? 0) + 1);
   }
 
-  // Which affiliate (if any) gets credit for this signup. Only 'signup'
-  // events carry a user_id (AttributionService.logSignup in the app) -- and
-  // it only writes a row at all if the "Referred by" field was non-empty at
-  // submission, so most users will show nothing here even when they really
-  // did come from a QR code/link, if that field didn't get filled in.
-  const { data: attributionRows } = await supabase
-    .from('attribution_events')
-    .select('user_id, affiliate_code, confirmed, created_at')
-    .eq('event_type', 'signup')
-    .not('user_id', 'is', null)
-    .order('created_at', { ascending: true });
-  const affiliateByUser = new Map<string, { code: string; confirmed: boolean }>();
-  for (const row of (attributionRows ?? []) as { user_id: string; affiliate_code: string; confirmed: boolean }[]) {
-    // Last one wins if a user somehow has more than one signup event.
-    affiliateByUser.set(row.user_id, { code: row.affiliate_code, confirmed: row.confirmed });
-  }
-
-  // Admin-entered overrides win over whatever (if anything) the app itself
-  // detected -- see manual_affiliate_overrides migration for why this is a
-  // separate table rather than the app's own attribution_events.
-  const { data: overrideRows } = await supabase
-    .from('manual_affiliate_overrides')
-    .select('user_id, affiliate_code');
-  const overrideByUser = new Map<string, string>(
-    (overrideRows ?? []).map((r: { user_id: string; affiliate_code: string }) => [r.user_id, r.affiliate_code])
-  );
+  const [signupRows, overrides] = await Promise.all([fetchSignupEvents(), fetchManualOverrides()]);
+  const affiliateByUser = resolveUserAffiliates(signupRows, overrides);
 
   return data.map((row: Record<string, unknown>): AdminUser => {
     const userId = row.id as string;
-    const manualCode = overrideByUser.get(userId);
-    const auto = affiliateByUser.get(userId);
+    const affiliate = affiliateByUser.get(userId);
     return {
       id: userId,
       username: (row.username as string | null) ?? null,
@@ -297,9 +274,9 @@ export async function fetchUsers(): Promise<AdminUser[]> {
       avatar: (row.avatar as string | null) ?? null,
       created_at: row.created_at as string,
       post_count: postCountByUser.get(userId) ?? 0,
-      affiliate_code: manualCode ?? auto?.code ?? null,
-      affiliate_confirmed: manualCode ? false : (auto?.confirmed ?? false),
-      affiliate_source: manualCode ? 'manual' : auto ? 'auto' : null,
+      affiliate_code: affiliate?.code ?? null,
+      affiliate_confirmed: affiliate?.confirmed ?? false,
+      affiliate_source: affiliate?.source ?? null,
     };
   });
 }
@@ -543,58 +520,164 @@ export async function fetchWaitlist(): Promise<WaitlistEntry[]> {
 }
 
 export async function fetchAffiliateStats(): Promise<AffiliateStat[]> {
-  const { data: affiliates, error: affiliatesError } = await supabase
-    .from('affiliates')
-    .select('code, name')
-    .order('created_at', { ascending: true });
+  const [{ data: affiliates, error: affiliatesError }, events, overrides] = await Promise.all([
+    supabase.from('affiliates').select('code, name').order('created_at', { ascending: true }),
+    fetchAllRows<AttributionEventRow>(
+      'attribution_events',
+      'user_id, affiliate_code, event_type, confirmed',
+      ATTRIBUTION_EVENT_ORDER
+    ),
+    fetchManualOverrides(),
+  ]);
 
   if (affiliatesError || !affiliates) return [];
 
-  const [{ data: events, error: eventsError }, manualByCode] = await Promise.all([
-    supabase
-      .from('attribution_events')
-      .select('affiliate_code, event_type, confirmed')
-      .limit(ANALYTICS_ROW_CAP),
-    fetchManualAssignmentCounts(),
-  ]);
+  const counts = new Map<string, AffiliateCounts>();
+  const countsFor = (code: string): AffiliateCounts => {
+    const existing = counts.get(code);
+    if (existing) return existing;
+    const created = { clicks: 0, installs: 0, signups: 0, confirmedSignups: 0, manualAssignments: 0 };
+    counts.set(code, created);
+    return created;
+  };
 
-  const rows = eventsError || !events ? [] : events;
+  const signupRows: AttributionEventRow[] = [];
+  for (const event of events) {
+    if (!event.affiliate_code) continue;
+    if (event.event_type === 'click') countsFor(event.affiliate_code).clicks += 1;
+    if (event.event_type === 'install') countsFor(event.affiliate_code).installs += 1;
+    if (event.event_type !== 'signup') continue;
+    if (event.user_id) {
+      signupRows.push(event);
+    } else {
+      // A signup event with no user_id cannot be matched to a user, so it can
+      // neither be overridden nor appear on the Users page; count it as-is.
+      const anonymous = countsFor(event.affiliate_code);
+      anonymous.signups += 1;
+      if (event.confirmed) anonymous.confirmedSignups += 1;
+    }
+  }
+
+  for (const affiliate of resolveUserAffiliates(signupRows, overrides).values()) {
+    const forCode = countsFor(affiliate.code);
+    if (affiliate.source === 'manual') {
+      forCode.manualAssignments += 1;
+      continue;
+    }
+    forCode.signups += 1;
+    if (affiliate.confirmed) forCode.confirmedSignups += 1;
+  }
 
   return affiliates.map((a: { code: string; name: string | null }): AffiliateStat => {
-    const forCode = rows.filter((r: Record<string, unknown>) => r.affiliate_code === a.code);
-    const clicks = forCode.filter((r: Record<string, unknown>) => r.event_type === 'click').length;
-    const installs = forCode.filter((r: Record<string, unknown>) => r.event_type === 'install').length;
-    const signupRows = forCode.filter((r: Record<string, unknown>) => r.event_type === 'signup');
-    const confirmedSignups = signupRows.filter((r: Record<string, unknown>) => r.confirmed === true).length;
-
+    const c = countsFor(a.code);
     return {
       code: a.code,
       name: a.name,
-      clicks,
-      installs,
-      signups: signupRows.length,
-      confirmedSignups,
-      unconfirmedSignups: signupRows.length - confirmedSignups,
-      manualAssignments: manualByCode.get(a.code) ?? 0,
-      conversionPct: clicks > 0 ? (signupRows.length / clicks) * 100 : 0,
+      clicks: c.clicks,
+      installs: c.installs,
+      signups: c.signups,
+      confirmedSignups: c.confirmedSignups,
+      unverifiedSignups: c.signups - c.confirmedSignups,
+      manualAssignments: c.manualAssignments,
+      conversionPct: c.clicks > 0 ? (c.signups / c.clicks) * 100 : 0,
     };
   });
 }
 
-// Admin overrides live in their own table and never write attribution_events
-// (see the manual_affiliate_overrides migration), so they are counted apart
-// from signups rather than folded into them.
-async function fetchManualAssignmentCounts(): Promise<Map<string, number>> {
-  const { data, error } = await supabase
-    .from('manual_affiliate_overrides')
-    .select('affiliate_code')
-    .limit(ANALYTICS_ROW_CAP);
-  const counts = new Map<string, number>();
-  if (error || !data) return counts;
-  for (const row of data as { affiliate_code: string }[]) {
-    counts.set(row.affiliate_code, (counts.get(row.affiliate_code) ?? 0) + 1);
+interface AttributionEventRow {
+  user_id: string | null;
+  affiliate_code: string | null;
+  event_type?: string;
+  confirmed: boolean;
+}
+
+interface ManualOverrideRow {
+  user_id: string;
+  affiliate_code: string;
+}
+
+interface UserAffiliate {
+  code: string;
+  confirmed: boolean;
+  source: 'manual' | 'auto';
+}
+
+interface AffiliateCounts {
+  clicks: number;
+  installs: number;
+  signups: number;
+  confirmedSignups: number;
+  manualAssignments: number;
+}
+
+/**
+ * One affiliate per user, shared by the Users and Affiliates pages so their
+ * numbers cannot drift: an admin override wins, otherwise the user's latest
+ * signup event. Signup rows must be ordered oldest first.
+ */
+function resolveUserAffiliates(
+  signupRows: AttributionEventRow[],
+  overrides: ManualOverrideRow[]
+): Map<string, UserAffiliate> {
+  const byUser = new Map<string, UserAffiliate>();
+  for (const row of signupRows) {
+    if (!row.user_id || !row.affiliate_code) continue;
+    byUser.set(row.user_id, { code: row.affiliate_code, confirmed: row.confirmed, source: 'auto' });
   }
-  return counts;
+  // Overrides live in their own table and never write attribution_events (see
+  // the manual_affiliate_overrides migration), so they are applied on top here.
+  for (const override of overrides) {
+    byUser.set(override.user_id, { code: override.affiliate_code, confirmed: false, source: 'manual' });
+  }
+  return byUser;
+}
+
+function fetchSignupEvents(): Promise<AttributionEventRow[]> {
+  // Only 'signup' events carry a user_id (AttributionService.logSignup in the
+  // app), and only when the "Referred by" field was non-empty at submission.
+  return fetchAllRows<AttributionEventRow>(
+    'attribution_events',
+    'user_id, affiliate_code, confirmed',
+    ATTRIBUTION_EVENT_ORDER,
+    { event_type: 'signup' }
+  );
+}
+
+function fetchManualOverrides(): Promise<ManualOverrideRow[]> {
+  return fetchAllRows<ManualOverrideRow>('manual_affiliate_overrides', 'user_id, affiliate_code', ['user_id']);
+}
+
+// PostgREST caps every response at its max-rows setting, so a single read
+// (even with a larger .limit()) silently truncates. Count first, then fetch
+// fixed-size pages in parallel over a stable order.
+async function fetchAllRows<T>(
+  table: string,
+  columns: string,
+  orderColumns: string[],
+  match: Record<string, string> = {}
+): Promise<T[]> {
+  const { count, error: countError } = await supabase
+    .from(table)
+    .select(columns, { count: 'exact', head: true })
+    .match(match);
+  if (countError) {
+    console.error(`[fetchAllRows] ${table} count failed:`, countError);
+    return [];
+  }
+  const pageStarts = Array.from({ length: Math.ceil((count ?? 0) / FETCH_PAGE_SIZE) }, (_, i) => i * FETCH_PAGE_SIZE);
+  const pages = await Promise.all(
+    pageStarts.map((from) => {
+      let query = supabase.from(table).select(columns).match(match);
+      for (const column of orderColumns) query = query.order(column, { ascending: true });
+      return query.range(from, from + FETCH_PAGE_SIZE - 1);
+    })
+  );
+  const failed = pages.find((page) => page.error);
+  if (failed) {
+    console.error(`[fetchAllRows] ${table} failed:`, failed.error);
+    return [];
+  }
+  return pages.flatMap((page) => (page.data ?? []) as unknown as T[]);
 }
 
 export async function createAffiliate(code: string, name: string): Promise<boolean> {

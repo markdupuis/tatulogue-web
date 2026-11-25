@@ -37,7 +37,7 @@ const AFFILIATE_COLUMNS: TableColumn<AffiliateStat>[] = [
   { key: 'installs', label: 'Installs', kind: 'number', getValue: (s) => s.installs },
   { key: 'signups', label: 'Signups', kind: 'number', getValue: (s) => s.signups },
   { key: 'confirmed', label: AFFILIATE_CONFIRMED_LABEL, kind: 'number', getValue: (s) => s.confirmedSignups },
-  { key: 'unconfirmed', label: AFFILIATE_UNVERIFIED_LABEL, kind: 'number', getValue: (s) => s.unconfirmedSignups },
+  { key: 'unverified', label: AFFILIATE_UNVERIFIED_LABEL, kind: 'number', getValue: (s) => s.unverifiedSignups },
   { key: 'manual', label: AFFILIATE_MANUAL_LABEL, kind: 'number', getValue: (s) => s.manualAssignments },
   { key: 'conversion', label: 'Conversion %', kind: 'number', getValue: (s) => s.conversionPct },
 ];
@@ -123,10 +123,10 @@ export default function AffiliatesPage() {
       clicks: acc.clicks + s.clicks,
       installs: acc.installs + s.installs,
       signups: acc.signups + s.signups,
-      unconfirmed: acc.unconfirmed + s.unconfirmedSignups,
+      unverified: acc.unverified + s.unverifiedSignups,
       manual: acc.manual + s.manualAssignments,
     }),
-    { clicks: 0, installs: 0, signups: 0, unconfirmed: 0, manual: 0 }
+    { clicks: 0, installs: 0, signups: 0, unverified: 0, manual: 0 }
   );
 
   return (
@@ -152,7 +152,7 @@ export default function AffiliatesPage() {
               title={AFFILIATE_UNVERIFIED_HINT}
               className="rounded-xl border border-white/8 bg-white/[0.03] p-4 text-center"
             >
-              <p className="text-2xl font-black text-amber-300">{totals.unconfirmed}</p>
+              <p className="text-2xl font-black text-amber-300">{totals.unverified}</p>
               <p className="mt-1 text-xs text-white/40">{AFFILIATE_UNVERIFIED_LABEL}</p>
             </div>
             <div
@@ -251,7 +251,7 @@ export default function AffiliatesPage() {
                   <SortableHeader columnKey="confirmed" sort={table.sort} onSort={table.toggleSort} className={TH_RIGHT_CLASS} alignRight>
                     <span title={AFFILIATE_CONFIRMED_HINT}>{AFFILIATE_CONFIRMED_LABEL}</span>
                   </SortableHeader>
-                  <SortableHeader columnKey="unconfirmed" sort={table.sort} onSort={table.toggleSort} className={TH_RIGHT_CLASS} alignRight>
+                  <SortableHeader columnKey="unverified" sort={table.sort} onSort={table.toggleSort} className={TH_RIGHT_CLASS} alignRight>
                     <span title={AFFILIATE_UNVERIFIED_HINT}>{AFFILIATE_UNVERIFIED_LABEL}</span>
                   </SortableHeader>
                   <SortableHeader columnKey="manual" sort={table.sort} onSort={table.toggleSort} className={TH_RIGHT_CLASS} alignRight>
@@ -308,16 +308,16 @@ export default function AffiliatesPage() {
                       <td className="px-4 py-3 text-right">{s.signups}</td>
                       <td className="px-4 py-3 text-right text-emerald-400">{s.confirmedSignups}</td>
                       <td className="px-4 py-3 text-right text-amber-300">
-                        {s.unconfirmedSignups > 0 ? (
+                        {s.unverifiedSignups > 0 ? (
                           <Link
                             href={getUnverifiedUsersHref(s.code)}
-                            title={`Show users with ${s.code} marked ${AFFILIATE_UNVERIFIED_LABEL}`}
+                            title={`Show users whose code ${s.code} was not verified`}
                             className="underline decoration-amber-300/30 hover:text-amber-200"
                           >
-                            {s.unconfirmedSignups}
+                            {s.unverifiedSignups}
                           </Link>
                         ) : (
-                          s.unconfirmedSignups
+                          s.unverifiedSignups
                         )}
                       </td>
                       <td className="px-4 py-3 text-right text-violet-300">{s.manualAssignments}</td>

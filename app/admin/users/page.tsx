@@ -8,6 +8,7 @@ import TableFilterButton from '../../../components/admin/TableFilterButton';
 import {
   AFFILIATE_CONFIRMED_HINT,
   AFFILIATE_CONFIRMED_LABEL,
+  AFFILIATE_MANUAL_HINT,
   AFFILIATE_MANUAL_LABEL,
   AFFILIATE_UNVERIFIED_HINT,
   AFFILIATE_UNVERIFIED_LABEL,
@@ -396,14 +397,14 @@ export default function UsersPage() {
                             }`}
                             title={
                               user.affiliate_source === 'manual'
-                                ? 'Set manually by an admin'
+                                ? `${AFFILIATE_MANUAL_LABEL}: ${AFFILIATE_MANUAL_HINT}`
                                 : user.affiliate_confirmed
                                 ? `${AFFILIATE_CONFIRMED_LABEL}: ${AFFILIATE_CONFIRMED_HINT}`
                                 : `${AFFILIATE_UNVERIFIED_LABEL}: ${AFFILIATE_UNVERIFIED_HINT}`
                             }
                           >
                             {user.affiliate_code}
-                            {user.affiliate_source === 'manual' && ' (manual)'}
+                            {user.affiliate_source === 'manual' && ` (${AFFILIATE_MANUAL_LABEL.toLowerCase()})`}
                           </span>
                         ) : (
                           <span className="text-xs text-white/25">

@@ -166,7 +166,7 @@ export interface AffiliateStat {
   installs: number;
   signups: number;
   confirmedSignups: number;
-  unconfirmedSignups: number;
+  unverifiedSignups: number;
   manualAssignments: number; // manual_affiliate_overrides rows, never part of signups
   conversionPct: number; // signups / clicks, 0 when clicks is 0
 }
