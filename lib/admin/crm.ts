@@ -1,6 +1,6 @@
 import { supabase } from '../supabase';
 
-export const CONTACT_TYPES = ['artist', 'shop', 'supplier', 'investor', 'media', 'convention', 'other'] as const;
+export const CONTACT_TYPES = ['artist', 'shop', 'supplier', 'investor', 'media', 'convention', 'enthusiast', 'other'] as const;
 export const PIPELINE_STAGES = [
   'new',
   'contacted',
@@ -487,6 +487,11 @@ interface ArtistProfileForCrm {
 }
 
 const CONVERTED_USER_TYPES = ['artist', 'canvas', 'enthusiast', 'admin'];
+// App user types with a matching CRM contact type; every other user type becomes 'other'.
+const CONTACT_TYPE_BY_USER_TYPE: Partial<Record<string, ContactType>> = {
+  artist: 'artist',
+  enthusiast: 'enthusiast',
+};
 
 async function fetchArtistProfileForCrm(userId: string): Promise<ArtistProfileForCrm | null> {
   const { data, error } = await supabase
@@ -520,7 +525,7 @@ export async function buildCrmContactFromUser(
 
   return {
     display_name: profile?.professional_name || user.full_name || user.username || 'Unnamed user',
-    contact_type: user.user_type === 'artist' ? 'artist' : 'other',
+    contact_type: CONTACT_TYPE_BY_USER_TYPE[user.user_type] ?? 'other',
     owner_user_id: ownerId,
     first_name: firstName ?? null,
     last_name: rest.length ? rest.join(' ') : null,
