@@ -51,7 +51,7 @@ export const COMMITMENT_TYPES = [
 ] as const;
 export const COMMITMENT_STATUSES = ['verbal', 'written', 'signed', 'received', 'withdrawn'] as const;
 export const LIKENESS_PERMISSIONS = ['not_asked', 'asked', 'granted', 'declined'] as const;
-export const IG_PRIVACY_VALUES = ['public', 'private', 'not_found'] as const;
+export const REGIONS = ['US', 'Canada', 'Mexico', 'South America', 'Europe', 'Oceania', 'APAC', 'Unknown'] as const;
 const SHOP_SEARCH_LIMIT = 8;
 
 export type ContactType = (typeof CONTACT_TYPES)[number];
@@ -59,7 +59,127 @@ export type PipelineStage = (typeof PIPELINE_STAGES)[number];
 export type InterestLevel = (typeof INTEREST_LEVELS)[number];
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 export type ActivityDirection = (typeof ACTIVITY_DIRECTIONS)[number];
-export type IgPrivacy = (typeof IG_PRIVACY_VALUES)[number];
+export type Region = (typeof REGIONS)[number];
+
+// Country is free text, so this keys on lowercased ISO-2 codes, English names and common variants.
+// Anything not listed (Caribbean, Central America, Africa, Middle East, blanks) is 'Unknown'.
+const REGION_BY_COUNTRY: Record<string, Region> = {
+  us: 'US', usa: 'US', 'u.s.': 'US', 'u.s.a.': 'US', 'united states': 'US', 'united states of america': 'US', america: 'US',
+  ca: 'Canada', can: 'Canada', canada: 'Canada',
+  mx: 'Mexico', mex: 'Mexico', mexico: 'Mexico', 'méxico': 'Mexico',
+
+  ar: 'South America', argentina: 'South America',
+  bo: 'South America', bolivia: 'South America',
+  br: 'South America', brazil: 'South America', brasil: 'South America',
+  cl: 'South America', chile: 'South America',
+  co: 'South America', colombia: 'South America', columbia: 'South America',
+  ec: 'South America', ecuador: 'South America',
+  gy: 'South America', guyana: 'South America',
+  py: 'South America', paraguay: 'South America',
+  pe: 'South America', peru: 'South America', 'perú': 'South America',
+  sr: 'South America', suriname: 'South America',
+  uy: 'South America', uruguay: 'South America',
+  ve: 'South America', venezuela: 'South America',
+  gf: 'South America', 'french guiana': 'South America',
+
+  gb: 'Europe', uk: 'Europe', 'u.k.': 'Europe', 'united kingdom': 'Europe', 'great britain': 'Europe', britain: 'Europe',
+  england: 'Europe', scotland: 'Europe', wales: 'Europe', 'northern ireland': 'Europe',
+  ie: 'Europe', ireland: 'Europe',
+  fr: 'Europe', france: 'Europe',
+  de: 'Europe', germany: 'Europe', deutschland: 'Europe',
+  es: 'Europe', spain: 'Europe', 'españa': 'Europe',
+  pt: 'Europe', portugal: 'Europe',
+  it: 'Europe', italy: 'Europe', italia: 'Europe',
+  nl: 'Europe', netherlands: 'Europe', 'the netherlands': 'Europe', holland: 'Europe',
+  be: 'Europe', belgium: 'Europe',
+  lu: 'Europe', luxembourg: 'Europe',
+  ch: 'Europe', switzerland: 'Europe',
+  at: 'Europe', austria: 'Europe',
+  li: 'Europe', liechtenstein: 'Europe',
+  mc: 'Europe', monaco: 'Europe',
+  ad: 'Europe', andorra: 'Europe',
+  sm: 'Europe', 'san marino': 'Europe',
+  va: 'Europe', 'vatican city': 'Europe',
+  mt: 'Europe', malta: 'Europe',
+  no: 'Europe', norway: 'Europe',
+  se: 'Europe', sweden: 'Europe',
+  dk: 'Europe', denmark: 'Europe',
+  fi: 'Europe', finland: 'Europe',
+  is: 'Europe', iceland: 'Europe',
+  ee: 'Europe', estonia: 'Europe',
+  lv: 'Europe', latvia: 'Europe',
+  lt: 'Europe', lithuania: 'Europe',
+  pl: 'Europe', poland: 'Europe',
+  cz: 'Europe', czechia: 'Europe', 'czech republic': 'Europe',
+  sk: 'Europe', slovakia: 'Europe',
+  hu: 'Europe', hungary: 'Europe',
+  si: 'Europe', slovenia: 'Europe',
+  hr: 'Europe', croatia: 'Europe',
+  ba: 'Europe', 'bosnia and herzegovina': 'Europe', bosnia: 'Europe',
+  rs: 'Europe', serbia: 'Europe',
+  me: 'Europe', montenegro: 'Europe',
+  mk: 'Europe', 'north macedonia': 'Europe', macedonia: 'Europe',
+  al: 'Europe', albania: 'Europe',
+  xk: 'Europe', kosovo: 'Europe',
+  gr: 'Europe', greece: 'Europe',
+  bg: 'Europe', bulgaria: 'Europe',
+  ro: 'Europe', romania: 'Europe',
+  md: 'Europe', moldova: 'Europe',
+  ua: 'Europe', ukraine: 'Europe',
+  by: 'Europe', belarus: 'Europe',
+  cy: 'Europe', cyprus: 'Europe',
+
+  au: 'Oceania', australia: 'Oceania',
+  nz: 'Oceania', 'new zealand': 'Oceania', aotearoa: 'Oceania',
+  fj: 'Oceania', fiji: 'Oceania',
+  pg: 'Oceania', 'papua new guinea': 'Oceania',
+  sb: 'Oceania', 'solomon islands': 'Oceania',
+  vu: 'Oceania', vanuatu: 'Oceania',
+  nc: 'Oceania', 'new caledonia': 'Oceania',
+  pf: 'Oceania', 'french polynesia': 'Oceania', tahiti: 'Oceania',
+  ws: 'Oceania', samoa: 'Oceania',
+  as: 'Oceania', 'american samoa': 'Oceania',
+  to: 'Oceania', tonga: 'Oceania',
+  ki: 'Oceania', kiribati: 'Oceania',
+  tv: 'Oceania', tuvalu: 'Oceania',
+  nr: 'Oceania', nauru: 'Oceania',
+  fm: 'Oceania', micronesia: 'Oceania',
+  mh: 'Oceania', 'marshall islands': 'Oceania',
+  pw: 'Oceania', palau: 'Oceania',
+  gu: 'Oceania', guam: 'Oceania',
+  ck: 'Oceania', 'cook islands': 'Oceania',
+
+  cn: 'APAC', china: 'APAC',
+  hk: 'APAC', 'hong kong': 'APAC',
+  mo: 'APAC', macau: 'APAC', macao: 'APAC',
+  tw: 'APAC', taiwan: 'APAC',
+  jp: 'APAC', japan: 'APAC',
+  kr: 'APAC', 'south korea': 'APAC', korea: 'APAC', 'republic of korea': 'APAC',
+  kp: 'APAC', 'north korea': 'APAC',
+  mn: 'APAC', mongolia: 'APAC',
+  th: 'APAC', thailand: 'APAC',
+  vn: 'APAC', vietnam: 'APAC', 'viet nam': 'APAC',
+  kh: 'APAC', cambodia: 'APAC',
+  la: 'APAC', laos: 'APAC',
+  mm: 'APAC', myanmar: 'APAC', burma: 'APAC',
+  my: 'APAC', malaysia: 'APAC',
+  sg: 'APAC', singapore: 'APAC',
+  id: 'APAC', indonesia: 'APAC', bali: 'APAC',
+  ph: 'APAC', philippines: 'APAC',
+  bn: 'APAC', brunei: 'APAC',
+  tl: 'APAC', 'timor-leste': 'APAC', 'east timor': 'APAC',
+  in: 'APAC', india: 'APAC',
+  pk: 'APAC', pakistan: 'APAC',
+  bd: 'APAC', bangladesh: 'APAC',
+  lk: 'APAC', 'sri lanka': 'APAC',
+  np: 'APAC', nepal: 'APAC',
+  bt: 'APAC', bhutan: 'APAC',
+  mv: 'APAC', maldives: 'APAC',
+};
+
+export function regionFor(country: string | null | undefined): Region {
+  return REGION_BY_COUNTRY[(country ?? '').trim().toLowerCase()] ?? 'Unknown';
+}
 
 export interface CrmContact {
   id: string;
@@ -73,8 +193,6 @@ export interface CrmContact {
   phone: string | null;
   email: string | null;
   instagram: string | null;
-  ig_privacy: IgPrivacy | null;
-  ig_privacy_checked_at: string | null;
   other_socials: string[];
   address_line1: string | null;
   address_line2: string | null;
@@ -182,19 +300,13 @@ export function labelFor(value: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
-export function igPrivacyLabel(value: IgPrivacy | null): string {
-  if (!value) return 'Not checked';
-  if (value === 'not_found') return 'Not found';
-  return labelFor(value);
-}
-
 export function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
 // Only what the CRM list, its search and its filters read; the panel loads the full row on open.
 const CONTACT_LIST_COLUMNS =
-  'id, display_name, shop_name, instagram, ig_privacy, email, phone, contact_type, pipeline_stage, owner_user_id, ' +
+  'id, display_name, shop_name, instagram, email, phone, contact_type, pipeline_stage, owner_user_id, ' +
   'last_contacted_at, next_follow_up_at, linked_user_id, converted_verified_at, shop_contact_id, tags, city, state, country, created_at';
 // PostgREST returns at most 1,000 rows per request, so the list is fetched in pages of that size.
 const CONTACT_FETCH_PAGE_SIZE = 1000;
@@ -205,7 +317,6 @@ export type CrmContactSummary = Pick<
   | 'display_name'
   | 'shop_name'
   | 'instagram'
-  | 'ig_privacy'
   | 'email'
   | 'phone'
   | 'contact_type'
