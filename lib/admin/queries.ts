@@ -253,9 +253,9 @@ export async function fetchUsers(): Promise<AdminUser[]> {
     (privateRows ?? []).map((p: { id: string; email: string | null }) => [p.id, p.email])
   );
 
-  const { data: postRows } = await supabase.from('posts').select('author_id');
+  const postRows = await fetchAllRows<{ author_id: string }>('posts', 'author_id', ['id']);
   const postCountByUser = new Map<string, number>();
-  for (const row of (postRows ?? []) as { author_id: string }[]) {
+  for (const row of postRows) {
     postCountByUser.set(row.author_id, (postCountByUser.get(row.author_id) ?? 0) + 1);
   }
 
