@@ -420,6 +420,28 @@ export async function updateCrmContact(id: string, patch: Partial<CrmContactInpu
   return data as CrmContact;
 }
 
+const BULK_UPDATE_CHUNK = 200;
+
+// Changes the type of many contacts at once. Contacts that become shops lose
+// their own shop link, the same rule the Details form applies to one contact.
+// Returns the ids that were saved, so the caller can update only those rows.
+export async function bulkUpdateCrmContactType(ids: string[], contactType: ContactType): Promise<string[]> {
+  const adminId = await currentUserId();
+  const patch: Partial<CrmContact> & { updated_by: string | null } = { contact_type: contactType, updated_by: adminId };
+  if (contactType === 'shop') patch.shop_contact_id = null;
+  const saved: string[] = [];
+  for (let i = 0; i < ids.length; i += BULK_UPDATE_CHUNK) {
+    const chunk = ids.slice(i, i + BULK_UPDATE_CHUNK);
+    const { data, error } = await supabase.from('crm_contacts').update(patch).in('id', chunk).select('id');
+    if (error) {
+      console.error('[bulkUpdateCrmContactType] failed:', error);
+      break;
+    }
+    saved.push(...(data ?? []).map((row) => row.id as string));
+  }
+  return saved;
+}
+
 export async function deleteCrmContact(id: string): Promise<boolean> {
   const { error } = await supabase.from('crm_contacts').delete().eq('id', id);
   if (error) console.error('[deleteCrmContact] failed:', error);
