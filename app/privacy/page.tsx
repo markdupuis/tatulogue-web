@@ -45,7 +45,7 @@ export default function PrivacyPage() {
       <div className="max-w-3xl mx-auto px-6 pt-28 pb-16">
         <h1 className="text-4xl font-black mb-2">Privacy Policy</h1>
         <p className="text-white/40 text-sm mb-2">TATULOGUE, LLC | State of Utah</p>
-        <p className="text-white/30 text-xs mb-12">Last updated: November 17, 2026</p>
+        <p className="text-white/30 text-xs mb-12">Last updated: December 8, 2026</p>
 
         <div className="space-y-10 text-white/70 leading-relaxed text-sm">
           <p>
@@ -152,7 +152,7 @@ export default function PrivacyPage() {
           </Section>
 
           <Section title="10. If you are in the EU, EEA or UK">
-            <p>This section applies to you if you live in the European Union, the European Economic Area or the United Kingdom. It explains how we handle your information under the General Data Protection Regulation (GDPR) and the UK GDPR, in addition to the rest of this Privacy Policy.</p>
+            <p>Tatulogue is offered in the United States, Canada and Mexico, and we do not market it to people in the European Union, the European Economic Area or the United Kingdom. If you use it from there anyway, this section applies to you. It explains how we handle your information under the General Data Protection Regulation (GDPR) and the UK GDPR, in addition to the rest of this Privacy Policy.</p>
             <SubSection title="10.1 Who Is Responsible for Your Data">
               <p>TATULOGUE, LLC, 1233 Nayon Dr, Layton, Utah 84040, USA, is the controller of your personal data. You can reach us about anything in this Privacy Policy at <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a>.</p>
             </SubSection>
@@ -187,7 +187,7 @@ export default function PrivacyPage() {
               <p>Tatulogue is based in the United States, and some of the service providers that help us run the Platform may process your data outside the EU, EEA or UK. These include Supabase (database, sign-in and storage), Cloudflare (website hosting and media storage), Google (ads and Google sign-in), Apple (Sign in with Apple), Brevo (account emails), and, if you buy from our store, Stripe (payments) and Printful (order fulfillment). When your data is transferred outside the EU, EEA or UK, we rely on the safeguards these providers offer, such as the European Commission&rsquo;s standard contractual clauses or equivalent protections.</p>
             </SubSection>
             <SubSection title="10.7 Complaints">
-              <p>If you are unhappy with how we handle your data, please contact us first at <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a>. You also have the right to complain to the data protection authority where you live or work. In Denmark, that is Datatilsynet (<a href="https://www.datatilsynet.dk" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300">www.datatilsynet.dk</a>).</p>
+              <p>If you are unhappy with how we handle your data, please contact us first at <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a>. You also have the right to complain to the data protection authority where you live or work.</p>
             </SubSection>
           </Section>
 
