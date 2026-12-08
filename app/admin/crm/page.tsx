@@ -10,6 +10,7 @@ import {
   CONTACT_TYPES,
   PIPELINE_STAGES,
   REGIONS,
+  bulkUpdateCrmContactType,
   createCrmContact,
   fetchCrmContact,
   fetchCrmContacts,
@@ -20,6 +21,7 @@ import {
   regionFor,
   type CrmContact,
   type CrmContactInput,
+  type ContactType,
   type CrmContactSummary,
   type CrmOwner,
 } from '../../../lib/admin/crm';
@@ -82,6 +84,9 @@ export default function CrmPage() {
   const [convertedOnly, setConvertedOnly] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [bulkType, setBulkType] = useState<ContactType | ''>('');
+  const [bulkSaving, setBulkSaving] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -168,6 +173,55 @@ export default function CrmPage() {
       active = false;
     };
   }, [selectedId]);
+
+  const pageAllChecked = pageRows.length > 0 && pageRows.every((c) => checked.has(c.id));
+
+  function toggleChecked(id: string) {
+    setChecked((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function togglePageChecked() {
+    setChecked((prev) => {
+      const next = new Set(prev);
+      for (const c of pageRows) {
+        if (pageAllChecked) next.delete(c.id);
+        else next.add(c.id);
+      }
+      return next;
+    });
+  }
+
+  async function handleBulkTypeChange() {
+    if (!bulkType || checked.size === 0) return;
+    const count = checked.size;
+    if (!window.confirm(`Change ${count} contact${count === 1 ? '' : 's'} to ${labelFor(bulkType)}?`)) return;
+    setBulkSaving(true);
+    const ids = Array.from(checked);
+    const saved = new Set(await bulkUpdateCrmContactType(ids, bulkType));
+    setBulkSaving(false);
+    setContacts((prev) =>
+      prev.map((c) =>
+        saved.has(c.id)
+          ? { ...c, contact_type: bulkType, shop_contact_id: bulkType === 'shop' ? null : c.shop_contact_id }
+          : c,
+      ),
+    );
+    if (selectedId && saved.has(selectedId)) {
+      fetchCrmContact(selectedId).then((full) => full && setSelected(full));
+    }
+    if (saved.size < ids.length) {
+      window.alert(`Changed ${saved.size} of ${ids.length} contacts. The rest could not be saved; check the console for details.`);
+      setChecked(new Set(ids.filter((id) => !saved.has(id))));
+    } else {
+      setChecked(new Set());
+      setBulkType('');
+    }
+  }
 
   const handleChanged = useCallback((updated: CrmContact) => {
     setSelected((prev) => (prev?.id === updated.id ? updated : prev));
@@ -262,6 +316,38 @@ export default function CrmPage() {
         ))}
       </div>
 
+      {checked.size > 0 && (
+        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-violet-400/30 bg-violet-600/10 px-4 py-3 text-sm text-white/80">
+          <span>{checked.size} selected</span>
+          {checked.size < filtered.length && (
+            <button type="button" onClick={() => setChecked(new Set(filtered.map((c) => c.id)))} className="text-xs text-violet-300 hover:underline">
+              Select all {filtered.length} matching
+            </button>
+          )}
+          <select
+            value={bulkType}
+            onChange={(e) => setBulkType(e.target.value as ContactType | '')}
+            className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+          >
+            <option value="">Change type to…</option>
+            {CONTACT_TYPES.map((t) => (
+              <option key={t} value={t}>{labelFor(t)}</option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={handleBulkTypeChange}
+            disabled={!bulkType || bulkSaving}
+            className="rounded-lg bg-violet-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {bulkSaving ? 'Saving…' : 'Apply'}
+          </button>
+          <button type="button" onClick={() => setChecked(new Set())} className="ml-auto text-xs text-white/40 hover:text-white">
+            Clear selection
+          </button>
+        </div>
+      )}
+
       {loading ? (
         <p className="text-white/40">Loading contacts…</p>
       ) : filtered.length === 0 ? (
@@ -271,6 +357,15 @@ export default function CrmPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-white/[0.03] text-xs uppercase text-white/40">
               <tr>
+                <th className="w-10 px-4 py-3">
+                  <input
+                    type="checkbox"
+                    aria-label="Select all contacts on this page"
+                    checked={pageAllChecked}
+                    onChange={togglePageChecked}
+                    className="h-4 w-4 accent-violet-500"
+                  />
+                </th>
                 <SortableHeader columnKey="name" sort={table.sort} onSort={table.toggleSort} className={TH_CLASS}>
                   Name
                 </SortableHeader>
@@ -294,6 +389,15 @@ export default function CrmPage() {
             <tbody>
               {pageRows.map((c) => (
                 <tr key={c.id} onClick={() => setSelectedId(c.id)} className="cursor-pointer border-t border-white/8 hover:bg-white/[0.03]">
+                  <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                    <input
+                      type="checkbox"
+                      aria-label={`Select ${c.display_name}`}
+                      checked={checked.has(c.id)}
+                      onChange={() => toggleChecked(c.id)}
+                      className="h-4 w-4 accent-violet-500"
+                    />
+                  </td>
                   <td className="px-4 py-3">
                     <div className="font-medium text-white">{c.display_name}</div>
                     {c.shop_name && <div className="text-xs text-white/40">{c.shop_name}</div>}

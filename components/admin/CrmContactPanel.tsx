@@ -7,6 +7,7 @@ import {
   ACTIVITY_TYPES,
   COMMITMENT_STATUSES,
   COMMITMENT_TYPES,
+  CONTACT_TYPES,
   LIKENESS_PERMISSIONS,
   PIPELINE_STAGES,
   addCrmActivity,
@@ -488,6 +489,13 @@ export default function CrmContactPanel({ contact, owners, onClose, onChanged, o
   async function handleQuickPatch(patch: Partial<CrmContactInput>) {
     const updated = await updateCrmContact(contact.id, patch);
     if (updated) onChanged(updated);
+    else window.alert('Could not save this change.');
+  }
+
+  // A shop can't belong to another shop, so mirror the Details form and drop
+  // the shop link when a contact becomes a shop.
+  function handleTypeChange(contactType: CrmContact['contact_type']) {
+    handleQuickPatch(contactType === 'shop' ? { contact_type: contactType, shop_contact_id: null } : { contact_type: contactType });
   }
 
   async function handleDelete() {
@@ -532,7 +540,19 @@ export default function CrmContactPanel({ contact, owners, onClose, onChanged, o
           <button type="button" onClick={onClose} className={GHOST_BUTTON_CLASS}>Close</button>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 text-xs text-white/50 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-3 text-xs text-white/50 sm:grid-cols-4">
+          <label>
+            <span className="mb-1 block">Type</span>
+            <select
+              className={INPUT_CLASS}
+              value={contact.contact_type}
+              onChange={(e) => handleTypeChange(e.target.value as CrmContact['contact_type'])}
+            >
+              {CONTACT_TYPES.map((t) => (
+                <option key={t} value={t}>{labelFor(t)}</option>
+              ))}
+            </select>
+          </label>
           <label>
             <span className="mb-1 block">Stage</span>
             <select
@@ -606,6 +626,7 @@ export default function CrmContactPanel({ contact, owners, onClose, onChanged, o
           {tab === 'activity' && <ActivityLog contact={contact} owners={owners} onContactRefresh={refreshContact} />}
           {tab === 'details' && (
             <CrmContactForm
+              key={`${contact.updated_at}|${contact.contact_type}|${contact.pipeline_stage}|${contact.owner_user_id}`}
               initial={contact}
               owners={owners}
               defaultOwnerId={contact.owner_user_id}
