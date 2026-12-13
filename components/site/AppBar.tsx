@@ -13,8 +13,12 @@ import { appStoreUrl, playStoreUrl, webAppUrl, type AppPlatform, type CtaTag } f
 
 const DISMISS_KEY = 'tl_app_bar_dismissed_at';
 const DISMISS_DAYS = 14;
-// Staff pages, and the store while it is being redesigned on its own branch.
-const HIDDEN_PREFIXES = ['/admin', '/store'];
+// Staff pages.
+const HIDDEN_PREFIXES = ['/admin'];
+// A page's own "get the app" block can carry data-app-bar-yield: while one is on
+// screen the bar steps aside, so the visitor never sees two sets of app buttons
+// at once (the store's "Get the app" section does this).
+const YIELD_SELECTOR = '[data-app-bar-yield]';
 
 declare global {
   interface Window {
@@ -63,6 +67,7 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
   const pathname = usePathname() || '/';
   const [platform, setPlatform] = useState<AppPlatform | null>(null);
   const [open, setOpen] = useState(false);
+  const [yielding, setYielding] = useState(false);
 
   const hiddenHere = HIDDEN_PREFIXES.some(p => pathname === p || pathname.startsWith(`${p}/`));
 
@@ -80,6 +85,23 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });
   }, []);
+
+  // Step aside while the page's own app block is on screen.
+  useEffect(() => {
+    if (hiddenHere || typeof IntersectionObserver === 'undefined') return;
+    const blocks = Array.from(document.querySelectorAll(YIELD_SELECTOR));
+    if (blocks.length === 0) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setYielding(visible.size > 0);
+    });
+    blocks.forEach(b => observer.observe(b));
+    return () => observer.disconnect();
+  }, [hiddenHere, pathname]);
 
   useEffect(() => {
     if (hiddenHere) return;
@@ -127,7 +149,7 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
   const page = pathname.replace(/^\/+|\/+$/g, '').replace(/\//g, '_') || 'home';
   const tag: CtaTag = { medium: 'app_bar', campaign: 'sticky_app_bar', content: page };
   const font = { fontFamily: "'Space Grotesk', system-ui, sans-serif" };
-  const slide = open ? 'translate-y-0 opacity-100' : 'translate-y-[140%] opacity-0 pointer-events-none';
+  const slide = open && !yielding ? 'translate-y-0 opacity-100' : 'translate-y-[140%] opacity-0 pointer-events-none';
 
   if (platform === 'desktop') {
     return (
