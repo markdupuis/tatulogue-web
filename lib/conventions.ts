@@ -84,6 +84,7 @@ const PUBLIC_NOTES: Record<string, string> = {
   'Villain Arts San Diego': 'Billed as San Diego; held in Del Mar.',
   'Pittsburgh Tattoo Expo':
     'Moving to a new venue, not named yet. A different show from the Villain Arts Pittsburgh stop in October.',
+  'Expo Tatuaje Puebla': '21st edition.',
   'Tucson Tattoo Expo': '19th annual edition.',
   'Villain Arts Chicago': 'Billed as Chicago; held in Rosemont.',
   'Milwaukee Tattoo Festival': 'A different show from the Villain Arts Milwaukee stop in October.',

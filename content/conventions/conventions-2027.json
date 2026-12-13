@@ -168,6 +168,20 @@
     "notes": ""
   },
   {
+    "name": "Expo Tatuaje Puebla",
+    "city": "Puebla",
+    "region": "Puebla",
+    "country": "MX",
+    "venue": "Centro Expositor",
+    "start_date": "2027-02-19",
+    "end_date": "2027-02-21",
+    "dates_confirmed": true,
+    "official_url": "https://www.facebook.com/ExpoTatuajePuebla",
+    "source_url": "https://www.facebook.com/ExpoTatuajePuebla",
+    "source_read_on": "2026-12-13",
+    "notes": "21st edition. The organiser's Facebook page is named \"XXI Expo Tatuaje Puebla 2027\"; its cover gives Febrero 19-20-21 at Centro Expositor (the cover crops the year; Feb 19, 2027 is a Friday). A listing site's March date is wrong."
+  },
+  {
     "name": "Tucson Tattoo Expo",
     "city": "Tucson",
     "region": "AZ",
