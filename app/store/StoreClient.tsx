@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { CartProvider, MAX_ITEM_QTY, useCart, type CartItem } from '@/lib/store/cart';
 import { startCheckout } from '@/lib/store/checkout';
+import { appStoreUrl, playStoreUrl, webAppUrl, type CtaTag } from '@/lib/appLinks';
 
 export interface ProductVariant {
   sync_variant_id: number;
@@ -31,9 +32,6 @@ export interface Product {
 const GRAD_BLUE = 'linear-gradient(135deg, #2B5876, #4E4376)';
 // Lighter studio backdrop so black garments read clearly on the dark page.
 const GARMENT_BACKDROP = 'radial-gradient(circle at 50% 38%, #4a4a57 0%, #2a2a34 48%, #17171f 100%)';
-const APP_STORE_URL = 'https://apps.apple.com/us/app/tatulogue/id6794140876';
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.tatulogue.app';
-const WEB_APP_URL = 'https://app.tatulogue.com';
 const ZIP_PATTERN = /^\d{5}(-\d{4})?$/;
 const SHIPPING_STORAGE_KEY = 'tatu_ship_v1';
 
@@ -163,7 +161,20 @@ function track(event: string, params: Record<string, unknown>) {
   }
 }
 
-function trackAppClick(platform: 'ios' | 'android' | 'web', placement: string) {
+// App links come from lib/appLinks.ts, like every other "get the app" button on
+// the site: the same App Store, Google Play and web app addresses, with utm tags
+// (medium "store") so Google Play and the web app can tell an install started
+// here. Each link also carries data-app-cta, so AppBar reports the click as the
+// site-wide event app_cta_click. The store's own get_app_click event stays too:
+// it carries the platform and sits beside view_item, add_to_cart and
+// begin_checkout in the store's own reports.
+type StoreAppPlacement = 'store_app_block' | 'coming_soon';
+
+function storeAppTag(placement: StoreAppPlacement): CtaTag {
+  return { medium: 'store', campaign: placement, content: 'store' };
+}
+
+function trackAppClick(platform: 'ios' | 'android' | 'web', placement: StoreAppPlacement) {
   track('get_app_click', { platform, placement, page: 'store' });
 }
 
@@ -366,7 +377,7 @@ function StoreFooter() {
 
 function ComingSoonHero() {
   return (
-    <section className="relative min-h-[70svh] flex items-center overflow-hidden tl-grain">
+    <section data-app-bar-yield className="relative min-h-[70svh] flex items-center overflow-hidden tl-grain">
       <div
         className="absolute -bottom-20 -left-20 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.45), transparent 70%)' }}
@@ -388,7 +399,8 @@ function ComingSoonHero() {
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl(storeAppTag('coming_soon'))}
+            data-app-cta="store_coming_soon"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackAppClick('ios', 'coming_soon')}
@@ -397,7 +409,8 @@ function ComingSoonHero() {
             App Store
           </a>
           <a
-            href={GOOGLE_PLAY_URL}
+            href={playStoreUrl(storeAppTag('coming_soon'))}
+            data-app-cta="store_coming_soon"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackAppClick('android', 'coming_soon')}
@@ -705,7 +718,7 @@ function BrandStory() {
 
 function GetTheApp() {
   return (
-    <section id="get-the-app" className="max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32 scroll-mt-20">
+    <section id="get-the-app" data-app-bar-yield className="max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32 scroll-mt-20">
       <div className="relative tl-surface rounded-3xl overflow-hidden tl-grain grid md:grid-cols-12 items-stretch">
         <div
           className="absolute -top-32 -left-24 w-[36rem] h-[36rem] blur-[120px] rounded-full pointer-events-none"
@@ -723,7 +736,8 @@ function GetTheApp() {
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
             <a
-              href={APP_STORE_URL}
+              href={appStoreUrl(storeAppTag('store_app_block'))}
+              data-app-cta="store_app_block"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackAppClick('ios', 'store_app_block')}
@@ -733,7 +747,8 @@ function GetTheApp() {
               Download on the App Store
             </a>
             <a
-              href={GOOGLE_PLAY_URL}
+              href={playStoreUrl(storeAppTag('store_app_block'))}
+              data-app-cta="store_app_block"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackAppClick('android', 'store_app_block')}
@@ -746,7 +761,8 @@ function GetTheApp() {
           <p className="mt-6 text-sm text-white/45">
             Free on iPhone and Android. On a computer?{' '}
             <a
-              href={WEB_APP_URL}
+              href={webAppUrl(storeAppTag('store_app_block'))}
+              data-app-cta="store_app_block"
               onClick={() => trackAppClick('web', 'store_app_block')}
               className="text-white/80 underline underline-offset-4 hover:text-[#F5AF19]"
             >
