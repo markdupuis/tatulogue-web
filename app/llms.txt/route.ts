@@ -1,4 +1,5 @@
 import { getAllPostMeta, isNewsRoundup, shouldNoindex } from '@/lib/blog';
+import { getCities } from '@/lib/cities';
 
 export const dynamic = 'force-static';
 
@@ -20,6 +21,8 @@ export function GET() {
     `- What is Tatulogue: ${SITE_URL}/blog/what-is-tatulogue`,
     `- Blog: ${SITE_URL}/blog`,
     `- Tattoo conventions 2027 (US, Canada, Mexico): ${SITE_URL}/tattoo-conventions-2027`,
+    `- Tattoo artists by city: ${SITE_URL}/tattoo-artists`,
+    ...getCities().map(c => `- Tattoo artists in ${c.city}, ${c.stateName}: ${SITE_URL}/tattoo-artists/${c.slug}`),
     `- Changelog: ${SITE_URL}/changelog`,
     '',
     '## Guides',

@@ -36,6 +36,7 @@ export default function AppCta({
   body,
   webHref,
   webLabel = 'Join free on the web',
+  qrSrc,
 }: {
   tag: CtaTag;
   /** Reported to Analytics as cta_placement, e.g. "post_end". */
@@ -45,10 +46,12 @@ export default function AppCta({
   /** Override for the web app link (artist pages keep their own campaign tags). */
   webHref?: string;
   webLabel?: string;
+  /** src tag for the QR code's /app smart link; defaults to tag.medium. */
+  qrSrc?: string;
 }) {
   const web = webHref ?? webAppUrl(tag);
   // Kept short so the code stays coarse and easy to scan; per-page detail is in the click events.
-  const qr = qrSvg(smartLinkUrl(tag.medium));
+  const qr = qrSvg(smartLinkUrl(qrSrc ?? tag.medium));
   const storeBtn =
     'inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-white/35 hover:bg-white/[0.08]';
 

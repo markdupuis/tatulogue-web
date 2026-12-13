@@ -28,6 +28,8 @@ Tatulogue's search is built around the three things that actually matter when yo
 - **Location**: search artists near you, set a location radius, or search by city, state, or zip if you're planning to travel for the right artist.
 - **Content**: search users, or search the actual content they've posted, so you're browsing real work, not just profiles.
 
+Want to see what that turns up for one place? Our [tattoo artists by city](/tattoo-artists) pages break down the verified artists and their styles in [Salt Lake City](/tattoo-artists/salt-lake-city), [Ogden](/tattoo-artists/ogden) and [Chicago](/tattoo-artists/chicago).
+
 You're not sifting through an algorithm's idea of what's trending. You're looking for the thing you're actually trying to find.
 
 ### A Few of the Styles You Can Search For
