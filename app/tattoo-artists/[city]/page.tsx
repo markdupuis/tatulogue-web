@@ -40,16 +40,22 @@ export function generateStaticParams() {
   return getCities().map(c => ({ city: c.slug }));
 }
 
+// Search results cut descriptions at about 160 characters.
+const MAX_DESCRIPTION = 159;
+
 function describe(c: CityRecord): string {
   const top = topStyles(c, 3)
     .map(s => styleWords(s.name))
     .join(', ');
-  // With more than three towns the full list runs past the ~160 characters
-  // search results show, so name the city and keep the rest.
-  if (c.towns.length > 3) {
-    return `${c.artists} verified tattoo artists in and around ${c.city} on Tatulogue: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`;
-  }
-  return `${c.artists} verified tattoo artists in ${townList(c)} on Tatulogue (${countedMonth()}): ${top} and more. How to pick one, book, and what to know in ${c.stateName}.`;
+  // Longest wording first; use the first one that fits. Long town lists or
+  // style names (Chicago's "black and grey") push the full form past the limit.
+  const candidates = [
+    `${c.artists} verified tattoo artists in ${townList(c)} on Tatulogue (${countedMonth()}): ${top} and more. How to pick one, book, and what to know in ${c.stateName}.`,
+    `${c.artists} verified tattoo artists in and around ${c.city} on Tatulogue: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
+    `${c.artists} verified tattoo artists in and around ${c.city}: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
+    `${c.artists} verified tattoo artists in and around ${c.city}, ${c.state}, on Tatulogue. How to pick one, book, and ${c.stateName}’s rules.`,
+  ];
+  return candidates.find(d => d.length <= MAX_DESCRIPTION) ?? candidates[candidates.length - 1];
 }
 
 export function generateMetadata({ params }: { params: { city: string } }): Metadata {
