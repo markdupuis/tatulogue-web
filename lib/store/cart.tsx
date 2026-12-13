@@ -10,6 +10,9 @@ import React, {
 } from 'react';
 
 const CART_STORAGE_KEY = 'tatu_cart_v1';
+// store_checkout refuses a line with more than 10 of one item; cap it here so
+// the cart never builds an order that checkout will reject.
+export const MAX_ITEM_QTY = 10;
 
 export interface CartItem {
   sync_variant_id: number;
@@ -67,10 +70,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const existing = prev.find((i) => i.sync_variant_id === item.sync_variant_id);
       if (existing) {
         return prev.map((i) =>
-          i.sync_variant_id === item.sync_variant_id ? { ...i, qty: i.qty + qty } : i
+          i.sync_variant_id === item.sync_variant_id
+            ? { ...i, qty: Math.min(MAX_ITEM_QTY, i.qty + qty) }
+            : i
         );
       }
-      return [...prev, { ...item, qty }];
+      return [...prev, { ...item, qty: Math.min(MAX_ITEM_QTY, qty) }];
     });
   }, []);
 
@@ -82,7 +87,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) =>
       qty <= 0
         ? prev.filter((i) => i.sync_variant_id !== syncVariantId)
-        : prev.map((i) => (i.sync_variant_id === syncVariantId ? { ...i, qty } : i))
+        : prev.map((i) =>
+            i.sync_variant_id === syncVariantId ? { ...i, qty: Math.min(MAX_ITEM_QTY, qty) } : i
+          )
     );
   }, []);
 

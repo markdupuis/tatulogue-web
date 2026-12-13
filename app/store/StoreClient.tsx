@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { CartProvider, useCart, type CartItem } from '@/lib/store/cart';
+import { CartProvider, MAX_ITEM_QTY, useCart, type CartItem } from '@/lib/store/cart';
 import { startCheckout } from '@/lib/store/checkout';
 
 export interface ProductVariant {
@@ -19,15 +19,41 @@ export interface Product {
   slug: string;
   name: string;
   description: string;
+  seo_title?: string | null;
   thumbnail: string;
   variants: ProductVariant[];
+  // Display-only copy from content/store/copy.json (merged in page.tsx).
+  tagline?: string;
+  details?: string[];
+  detail_image?: string;
 }
 
 const GRAD_BLUE = 'linear-gradient(135deg, #2B5876, #4E4376)';
+// Lighter studio backdrop so black garments read clearly on the dark page.
+const GARMENT_BACKDROP = 'radial-gradient(circle at 50% 38%, #4a4a57 0%, #2a2a34 48%, #17171f 100%)';
 const APP_STORE_URL = 'https://apps.apple.com/us/app/tatulogue/id6794140876';
 const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.tatulogue.app';
+const WEB_APP_URL = 'https://app.tatulogue.com';
 const ZIP_PATTERN = /^\d{5}(-\d{4})?$/;
 const SHIPPING_STORAGE_KEY = 'tatu_ship_v1';
+
+// Lifestyle photography, all self-hosted in /public/images.
+const HERO_CHAIR = {
+  src: '/images/cover-what-is-tatulogue.jpg',
+  alt: 'Gloved tattoo artist working on a black and grey forearm sleeve',
+};
+const HERO_STREET = {
+  src: '/images/bg-enthusiasts.jpg',
+  alt: 'Tattooed woman in a black top dancing on a wooden deck outdoors',
+};
+
+const BRAND_VALUES = [
+  'No AI content',
+  'Protect the art, protect the artist',
+  'People Over Profit',
+  '50% of all profits back to the tattoo community',
+  'Made for tattooers and tattoo culture',
+];
 
 const US_STATES: { code: string; label: string }[] = [
   { code: 'AL', label: 'Alabama' },
@@ -87,8 +113,121 @@ function formatPrice(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+function formatShortPrice(cents: number): string {
+  return cents % 100 === 0 ? `$${cents / 100}` : formatPrice(cents);
+}
+
 function minPriceCents(product: Product): number {
   return Math.min(...product.variants.map((v) => v.price_cents));
+}
+
+function uniqueInOrder(values: string[]): string[] {
+  return values.filter((v, i) => v && values.indexOf(v) === i);
+}
+
+function productSizes(product: Product): string[] {
+  return uniqueInOrder(product.variants.map((v) => v.size));
+}
+
+function sizeRange(product: Product): string {
+  const sizes = productSizes(product);
+  if (sizes.length === 0) return '';
+  if (sizes.length === 1) return sizes[0];
+  return `${sizes[0]}–${sizes[sizes.length - 1]}`;
+}
+
+function garmentImage(product: Product): string {
+  return product.variants[0]?.image || product.thumbnail;
+}
+
+// ── Analytics (GA4 via the gtag snippet in app/layout.tsx) ──────────────
+// Never let tracking break the page: gtag may be blocked or missing.
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function track(event: string, params: Record<string, unknown>) {
+  try {
+    window.gtag?.('event', event, params);
+  } catch {
+    // ignore
+  }
+}
+
+function trackAppClick(platform: 'ios' | 'android' | 'web', placement: string) {
+  track('get_app_click', { platform, placement, page: 'store' });
+}
+
+// ── Icons ───────────────────────────────────────────────────────────────
+
+function AppleIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 384 512" className={`${className} fill-current`} aria-hidden="true">
+      <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+    </svg>
+  );
+}
+
+function AndroidIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 576 512" className={`${className} fill-current`} aria-hidden="true">
+      <path d="M420.55,301.93a24,24,0,1,1,24-24,24,24,0,0,1-24,24m-265.1,0a24,24,0,1,1,24-24,24,24,0,0,1-24,24m270.7-144.13,47.94-83a10,10,0,1,0-17.27-10h0l-48.54,84.07a301.25,301.25,0,0,0-246.56,0L113.18,64.8a10,10,0,1,0-17.27,10h0l47.94,83C64.53,202.22,8.24,285.55,0,384H576c-8.24-98.45-64.54-181.78-149.85-226.2" />
+    </svg>
+  );
+}
+
+// The blackletter T from public/images/logo-mark.svg, recoloured with currentColor.
+function TMark({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 33 32" className={`${className} fill-current`} aria-hidden="true">
+      <path d="M13.526 8.707v7.154l-2.718 2.94h2.718v5.767S9.089 27.23 10.642 32c0 0 .943-3.993 5.213-4.437V8.707h-2.33Zm4.16 16.195v-6.1l2.662-2.94h-2.662V8.765h-1.054v20.409c5.878-1.83 5.157-6.988 5.157-6.988-1.719 3.106-4.103 2.717-4.103 2.717Z" />
+      <path d="M24.285 5.435C26.836 3.438 26.67 0 26.67 0c-1.11 3.272-4.437 3.938-6.378 3.993h-10.26c-1.664 0-3.328.666-4.492 1.886-1.442 1.553-2.33 4.215.388 8.43 0 0-.666-3.994 1.996-5.713.666-.443 1.442-.61 2.219-.61H27.39l-3.106-2.551Z" />
+    </svg>
+  );
+}
+
+function LineIcon({ name }: { name: 'print' | 'truck' | 'lock' | 'heart' }) {
+  const paths: Record<typeof name, React.ReactNode> = {
+    print: (
+      <>
+        <path d="M6 9V3h12v6" />
+        <rect x="3" y="9" width="18" height="8" rx="2" />
+        <path d="M7 14h10v7H7z" />
+      </>
+    ),
+    truck: (
+      <>
+        <path d="M2 6h12v10H2z" />
+        <path d="M14 10h4l3 3v3h-7" />
+        <circle cx="6" cy="18" r="2" />
+        <circle cx="17" cy="18" r="2" />
+      </>
+    ),
+    lock: (
+      <>
+        <rect x="4" y="10" width="16" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </>
+    ),
+    heart: <path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z" />,
+  };
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-5 h-5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[name]}
+    </svg>
+  );
 }
 
 // ── Page chrome (Style A — matches app/page.tsx) ───────────────────────
@@ -100,7 +239,11 @@ function BrandStyles() {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <style>{`
+      <style
+        // Set as raw HTML: as a text child, React escapes the quotes on the server
+        // and the page fails hydration (React error #425) and re-renders from scratch.
+        dangerouslySetInnerHTML={{
+          __html: `
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
@@ -108,31 +251,44 @@ function BrandStyles() {
           background: linear-gradient(135deg, #4E4376, #2B5876);
           -webkit-background-clip: text; background-clip: text; color: transparent;
         }
+        .tl-text-grad-energy {
+          background: linear-gradient(135deg, #F12711, #F5AF19);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
         .tl-grain::after {
           content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
           mix-blend-mode: overlay;
         }
+        .tl-photo { filter: grayscale(1) contrast(1.12) brightness(.92); }
         .tl-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s; }
-        .tl-card:hover { transform: translateY(-8px); border-color: rgba(78,67,118,0.55); }
+        .tl-card:hover { transform: translateY(-6px); border-color: rgba(245,175,25,0.35); }
         .tl-card-img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
-        .tl-card:hover .tl-card-img { transform: scale(1.06); }
+        .tl-card:hover .tl-card-img { transform: scale(1.05); }
         .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
         .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #4E4376); transition: filter .35s ease; }
         .tl-btn-blue:hover { filter: brightness(1.12); }
+        @keyframes tl-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .tl-marquee { animation: tl-marquee 40s linear infinite; }
         ::selection { background: #4E4376; color: #fff; }
-        a:focus-visible, button:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
+        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
         @keyframes tl-spin { to { transform: rotate(360deg); } }
         .tl-spinner {
           width: 1rem; height: 1rem; border-radius: 9999px;
           border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff;
           animation: tl-spin .7s linear infinite;
         }
+        .tl-faq summary { list-style: none; }
+        .tl-faq summary::-webkit-details-marker { display: none; }
+        .tl-faq[open] .tl-faq-plus { transform: rotate(45deg); }
         @media (prefers-reduced-motion: reduce) {
           .tl-card, .tl-card-img { transition: none; }
+          .tl-marquee { animation: none; }
         }
-      `}</style>
+      `,
+        }}
+      />
     </>
   );
 }
@@ -151,19 +307,27 @@ function StoreNav({ onOpenCart }: { onOpenCart: () => void }) {
             <a href="/about" className="hover:text-white transition-colors">About</a>
             <a href="/contact" className="hover:text-white transition-colors">Contact</a>
           </div>
-          <button
-            type="button"
-            onClick={onOpenCart}
-            aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}
-            className="relative flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#F5AF19] hover:text-[#F5AF19] px-5 py-2.5 text-sm font-medium transition-colors min-h-[44px]"
-          >
-            Cart
-            {count > 0 && (
-              <span className="tl-btn-energy absolute -top-2 -right-2 min-w-[1.35rem] h-[1.35rem] px-1 rounded-full text-[11px] font-bold text-white flex items-center justify-center">
-                {count}
-              </span>
-            )}
-          </button>
+          <div className="flex items-center gap-3">
+            <a
+              href="#get-the-app"
+              className="hidden sm:inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium text-white/80 hover:text-white border border-white/10 hover:border-white/30 transition-colors min-h-[44px]"
+            >
+              Get the App
+            </a>
+            <button
+              type="button"
+              onClick={onOpenCart}
+              aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}
+              className="relative flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#F5AF19] hover:text-[#F5AF19] px-5 py-2.5 text-sm font-medium transition-colors min-h-[44px]"
+            >
+              Cart
+              {count > 0 && (
+                <span className="tl-btn-energy absolute -top-2 -right-2 min-w-[1.35rem] h-[1.35rem] px-1 rounded-full text-[11px] font-bold text-white flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </button>
+          </div>
         </nav>
       </div>
     </header>
@@ -221,6 +385,7 @@ function ComingSoonHero() {
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackAppClick('ios', 'coming_soon')}
             className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
           >
             App Store
@@ -229,6 +394,7 @@ function ComingSoonHero() {
             href={GOOGLE_PLAY_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackAppClick('android', 'coming_soon')}
             className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
           >
             Google Play
@@ -245,52 +411,381 @@ function ComingSoonHero() {
   );
 }
 
+// ── Hero ───────────────────────────────────────────────────────────────
+
+function StoreHero({ featured, onSelect }: { featured: Product; onSelect: (p: Product) => void }) {
+  const lowest = formatShortPrice(minPriceCents(featured));
+  return (
+    <section className="relative overflow-hidden tl-grain">
+      {/* Phone: the photo sits behind the headline. */}
+      <div className="md:hidden absolute inset-0" aria-hidden>
+        <img
+          src={HERO_CHAIR.src}
+          alt=""
+          className="tl-photo absolute inset-0 w-full h-full object-cover object-[50%_35%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07070d] via-[#07070d]/80 to-[#07070d]/20" />
+      </div>
+      <div
+        className="absolute -bottom-24 -left-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.45), transparent 70%)' }}
+        aria-hidden
+      />
+      <div
+        className="absolute top-0 right-0 w-[30rem] h-[30rem] rounded-full blur-[150px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.2), transparent 70%)' }}
+        aria-hidden
+      />
+
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-14 md:pb-24 grid md:grid-cols-12 gap-12 items-center min-h-[92svh] md:min-h-0">
+        <div className="md:col-span-6 self-end md:self-center">
+          <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-6 text-white/70">
+            THE TATULOGUE STORE
+          </p>
+          <h1 className="font-display font-black leading-[0.9] tracking-[-0.04em] text-[3.25rem] sm:text-7xl lg:text-[5.5rem]">
+            Made for the chair and <span className="tl-text-grad-energy">the street.</span>
+          </h1>
+          <p className="mt-7 max-w-md text-base sm:text-lg text-white/70 leading-relaxed">
+            Heavyweight tees and shop-day hoodies with the blackletter T. Printed when you order,
+            shipped anywhere in the US.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a
+              href="#shop"
+              className="group tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
+            >
+              Shop the collection{' '}
+              <span className="inline-block group-hover:translate-y-0.5 transition-transform" aria-hidden>
+                &darr;
+              </span>
+            </a>
+            <a
+              href="#get-the-app"
+              className="rounded-full border border-white/25 hover:border-[#F5AF19] hover:text-[#F5AF19] bg-[#07070d]/30 hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
+            >
+              Get the free app
+            </a>
+          </div>
+          <p className="mt-8 text-xs tracking-[0.2em] text-white/45">
+            FROM {lowest} · UNISEX {sizeRange(featured) || 'SIZES'} · SECURE CHECKOUT
+          </p>
+        </div>
+
+        {/* Desktop: an editorial collage — the chair, the street, the hoodie. */}
+        <div className="hidden md:block md:col-span-6 relative h-[620px] lg:h-[660px]">
+          <figure className="absolute right-0 top-0 w-[74%] h-[86%] rounded-3xl overflow-hidden border border-white/10">
+            <img src={HERO_CHAIR.src} alt={HERO_CHAIR.alt} className="tl-photo w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#07070d]/70 via-transparent to-transparent" />
+            <figcaption className="absolute top-5 left-5 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.35em] text-white/85">THE CHAIR</figcaption>
+          </figure>
+          <figure className="absolute left-0 bottom-0 w-[50%] aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#07070d] shadow-2xl">
+            <img src={HERO_STREET.src} alt={HERO_STREET.alt} className="tl-photo w-full h-full object-cover object-[58%_40%]" />
+            <figcaption className="absolute top-4 left-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.35em] text-white/85">THE STREET</figcaption>
+          </figure>
+          <button
+            type="button"
+            onClick={() => onSelect(featured)}
+            className="group absolute right-5 bottom-[18%] w-64 flex items-center gap-3 rounded-2xl p-3 pr-4 text-left bg-[#0c0c14]/85 backdrop-blur-md border border-white/10 hover:border-[#F5AF19]/60 shadow-2xl transition-colors"
+          >
+            <span className="w-16 h-16 rounded-xl overflow-hidden shrink-0" style={{ background: GARMENT_BACKDROP }}>
+              <img src={garmentImage(featured)} alt="" className="w-full h-full object-contain p-1" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold truncate">{featured.name}</span>
+              <span className="block text-xs text-white/50 mt-0.5">
+                from {lowest} · <span className="text-[#F5AF19] group-hover:underline">Shop</span>
+              </span>
+            </span>
+          </button>
+          <p
+            className="absolute -right-1 top-1/2 -translate-y-1/2 translate-x-full pl-3 text-[10px] tracking-[0.45em] text-white/25 [writing-mode:vertical-rl] hidden xl:block"
+            aria-hidden
+          >
+            PEOPLE OVER PROFIT
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ValuesTicker() {
+  const row = (hidden: boolean) => (
+    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {BRAND_VALUES.map((value) => (
+        <li key={value} className="flex items-center gap-6 pr-6 whitespace-nowrap">
+          <span className="font-display font-extrabold uppercase tracking-[-0.01em] text-lg sm:text-2xl">{value}</span>
+          <TMark className="w-5 h-5 text-[#F5AF19]" />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section aria-label="What Tatulogue stands for" className="border-y border-white/[0.08] bg-[#0b0b12] overflow-hidden py-5">
+      <div className="tl-marquee flex w-max">
+        {row(false)}
+        {row(true)}
+      </div>
+    </section>
+  );
+}
+
 // ── Product grid ───────────────────────────────────────────────────────
+
+function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Product) => void }) {
+  const sizes = productSizes(product);
+  const range = sizeRange(product);
+  return (
+    <article className="tl-card group relative tl-surface rounded-3xl overflow-hidden flex flex-col">
+      <div className="relative aspect-square overflow-hidden" style={{ background: GARMENT_BACKDROP }}>
+        <img
+          src={garmentImage(product)}
+          alt={`${product.name}, front`}
+          loading="lazy"
+          className="tl-card-img absolute inset-0 w-full h-full object-contain p-6 sm:p-10"
+        />
+        {range && (
+          <span className="absolute top-4 left-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
+            {sizes.length > 1 ? `UNISEX ${range}` : range.toUpperCase()}
+          </span>
+        )}
+        <span className="absolute top-4 right-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
+          PRINTED TO ORDER
+        </span>
+      </div>
+      <div className="p-6 sm:p-7 flex flex-col gap-5 flex-1">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-[-0.02em] group-hover:text-[#F5AF19] transition-colors">
+              {/* The button covers the whole card (after:inset-0) so the card is one target. */}
+              <button
+                type="button"
+                data-product-card
+                onClick={() => onSelect(product)}
+                className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+              >
+                {product.name}
+              </button>
+            </h3>
+            {product.tagline && <p className="mt-1.5 text-sm text-white/50">{product.tagline}</p>}
+          </div>
+          <p className="font-display font-extrabold text-xl sm:text-2xl whitespace-nowrap">
+            <span className="font-body font-normal text-xs text-white/40 mr-1">from</span>
+            {formatShortPrice(minPriceCents(product))}
+          </p>
+        </div>
+        <div className="mt-auto flex items-center justify-between gap-4">
+          <p className="flex flex-wrap gap-1.5" aria-label={`Sizes ${sizes.join(', ')}`}>
+            {sizes.map((s) => (
+              <span key={s} className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/50">
+                {s}
+              </span>
+            ))}
+          </p>
+          <span className="shrink-0 text-sm font-semibold text-[#F5AF19]" aria-hidden>
+            Choose size <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+const TRUST_POINTS: { icon: 'print' | 'truck' | 'lock' | 'heart'; title: string; body: string }[] = [
+  { icon: 'print', title: 'Printed on demand', body: 'Made when you order it. No warehouse, no leftovers.' },
+  { icon: 'truck', title: 'Ships anywhere in the US', body: 'Live shipping rate and delivery estimate before you pay.' },
+  { icon: 'lock', title: 'Secure checkout', body: 'Payments run on Stripe. Your card never touches our site.' },
+  { icon: 'heart', title: 'People Over Profit', body: 'A commitment to give back 50% of all profits to the tattoo community.' },
+];
 
 function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p: Product) => void }) {
   return (
-    <section className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-24">
-      <div className="mb-14">
-        <p className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-5">STORE</p>
-        <h1 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-6xl">
-          Official Tatulogue merch.
-        </h1>
-        <p className="mt-5 max-w-xl text-white/60 leading-relaxed">
-          Printed on demand and shipped to your door, anywhere in the US.
+    <section id="shop" className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-28 pb-20 scroll-mt-16">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div>
+          <p className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-4">THE COLLECTION</p>
+          <h2 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-6xl">Wear the T.</h2>
+        </div>
+        <p className="max-w-sm text-sm sm:text-base text-white/50 leading-relaxed">
+          The blackletter T from the Tatulogue mark, made for convention floors, flights between guest
+          spots, and everything after the session.
         </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-6 ${products.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
         {products.map((product) => (
-          <button
-            key={product.slug}
-            type="button"
-            onClick={() => onSelect(product)}
-            className="tl-card group tl-surface rounded-2xl overflow-hidden flex flex-col text-left"
-          >
-            {/* product.thumbnail is the transparent print file (logo only), so the
-                card shows the garment mockup; the lighter backdrop keeps black
-                garments visible against the dark card. */}
-            <div
-              className="relative aspect-square overflow-hidden"
-              style={{ background: 'radial-gradient(circle at 50% 40%, #3a3a46, #1c1c24 75%)' }}
+          <ProductCard key={product.slug} product={product} onSelect={onSelect} />
+        ))}
+      </div>
+
+      <ul className="mt-10 grid gap-px sm:grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.08]">
+        {TRUST_POINTS.map((point) => (
+          <li key={point.title} className="bg-[#0b0b12] p-5 sm:p-6 flex gap-4">
+            <span className="text-[#F5AF19] mt-0.5">
+              <LineIcon name={point.icon} />
+            </span>
+            <span>
+              <span className="block font-semibold text-sm">{point.title}</span>
+              <span className="block mt-1 text-sm text-white/45 leading-relaxed">{point.body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// ── Brand story ────────────────────────────────────────────────────────
+
+const PILLARS = [
+  {
+    title: 'No AI content.',
+    body: 'Tatulogue runs on a rule of no AI content. Protect the art, protect the artist.',
+  },
+  {
+    title: 'People Over Profit.',
+    body: 'Social media has turned into a machine that caters to investors. We think it should give back to the people who make it worth scrolling.',
+  },
+  {
+    title: '50% of all profits, back.',
+    body: 'We have a commitment to give back 50% of all profits to the tattoo community.',
+  },
+];
+
+function BrandStory() {
+  return (
+    <section className="relative overflow-hidden border-t border-white/[0.08]">
+      <TMark className="absolute -right-24 -top-10 w-[30rem] h-[30rem] text-white/[0.03] pointer-events-none" />
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-24 sm:py-32 grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-5">WHY WEAR IT</p>
+          <h2 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-5xl">
+            More than a logo on a shirt.
+          </h2>
+          <p className="mt-6 max-w-md text-white/55 leading-relaxed">
+            Tatulogue is the alternative social media for tattooers and tattoo culture. The shirt is how
+            you rep it on the street.
+          </p>
+        </div>
+        <ol className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {PILLARS.map((pillar, i) => (
+            <li key={pillar.title} className="py-7 sm:py-8 grid grid-cols-[3rem_1fr] sm:grid-cols-[4.5rem_1fr] gap-4">
+              <span className="font-display font-black text-2xl sm:text-3xl text-white/20">{String(i + 1).padStart(2, '0')}</span>
+              <span>
+                <span className="block font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.02em]">{pillar.title}</span>
+                <span className="block mt-2 text-white/55 leading-relaxed max-w-lg">{pillar.body}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+// ── Get the app ────────────────────────────────────────────────────────
+
+function GetTheApp() {
+  return (
+    <section id="get-the-app" className="max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32 scroll-mt-20">
+      <div className="relative tl-surface rounded-3xl overflow-hidden tl-grain grid md:grid-cols-12 items-stretch">
+        <div
+          className="absolute -top-32 -left-24 w-[36rem] h-[36rem] blur-[120px] rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.4), rgba(241,39,17,0.12) 55%, transparent 75%)' }}
+          aria-hidden
+        />
+        <div className="relative md:col-span-7 p-7 sm:p-12 lg:p-16">
+          <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-5 text-[#F5AF19]">THE APP</p>
+          <h2 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
+            Rep it on the street. Find your artist in the app.
+          </h2>
+          <p className="mt-6 max-w-lg text-white/60 leading-relaxed">
+            Tatulogue is the free social app for tattoo culture. Find artists by style and location,
+            follow the work, and watch Bangers, short tattoo videos. No AI content.
+          </p>
+          <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackAppClick('ios', 'store_app_block')}
+              className="tl-btn-energy inline-flex items-center justify-center gap-3 rounded-xl px-6 py-4 font-semibold text-white shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)]"
             >
-              <img
-                src={product.variants[0]?.image || product.thumbnail}
-                alt={product.name}
-                loading="lazy"
-                className="tl-card-img w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-6 flex items-end justify-between gap-4">
-              <h2 className="font-display font-bold text-lg leading-tight tracking-[-0.01em] group-hover:text-[#F5AF19] transition-colors">
-                {product.name}
-              </h2>
-              <p className="text-sm text-white/40 whitespace-nowrap">
-                from <span className="text-white font-semibold">{formatPrice(minPriceCents(product))}</span>
-              </p>
-            </div>
-          </button>
+              <AppleIcon />
+              Download on the App Store
+            </a>
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackAppClick('android', 'store_app_block')}
+              className="tl-btn-blue inline-flex items-center justify-center gap-3 rounded-xl px-6 py-4 font-semibold text-white"
+            >
+              <AndroidIcon />
+              Get it on Google Play
+            </a>
+          </div>
+          <p className="mt-6 text-sm text-white/45">
+            Free on iPhone and Android. On a computer?{' '}
+            <a
+              href={WEB_APP_URL}
+              onClick={() => trackAppClick('web', 'store_app_block')}
+              className="text-white/80 underline underline-offset-4 hover:text-[#F5AF19]"
+            >
+              Join on the web
+            </a>
+            .
+          </p>
+        </div>
+        <div className="relative md:col-span-5 min-h-[280px] sm:min-h-[340px]">
+          <img
+            src="/phone.png"
+            alt="Hand holding a phone open to the Tatulogue sign-up screen"
+            loading="lazy"
+            className="absolute bottom-0 right-0 h-full max-h-[460px] w-auto object-contain object-right-bottom"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── FAQ ────────────────────────────────────────────────────────────────
+
+const FAQS = [
+  {
+    q: 'Where do you ship?',
+    a: 'Anywhere in the United States. Enter your state and ZIP in the cart, and the checkout page shows the live shipping rate and a delivery estimate before you pay.',
+  },
+  {
+    q: 'How is it made?',
+    a: 'Every piece is printed on demand by our print partner, Printful, after you order it. Nothing sits in a warehouse and nothing goes to waste.',
+  },
+  {
+    q: 'How do sizes fit?',
+    a: 'Tees and hoodies are unisex. Order your usual size, or go one size up for a roomier fit.',
+  },
+  {
+    q: 'Is checkout secure?',
+    a: 'Yes. Payment runs on Stripe’s secure checkout page, so your card details go straight to Stripe and never touch our site.',
+  },
+];
+
+function StoreFaq() {
+  return (
+    <section className="max-w-3xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32">
+      <h2 className="font-display font-black tracking-[-0.03em] text-3xl sm:text-4xl mb-8">Good to know</h2>
+      <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        {FAQS.map((item) => (
+          <details key={item.q} className="tl-faq group py-1">
+            <summary className="flex items-center justify-between gap-6 py-5 cursor-pointer text-lg font-semibold">
+              {item.q}
+              <span className="tl-faq-plus text-2xl font-light text-white/50 transition-transform" aria-hidden>
+                +
+              </span>
+            </summary>
+            <p className="pb-6 -mt-1 text-white/55 leading-relaxed">{item.a}</p>
+          </details>
         ))}
       </div>
     </section>
@@ -298,10 +793,6 @@ function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p
 }
 
 // ── Product detail panel ───────────────────────────────────────────────
-
-function uniqueInOrder(values: string[]): string[] {
-  return values.filter((v, i) => v && values.indexOf(v) === i);
-}
 
 function ProductDetail({
   product,
@@ -322,6 +813,7 @@ function ProductDetail({
   const [size, setSize] = useState(sizes[0] ?? '');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [view, setView] = useState<'garment' | 'detail'>('garment');
 
   useEffect(() => {
     if (!sizes.includes(size)) setSize(sizes[0] ?? '');
@@ -330,6 +822,11 @@ function ProductDetail({
   const variant =
     product.variants.find((v) => (!color || v.color === color) && (!size || v.size === size)) ??
     product.variants[0];
+  const basePrice = minPriceCents(product);
+
+  function priceForSize(s: string): number | undefined {
+    return product.variants.find((v) => (!color || v.color === color) && v.size === s)?.price_cents;
+  }
 
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
@@ -338,6 +835,14 @@ function ProductDetail({
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
   }, [onClose]);
+
+  useEffect(() => {
+    track('view_item', {
+      currency: 'USD',
+      value: basePrice / 100,
+      items: [{ item_id: product.slug, item_name: product.name, price: basePrice / 100 }],
+    });
+  }, [product, basePrice]);
 
   function handleAdd() {
     add(
@@ -351,19 +856,39 @@ function ProductDetail({
       },
       qty
     );
+    track('add_to_cart', {
+      currency: 'USD',
+      value: (variant.price_cents * qty) / 100,
+      items: [
+        {
+          item_id: product.slug,
+          item_name: product.name,
+          item_variant: variant.name,
+          price: variant.price_cents / 100,
+          quantity: qty,
+        },
+      ],
+    });
     setAdded(true);
     // Close the product modal and reveal the cart so the add is obvious.
     onAdded();
   }
 
+  const views: { key: 'garment' | 'detail'; label: string }[] = product.detail_image
+    ? [
+        { key: 'garment', label: 'Front' },
+        { key: 'detail', label: 'The mark' },
+      ]
+    : [];
+
   return (
-    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-6">
       <button type="button" aria-label="Close product details" onClick={onClose} className="absolute inset-0 bg-[#07070d]/80 backdrop-blur-sm" />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={product.name}
-        className="relative w-full sm:max-w-3xl max-h-[92svh] overflow-y-auto tl-surface bg-[#0c0c14] rounded-t-2xl sm:rounded-2xl"
+        className="relative w-full sm:max-w-5xl max-h-[94svh] overflow-y-auto tl-surface bg-[#0c0c14] rounded-t-3xl sm:rounded-3xl"
       >
         <button
           type="button"
@@ -374,22 +899,59 @@ function ProductDetail({
           ✕
         </button>
 
-        <div className="grid sm:grid-cols-2">
-          <div className="aspect-square bg-white/[0.02] overflow-hidden">
-            <img
-              src={variant.image || product.thumbnail}
-              alt={`${product.name} — ${variant.name}`}
-              className="w-full h-full object-cover"
-            />
+        <div className="grid md:grid-cols-2">
+          <div className="p-3 sm:p-4 md:pr-0">
+            <div
+              className="relative aspect-[5/4] md:aspect-square rounded-2xl overflow-hidden"
+              style={{ background: view === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
+            >
+              {view === 'detail' && product.detail_image ? (
+                <img
+                  src={product.detail_image}
+                  alt={`The blackletter T printed on the ${product.name}`}
+                  className="absolute inset-0 w-full h-full object-contain p-12 sm:p-16"
+                />
+              ) : (
+                <img
+                  src={variant.image || product.thumbnail}
+                  alt={`${product.name}, ${variant.name}`}
+                  className="absolute inset-0 w-full h-full object-contain p-6 sm:p-10"
+                />
+              )}
+            </div>
+            {views.length > 0 && (
+              <div className="mt-3 flex gap-3" role="group" aria-label="Product images">
+                {views.map((v) => (
+                  <button
+                    key={v.key}
+                    type="button"
+                    onClick={() => setView(v.key)}
+                    aria-pressed={view === v.key}
+                    className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-colors ${
+                      view === v.key ? 'border-[#F5AF19]' : 'border-white/10 hover:border-white/40'
+                    }`}
+                    style={{ background: v.key === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
+                  >
+                    <img
+                      src={v.key === 'detail' ? product.detail_image : variant.image || product.thumbnail}
+                      alt=""
+                      className={`w-full h-full object-contain ${v.key === 'detail' ? 'p-4' : 'p-1.5'}`}
+                    />
+                    <span className="sr-only">{v.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="p-6 sm:p-8 flex flex-col gap-6">
+          <div className="px-6 pt-4 pb-0 sm:p-10 flex flex-col gap-7">
             <div>
-              <p className="tl-text-grad-blue text-xs tracking-[0.3em] font-medium mb-3">STORE</p>
-              <h2 className="font-display font-black text-2xl sm:text-3xl tracking-[-0.02em] leading-tight">
+              <p className="tl-text-grad-blue text-xs tracking-[0.3em] font-medium mb-3">THE COLLECTION</p>
+              <h2 className="font-display font-black text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.02] pr-12">
                 {product.name}
               </h2>
-              <p className="mt-3 text-sm text-white/50 leading-relaxed">{product.description}</p>
+              {product.tagline && <p className="mt-2 text-white/60">{product.tagline}</p>}
+              <p className="mt-5 font-display font-extrabold text-3xl">{formatPrice(variant.price_cents)}</p>
             </div>
 
             {colors.length > 0 && (
@@ -420,38 +982,73 @@ function ProductDetail({
               <fieldset>
                 <legend className="text-xs tracking-[0.2em] text-white/40 mb-2.5">SIZE</legend>
                 <div className="flex flex-wrap gap-2">
-                  {sizes.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => setSize(s)}
-                      aria-pressed={s === size}
-                      className={`rounded-full border px-4 py-2 text-sm transition-colors min-w-[44px] min-h-[44px] ${
-                        s === size
-                          ? 'border-[#4E4376] text-white'
-                          : 'border-white/15 text-white/60 hover:border-white/40'
-                      }`}
-                      style={s === size ? { background: GRAD_BLUE } : undefined}
-                    >
-                      {s}
-                    </button>
-                  ))}
+                  {sizes.map((s) => {
+                    const price = priceForSize(s);
+                    const extra = price !== undefined && price > basePrice ? price - basePrice : 0;
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => setSize(s)}
+                        aria-pressed={s === size}
+                        aria-label={extra ? `${s}, ${formatPrice(price as number)}` : s}
+                        className={`rounded-xl border px-3.5 py-2 text-sm transition-colors min-w-[56px] min-h-[48px] flex flex-col items-center justify-center leading-tight ${
+                          s === size
+                            ? 'border-[#4E4376] text-white'
+                            : 'border-white/15 text-white/70 hover:border-white/40'
+                        }`}
+                        style={s === size ? { background: GRAD_BLUE } : undefined}
+                      >
+                        <span className="font-semibold">{s}</span>
+                        {extra > 0 && <span className="text-[10px] text-white/50">+{formatShortPrice(extra)}</span>}
+                      </button>
+                    );
+                  })}
                 </div>
+                {sizes.length > 1 && (
+                  <p className="mt-3 text-xs text-white/45">Unisex fit. Order your usual size, or size up for a roomier fit.</p>
+                )}
               </fieldset>
             )}
 
-            <div className="flex items-center justify-between gap-4 mt-auto">
-              <p className="font-display font-extrabold text-2xl">{formatPrice(variant.price_cents)}</p>
+            {/* On phones this row sticks to the bottom of the sheet while you scroll. */}
+            <div className="sticky bottom-0 z-10 -mx-6 px-6 py-4 bg-[#0c0c14]/95 backdrop-blur border-t border-white/[0.08] flex items-center gap-3 md:static md:mx-0 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0">
               <QtyStepper qty={qty} onChange={setQty} label={`Quantity of ${product.name}`} />
+              <button
+                type="button"
+                onClick={handleAdd}
+                className="tl-btn-energy flex-1 py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)]"
+              >
+                {added ? 'Added ✓' : `Add to cart · ${formatPrice(variant.price_cents * qty)}`}
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)]"
-            >
-              {added ? 'Added ✓' : 'Add to cart'}
-            </button>
+            <ul className="grid gap-2.5 text-sm text-white/60">
+              {TRUST_POINTS.slice(0, 3).map((point) => (
+                <li key={point.title} className="flex items-center gap-3">
+                  <span className="text-[#F5AF19]">
+                    <LineIcon name={point.icon} />
+                  </span>
+                  {point.title}
+                </li>
+              ))}
+            </ul>
+
+            <div className="border-t border-white/[0.08] pt-6 pb-8 md:pb-0">
+              <p className="text-sm text-white/55 leading-relaxed">{product.description}</p>
+              {product.details && product.details.length > 0 && (
+                <ul className="mt-4 grid gap-1.5 text-sm text-white/55">
+                  {product.details.map((d) => (
+                    <li key={d} className="flex gap-2.5">
+                      <span className="text-[#F5AF19]" aria-hidden>
+                        —
+                      </span>
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -481,9 +1078,10 @@ function QtyStepper({
       <span className="min-w-[1.5rem] text-center text-sm font-semibold" aria-live="polite">{qty}</span>
       <button
         type="button"
-        onClick={() => onChange(qty + 1)}
+        onClick={() => onChange(Math.min(MAX_ITEM_QTY, qty + 1))}
+        disabled={qty >= MAX_ITEM_QTY}
         aria-label="Increase quantity"
-        className="w-11 h-11 text-white/60 hover:text-white transition-colors"
+        className="w-11 h-11 text-white/60 hover:text-white transition-colors disabled:opacity-30 disabled:hover:text-white/60"
       >
         +
       </button>
@@ -500,7 +1098,8 @@ function CartLine({ item }: { item: CartItem }) {
       <img
         src={item.image}
         alt={item.name}
-        className="w-20 h-20 rounded-xl object-cover bg-white/[0.02] border border-white/[0.08]"
+        className="w-20 h-20 rounded-xl object-contain p-1 border border-white/[0.08]"
+        style={{ background: GARMENT_BACKDROP }}
       />
       <div className="flex-1 min-w-0">
         <p className="font-semibold leading-snug truncate">{item.name}</p>
@@ -581,6 +1180,17 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   async function handleCheckout() {
     setError(null);
     setCheckingOut(true);
+    track('begin_checkout', {
+      currency: 'USD',
+      value: subtotalCents / 100,
+      items: items.map((i) => ({
+        item_id: i.product_slug,
+        item_name: i.name,
+        item_variant: i.variant_name,
+        price: i.price_cents / 100,
+        quantity: i.qty,
+      })),
+    });
     try {
       await startCheckout(
         items.map((i) => ({ sync_variant_id: i.sync_variant_id, quantity: i.qty })),
@@ -616,6 +1226,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
 
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 text-center">
+            <TMark className="w-12 h-12 text-white/15" />
             <p className="text-white/40">Your cart is empty.</p>
             <button
               type="button"
@@ -682,6 +1293,10 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 {checkingOut && <span className="tl-spinner" aria-hidden />}
                 {checkingOut ? 'Redirecting…' : 'Checkout'}
               </button>
+              <p className="flex items-center justify-center gap-2 text-xs text-white/40">
+                <LineIcon name="lock" />
+                Secure checkout by Stripe · Ships within the US
+              </p>
             </div>
           </>
         )}
@@ -712,6 +1327,9 @@ function StoreUI({ products }: { products: Product[] }) {
     window.history.replaceState(null, '', window.location.pathname);
   }
 
+  // Feature the hoodie in the hero when it exists; otherwise the first product.
+  const featured = products.find((p) => p.slug === 'tatulogue-hoodie') ?? products[0];
+
   return (
     <main className="min-h-screen bg-[#07070d] text-white overflow-x-hidden antialiased font-body">
       <BrandStyles />
@@ -720,7 +1338,14 @@ function StoreUI({ products }: { products: Product[] }) {
       {products.length === 0 ? (
         <ComingSoonHero />
       ) : (
-        <ProductGrid products={products} onSelect={handleSelect} />
+        <>
+          <StoreHero featured={featured} onSelect={handleSelect} />
+          <ValuesTicker />
+          <ProductGrid products={products} onSelect={handleSelect} />
+          <BrandStory />
+          <GetTheApp />
+          <StoreFaq />
+        </>
       )}
 
       <StoreFooter />
