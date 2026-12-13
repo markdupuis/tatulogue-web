@@ -535,6 +535,8 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
+              <a href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</a>
+              <a href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
               <a href="/about" className="hover:text-white transition-colors">About</a>
