@@ -1,7 +1,7 @@
 ---
 title: "Laser Tattoo Removal Cost: Price Per Session, Total Budget and What Changes It"
 seoTitle: "How Much Does Laser Tattoo Removal Cost? Per Session & Total"
-description: "Laser tattoo removal costs about $423 to $697 a session on average, per plastic surgeons' data, and $1,000 to $10,000 in total. What moves your price."
+description: "Laser tattoo removal runs about $463 a session, per Healthline, and GoodRx says to budget $1,000 to $10,000 in total. What moves your price."
 date: 2026-10-13
 dateModified: 2026-12-13
 author: Tatulogue Team
@@ -13,7 +13,7 @@ coverAlt: "Provider in protective eyewear and a mask holding a handheld device o
 readTime: 10
 ---
 
-> **TL;DR:** Laser tattoo removal costs about $423 to $697 per session on average, going by American Society of Plastic Surgeons figures, and most tattoos need six to 12 sessions, per Cleveland Clinic. That is why total budgets run from about $1,000 to $10,000. Size, ink colors, your skin and who holds the laser move the number. Insurance rarely pays. Nothing here is medical advice.
+> **TL;DR:** Laser tattoo removal runs about $463 a session, per Healthline citing aesthetic plastic surgeons' figures, and one Northwell Health dermatology practice charges $300 to $1,000 a session by size. The plastic surgeons' society and GoodRx put the average cost at $697 and $423, without saying whether that is per session. Cleveland Clinic says it can take six to 12 visits, sometimes more, before you see results. GoodRx suggests budgeting $1,000 to $10,000 in total. Size, ink colors, your skin and who holds the laser move the number. Insurance rarely pays. Nothing here is medical advice.
 
 ---
 
@@ -27,30 +27,30 @@ We pulled the prices from medical and consumer-health sources, and we name every
 
 ## How much does laser tattoo removal cost?
 
-The average is about $423 to $697 per session, depending on whose figure and which year you use, and a full removal usually takes six to 12 sessions. That puts most total budgets somewhere between $1,000 and $10,000. A small one-color piece sits at the low end; a big, colorful, packed piece at the top.
+The sources that give a price per session put it at $463 (Healthline, citing aesthetic plastic surgeons) and $300 to $1,000 by size (one Northwell Health practice). The plastic surgeons' society and GoodRx give average costs of $697 and $423, but neither says whether that covers one session. Cleveland Clinic says it can take six to 12 visits, sometimes more, before you see results. GoodRx suggests budgeting $1,000 to $10,000 in total; our sums below, at six to 12 sessions, come to $1,800 to $12,000. A small one-color piece sits at the low end; a big, colorful, packed piece at the top.
 
 ### Laser tattoo removal cost per session
 
-| Source | Average per session | Catch |
+| Source | Published price | Catch |
 |---|---|---|
-| [American Society of Plastic Surgeons](https://www.plasticsurgery.org/cosmetic-procedures/tattoo-removal/cost) | $697 | Average for laser skin treatments like tattoo removal, not tattoo-only; year not stated; leaves out related expenses |
-| [Healthline](https://www.healthline.com/health/tattoo-removal-how), citing ASAPS | $463 | Page updated 2023; the figure itself is undated |
-| [Northwell Health](https://thewell.northwell.edu/skin-health/tattoo-removal), a New York hospital system | $300 to $1,000, depending on size | Its own dermatology practice's price, not a national average; undated |
-| [GoodRx](https://www.goodrx.com/health-topic/dermatology/tattoo-removal-cost), citing ASPS | $423 | 2020 data |
+| [American Society of Plastic Surgeons](https://www.plasticsurgery.org/cosmetic-procedures/tattoo-removal/cost) | $697 average | Average for laser skin treatments like tattoo removal, not tattoo-only; does not say per session; year not stated; leaves out related expenses |
+| [Healthline](https://www.healthline.com/health/tattoo-removal-how), citing ASAPS | $463 per session | Page updated 2023; the figure itself is undated |
+| [Northwell Health](https://thewell.northwell.edu/skin-health/tattoo-removal), a New York hospital system | $300 to $1,000 per session, depending on size | Its own dermatology practice's price, not a national average; undated |
+| [GoodRx](https://www.goodrx.com/health-topic/dermatology/tattoo-removal-cost), citing ASPS | $423 average | 2020 data; does not say per session |
 
 The spread comes from different years, different definitions and different clinics, not from anyone being wrong. Your clinic's price is the only one that counts, and it can sit outside all of these.
 
 ### Total cost of laser tattoo removal
 
-Multiply the per-session price by the number of sessions. That is the whole calculator. Cleveland Clinic says [six to 12 visits, sometimes more](https://my.clevelandclinic.org/health/treatments/8313-tattoo-removal), so here is the math at the sourced prices. These are our sums, not quotes.
+Multiply the per-session price by the number of sessions. That is the whole calculator. Cleveland Clinic says [six to 12 visits, sometimes more](https://my.clevelandclinic.org/health/treatments/8313-tattoo-removal), so here is the math at the three prices that the sources state per session: Northwell Health's $300 and $1,000, and Healthline's $463. We left out $423 and $697, because their sources do not say they are per session. These are our sums, not quotes.
 
-| Sessions | At $423 | At $463 | At $697 |
+| Sessions | At $300 | At $463 | At $1,000 |
 |---|---|---|---|
-| 6 | $2,538 | $2,778 | $4,182 |
-| 10 | $4,230 | $4,630 | $6,970 |
-| 12 | $5,076 | $5,556 | $8,364 |
+| 6 | $1,800 | $2,778 | $6,000 |
+| 10 | $3,000 | $4,630 | $10,000 |
+| 12 | $3,600 | $5,556 | $12,000 |
 
-GoodRx's own guide tells readers to budget $1,000 to $10,000 in total, and $4,000 or more for a large, detailed piece.
+GoodRx's own guide tells readers to budget $1,000 to $10,000 in total, and $4,000 or more for a large, detailed piece. It does not show how it got there. Our sums start higher because they assume at least six sessions; a small piece at a cheaper clinic can come in under them.
 
 ### What makes your price go up or down
 
@@ -193,10 +193,10 @@ When you are ready to find an artist whose style you will not want to remove, <a
 ## FAQ
 
 ### How much does laser tattoo removal cost?
-Averages run from about $423 to $697 per session, going by American Society of Plastic Surgeons figures from different years, and most tattoos take six to 12 sessions. GoodRx suggests budgeting $1,000 to $10,000 in total. Your real price depends on the clinic, the size, the colors and the number of visits.
+Healthline gives $463 a session, and one Northwell Health dermatology practice charges $300 to $1,000 a session by size. Cleveland Clinic says it can take six to 12 visits, sometimes more, before you see results, and GoodRx suggests budgeting $1,000 to $10,000 in total. Your real price depends on the clinic, the size, the colors and the number of visits.
 
 ### How much is laser tattoo removal per session?
-Published averages are $423 (ASPS 2020 data, via GoodRx), $463 (ASAPS, via Healthline) and $697 (ASPS, for laser skin treatments like tattoo removal). Small pieces usually cost less per session, and large or colorful ones more. Ask the clinic for its price per session and how many sessions it expects.
+Healthline gives $463 per session, citing the American Society for Aesthetic Plastic Surgery, and one Northwell Health practice charges $300 to $1,000 per session depending on size. The plastic surgeons' society's $697 and GoodRx's $423 are average costs that do not say whether they cover one session. Small pieces usually cost less per session, and large or colorful ones more. Ask the clinic for its price per session and how many sessions it expects.
 
 ### How much does it cost to remove a small tattoo?
 Less than a large one, but there is no reliable per-inch market rate. GoodRx reports one chain, Removery, at just under $1,100 for an extra-small one-color tattoo, without saying whether that is one session or the whole course. Get a written quote for your piece.
@@ -223,7 +223,7 @@ The American Academy of Dermatology recommends a board-certified dermatologist, 
       "name": "How much does laser tattoo removal cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Averages run from about $423 to $697 per session, going by American Society of Plastic Surgeons figures from different years, and most tattoos take six to 12 sessions. GoodRx suggests budgeting $1,000 to $10,000 in total. Your real price depends on the clinic, the size, the colors and the number of visits."
+        "text": "Healthline gives $463 a session, and one Northwell Health dermatology practice charges $300 to $1,000 a session by size. Cleveland Clinic says it can take six to 12 visits, sometimes more, before you see results, and GoodRx suggests budgeting $1,000 to $10,000 in total. Your real price depends on the clinic, the size, the colors and the number of visits."
       }
     },
     {
@@ -231,7 +231,7 @@ The American Academy of Dermatology recommends a board-certified dermatologist, 
       "name": "How much is laser tattoo removal per session?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Published averages are $423 (ASPS 2020 data, via GoodRx), $463 (ASAPS, via Healthline) and $697 (ASPS, for laser skin treatments like tattoo removal). Small pieces usually cost less per session, and large or colorful ones more. Ask the clinic for its price per session and how many sessions it expects."
+        "text": "Healthline gives $463 per session, citing the American Society for Aesthetic Plastic Surgery, and one Northwell Health practice charges $300 to $1,000 per session depending on size. The plastic surgeons' society's $697 and GoodRx's $423 are average costs that do not say whether they cover one session. Small pieces usually cost less per session, and large or colorful ones more. Ask the clinic for its price per session and how many sessions it expects."
       }
     },
     {
