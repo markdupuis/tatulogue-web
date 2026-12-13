@@ -8,8 +8,10 @@ import { qrSvg } from '@/lib/qrSvg';
 // - desktops also get a QR code (the /app smart link) to scan with a phone,
 //   and "Join free on the web" as the main button.
 // Every link carries data-app-cta so AppBar reports the click to Analytics,
-// and UTM tags (lib/appLinks.ts) so the stores and the web app can tell where
-// it came from.
+// and a tag so the store and the web app visit can be traced to this page:
+// UTM tags on Google Play and the web app (lib/appLinks.ts), and the page's
+// src on the App Store badge, which goes through the /app smart link
+// (lib/appStoreLink.js).
 
 export function AppleIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -31,6 +33,7 @@ const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
 
 export default function AppCta({
   tag,
+  src,
   placement,
   heading,
   body,
@@ -39,6 +42,8 @@ export default function AppCta({
   qrSrc,
 }: {
   tag: CtaTag;
+  /** The page's /app src tag for the App Store badge, e.g. "style_blackwork". */
+  src: string;
   /** Reported to Analytics as cta_placement, e.g. "post_end". */
   placement: string;
   heading: ReactNode;
@@ -61,7 +66,7 @@ export default function AppCta({
         <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight mb-3">{heading}</h2>
         <p className="text-zinc-400 mb-6 leading-relaxed max-w-md">{body}</p>
         <div className="flex flex-wrap items-center gap-3">
-          <a href={appStoreUrl(tag)} data-app-cta={placement} target="_blank" rel="noopener" className={storeBtn}>
+          <a href={appStoreUrl(src)} data-app-cta={placement} target="_blank" rel="noopener" className={storeBtn}>
             <AppleIcon />
             <span className="text-left leading-tight">
               <span className="block text-[10px] font-medium uppercase tracking-wider text-white/55">Download on the</span>

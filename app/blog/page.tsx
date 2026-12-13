@@ -217,6 +217,7 @@ export default function BlogIndex() {
           <div className="relative max-w-3xl mx-auto text-left">
             <AppCta
               tag={{ medium: 'blog', campaign: 'blog_index_cta', content: 'blog' }}
+              src="blog_index"
               placement="blog_index"
               heading="The articles are just the start."
               body="Find artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android."

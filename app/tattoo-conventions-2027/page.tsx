@@ -194,6 +194,7 @@ export default function TattooConventionsPage() {
         <div className="max-w-3xl mx-auto px-6">
           <AppCta
             tag={{ medium: 'conventions', campaign: `conventions_${CONVENTION_YEAR}`, content: `tattoo-conventions-${CONVENTION_YEAR}` }}
+            src={`conventions_${CONVENTION_YEAR}`}
             placement={`conventions_${CONVENTION_YEAR}`}
             heading="Find the artists before the convention."
             body="Tatulogue lets you find tattoo artists by style and location, see their work, and follow the ones you like. Free on iPhone and Android."

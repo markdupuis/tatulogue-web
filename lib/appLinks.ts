@@ -8,7 +8,9 @@
 // "Referred by" code. Affiliate links keep going through /get/<code> in
 // src/worker.js, which is the only path that writes attribution_events.
 
-export const APP_STORE_ID = '6794140876';
+import { APP_STORE_ID, appStoreHref } from './appStoreLink';
+
+export { APP_STORE_ID, srcTag, tagAppStoreLinks } from './appStoreLink';
 export const ANDROID_PACKAGE = 'com.tatulogue.app';
 
 export const APP_STORE_URL = `https://apps.apple.com/us/app/tatulogue/id${APP_STORE_ID}`;
@@ -51,12 +53,14 @@ export function playStoreUrl(tag: CtaTag): string {
 }
 
 /**
- * App Store link. Apple only counts campaign links that carry the provider
- * token from App Store Connect (pt=), which this site does not have yet, so the
- * link stays plain; clicks are still counted on the site (see trackAppCta).
+ * App Store badge link for a page: the /app smart link with the page's src and
+ * store=ios, so src/worker.js counts the visit by page and then sends it
+ * straight to the App Store. Apple reports campaign links only with a provider
+ * token from App Store Connect, which the site does not have; see
+ * lib/appStoreLink.js. APP_STORE_URL stays the plain link for structured data.
  */
-export function appStoreUrl(_tag?: CtaTag): string {
-  return APP_STORE_URL;
+export function appStoreUrl(src: string, country?: string): string {
+  return appStoreHref(src, country);
 }
 
 /** The smart link, tagged with where it was printed or shown. */

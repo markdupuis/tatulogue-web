@@ -162,6 +162,7 @@ export default function TattooArtistsByCityPage() {
         <div className="max-w-3xl mx-auto px-6">
           <AppCta
             tag={{ medium: 'city_page', campaign: SRC, content: 'index' }}
+            src={SRC}
             placement={SRC}
             qrSrc={SRC}
             heading="Search any city by style."

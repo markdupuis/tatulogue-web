@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { appStoreUrl, playStoreUrl, webAppUrl, type AppPlatform, type CtaTag } from '@/lib/appLinks';
+import { appStoreUrl, playStoreUrl, srcTag, webAppUrl, type AppPlatform, type CtaTag } from '@/lib/appLinks';
 
 // A light, dismissible "get the app" bar on every public page.
 // Phones: one tap to the right store. Desktop: a QR code to scan with a phone,
@@ -48,6 +48,8 @@ function showsAppleBanner(): boolean {
 
 function destinationOf(href: string): string {
   if (href.includes('apps.apple.com')) return 'app_store';
+  // The App Store badges go through the /app smart link (lib/appStoreLink.js).
+  if (/[?&]store=ios\b/.test(href)) return 'app_store';
   if (href.includes('play.google.com')) return 'google_play';
   if (href.includes('app.tatulogue.com')) return 'web_app';
   if (/tatulogue\.com\/app\b|^\/app\b/.test(href)) return 'smart_link';
@@ -211,7 +213,8 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
     );
   }
 
-  const storeHref = platform === 'ios' ? appStoreUrl(tag) : playStoreUrl(tag);
+  // On iPhone the bar's button is this page's App Store badge: "bar_<page>".
+  const storeHref = platform === 'ios' ? appStoreUrl(srcTag('bar', page)) : playStoreUrl(tag);
   return (
     <>
       <div aria-hidden className="h-24" style={{ backgroundColor: '#07070d' }} />

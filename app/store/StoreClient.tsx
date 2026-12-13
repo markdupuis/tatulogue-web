@@ -399,7 +399,7 @@ function ComingSoonHero() {
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <a
-            href={appStoreUrl(storeAppTag('coming_soon'))}
+            href={appStoreUrl('store_coming_soon')}
             data-app-cta="store_coming_soon"
             target="_blank"
             rel="noopener noreferrer"
@@ -736,7 +736,7 @@ function GetTheApp() {
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
             <a
-              href={appStoreUrl(storeAppTag('store_app_block'))}
+              href={appStoreUrl('store_app_block')}
               data-app-cta="store_app_block"
               target="_blank"
               rel="noopener noreferrer"
