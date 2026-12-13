@@ -1,7 +1,7 @@
 {
   "counted_on": "2026-12-13",
-  "threshold": 5,
-  "rule": "A city gets a page when at least 5 artists who passed Tatulogue's verification list a shop in it or in the towns next to it (same metro, about 20 miles or less, Crystal Lake aside), and at least 3 of them have work posted in the app. Counts are verified artist profiles only: pending and rejected sign-ups are left out.",
+  "threshold": 4,
+  "rule": "A city gets a page when at least 4 artists who passed Tatulogue's verification list a shop in it or in the towns next to it (same metro, about 20 miles or less, Crystal Lake aside), and at least 3 of them have work posted in the app. Counts are verified artist profiles only: pending and rejected sign-ups are left out.",
   "totals": {
     "verified_artists": 119,
     "us_states": 32,
@@ -119,6 +119,34 @@
       ],
       "artistPages": ["pony-lawson"],
       "conventions": ["Villain Arts Chicago", "Milwaukee Tattoo Festival"]
+    },
+    {
+      "slug": "idaho-falls",
+      "city": "Idaho Falls",
+      "state": "ID",
+      "stateName": "Idaho",
+      "towns": [
+        { "name": "Idaho Falls", "artists": 4 }
+      ],
+      "artists": 4,
+      "artistsWithWork": 3,
+      "posts": 36,
+      "walkIns": 1,
+      "styles": [
+        { "name": "Black & Grey", "artists": 3 },
+        { "name": "Illustrative", "artists": 3 },
+        { "name": "Neo-traditional", "artists": 2 },
+        { "name": "Realism", "artists": 2 },
+        { "name": "Traditional (Old School)", "artists": 2 },
+        { "name": "Abstract", "artists": 1 },
+        { "name": "Anime", "artists": 1 },
+        { "name": "Blackwork", "artists": 1 },
+        { "name": "Fine Line", "artists": 1 },
+        { "name": "Sketch", "artists": 1 },
+        { "name": "Surrealism", "artists": 1 }
+      ],
+      "artistPages": [],
+      "conventions": []
     }
   ]
 }

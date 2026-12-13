@@ -4,7 +4,7 @@
 -- Counts only: no names, addresses or contact details leave the database.
 --
 -- Areas: a city and the towns next to it. Add a city to the JSON only when it
--- clears the rule in cities.json ("rule"): 5+ verified artists, 3+ with work posted.
+-- clears the rule in cities.json ("rule"): 4+ verified artists, 3+ with work posted.
 
 with a as (
   select
@@ -16,6 +16,7 @@ with a as (
       when lower(trim(ap.city)) in ('salt lake city', 'murray', 'midvale', 'millcreek') then 'salt-lake-city'
       when lower(trim(ap.city)) in ('ogden', 'south ogden', 'clearfield', 'layton', 'riverdale', 'sunset city', 'sunset') then 'ogden'
       when lower(trim(ap.city)) in ('chicago', 'lombard', 'crystal lake') then 'chicago'
+      when lower(trim(ap.city)) = 'idaho falls' then 'idaho-falls'
     end as area,
     (select count(*) from posts p where p.author_id = ap.id and p.deleted_at is null) as posts
   from artist_profiles ap

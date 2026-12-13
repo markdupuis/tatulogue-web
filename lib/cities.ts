@@ -158,6 +158,7 @@ export function cityArtistPages(c: CityRecord): ArtistLanding[] {
 // official source linked beside it.
 
 const UTAH_MINORS_LAW = 'https://le.utah.gov/xcode/Title76/Chapter9/C76-9-P20_2025050720250507.pdf';
+const IDAHO_MINORS_LAW = 'https://legislature.idaho.gov/statutesrules/idstat/title18/t18ch15/sect18-1523/';
 
 export interface LocalRule {
   /** One or two sentences. */
@@ -275,6 +276,27 @@ export const CITY_COPY: Record<string, CityCopy> = {
       '18, with no exception for a parent’s permission: tattooing anyone under 18 is prohibited in Chicago and illegal under Illinois law. The Tatulogue app itself is for people 18 and over.',
     healing: null,
   },
+  'idaho-falls': {
+    lead:
+      'Idaho Falls has 4 verified tattoo artists on Tatulogue so far, and 3 of them have work posted in the app. Black and grey and illustrative lead, with traditional, neo traditional and realism behind them.',
+    styleTake: [
+      'Black and grey and illustrative lead: 3 of 4 artists tag each. Traditional (old school), neo traditional and realism come next, with 2 artists each.',
+      'Four artists is a short list, but 3 of them have work up in the app, 36 posts between them, so you can judge real pieces before you message anyone.',
+      'One artist each tags fine line, blackwork, surrealism, anime, sketch and abstract. If one of those is what you want, go through that artist’s portfolio closely and ask to see the work healed.',
+    ],
+    area:
+      'Counted by the shop city artists put on their profile. No verified artist lists Ammon, Rigby or Rexburg yet, so this page is Idaho Falls on its own.',
+    rules: [
+      {
+        text:
+          'Idaho: nobody may tattoo anyone under 14, even with a parent’s OK. At 14 to 17, a tattoo is legal only with a parent or legal guardian’s written, informed consent, given beforehand and signed in front of the artist or someone from the shop. Under this law, an emancipated minor isn’t counted as a minor.',
+        source: { label: 'Idaho Code 18-1523', href: IDAHO_MINORS_LAW },
+      },
+    ],
+    ageAnswer:
+      '18 on your own. At 14 to 17, Idaho law allows a tattoo only with a parent or legal guardian’s written, informed consent, signed in front of the artist or someone from the shop before the work starts. Under 14, it’s illegal even with a parent’s consent. The Tatulogue app itself is for people 18 and over.',
+    healing: null,
+  },
 };
 
 export function cityCopy(c: CityRecord): CityCopy {
@@ -316,7 +338,7 @@ export function cityFaq(c: CityRecord): FaqItem[] {
       q: `Do ${c.city} tattoo artists take walk-ins?`,
       a:
         c.walkIns > 0
-          ? `${c.walkIns} of the ${c.artists} verified artists here say they take walk-ins. In the app, open Advanced Filters and turn on “Accepts Walk-ins” under Shop Availability. For anything bigger than a small piece, book ahead.`
+          ? `${c.walkIns} of the ${c.artists} verified artists here ${c.walkIns === 1 ? 'says' : 'say'} they take walk-ins. In the app, open Advanced Filters and turn on “Accepts Walk-ins” under Shop Availability. For anything bigger than a small piece, book ahead.`
           : `None of the ${c.artists} verified artists here say they take walk-ins yet, so plan to book ahead. In the app, Advanced Filters has an “Accepts Walk-ins” switch under Shop Availability for when that changes.`,
     },
   ];

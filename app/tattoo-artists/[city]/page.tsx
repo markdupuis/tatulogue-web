@@ -47,13 +47,15 @@ function describe(c: CityRecord): string {
   const top = topStyles(c, 3)
     .map(s => styleWords(s.name))
     .join(', ');
+  // A city counted on its own (no towns next door) is "in", not "in and around".
+  const where = c.towns.length > 1 ? `in and around ${c.city}` : `in ${c.city}`;
   // Longest wording first; use the first one that fits. Long town lists or
   // style names (Chicago's "black and grey") push the full form past the limit.
   const candidates = [
     `${c.artists} verified tattoo artists in ${townList(c)} on Tatulogue (${countedMonth()}): ${top} and more. How to pick one, book, and what to know in ${c.stateName}.`,
-    `${c.artists} verified tattoo artists in and around ${c.city} on Tatulogue: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
-    `${c.artists} verified tattoo artists in and around ${c.city}: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
-    `${c.artists} verified tattoo artists in and around ${c.city}, ${c.state}, on Tatulogue. How to pick one, book, and ${c.stateName}’s rules.`,
+    `${c.artists} verified tattoo artists ${where} on Tatulogue: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
+    `${c.artists} verified tattoo artists ${where}: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
+    `${c.artists} verified tattoo artists ${where}, ${c.state}, on Tatulogue. How to pick one, book, and ${c.stateName}’s rules.`,
   ];
   return candidates.find(d => d.length <= MAX_DESCRIPTION) ?? candidates[candidates.length - 1];
 }
@@ -165,7 +167,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
           <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed">{copy.lead}</p>
 
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
-            <Stat value={c.artists} label={`verified artists in ${c.city} and next door`} />
+            <Stat value={c.artists} label={neighbours ? `verified artists in ${c.city} and next door` : `verified artists in ${c.city}`} />
             <Stat value={c.artistsWithWork} label="with work posted in the app" />
             <Stat value={c.posts} label="posts in the app" />
             <Stat value={c.styles.length} label="styles tagged" />
@@ -195,8 +197,14 @@ export default function CityPage({ params }: { params: { city: string } }) {
             Where they work
           </h2>
           <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
-            {copy.area} {inCity} of the {c.artists} work in {c.city} itself
-            {neighbours ? <>; the rest are in {neighbours}.</> : '.'}
+            {copy.area}{' '}
+            {neighbours ? (
+              <>
+                {inCity} of the {c.artists} work in {c.city} itself; the rest are in {neighbours}.
+              </>
+            ) : (
+              <>All {c.artists} work in {c.city} itself.</>
+            )}
           </p>
           <ul className="flex flex-wrap gap-2.5">
             {c.towns.map(t => (
@@ -283,7 +291,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
                 how they book: &ldquo;DM to Book&rdquo; opens that chat, &ldquo;Email to Book&rdquo; opens your email,
                 &ldquo;Books Closed&rdquo; means wait. Follow the ones you like so you can find them again.{' '}
                 {c.walkIns > 0
-                  ? `${c.walkIns} of the ${c.artists} say they take walk-ins: turn on “Accepts Walk-ins” under Shop Availability in Advanced Filters.`
+                  ? `${c.walkIns} of the ${c.artists} ${c.walkIns === 1 ? 'says' : 'say'} they take walk-ins: turn on “Accepts Walk-ins” under Shop Availability in Advanced Filters.`
                   : `None here say they take walk-ins yet, so plan to book ahead.`}
               </p>
             </li>
