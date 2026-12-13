@@ -4,7 +4,8 @@
 -- Counts only: no names, photos, profiles or contact details leave the database.
 --
 -- A style gets a page when it clears the rule in styles.json ("rule"):
--- 35+ verified artists tag it.
+-- 20+ verified artists tag it (35+ until December 2026, when it was lowered
+-- to give blackwork, fine line and portrait their own pages).
 
 with a as (
   select

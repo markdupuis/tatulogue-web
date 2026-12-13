@@ -1,7 +1,7 @@
 {
   "counted_on": "2026-12-13",
-  "threshold": 35,
-  "rule": "A style gets its own page when at least 35 artists who passed Tatulogue's verification tag it on their profile. Counts are verified artist profiles only: pending and rejected sign-ups are left out. Artists pick their own style tags, and most pick several, so one artist can count under more than one style.",
+  "threshold": 20,
+  "rule": "A style gets its own page when at least 20 artists who passed Tatulogue's verification tag it on their profile. Counts are verified artist profiles only: pending and rejected sign-ups are left out. Artists pick their own style tags, and most pick several, so one artist can count under more than one style.",
   "totals": {
     "verified_artists": 119,
     "style_tags_in_app": 31
@@ -137,6 +137,60 @@
         { "name": "Black & Grey", "artists": 32 },
         { "name": "Portrait", "artists": 14 },
         { "name": "Illustrative", "artists": 13 }
+      ]
+    },
+    {
+      "slug": "blackwork",
+      "name": "Blackwork",
+      "artists": 30,
+      "artistsWithWork": 21,
+      "posts": 148,
+      "walkIns": 8,
+      "regions": 18,
+      "topRegions": [
+        { "name": "Utah", "artists": 8 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 18 },
+        { "name": "Illustrative", "artists": 16 },
+        { "name": "Traditional (Old School)", "artists": 13 }
+      ]
+    },
+    {
+      "slug": "fine-line",
+      "name": "Fine Line",
+      "artists": 29,
+      "artistsWithWork": 18,
+      "posts": 280,
+      "walkIns": 5,
+      "regions": 18,
+      "topRegions": [
+        { "name": "Utah", "artists": 6 },
+        { "name": "Texas", "artists": 3 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 20 },
+        { "name": "Illustrative", "artists": 16 },
+        { "name": "Neo-traditional", "artists": 9 }
+      ]
+    },
+    {
+      "slug": "portrait",
+      "name": "Portrait",
+      "artists": 22,
+      "artistsWithWork": 17,
+      "posts": 243,
+      "walkIns": 5,
+      "regions": 13,
+      "topRegions": [
+        { "name": "Utah", "artists": 5 },
+        { "name": "California", "artists": 3 },
+        { "name": "Illinois", "artists": 3 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 17 },
+        { "name": "Realism", "artists": 14 },
+        { "name": "Neo-traditional", "artists": 8 }
       ]
     }
   ]

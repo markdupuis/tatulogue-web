@@ -11,7 +11,7 @@ import {
   STYLE_TOTALS,
   getStyle,
   getStyles,
-  regionList,
+  largestGroupsSentence,
   styleBlogGuide,
   styleBreadcrumbSchema,
   styleCopy,
@@ -37,21 +37,22 @@ export function generateStaticParams() {
 
 function describe(s: StyleRecord): string {
   const copy = styleCopy(s);
-  return `${copy.display} tattoos: what the style is, how it holds up and what to ask before you book. ${s.artists} verified artists on Tatulogue do it (${stylesCountedMonth()}).`;
+  const start = copy.artistFocus?.summary ?? `${copy.display} tattoos: what the style is, how it holds up and what to ask before you book.`;
+  return `${start} ${s.artists} verified artists on Tatulogue do it (${stylesCountedMonth()}).`;
 }
 
 export function generateMetadata({ params }: { params: { style: string } }): Metadata {
   const s = getStyle(params.style);
   if (!s) return {};
   const copy = styleCopy(s);
-  const title = `${copy.display} Tattoos: What the Style Is & Who Does It | Tatulogue`;
+  const title = copy.artistFocus?.title ?? `${copy.display} Tattoos: What the Style Is & Who Does It | Tatulogue`;
   const description = describe(s);
   return {
     title,
     description,
     alternates: { canonical: styleUrl(s) },
     openGraph: {
-      title: `${copy.display} tattoos`,
+      title: copy.artistFocus?.heading ?? `${copy.display} tattoos`,
       description,
       url: styleUrl(s),
       siteName: 'Tatulogue',
@@ -136,7 +137,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
           </nav>
           <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">TATTOO STYLES · {copy.display.toUpperCase()}</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
-            {copy.display} tattoos
+            {copy.artistFocus?.heading ?? `${copy.display} tattoos`}
           </h1>
           <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed">{copy.lead}</p>
 
@@ -258,7 +259,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
               <p>
                 {s.artists} of the {STYLE_TOTALS.verified_artists} verified artists in the app tag {copy.inSentence}, in{' '}
                 {s.regions} US states and Canadian provinces. {s.artistsWithWork} of them have work posted, {s.posts} posts
-                in all. The largest groups are in {regionList(s)}.
+                in all. {largestGroupsSentence(s)}
               </p>
               <p>
                 Artists pick their own tags, and most pick several. The ones who tag {copy.inSentence} most often also tag{' '}
