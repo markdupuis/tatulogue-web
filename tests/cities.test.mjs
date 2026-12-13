@@ -100,3 +100,20 @@ test('the index page and city page files exist', () => {
   assert.ok(existsSync(new URL('../app/tattoo-artists/page.tsx', import.meta.url)));
   assert.ok(existsSync(new URL('../app/tattoo-artists/[city]/page.tsx', import.meta.url)));
 });
+
+// The home page has its own footer (app/HomeClient.tsx), apart from SiteFooter.
+// Both must link the city index and the conventions page, so visitors and
+// crawlers reach them from the busiest page.
+test('home page footer links the city pages and the 2027 conventions page', () => {
+  const home = readFileSync(new URL('../app/HomeClient.tsx', import.meta.url), 'utf8');
+  const chrome = readFileSync(new URL('../components/site/SiteChrome.tsx', import.meta.url), 'utf8');
+  const footer = home.slice(home.indexOf('<footer'), home.indexOf('</footer>'));
+  assert.ok(footer.length > 0, 'HomeClient has a <footer>');
+  const sharedFooter = chrome.slice(chrome.indexOf('<footer'), chrome.indexOf('</footer>'));
+  for (const [href, label] of [['/tattoo-artists', 'Artists by city'], ['/tattoo-conventions-2027', 'Conventions 2027']]) {
+    assert.ok(existsSync(new URL(`../app${href}/page.tsx`, import.meta.url)), `${href} page exists`);
+    const link = new RegExp(`href="${href}"[^>]*>${label}<`);
+    assert.match(footer, link, `home footer links ${href} as "${label}"`);
+    assert.match(sharedFooter, link, `shared footer links ${href} as "${label}"`);
+  }
+});
