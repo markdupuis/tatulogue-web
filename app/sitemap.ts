@@ -18,6 +18,7 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: '/', sources: ['app/page.tsx', 'app/HomeClient.tsx'], changeFrequency: 'weekly', priority: 1.0 },
   { path: '/about', sources: ['app/about/page.tsx'], changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', sources: ['app/contact/page.tsx'], changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/shop-kit', sources: ['app/shop-kit/page.tsx', 'lib/shopKit/art.js'], changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', sources: ['app/privacy/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', sources: ['app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
 ];
