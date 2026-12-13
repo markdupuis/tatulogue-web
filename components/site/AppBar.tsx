@@ -90,26 +90,48 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
 
     // Wait until the visitor starts reading, so the bar never covers the hero.
     // On desktop the floating card steps aside at the very end of the page,
-    // so it never sits on the footer links.
+    // so it never sits on the footer links, and while any other QR code on the
+    // page (marked data-app-qr, like the home hero's scan card or a post's end
+    // CTA) is on screen, so there is only ever one code to scan.
     let waited = false;
+    const qrOnScreen = new Set<Element>();
     const reveal = () => {
       const nearEnd =
         p === 'desktop' &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 280;
-      if (nearEnd) setOpen(false);
+      if (nearEnd || qrOnScreen.size > 0) setOpen(false);
       else if (waited || window.scrollY > 240) setOpen(true);
     };
+
+    // Hidden blocks (display: none below their breakpoint) never intersect,
+    // so they don't hold the card back on sizes where they aren't shown.
+    const qrBlocks = p === 'desktop' ? Array.from(document.querySelectorAll('[data-app-qr]')) : [];
+    let io: IntersectionObserver | null = null;
+    if (qrBlocks.length > 0 && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) qrOnScreen.add(e.target);
+          else qrOnScreen.delete(e.target);
+        });
+        reveal();
+      });
+      // The observer reports every block once right away; the first reveal
+      // waits for that, so the card never flashes in over a visible code.
+      qrBlocks.forEach((el) => io!.observe(el));
+    }
+
     const timer = window.setTimeout(() => {
       waited = true;
       reveal();
     }, 8000);
     window.addEventListener('scroll', reveal, { passive: true });
-    reveal();
+    if (!io) reveal();
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('scroll', reveal);
+      io?.disconnect();
     };
-  }, [hiddenHere]);
+  }, [hiddenHere, pathname]);
 
   if (hiddenHere || !platform) return null;
 

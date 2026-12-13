@@ -93,7 +93,7 @@ export default function AppCta({
           Or join on the web &rarr;
         </a>
       </div>
-      <div className="hidden md:flex flex-col items-center gap-2.5">
+      <div data-app-qr="" className="hidden md:flex flex-col items-center gap-2.5">
         <div
           className="h-[150px] w-[150px] overflow-hidden rounded-2xl bg-white p-1 shadow-[0_0_50px_-12px_rgba(245,175,25,0.45)]"
           dangerouslySetInnerHTML={{ __html: qr }}
