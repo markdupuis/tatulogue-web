@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { AUTHORS, authorPersonSchema, authorUrl, SITE_URL } from '@/lib/authors';
 import { getAllPostMeta } from '@/lib/blog';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
+import InlineStyle from '@/components/site/InlineStyle';
 
 export function generateStaticParams() {
   return Object.keys(AUTHORS).map(slug => ({ slug }));
@@ -45,7 +46,7 @@ export default function AuthorPage({ params }: { params: { slug: string } }) {
   return (
     <main className="min-h-screen antialiased font-body text-white" style={{ backgroundColor: '#07070d' }}>
       <link href={FONT_LINK} rel="stylesheet" />
-      <style>{SITE_STYLES}</style>
+      <InlineStyle css={SITE_STYLES} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
 

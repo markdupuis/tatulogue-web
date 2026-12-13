@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllPostMeta } from '@/lib/blog';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
+import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   title: 'Changelog | Tatulogue',
@@ -23,7 +24,7 @@ export default function ChangelogIndex() {
   return (
     <main className="min-h-screen antialiased font-body text-white" style={{ backgroundColor: '#07070d' }}>
       <link href={FONT_LINK} rel="stylesheet" />
-      <style>{SITE_STYLES}</style>
+      <InlineStyle css={SITE_STYLES} />
       <SiteHeader />
 
       <div className="max-w-3xl mx-auto px-6 pt-32 pb-20">

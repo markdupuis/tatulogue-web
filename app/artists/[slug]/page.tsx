@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ARTISTS, buildCtaUrl, getSocialIcon } from '../../../lib/artists';
 import AppCta from '@/components/site/AppCta';
 import { HeaderJoinButton } from '@/components/site/SiteChrome';
+import InlineStyle from '@/components/site/InlineStyle';
 
 export function generateStaticParams() {
   return Object.values(ARTISTS)
@@ -46,7 +47,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <style>{`
+      <InlineStyle css={`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
@@ -69,7 +70,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         .tl-btn-blue:hover { filter: brightness(1.12); }
         ::selection { background: #4E4376; color: #fff; }
         a:focus-visible, button:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
-      `}</style>
+      `} />
 
       {/* ── NAV ── */}
       <header className="fixed top-0 inset-x-0 z-50">

@@ -11,6 +11,7 @@ import { getPublicImageSize } from '@/lib/image-size';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from './SiteChrome';
 import { absoluteImage, postUrl, sectionPath } from './postMetadata';
 import AppCta from './AppCta';
+import InlineStyle from './InlineStyle';
 
 // Brand palette — blue identity gradient (#2B5876 → #4E4376),
 // red-orange energy gradient (#F12711 → #F5AF19). No violet/purple.
@@ -83,7 +84,7 @@ export default function PostPage({ post }: { post: Post }) {
   return (
     <main className="min-h-screen antialiased font-body" style={{ backgroundColor: '#07070d' }}>
       <link href={FONT_LINK} rel="stylesheet" />
-      <style>{SITE_STYLES}</style>
+      <InlineStyle css={SITE_STYLES} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {post.faqSchema && (
