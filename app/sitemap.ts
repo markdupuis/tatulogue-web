@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 
 import { getAllPostMeta, lastModifiedIso, shouldNoindex } from '@/lib/blog';
 import { AUTHORS } from '@/lib/authors';
+import { getCities } from '@/lib/cities';
 
 const BASE_URL = 'https://tatulogue.com';
 
@@ -23,6 +24,20 @@ const STATIC_ROUTES: StaticRoute[] = [
     changeFrequency: 'weekly',
     priority: 0.8,
   },
+  {
+    path: '/tattoo-artists',
+    sources: ['app/tattoo-artists/page.tsx', 'lib/cities.ts', 'content/cities/cities.json'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  ...getCities().map(
+    (c): StaticRoute => ({
+      path: `/tattoo-artists/${c.slug}`,
+      sources: ['app/tattoo-artists/[city]/page.tsx', 'lib/cities.ts', 'content/cities/cities.json'],
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    }),
+  ),
   { path: '/contact', sources: ['app/contact/page.tsx'], changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', sources: ['app/privacy/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', sources: ['app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },

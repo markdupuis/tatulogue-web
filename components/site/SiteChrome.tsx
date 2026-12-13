@@ -11,7 +11,7 @@ export const SITE_STYLES = `
   .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
 `;
 
-export function SiteHeader() {
+export function SiteHeader({ source, webHref }: { source?: string; webHref?: string } = {}) {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
@@ -24,7 +24,7 @@ export function SiteHeader() {
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
-          <HeaderJoinButton />
+          <HeaderJoinButton source={source} webHref={webHref} />
         </nav>
       </div>
     </header>
@@ -63,6 +63,7 @@ export function SiteFooter() {
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
             <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
             <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
+            <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
             <Link href="/changelog" className="hover:text-white transition-colors">Changelog</Link>
             <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
             <Link href="/store" className="hover:text-white transition-colors">Store</Link>
