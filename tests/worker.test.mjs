@@ -146,6 +146,24 @@ test('bots and link previews are flagged, not dropped', async () => {
   assert.deepEqual(visits().map((v) => v.is_bot), [true, true, true, false]);
 });
 
+test('AI assistants that open a pasted link are flagged as bots', async () => {
+  const fetchers = [
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +https://www.anthropic.com)',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)',
+    'meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)',
+  ];
+  for (const ua of fetchers) await get('/app?src=poster', ua);
+  await get('/app?src=poster', UA.iphone);
+  assert.deepEqual(visits().map((v) => v.is_bot), [...fetchers.map(() => true), false]);
+});
+
 test('HEAD requests are not counted as visits', async () => {
   const res = await worker.fetch(
     new Request('https://tatulogue.com/app?src=poster', { method: 'HEAD', headers: { 'user-agent': UA.iphone } }),
