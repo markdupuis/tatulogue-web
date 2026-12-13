@@ -47,7 +47,7 @@ We couldn't find a solid source on how irezumi as a style ages, so we won't prom
 
 ![Forearm with a black ornamental tattoo of a skull with spiderweb linework](/images/blog/tattoo-styles-guide-2026-3.jpg)
 
-[Inkppl's blackwork guide](https://inkppl.com/en/magazine/styles/blackwork-tattoos-the-complete-guide-to-bold-black-ink) defines blackwork as any tattoo style that uses exclusively black ink, then splits it into geometric, ornamental, dotwork, blackout and illustrative work. [No Regrets Tattoo](https://noregrets.tattoo/uk/styles/blackwork/) describes heavy black lines and solid areas balanced against bare skin, patterns built to follow the body's curves.
+[Inkppl's blackwork guide](https://inkppl.com/en/magazine/styles/blackwork-tattoos-the-complete-guide-to-bold-black-ink) defines blackwork as any tattoo style that uses exclusively black ink, then splits it into geometric, ornamental, dotwork, blackout and illustrative work. [Tattoodo's blackwork guide](https://tattoodo.com/guides/styles/blackwork) describes thick outlines and bold, solid black areas set against intentional negative space, the bare skin left between them. Inkppl adds that a flat design has to be adapted to a three-dimensional, moving body: its curves, its muscle contours and how a pattern wraps around a limb.
 
 On aging, Inkppl calls black pigment the most stable tattoo ink and says it holds density longer than virtually any colour. It also warns that lines sitting too close together eventually blur into each other, and that dotwork packed too densely in small areas can read as a muddy grey patch after a decade. Spacing is the whole game.
 

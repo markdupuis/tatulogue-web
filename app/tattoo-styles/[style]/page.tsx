@@ -258,7 +258,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
               <p>
                 {s.artists} of the {STYLE_TOTALS.verified_artists} verified artists in the app tag {copy.inSentence}, in{' '}
                 {s.regions} US states and Canadian provinces. {s.artistsWithWork} of them have work posted, {s.posts} posts
-                in all. Most are in {regionList(s)}.
+                in all. The largest groups are in {regionList(s)}.
               </p>
               <p>
                 Artists pick their own tags, and most pick several. The ones who tag {copy.inSentence} most often also tag{' '}

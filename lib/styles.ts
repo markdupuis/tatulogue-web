@@ -178,7 +178,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     whatItIs: [
       {
         text:
-          'Realistic subjects shaded in tones of black ink alone. The greys come from black ink diluted with distilled water, and photo-realistic portraits are commonly done this way.',
+          'Tattoos shaded in tones of black ink. The greys come from black ink diluted with distilled water, or from small amounts of black mixed with white ink, and photo-realistic portraits are commonly done this way.',
         source: SRC.bwWiki,
       },
       {
@@ -226,7 +226,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'Those line techniques are good at the texture of fur or the look of antique engraved prints. Subjects run wide: mythical creatures, sigils, demons, and drawn takes on Japanese, neo traditional, anime and comic work.',
+          'Those line techniques are good at the texture of fur or the look of antique engraved prints. Subjects run wide: mythical creatures, sigils, demons, anime and comic characters, and work influenced by Japanese art, like neo traditional.',
         source: SRC.tattoodoIllustrative,
       },
       {
@@ -299,7 +299,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     whatItIs: [
       {
         text:
-          'Bold black outlines, a limited palette, flat fills. The classic colors are bright yellow, red and green with black shading, and the motifs come from sailor tattoos: eagles, anchors, hearts, roses, swallows and snakes.',
+          'Bold black outlines and a limited color palette. The classic colors are bright yellow, red and green with black shading, and common motifs, influenced by sailor tattoos, include eagles, anchors, hearts, roses, swallows and snakes.',
         source: SRC.oldSchoolWiki,
       },
       {
@@ -355,7 +355,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     aging: [
       {
         text:
-          'Realism can age well, but how long it holds depends on several things. Touch-ups and keeping it out of the sun help it keep its contrast.',
+          'Realism can age well, but how long it holds depends on several things. Touch-ups and keeping it out of the sun help it keep its vibrancy and clarity.',
         source: SRC.certifiedRealism,
       },
       {
