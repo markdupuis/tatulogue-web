@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { appStoreUrl, playStoreUrl, webAppUrl, type CtaTag } from '@/lib/appLinks';
+import InlineStyle from '@/components/site/InlineStyle';
 
 // ── Image assets — all self-hosted in /public/images ──────────────────
 const HERO_BG       = '/images/hero-poster.jpg';
@@ -173,7 +174,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <style>{`
+      <InlineStyle css={`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
@@ -208,7 +209,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         @media (prefers-reduced-motion: reduce) {
           .tl-marquee { animation: none; }
         }
-      `}</style>
+      `} />
 
       {/* ── NAV ── */}
       <header className="fixed top-0 inset-x-0 z-50">
