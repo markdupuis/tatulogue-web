@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import AppCta from '@/components/site/AppCta';
+import EventsCallout from '@/components/site/EventsCallout';
 import InlineStyle from '@/components/site/InlineStyle';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import {
@@ -13,8 +14,11 @@ import {
   lastCheckedIso,
   type Convention,
 } from '@/lib/conventions';
+import { eventsCalloutFor } from '@/lib/eventsCallout';
 
 const PAGE_URL = 'https://tatulogue.com/tattoo-conventions-2027';
+// The Events call-out (lib/eventsCallout.js), null while its switch is off.
+const EVENTS_HREF = eventsCalloutFor('tattoo-conventions-2027');
 const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
 
 const conventions = getConventions();
@@ -159,6 +163,8 @@ export default function TattooConventionsPage() {
               Villain Arts {CONVENTION_YEAR} tour →
             </a>
           </nav>
+
+          {EVENTS_HREF && <EventsCallout href={EVENTS_HREF} className="mt-10 max-w-3xl" />}
         </div>
       </section>
 
@@ -182,7 +188,8 @@ export default function TattooConventionsPage() {
         ))}
       </div>
 
-      {/* The one app call-out */}
+      {/* The one app call-out: while the Events call-out is on, it sits under the hero instead. */}
+      {!EVENTS_HREF && (
       <section className="border-t border-b border-white/[0.08] py-14" style={{ backgroundColor: '#0c0c14' }}>
         <div className="max-w-3xl mx-auto px-6">
           <AppCta
@@ -193,6 +200,7 @@ export default function TattooConventionsPage() {
           />
         </div>
       </section>
+      )}
 
       {/* By state and province */}
       <div className="max-w-6xl mx-auto px-6 py-14 space-y-12">
