@@ -92,7 +92,9 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
     base:
       region === 'us'
         ? `Middle of what the guides print for a ${tier.label.toLowerCase()} tattoo: the median low end to the median high end`
-        : `Cronoshare's range for "${result.sourceTier}"${result.colourApplied ? ' in colour' : ' in black and grey'}`,
+        : `Cronoshare's range for "${result.sourceTier}"${
+            result.ink === 'colour' ? ' in colour' : result.ink === 'bw' ? ' in black and grey' : ', with no colour split'
+          }`,
     detail:
       detail === 'simple'
         ? 'Simple work: the lower half of that range'
@@ -103,7 +105,9 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
     minimum:
       region === 'us'
         ? `Never under the ${money(result.floor ?? MINIMUMS.standard)} shop minimum${place.hard ? ' for this spot' : ''}`
-        : `Never under ${money(MEXICO.minimum, 'MXN')}, Cronoshare's lowest price`,
+        : result.floorSource
+          ? `Never under ${money(result.floor ?? MEXICO.minimum, 'MXN')}, Cronoshare's figure for ${result.floorSource.as}`
+          : `Never under ${money(MEXICO.minimum, 'MXN')}, Cronoshare's lowest price`,
   };
 
   return (
@@ -198,7 +202,7 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
       <div className="lg:sticky lg:top-24 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 sm:p-7" aria-live="polite">
         <p className="text-xs uppercase tracking-[0.2em] text-white/45">Typical price range</p>
         <p className="font-display text-4xl sm:text-5xl font-black tracking-tight mt-2" data-cost-result="">
-          {money(result.low, cur)}–{money(result.high, cur)}
+          {result.low === result.high ? `From ${money(result.low, cur)}` : `${money(result.low, cur)}–${money(result.high, cur)}`}
         </p>
         <p className="text-sm text-white/55 mt-2">
           {tier.label} ({tier.inches}), {styleLabel.toLowerCase()}, {colour ? 'colour' : 'black and grey'},{' '}
@@ -221,9 +225,20 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
           </li>
         </ol>
 
-        {result.colourMissing ? (
+        {region === 'mx' && result.ink === 'any' ? (
           <p className="mt-4 text-xs text-white/50 leading-relaxed">
-            Cronoshare doesn&apos;t split its sleeve prices by colour, so this range is the same for both.
+            Cronoshare doesn&apos;t split this price by colour, so the range is the same for both.
+          </p>
+        ) : null}
+        {result.colourOnly ? (
+          <p className="mt-4 text-xs text-white/50 leading-relaxed">
+            Cronoshare prints its whole-back price for colour work only and gives none for black and grey, so this is the
+            colour range. Its guide says colour work costs more than black ink.
+          </p>
+        ) : null}
+        {result.low === result.high ? (
+          <p className="mt-4 text-xs text-white/50 leading-relaxed">
+            The minimum for this spot is above the range for this size and detail, so the price starts at the minimum.
           </p>
         ) : null}
         {place.note && region === 'us' ? (
@@ -284,15 +299,28 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
             <div className="mt-3 text-sm space-y-3">
               <p className="text-white/60">
                 <SourceLink id="cronoshare" /> (from quotes sent through its site, January 2026):{' '}
-                {MEXICO.sizes[tier.id].as}, black and grey{' '}
-                <span className="text-white/85 tabular-nums whitespace-nowrap">
-                  {rangeText(MEXICO.sizes[tier.id].bw[0], MEXICO.sizes[tier.id].bw[1], 'MXN')}
-                </span>
-                {MEXICO.sizes[tier.id].colour ? (
+                {result.mxTier!.as}
+                {result.mxTier!.bw ? (
                   <>
-                    ; colour{' '}
+                    , black and grey{' '}
                     <span className="text-white/85 tabular-nums whitespace-nowrap">
-                      {rangeText(MEXICO.sizes[tier.id].colour![0], MEXICO.sizes[tier.id].colour![1], 'MXN')}
+                      {rangeText(result.mxTier!.bw[0], result.mxTier!.bw[1], 'MXN')}
+                    </span>
+                  </>
+                ) : null}
+                {result.mxTier!.colour ? (
+                  <>
+                    {result.mxTier!.bw ? ';' : ','} in colour{' '}
+                    <span className="text-white/85 tabular-nums whitespace-nowrap">
+                      {rangeText(result.mxTier!.colour[0], result.mxTier!.colour[1], 'MXN')}
+                    </span>
+                  </>
+                ) : null}
+                {result.mxTier!.any ? (
+                  <>
+                    {' '}
+                    <span className="text-white/85 tabular-nums whitespace-nowrap">
+                      {rangeText(result.mxTier!.any[0], result.mxTier!.any[1], 'MXN')}
                     </span>
                   </>
                 ) : null}
@@ -306,8 +334,11 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
                 {MEXICO.shop.map(p => `${p.as} ${p.text}`).join('; ')}.
               </p>
               <p className="text-xs text-white/45 leading-relaxed">
-                Cronoshare has one size for tiny and small work, and none for back pieces. We found few Mexican shops
-                that post prices on their own sites, so treat this as a rough guide.
+                Cronoshare&apos;s table has one row, &ldquo;pequeño&rdquo;, for both tiny and small work. Its back
+                prices stand apart from the table: the calculator uses them when you pick Back, and it prints none for a
+                large back piece, so that size uses the table. It prints no figure for ribs, elbows or knees, or for the
+                head beyond face and neck, which the calculator uses for the whole of that choice. We found few Mexican
+                shops that post prices on their own sites, so treat this as a rough guide.
               </p>
             </div>
           )}

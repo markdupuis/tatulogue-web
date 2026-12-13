@@ -48,14 +48,23 @@ export declare const DETAILS: { id: string; label: string; hint: string; part: '
 export declare const STYLES: { id: string; label: string; detail: string }[];
 export declare const SHOP_RATES: { source: string; hourly: string; day: string }[];
 
+/** One Cronoshare figure: without colour (`bw`), in colour, or with no colour split (`any`). */
 export interface MexicoSize {
   as: string;
-  bw: [number, number];
-  colour: [number, number] | null;
+  bw?: [number, number];
+  colour?: [number, number];
+  any?: [number, number];
+}
+export interface MexicoFloor {
+  as: string;
+  min: number;
+  text: string;
 }
 export declare const MEXICO: {
   minimum: number;
   sizes: Record<string, MexicoSize>;
+  back: Record<string, MexicoSize>;
+  floors: Record<string, MexicoFloor>;
   placements: { as: string; text: string }[];
   shop: { as: string; text: string }[];
 };
@@ -75,9 +84,14 @@ export interface Estimate {
   floor?: number;
   colourApplied: boolean;
   colourMissing: boolean;
+  colourOnly?: boolean;
+  ink?: 'bw' | 'colour' | 'any';
+  floorSource?: MexicoFloor | null;
   sourceTier?: string;
+  mxTier?: MexicoSize;
 }
 
+export declare function mexicoTier(sizeId: string, placementId: string): MexicoSize;
 export declare function median(values: Array<number | null>): number | null;
 export declare function getSize(id: string): SizeTier | undefined;
 export declare function typicalRange(size: SizeTier): Range;

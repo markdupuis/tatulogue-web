@@ -211,7 +211,8 @@ export default function TattooCostCalculatorPage() {
             <p>
               Style and the ribs have no step of their own: no source we read prints a number for them, so we say what
               they do in words and leave the range alone. Tips aren&apos;t included. Prices are for the US unless you
-              pick México, which uses Cronoshare&apos;s peso ranges as printed.
+              pick México, which uses Cronoshare&apos;s peso ranges as printed, its back prices for the back, and its
+              hand, foot and face figures as the floor for those spots.
             </p>
           </div>
         </section>
@@ -256,7 +257,7 @@ export default function TattooCostCalculatorPage() {
           </div>
           <p className="mt-4 text-sm text-white/50 leading-relaxed max-w-3xl">
             Airtasker&apos;s US guide also prints hourly ranges by city, which it bases on research into industry and
-            third-party rates: Houston $50 to $300+, Los Angeles $100 to $250+, New York City $150 to $600+ and San
+            third-party rates, for small to medium tattoos: Houston $50 to $300+, Los Angeles $100 to $250+, New York City $150 to $600+ and San
             Francisco $250 to $500+.
           </p>
         </section>
