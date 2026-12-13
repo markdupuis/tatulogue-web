@@ -4,7 +4,7 @@ seoTitle: "How to Find a Tattoo Artist Near Me (Who Does Your Style)"
 description: "How to find a tattoo artist near you: start with style, then search by place. Instagram, conventions, guest spots, asking around, license lookups and style search."
 date: 2026-12-13
 dateModified: 2026-12-13
-author: Charlie Padilla
+author: Tatulogue Team
 category: education
 tags: [find-a-tattoo-artist, tattoo-artist-near-me, tattoo-styles, guest-spots, tattoo-conventions, booking]
 featured: false
@@ -68,7 +68,7 @@ The best lead is often walking around on somebody's arm. If you see a healed pie
 
 This beats any search because you're seeing healed work, in person, in daylight. No filter. No fresh-out-the-chair shine.
 
-Mic also suggests posting what you want with "seeking artist," your location, size and placement, and letting people tag artists. That can work. Just be careful who answers. Fake "artist" accounts love those posts, and they're after your deposit. Check that an account has a real shop, a real history and real healed work before you send a cent.
+Mic also suggests posting what you want with "seeking artist," your location, size and placement, and asking artists to send quotes by DM. That can work. Just be careful who answers. Fake "artist" accounts love those posts, and they're after your deposit. Check that an account has a real shop, a real history and real healed work before you send a cent.
 
 ## Go to a tattoo convention
 
@@ -82,7 +82,7 @@ Watching someone tattoo tells you a lot. How they set up. How they talk to the p
 
 The artist you want might not live near you, but they might be passing through. Many tattooers travel for guest spots at other shops and post their dates ahead of time. Follow the artists you like and you'll catch them when they're in your city.
 
-Inked's guide says to check whether artists are traveling to or guesting nearby, and [Nylon](https://nylon.com/articles/instagram-influence-tattoo-culture) notes you can track an artist's travel schedule on their feed and book when they hit your city.
+[Nylon](https://nylon.com/articles/instagram-influence-tattoo-culture) notes you can track an artist's travel schedule on their feed and book when they hit your city.
 
 Following pays off in another way too. KQED points out artists often post last-minute cancellations, and those slots go to whoever is watching.
 

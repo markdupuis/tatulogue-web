@@ -4,7 +4,7 @@ seoTitle: "Cuidados de un tatuaje nuevo: guía día por día"
 description: "Cuidados de un tatuaje nuevo, día por día: cuánto dejar el plástico, cómo lavarlo, qué crema usar, sol, alberca y señales de infección. Con fuentes médicas."
 date: 2026-12-13
 dateModified: 2026-12-13
-author: Eric Marshall
+author: Tatulogue Team
 category: education
 tags: [cuidados-tatuaje, tatuaje-nuevo, aftercare, cicatrizacion, tatuajes-mexico, espanol]
 featured: false
@@ -124,7 +124,7 @@ Tres cosas que importan más que cualquier producto: lavar suave dos veces al d�
 
 Y si algo no se ve bien, no lo adivines. Médico primero.
 
-¿Buscas tu próxima pieza? En [Tatulogue](https://tatulogue.com) buscas tatuadores por estilo y ubicación, ves su trabajo real y sigues a los que te laten. La app está en español y es gratis en el [App Store](https://apps.apple.com/mx/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=cuidados-de-un-tatuaje-nuevo) y en [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&hl=es_419&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dcuidados-de-un-tatuaje-nuevo). La comunidad en México apenas está creciendo, así que si tu tatuador todavía no está, pásale el link.
+¿Buscas tu próxima pieza? En [Tatulogue](https://tatulogue.com) buscas tatuadores por estilo y ubicación, ves su trabajo real y sigues a los que te laten. La app está en español y es gratis en el [App Store](https://apps.apple.com/mx/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=cuidados-de-un-tatuaje-nuevo) y en [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&hl=es_419&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dcuidados-de-un-tatuaje-nuevo). La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
 
 ---
 
