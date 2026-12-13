@@ -19,6 +19,7 @@ export function GET() {
     '## Key pages',
     `- What is Tatulogue: ${SITE_URL}/blog/what-is-tatulogue`,
     `- Blog: ${SITE_URL}/blog`,
+    `- Tattoo conventions 2027 (US, Canada, Mexico): ${SITE_URL}/tattoo-conventions-2027`,
     `- Changelog: ${SITE_URL}/changelog`,
     '',
     '## Guides',

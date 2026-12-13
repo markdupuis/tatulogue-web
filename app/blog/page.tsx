@@ -165,6 +165,12 @@ export default function BlogIndex() {
             Made for tattooers and tattoo culture. In-depth guides, artist spotlights, and a clear
             read on the craft — with a rule of no AI content.
           </p>
+          <Link
+            href="/tattoo-conventions-2027"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Planning 2027? Every tattoo convention, month by month &rarr;
+          </Link>
         </div>
       </section>
 
@@ -219,6 +225,7 @@ export default function BlogIndex() {
             <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
+              <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
               <Link href="/store" className="hover:text-white transition-colors">Store</Link>
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
