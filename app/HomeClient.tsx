@@ -289,7 +289,8 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         </div>
 
         {/* Desktop: scan to get the app on a phone, no store search needed. */}
-        <div className="absolute bottom-24 right-8 hidden lg:flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/80 p-3 pr-5 backdrop-blur-xl">
+        {/* data-app-qr: the corner app card (AppBar) stays down while this card is on screen. */}
+        <div data-app-qr="" className="absolute bottom-24 right-8 hidden lg:flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/80 p-3 pr-5 backdrop-blur-xl">
           <div
             className="h-[104px] w-[104px] overflow-hidden rounded-xl bg-white p-0.5"
             dangerouslySetInnerHTML={{ __html: qrSvg }}
