@@ -11,6 +11,8 @@ import { getPublicImageSize } from '@/lib/image-size';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from './SiteChrome';
 import { absoluteImage, postUrl, sectionPath } from './postMetadata';
 import AppCta from './AppCta';
+import EventsCallout from './EventsCallout';
+import { eventsCalloutFor, splitForCallout } from '@/lib/eventsCallout';
 import InlineStyle from './InlineStyle';
 
 // Brand palette — blue identity gradient (#2B5876 → #4E4376),
@@ -32,6 +34,20 @@ const CAT_COLORS: Record<string, string> = {
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const shortDateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const PROSE = `prose prose-invert prose-lg max-w-none
+              prose-headings:font-bold prose-headings:tracking-tight
+              prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+              prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+              prose-p:text-zinc-300 prose-p:leading-relaxed
+              prose-a:text-[#8ea4cf] prose-a:no-underline hover:prose-a:text-[#b9c6e6]
+              prose-strong:text-white prose-strong:font-semibold
+              prose-blockquote:border-l-[#4E4376] prose-blockquote:bg-[#2B5876]/15 prose-blockquote:rounded-r-lg prose-blockquote:py-1
+              prose-code:text-amber-400 prose-code:bg-zinc-900 prose-code:rounded prose-code:px-1.5 prose-code:text-sm
+              prose-hr:border-white/10
+              prose-li:text-zinc-300
+              prose-table:text-sm [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto prose-th:text-zinc-300 prose-td:text-zinc-400 prose-thead:border-white/20 prose-tbody:border-white/10
+              prose-img:mx-auto prose-img:h-auto prose-img:rounded-xl prose-img:border prose-img:border-white/8`;
 
 const MAX_BODY_IMAGE_HEIGHT = 560;
 
@@ -60,6 +76,11 @@ export default function PostPage({ post }: { post: Post }) {
     .slice(0, 3);
 
   const url = postUrl(post);
+  // The Events call-out (lib/eventsCallout.js): only on the posts listed there,
+  // and only while the switch is on. It sits before the body's second <h2>.
+  const eventsHref = isChangelog ? null : eventsCalloutFor(post.slug);
+  const bodyHtml = lazyBodyImages(post.contentHtml);
+  const [bodyStart, bodyRest] = eventsHref ? splitForCallout(bodyHtml) : [bodyHtml, ''];
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -164,22 +185,13 @@ export default function PostPage({ post }: { post: Post }) {
         )}
 
         <div className="max-w-3xl mx-auto px-6 py-10">
-          <div
-            className="prose prose-invert prose-lg max-w-none
-              prose-headings:font-bold prose-headings:tracking-tight
-              prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-              prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-              prose-p:text-zinc-300 prose-p:leading-relaxed
-              prose-a:text-[#8ea4cf] prose-a:no-underline hover:prose-a:text-[#b9c6e6]
-              prose-strong:text-white prose-strong:font-semibold
-              prose-blockquote:border-l-[#4E4376] prose-blockquote:bg-[#2B5876]/15 prose-blockquote:rounded-r-lg prose-blockquote:py-1
-              prose-code:text-amber-400 prose-code:bg-zinc-900 prose-code:rounded prose-code:px-1.5 prose-code:text-sm
-              prose-hr:border-white/10
-              prose-li:text-zinc-300
-              prose-table:text-sm [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto prose-th:text-zinc-300 prose-td:text-zinc-400 prose-thead:border-white/20 prose-tbody:border-white/10
-              prose-img:mx-auto prose-img:h-auto prose-img:rounded-xl prose-img:border prose-img:border-white/8"
-            dangerouslySetInnerHTML={{ __html: lazyBodyImages(post.contentHtml) }}
-          />
+          <div className={PROSE} dangerouslySetInnerHTML={{ __html: bodyStart }} />
+          {eventsHref && (
+            <>
+              <EventsCallout href={eventsHref} className="my-10" />
+              {bodyRest && <div className={PROSE} dangerouslySetInnerHTML={{ __html: bodyRest }} />}
+            </>
+          )}
         </div>
 
         {post.tags.length > 0 && (
