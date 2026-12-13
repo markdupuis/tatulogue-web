@@ -122,7 +122,11 @@ export default function TattooArtistsByCityPage() {
             <p>
               You can search any city in the app. These pages only cover the cities with enough verified artists to be
               worth a page. In Tatulogue, open Search and type your city, or tap &ldquo;Artists Near Me&rdquo; and set a
-              radius. Pick a Tattoo Style to cut the list down to people who do what you want.
+              radius. Pick a Tattoo Style to cut the list down to people who do what you want, or start from{' '}
+              <Link href="/tattoo-styles" className={ACCENT}>
+                tattoo artists by style
+              </Link>
+              .
             </p>
             <p>
               Before you book anyone, read{' '}
