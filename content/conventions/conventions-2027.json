@@ -61,13 +61,13 @@
     "region": "TX",
     "country": "US",
     "venue": "Palmer Events Center",
-    "start_date": "2027-01-29",
+    "start_date": "2027-01-28",
     "end_date": "2027-01-31",
     "dates_confirmed": true,
     "official_url": "https://www.golivefast.com/",
     "source_url": "https://www.golivefast.com/contentsaus.php",
     "source_read_on": "2026-12-13",
-    "notes": "Home page gives January 29-31, 2027; event page names the venue."
+    "notes": "Event page schedule lists Thursday January 28th through Sunday January 31st at the Palmer Events Center, each day 'coming soon'; the home page banner gives January 29-31, 2027."
   },
   {
     "name": "Villain Arts Maine",
@@ -166,6 +166,20 @@
     "source_url": "https://villainarts.com/va-events/",
     "source_read_on": "2026-12-13",
     "notes": ""
+  },
+  {
+    "name": "Expo Tatuaje Puebla",
+    "city": "Puebla",
+    "region": "Puebla",
+    "country": "MX",
+    "venue": "Centro Expositor",
+    "start_date": "2027-02-19",
+    "end_date": "2027-02-21",
+    "dates_confirmed": true,
+    "official_url": "https://www.facebook.com/ExpoTatuajePuebla",
+    "source_url": "https://www.facebook.com/ExpoTatuajePuebla",
+    "source_read_on": "2026-12-13",
+    "notes": "21st edition. The organiser's Facebook page is named \"XXI Expo Tatuaje Puebla 2027\"; its cover gives Febrero 19-20-21 at Centro Expositor (the cover crops the year; Feb 19, 2027 is a Friday). A listing site's March date is wrong."
   },
   {
     "name": "Tucson Tattoo Expo",
@@ -365,7 +379,7 @@
   },
   {
     "name": "Tahoe Tattoo Show",
-    "city": "Stateline",
+    "city": "Lake Tahoe",
     "region": "NV",
     "country": "US",
     "venue": "",
@@ -375,7 +389,7 @@
     "official_url": "https://www.tahoe.tattoo/",
     "source_url": "https://www.tahoe.tattoo/",
     "source_read_on": "2026-12-13",
-    "notes": "10th edition. No 2027 venue named on the official page."
+    "notes": "10th edition. No 2027 town or venue named on the official page. Its site description, left from 2023, gives Harrah's Casino, Lake Tahoe, Nevada / California; the state is taken from that."
   },
   {
     "name": "Villain Arts Raleigh",
@@ -991,7 +1005,7 @@
     "official_url": "https://inkedcircusexpos.com/",
     "source_url": "https://inkedcircusexpos.com/",
     "source_read_on": "2026-12-13",
-    "notes": "Organiser's home page says November 2027, dates and venue to be announced."
+    "notes": "Organiser's home page: the ticket card shows Nov 18, 2027 (one date, no range); the 2027 tour list still says TBA and the page text says November 2027, venue to be announced."
   },
   {
     "name": "Fresno Tattoo Expo",

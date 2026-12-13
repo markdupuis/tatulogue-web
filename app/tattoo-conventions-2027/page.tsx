@@ -241,9 +241,10 @@ export default function TattooConventionsPage() {
           </h2>
           <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
             Villain Arts runs the biggest touring series on this list: {villainArts.length} US stops in{' '}
-            {CONVENTION_YEAR}, each its own weekend in its own city. Here they are in order. The dates come from the{' '}
-            <ExternalLink href="https://villainarts.com/va-events/">Villain Arts events page</ExternalLink> and each
-            show&apos;s own page.
+            {CONVENTION_YEAR}, each its own weekend in its own city. Here they are in order. The dates come from each
+            show&apos;s own page on the{' '}
+            <ExternalLink href="https://www.villainarts.com/">Villain Arts site</ExternalLink>, not its combined events
+            list.
           </p>
           <ol className="grid gap-x-10 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {villainArts.map(c => (
@@ -275,6 +276,17 @@ export default function TattooConventionsPage() {
                 how to vet a tattoo artist
               </Link>{' '}
               helps you pick who to sit with.
+            </p>
+            <p>
+              Going sooner? Our{' '}
+              <Link href="/blog/tattoo-conventions-winter-2026" className="text-[#9db8d4] hover:text-white">
+                winter 2026–27 tattoo conventions guide
+              </Link>{' '}
+              covers shows from November 2026 through February 2027, and the{' '}
+              <Link href="/blog/tattoo-conventions-fall-2026" className="text-[#9db8d4] hover:text-white">
+                fall 2026 guide
+              </Link>{' '}
+              has the season just past, with tips on what to expect at a show.
             </p>
             <p className="text-sm text-white/45">
               Spotted a wrong date, or a show we missed? Tell us through our{' '}

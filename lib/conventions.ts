@@ -62,7 +62,10 @@ const US_STATES: Record<string, string> = {
 const UNCONFIRMED_TIMING: Record<string, { month: number; when: string }> = {
   'Art Tattoo Montréal': { month: 8, when: 'Usually late August' },
   'Québec Tattoo Show': { month: 8, when: 'Late August — the organiser’s site gives two different dates' },
-  'Inked Circus Tattoo Expo, Oshawa': { month: 11, when: 'November — exact dates to be announced' },
+  'Inked Circus Tattoo Expo, Oshawa': {
+    month: 11,
+    when: 'November — the organiser’s ticket card says Nov 18, but its tour list still says to be announced',
+  },
   'Fresno Tattoo Expo': { month: 3, when: 'Usually early March' },
   'Golden State Tattoo Expo': { month: 9, when: 'Usually September' },
   'Longhorn State Tattoo Expo': { month: 10, when: 'Usually late October' },
@@ -75,15 +78,18 @@ const UNCONFIRMED_TIMING: Record<string, { month: number; when: string }> = {
 /** Short notes worth showing a visitor; each restates the entry's research note. */
 const PUBLIC_NOTES: Record<string, string> = {
   'Vancouver Tattoo & Arts Festival': 'First edition.',
+  'Star of Texas Tattoo Art Revival':
+    'The organiser’s schedule starts on Thursday, Jan 28; its home page banner says Jan 29–31.',
   'Philadelphia Tattoo Arts Festival (Villain Arts)': '29th annual edition.',
   'Villain Arts San Diego': 'Billed as San Diego; held in Del Mar.',
   'Pittsburgh Tattoo Expo':
     'Moving to a new venue, not named yet. A different show from the Villain Arts Pittsburgh stop in October.',
+  'Expo Tatuaje Puebla': '21st edition.',
   'Tucson Tattoo Expo': '19th annual edition.',
   'Villain Arts Chicago': 'Billed as Chicago; held in Rosemont.',
   'Milwaukee Tattoo Festival': 'A different show from the Villain Arts Milwaukee stop in October.',
   'Space City Tattoo Expo': '10th annual edition.',
-  'Tahoe Tattoo Show': '10th edition. Venue not named yet.',
+  'Tahoe Tattoo Show': '10th edition. Town and venue not named yet; the 2023 show was at Harrah’s Lake Tahoe.',
   'NY Empire State Tattoo Expo': 'Held in Westchester County, north of New York City.',
   'Villain Arts Cincinnati': 'The venue was formerly named Duke Energy Center.',
   'Victoria Tattoo and Art Show': 'First edition.',
