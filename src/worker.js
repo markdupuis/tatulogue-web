@@ -18,7 +18,8 @@
 // /app is the site's own smart link (header buttons on phones, QR codes on the
 // site, merch, stickers): iPhone -> App Store, Android -> Google Play with a
 // utm-only referrer (no affiliate_code, so the app never treats it as a
-// referral), anything else -> a QR page. It writes nothing to
+// referral), anything else -> a QR page. /app?src=<page>&store=ios is the
+// site's App Store badge: the App Store on every device. It writes nothing to
 // attribution_events, which only holds affiliate codes.
 //
 // Visit counts: every visit to /app and /get/:code also writes one row to
@@ -262,9 +263,22 @@ function redirect(location) {
   });
 }
 
+// The App Store page, in the country a link asks for with ?cc=mx (two
+// letters), else the US page. Posts that link a country's store keep it (the
+// Spanish aftercare post links the Mexican one).
+function appStoreUrlFor(url) {
+  const cc = (url.searchParams.get('cc') || '').toLowerCase();
+  return /^[a-z]{2}$/.test(cc) ? APP_STORE_URL.replace('/us/', `/${cc}/`) : APP_STORE_URL;
+}
+
 // /app?src=<where the link was shown>, e.g. home_header, blog, app_bar, hoodie.
+// With &store=ios (the site's App Store badges, lib/appStoreLink.js) it goes
+// to the App Store on every device, the way the badge says, after the visit
+// has been counted under its src.
 function smartLink(url, userAgent, src) {
   const platform = detectPlatform(userAgent);
+
+  if (url.searchParams.get('store') === 'ios') return redirect(appStoreUrlFor(url));
 
   if (platform === 'android') {
     const referrer = encodeURIComponent(
@@ -272,7 +286,7 @@ function smartLink(url, userAgent, src) {
     );
     return redirect(`${PLAY_STORE_URL}&referrer=${referrer}`);
   }
-  if (platform === 'ios') return redirect(APP_STORE_URL);
+  if (platform === 'ios') return redirect(appStoreUrlFor(url));
 
   return htmlResponse(
     desktopPage({

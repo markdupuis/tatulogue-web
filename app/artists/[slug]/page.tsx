@@ -320,6 +320,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         <div className="mt-16 tl-surface rounded-3xl p-8 sm:p-12 relative overflow-hidden tl-grain">
           <AppCta
             tag={{ medium: 'artist_page', campaign: artist.utm.campaign, content: artist.slug }}
+            src={artist.utm.campaign}
             placement="artist_end"
             heading={
               <>

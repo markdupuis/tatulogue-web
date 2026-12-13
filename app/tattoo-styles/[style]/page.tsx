@@ -336,6 +336,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
         <div className="max-w-3xl mx-auto px-6">
           <AppCta
             tag={{ medium: 'style_page', campaign: src, content: s.slug }}
+            src={src}
             placement={src}
             qrSrc={src}
             heading={<>Find your {copy.inSentence} artist.</>}

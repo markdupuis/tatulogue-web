@@ -13,6 +13,7 @@ import { absoluteImage, postUrl, sectionPath } from './postMetadata';
 import AppCta from './AppCta';
 import EventsCallout from './EventsCallout';
 import { eventsCalloutFor, splitForCallout } from '@/lib/eventsCallout';
+import { srcTag, tagAppStoreLinks } from '@/lib/appStoreLink';
 import InlineStyle from './InlineStyle';
 
 // Brand palette — blue identity gradient (#2B5876 → #4E4376),
@@ -79,7 +80,11 @@ export default function PostPage({ post }: { post: Post }) {
   // The Events call-out (lib/eventsCallout.js): only on the posts listed there,
   // and only while the switch is on. It sits before the body's second <h2>.
   const eventsHref = isChangelog ? null : eventsCalloutFor(post.slug);
-  const bodyHtml = lazyBodyImages(post.contentHtml);
+  // The page's /app src: "blog_<slug>" or "changelog_<slug>". The end badge and
+  // every App Store link written in the post's body carry it, so iPhone visits
+  // are counted by post (lib/appStoreLink.js).
+  const pageSrc = srcTag(isChangelog ? 'changelog' : 'blog', post.slug);
+  const bodyHtml = tagAppStoreLinks(lazyBodyImages(post.contentHtml), pageSrc);
   const [bodyStart, bodyRest] = eventsHref ? splitForCallout(bodyHtml) : [bodyHtml, ''];
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -247,6 +252,7 @@ export default function PostPage({ post }: { post: Post }) {
           </div>
           <AppCta
             tag={{ medium: isChangelog ? 'changelog' : 'blog', campaign: 'post_end_cta', content: post.slug }}
+            src={pageSrc}
             placement={isChangelog ? 'changelog_end' : 'post_end'}
             heading={isChangelog ? 'Get the latest Tatulogue' : 'Ready to find your next tattoo artist?'}
             body={

@@ -420,6 +420,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
         <div className="max-w-3xl mx-auto px-6">
           <AppCta
             tag={{ medium: 'city_page', campaign: src, content: c.slug }}
+            src={src}
             placement={src}
             qrSrc={src}
             heading={<>Find your {c.city} artist.</>}

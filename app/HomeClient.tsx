@@ -587,7 +587,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
 
             <div className="mt-8 space-y-4">
               <a
-                href={appStoreUrl(MODAL_TAG)}
+                href={appStoreUrl('home_modal')}
                 data-app-cta="home_modal"
                 target="_blank"
                 rel="noopener noreferrer"
