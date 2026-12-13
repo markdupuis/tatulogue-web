@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "next lint",
-    "sync:store": "node scripts/sync-printful.mjs"
+    "sync:store": "node scripts/sync-printful.mjs",
+    "test": "node --test tests/worker.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.1",

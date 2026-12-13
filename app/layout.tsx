@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import AppBar from '@/components/site/AppBar';
+import { APP_STORE_ID, smartLinkUrl } from '@/lib/appLinks';
+import { qrSvg } from '@/lib/qrSvg';
 
 export const metadata: Metadata = {
   title: 'Tatulogue | Your tattoo journey starts here',
@@ -18,7 +21,13 @@ export const metadata: Metadata = {
     title: 'Tatulogue | Your tattoo journey starts here',
     description: 'Discover tattoo artists. Share your vision. The right place. The right artist.',
   },
+  // iPhone Safari: Apple's Smart App Banner ("Tatulogue - Get / Open") at the top of every page.
+  itunes: { appId: APP_STORE_ID },
+  // Android Chrome: the manifest names the Google Play app as the related app.
+  manifest: '/manifest.webmanifest',
 };
+
+const APP_BAR_QR = qrSvg(smartLinkUrl('app_bar'), 'QR code: scan with your phone to get the Tatulogue app');
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -36,7 +45,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <AppBar qrSvg={APP_BAR_QR} />
+      </body>
     </html>
   );
 }

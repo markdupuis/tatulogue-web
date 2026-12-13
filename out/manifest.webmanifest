@@ -1,0 +1,17 @@
+{
+  "name": "Tatulogue",
+  "short_name": "Tatulogue",
+  "description": "Alternative social media for tattooers and tattoo culture. Find artists by style and location. No AI.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#07070d",
+  "theme_color": "#07070d",
+  "icons": [
+    { "src": "/images/qr-logo.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "prefer_related_applications": true,
+  "related_applications": [
+    { "platform": "play", "url": "https://play.google.com/store/apps/details?id=com.tatulogue.app", "id": "com.tatulogue.app" },
+    { "platform": "itunes", "url": "https://apps.apple.com/us/app/tatulogue/id6794140876" }
+  ]
+}

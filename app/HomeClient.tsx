@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { appStoreUrl, playStoreUrl, webAppUrl, type CtaTag } from '@/lib/appLinks';
 
 // ── Image assets — all self-hosted in /public/images ──────────────────
 const HERO_BG       = '/images/hero-poster.jpg';
@@ -93,12 +94,11 @@ const US_STATES = [
 const GRAD_BLUE   = 'linear-gradient(135deg, #2B5876, #4E4376)';
 const GRAD_ENERGY = 'linear-gradient(135deg, #F12711, #F5AF19)';
 
-const APP_STORE_URL = 'https://apps.apple.com/us/app/tatulogue/id6794140876';
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.tatulogue.app';
+const MODAL_TAG: CtaTag = { medium: 'home', campaign: 'home_get_app', content: 'modal' };
 // The waitlist table's account_type check allows 'investor' for this form.
 const INVESTOR_ACCOUNT_TYPE = 'investor';
 
-export default function HomeClient() {
+export default function HomeClient({ qrSvg }: { qrSvg: string }) {
   const [form, setForm] = useState({
     firstName: '', lastName: '', email: '', state: '', city: '',
   });
@@ -222,10 +222,18 @@ export default function HomeClient() {
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
             </div>
+            {/* Phones: straight to the right store via the /app smart link. Desktop: the QR modal. */}
+            <a
+              href="/app?src=home_header"
+              data-app-cta="home_header"
+              className="md:hidden tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+            >
+              Get the App
+            </a>
             <button
               type="button"
               onClick={() => setShowAppModal(true)}
-              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+              className="hidden md:inline-block tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
             >
               Get the App
             </button>
@@ -260,15 +268,43 @@ export default function HomeClient() {
             Made for tattooers and tattoo culture.
           </p>
           <div data-animate="" style={{ transitionDelay: '0.24s' }} className="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="/app?src=home_hero"
+              data-app-cta="home_hero"
+              className="md:hidden group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
+            >
+              Get the App <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </a>
             <button
               type="button"
               onClick={() => setShowAppModal(true)}
-              className="group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
+              className="hidden md:inline-block group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
             >
               Get the App <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
             </button>
             <a href="/blog" className="rounded-full border border-white/20 hover:border-[#F5AF19] hover:text-[#F5AF19] hover:bg-white/5 px-7 py-3.5 font-medium transition-colors">
               Browse articles
+            </a>
+          </div>
+        </div>
+
+        {/* Desktop: scan to get the app on a phone, no store search needed. */}
+        <div className="absolute bottom-24 right-8 hidden lg:flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/80 p-3 pr-5 backdrop-blur-xl">
+          <div
+            className="h-[104px] w-[104px] overflow-hidden rounded-xl bg-white p-0.5"
+            dangerouslySetInnerHTML={{ __html: qrSvg }}
+          />
+          <div>
+            <p className="text-[11px] tracking-[0.25em] text-white/40">SCAN TO GET THE APP</p>
+            <p className="mt-1.5 font-semibold leading-snug">Free on iPhone<br />and Android</p>
+            <a
+              href={webAppUrl({ medium: 'home', campaign: 'home_hero_qr' })}
+              data-app-cta="home_hero_qr"
+              target="_blank"
+              rel="noopener"
+              className="mt-1.5 inline-block text-sm font-semibold text-[#F5AF19] hover:text-white transition-colors"
+            >
+              Or join on the web &rarr;
             </a>
           </div>
         </div>
@@ -534,11 +570,20 @@ export default function HomeClient() {
             <h2 id="get-app-modal-title" className="font-display font-black text-2xl sm:text-3xl tracking-[-0.02em] text-center">
               Get the app
             </h2>
-            <p className="mt-2 text-sm text-white/55 text-center">Pick your platform.</p>
+            <p className="mt-2 text-sm text-white/55 text-center">Free on iPhone and Android.</p>
+
+            <div className="mt-7 hidden md:flex flex-col items-center gap-2.5">
+              <div
+                className="h-[176px] w-[176px] overflow-hidden rounded-2xl bg-white p-1"
+                dangerouslySetInnerHTML={{ __html: qrSvg }}
+              />
+              <p className="text-xs text-white/50">Point your phone&apos;s camera at the code</p>
+            </div>
 
             <div className="mt-8 space-y-4">
               <a
-                href={APP_STORE_URL}
+                href={appStoreUrl(MODAL_TAG)}
+                data-app-cta="home_modal"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setShowAppModal(false)}
@@ -551,7 +596,8 @@ export default function HomeClient() {
               </a>
 
               <a
-                href={GOOGLE_PLAY_URL}
+                href={playStoreUrl(MODAL_TAG)}
+                data-app-cta="home_modal"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setShowAppModal(false)}
@@ -563,6 +609,20 @@ export default function HomeClient() {
                 Get it on Google Play
               </a>
             </div>
+
+            <p className="mt-6 text-center text-sm text-white/55">
+              On a computer?{' '}
+              <a
+                href={webAppUrl(MODAL_TAG)}
+                data-app-cta="home_modal"
+                target="_blank"
+                rel="noopener"
+                onClick={() => setShowAppModal(false)}
+                className="font-semibold text-[#F5AF19] hover:text-white transition-colors"
+              >
+                Join free on the web &rarr;
+              </a>
+            </p>
           </div>
         </div>
       )}
