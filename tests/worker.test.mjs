@@ -1,8 +1,10 @@
 // Tests for the Cloudflare Worker (src/worker.js): affiliate attribution on
-// /get/:code and the /app smart link. Run with `npm test` (Node 18+).
+// /get/:code, the /app smart link, and the visit counts both write to
+// app_link_visits. Run with `npm test` (Node 18+).
 // Supabase is never called: global fetch is replaced by a recorder.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker from '../src/worker.js';
 import { qrSvg } from '../src/qr-svg.js';
 
@@ -31,6 +33,10 @@ beforeEach(() => {
 const get = (path, ua) =>
   worker.fetch(new Request(`https://tatulogue.com${path}`, { headers: { 'user-agent': ua } }), env);
 
+// Rows written to each table.
+const clicks = () => logged.filter((l) => l.url.endsWith('/rest/v1/attribution_events')).map((l) => l.body);
+const visits = () => logged.filter((l) => l.url.endsWith('/rest/v1/app_link_visits')).map((l) => l.body);
+
 const playReferrer = (location) => decodeURIComponent(new URL(location).searchParams.get('referrer'));
 
 test('/get/:code on Android: logs the click and redirects to Play with the affiliate referrer', async () => {
@@ -39,13 +45,12 @@ test('/get/:code on Android: logs the click and redirects to Play with the affil
   const loc = res.headers.get('location');
   assert.ok(loc.startsWith('https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer='));
   assert.equal(androidAppReadsCode(playReferrer(loc)), 'inkmaster');
-  assert.equal(logged.length, 1);
-  assert.match(logged[0].url, /\/rest\/v1\/attribution_events$/);
+  assert.equal(clicks().length, 1);
   assert.deepEqual(
-    { code: logged[0].body.affiliate_code, type: logged[0].body.event_type, platform: logged[0].body.platform },
+    { code: clicks()[0].affiliate_code, type: clicks()[0].event_type, platform: clicks()[0].platform },
     { code: 'inkmaster', type: 'click', platform: 'android' },
   );
-  assert.equal(logged[0].body.raw_payload.via, undefined);
+  assert.equal(clicks()[0].raw_payload.via, undefined);
 });
 
 test('/get/:code on iPhone: logs the click and serves the clipboard interstitial', async () => {
@@ -56,7 +61,7 @@ test('/get/:code on iPhone: logs the click and serves the clipboard interstitial
   assert.match(html, /apps\.apple\.com\/us\/app\/tatulogue\/id6794140876/);
   // Apple's banner would skip the clipboard step and lose the referral.
   assert.doesNotMatch(html, /apple-itunes-app/);
-  assert.equal(logged[0].body.platform, 'ios');
+  assert.equal(clicks()[0].platform, 'ios');
 });
 
 test('/get/:code on desktop: QR code that reopens the same referral link on a phone', async () => {
@@ -70,21 +75,21 @@ test('/get/:code on desktop: QR code that reopens the same referral link on a ph
   assert.match(html, /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.tatulogue\.app"/);
   assert.match(html, /href="https:\/\/app\.tatulogue\.com\/\?utm_source=tatulogue\.com&amp;utm_medium=qr_page&amp;utm_campaign=referral_desktop"/);
   assert.doesNotMatch(html, /apple-itunes-app/);
-  assert.equal(logged[0].body.platform, 'web');
+  assert.equal(clicks()[0].platform, 'web');
 });
 
 test('scanning the desktop QR on Android keeps the referral and marks the click as via QR', async () => {
   const res = await get('/get/inkmaster?via=qr', UA.android);
   assert.equal(res.status, 302);
   assert.equal(androidAppReadsCode(playReferrer(res.headers.get('location'))), 'inkmaster');
-  assert.equal(logged[0].body.raw_payload.via, 'qr');
-  assert.equal(logged[0].body.raw_payload.user_agent, UA.android);
+  assert.equal(clicks()[0].raw_payload.via, 'qr');
+  assert.equal(clicks()[0].raw_payload.user_agent, UA.android);
 });
 
 test('scanning the desktop QR on iPhone still gets the clipboard token', async () => {
   const res = await get('/get/inkmaster?via=qr', UA.iphone);
   assert.match(await res.text(), /TATU_REF:inkmaster:\d+/);
-  assert.equal(logged[0].body.raw_payload.via, 'qr');
+  assert.equal(clicks()[0].raw_payload.via, 'qr');
 });
 
 test('a failed click log never blocks the redirect', async () => {
@@ -94,6 +99,95 @@ test('a failed click log never blocks the redirect', async () => {
   try {
     const res = await get('/get/inkmaster', UA.android);
     assert.equal(res.status, 302);
+  } finally {
+    console.error = origError;
+  }
+});
+
+test('/get/:code counts every visit, also codes that are not affiliates yet', async () => {
+  await get('/get/wear', UA.iphone);
+  await get('/get/wear?src=hoodie', UA.android);
+  await get('/get/wear?via=qr', UA.desktop);
+  assert.deepEqual(visits(), [
+    { link: 'get', code: 'wear', src: 'direct', platform: 'ios', via: null, country: null, is_bot: false },
+    { link: 'get', code: 'wear', src: 'hoodie', platform: 'android', via: null, country: null, is_bot: false },
+    { link: 'get', code: 'wear', src: 'direct', platform: 'desktop', via: 'qr', country: null, is_bot: false },
+  ]);
+  // The affiliate click log is unchanged.
+  assert.equal(clicks().length, 3);
+});
+
+test('visit rows hold no user agent or other personal data', async () => {
+  await get('/app?src=blog', UA.iphone);
+  await get('/get/inkmaster', UA.android);
+  for (const row of visits()) {
+    assert.deepEqual(Object.keys(row).sort(), ['code', 'country', 'is_bot', 'link', 'platform', 'src', 'via']);
+    assert.ok(!JSON.stringify(row).includes('Mozilla'));
+  }
+});
+
+test('the country comes from Cloudflare, two letters only', async () => {
+  const req = (cf) => {
+    const r = new Request('https://tatulogue.com/app?src=poster', { headers: { 'user-agent': UA.iphone } });
+    Object.defineProperty(r, 'cf', { value: cf });
+    return worker.fetch(r, env);
+  };
+  await req({ country: 'MX' });
+  await req({ country: '<b>' });
+  await req(undefined);
+  assert.deepEqual(visits().map((v) => v.country), ['MX', null, null]);
+});
+
+test('bots and link previews are flagged, not dropped', async () => {
+  await get('/app?src=poster', 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)');
+  await get('/app?src=poster', 'WhatsApp/2.23.20.0');
+  await get('/app?src=poster', '');
+  await get('/app?src=poster', UA.android);
+  assert.deepEqual(visits().map((v) => v.is_bot), [true, true, true, false]);
+});
+
+test('HEAD requests are not counted as visits', async () => {
+  const res = await worker.fetch(
+    new Request('https://tatulogue.com/app?src=poster', { method: 'HEAD', headers: { 'user-agent': UA.iphone } }),
+    env,
+  );
+  assert.equal(res.status, 302);
+  assert.equal(visits().length, 0);
+});
+
+test('logging runs after the response through waitUntil, so the redirect never waits', async () => {
+  let release;
+  const pending = new Promise((r) => { release = r; });
+  globalThis.fetch = async (url, init) => {
+    await pending; // Supabase hangs
+    logged.push({ url: String(url), body: JSON.parse(init.body) });
+    return new Response(null, { status: 201 });
+  };
+  const waited = [];
+  const ctx = { waitUntil: (p) => waited.push(p) };
+  const req = (path, ua) => worker.fetch(new Request(`https://tatulogue.com${path}`, { headers: { 'user-agent': ua } }), env, ctx);
+
+  const app = await req('/app?src=poster', UA.iphone);
+  assert.equal(app.status, 302);
+  const ref = await req('/get/inkmaster', UA.android);
+  assert.equal(ref.status, 302);
+  assert.equal(logged.length, 0); // responses came back while the writes were still pending
+  assert.equal(waited.length, 2);
+
+  release();
+  await Promise.all(waited);
+  assert.equal(visits().length, 2);
+  assert.equal(clicks().length, 1);
+});
+
+test('a failed visit log never blocks the smart link', async () => {
+  globalThis.fetch = async () => new Response('relation does not exist', { status: 404 });
+  const origError = console.error;
+  console.error = () => {};
+  try {
+    const res = await get('/app?src=poster', UA.iphone);
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
   } finally {
     console.error = origError;
   }
@@ -111,24 +205,41 @@ test('/app on Android: Play with a utm-only referrer the app never reads as a re
   const ref = playReferrer(res.headers.get('location'));
   assert.equal(ref, 'utm_source=tatulogue.com&utm_medium=smart_link&utm_campaign=home_header');
   assert.equal(androidAppReadsCode(ref), null);
-  assert.equal(logged.length, 0);
+  assert.equal(clicks().length, 0);
+  assert.deepEqual(visits(), [
+    { link: 'app', code: null, src: 'home_header', platform: 'android', via: null, country: null, is_bot: false },
+  ]);
 });
 
-test('/app on iPhone: straight to the App Store, nothing logged', async () => {
-  const res = await get('/app/', UA.iphone);
+test('/app on iPhone: straight to the App Store, the visit counted with its source', async () => {
+  const res = await get('/app/?src=shopkit-card', UA.iphone);
   assert.equal(res.status, 302);
   assert.equal(res.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
-  assert.equal(logged.length, 0);
+  assert.equal(clicks().length, 0);
+  assert.deepEqual(visits(), [
+    { link: 'app', code: null, src: 'shopkit-card', platform: 'ios', via: null, country: null, is_bot: false },
+  ]);
 });
 
-test('/app on desktop: QR page that encodes the same smart link', async () => {
+test('/app on desktop: QR page that encodes the same smart link, marked as a scan', async () => {
   const res = await get('/app?src=hoodie', UA.desktop);
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=hoodie', 'QR code: scan with your phone to get the Tatulogue app')));
+  assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=hoodie&via=qr', 'QR code: scan with your phone to get the Tatulogue app')));
   assert.match(html, /utm_campaign=smart_link_hoodie/);
   assert.doesNotMatch(html, /referral code/);
-  assert.equal(logged.length, 0);
+  assert.equal(clicks().length, 0);
+  assert.equal(visits()[0].platform, 'desktop');
+  assert.equal(visits()[0].via, null);
+});
+
+test('scanning the /app QR page on a phone is counted as a scan of that source', async () => {
+  const res = await get('/app?src=hoodie&via=qr', UA.iphone);
+  assert.equal(res.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
+  assert.deepEqual(
+    { src: visits()[0].src, platform: visits()[0].platform, via: visits()[0].via },
+    { src: 'hoodie', platform: 'ios', via: 'qr' },
+  );
 });
 
 test('/app ignores an unsafe src', async () => {
@@ -142,4 +253,29 @@ test('every other path is served from the static build', async () => {
   await get('/blog/what-is-tatulogue', UA.desktop);
   await get('/apps', UA.android);
   assert.deepEqual(assetsHit, ['/blog/what-is-tatulogue', '/apps']);
+});
+
+// The migration lets the public key insert only the columns the worker sends
+// (so nobody can choose created_at). If the worker starts sending another
+// column, every visit insert would be refused: keep the two lists equal.
+test('visit rows send exactly the columns the migration grants insert on, with return=minimal', async () => {
+  const sql = readFileSync(new URL('../supabase/migrations/20261213000001_app_link_visits.sql', import.meta.url), 'utf8');
+  const grant = sql.match(/grant insert \(([^)]+)\)\s+on public\.app_link_visits to anon, authenticated;/);
+  assert.ok(grant, 'column-level insert grant is in the migration');
+  assert.match(sql, /revoke insert on public\.app_link_visits from anon, authenticated;/);
+  const granted = grant[1].split(',').map((c) => c.trim()).sort();
+
+  const headers = [];
+  globalThis.fetch = async (url, init) => {
+    if (String(url).endsWith('/rest/v1/app_link_visits')) headers.push(new Headers(init.headers));
+    logged.push({ url: String(url), body: JSON.parse(init.body) });
+    return new Response(null, { status: 201 });
+  };
+  await get('/app?src=kit', UA.iphone);
+  await get('/get/wear?src=hoodie', UA.android);
+  await get('/app', UA.desktop);
+  assert.equal(visits().length, 3);
+  for (const row of visits()) assert.deepEqual(Object.keys(row).sort(), granted);
+  // Without return=minimal PostgREST would read the row back, which anon may not.
+  for (const h of headers) assert.equal(h.get('prefer'), 'return=minimal');
 });

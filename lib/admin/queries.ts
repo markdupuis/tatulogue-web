@@ -2,6 +2,7 @@ import { supabase } from '../supabase';
 import type {
   AdminUser,
   AffiliateOption,
+  AppLinkVisitStat,
   AffiliateStat,
   ArtistDocPaths,
   ArtistRow,
@@ -742,6 +743,19 @@ export async function fetchEventCounts(): Promise<EventCountStat[]> {
   return [...counts.entries()]
     .map(([event, count]): EventCountStat => ({ event, count }))
     .sort((a, b) => b.count - a.count);
+}
+
+/** Weekly app link visits (tatulogue.com/app and /get/<code>), newest first.
+ * Empty until the app_link_visits migration is applied. */
+export async function fetchAppLinkVisits(): Promise<AppLinkVisitStat[]> {
+  const { data, error } = await supabase
+    .from('app_link_visit_counts')
+    .select('week, link, code, src, platform, visits, qr_page_scans')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (error || !data) return [];
+  return data as AppLinkVisitStat[];
 }
 
 export async function fetchScreenVisits(): Promise<ScreenVisitStat[]> {

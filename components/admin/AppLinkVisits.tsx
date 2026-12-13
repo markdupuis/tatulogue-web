@@ -1,0 +1,143 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import type { AppLinkVisitStat } from '../../lib/admin/types';
+
+// Visits to tatulogue.com/app?src=… and tatulogue.com/get/<code>, counted by
+// the Cloudflare Worker before it sends the phone to its store. One row per
+// source (the QR code, merch item or page link), split by device type.
+
+type Range = 'week' | 'four_weeks' | 'all';
+
+const RANGES: { key: Range; label: string }[] = [
+  { key: 'week', label: 'This week' },
+  { key: 'four_weeks', label: 'Last 4 weeks' },
+  { key: 'all', label: 'All time' },
+];
+
+const TH = 'px-4 py-3 font-medium';
+const TD_NUM = 'px-4 py-3 text-right tabular-nums';
+
+interface SourceRow {
+  key: string;
+  label: string;
+  ios: number;
+  android: number;
+  desktop: number;
+  qr: number;
+  total: number;
+}
+
+/** Monday of the current week, as YYYY-MM-DD, matching Postgres date_trunc('week'). */
+function weekStart(weeksAgo: number): string {
+  const now = new Date();
+  const day = (now.getUTCDay() + 6) % 7; // Monday = 0
+  const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - day - 7 * weeksAgo));
+  return monday.toISOString().slice(0, 10);
+}
+
+export function sourceLabel(row: Pick<AppLinkVisitStat, 'link' | 'code' | 'src'>): string {
+  if (row.link === 'get') {
+    return row.src && row.src !== 'direct' ? `/get/${row.code}?src=${row.src}` : `/get/${row.code}`;
+  }
+  return row.src === 'direct' ? '/app' : `/app?src=${row.src}`;
+}
+
+export function summarize(rows: AppLinkVisitStat[], since: string | null): SourceRow[] {
+  const bySource = new Map<string, SourceRow>();
+  for (const row of rows) {
+    if (since && row.week < since) continue;
+    const label = sourceLabel(row);
+    const entry =
+      bySource.get(label) ?? { key: label, label, ios: 0, android: 0, desktop: 0, qr: 0, total: 0 };
+    entry[row.platform] += row.visits;
+    entry.qr += row.qr_page_scans;
+    entry.total += row.visits;
+    bySource.set(label, entry);
+  }
+  return [...bySource.values()].sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
+}
+
+export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
+  const [range, setRange] = useState<Range>('four_weeks');
+
+  const sources = useMemo(() => {
+    const since = range === 'week' ? weekStart(0) : range === 'four_weeks' ? weekStart(3) : null;
+    return summarize(rows, since);
+  }, [rows, range]);
+
+  const totals = sources.reduce(
+    (t, s) => ({
+      ios: t.ios + s.ios,
+      android: t.android + s.android,
+      desktop: t.desktop + s.desktop,
+      qr: t.qr + s.qr,
+      total: t.total + s.total,
+    }),
+    { ios: 0, android: 0, desktop: 0, qr: 0, total: 0 },
+  );
+
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-white/40">
+          Visits to the app links before they go to the App Store or Google Play. Weeks start on Monday (UTC). Bots and link previews are left out.
+        </p>
+        <div className="flex gap-1 rounded-lg border border-white/8 bg-white/[0.02] p-1">
+          {RANGES.map((r) => (
+            <button
+              key={r.key}
+              type="button"
+              onClick={() => setRange(r.key)}
+              className={`rounded-md px-3 py-1 text-xs font-medium ${
+                range === r.key ? 'bg-violet-600 text-white' : 'text-white/50 hover:text-white'
+              }`}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {sources.length === 0 ? (
+        <p className="text-white/40">No app link visits in this range yet.</p>
+      ) : (
+        <div className="overflow-hidden rounded-xl border border-white/8">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-white/[0.03] text-xs uppercase text-white/40">
+              <tr>
+                <th className={TH}>Source</th>
+                <th className={`${TH} text-right`}>iPhone</th>
+                <th className={`${TH} text-right`}>Android</th>
+                <th className={`${TH} text-right`}>Computer</th>
+                <th className={`${TH} text-right`}>Total</th>
+                <th className={`${TH} text-right`} title="Phone visits that came from scanning the QR code on our own computer page">
+                  From our QR page
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {sources.map((s) => (
+                <tr key={s.key} className="border-t border-white/8">
+                  <td className="px-4 py-3 font-mono text-xs text-white/80">{s.label}</td>
+                  <td className={`${TD_NUM} text-white/80`}>{s.ios}</td>
+                  <td className={`${TD_NUM} text-white/80`}>{s.android}</td>
+                  <td className={`${TD_NUM} text-white/80`}>{s.desktop}</td>
+                  <td className={`${TD_NUM} font-semibold text-white`}>{s.total}</td>
+                  <td className={`${TD_NUM} text-white/40`}>{s.qr}</td>
+                </tr>
+              ))}
+              <tr className="border-t border-white/15 bg-white/[0.03]">
+                <td className="px-4 py-3 text-xs font-semibold uppercase text-white/50">All sources</td>
+                <td className={`${TD_NUM} text-white`}>{totals.ios}</td>
+                <td className={`${TD_NUM} text-white`}>{totals.android}</td>
+                <td className={`${TD_NUM} text-white`}>{totals.desktop}</td>
+                <td className={`${TD_NUM} font-semibold text-white`}>{totals.total}</td>
+                <td className={`${TD_NUM} text-white/40`}>{totals.qr}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import AdminShell from '../../../components/admin/AdminShell';
 import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
+import AppLinkVisits from '../../../components/admin/AppLinkVisits';
 import {
+  fetchAppLinkVisits,
   fetchBangers,
   fetchEventCounts,
   fetchPostStats,
@@ -12,6 +14,7 @@ import {
   fetchSearchQueries,
 } from '../../../lib/admin/queries';
 import type {
+  AppLinkVisitStat,
   EventCountStat,
   PostStat,
   ScreenVisitStat,
@@ -82,6 +85,7 @@ export default function AnalyticsPage() {
   const [screens, setScreens] = useState<ScreenVisitStat[]>([]);
   const [posts, setPosts] = useState<PostStat[]>([]);
   const [bangers, setBangers] = useState<PostStat[]>([]);
+  const [appLinks, setAppLinks] = useState<AppLinkVisitStat[]>([]);
   const postTable = useTableControls(posts, POST_COLUMNS);
 
   useEffect(() => {
@@ -92,13 +96,15 @@ export default function AnalyticsPage() {
       fetchScreenVisits(),
       fetchPostStats(POSTS_LIMIT),
       fetchBangers(BANGERS_LIMIT),
-    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows]) => {
+      fetchAppLinkVisits(),
+    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows, appLinkRows]) => {
       if (!active) return;
       setSearches(searchRows);
       setEvents(eventRows);
       setScreens(screenRows);
       setPosts(postRows);
       setBangers(bangerRows);
+      setAppLinks(appLinkRows);
       setLoading(false);
     });
     return () => {
@@ -120,6 +126,12 @@ export default function AnalyticsPage() {
 
   return (
     <AdminShell active="analytics" title="Analytics">
+      {/* App link visits: which QR code, merch item or page sends people to the stores */}
+      <Section>
+        <h2 className={SECTION_HEADER}>App link visits</h2>
+        <AppLinkVisits rows={appLinks} />
+      </Section>
+
       {/* 1. What people search */}
       <Section>
         <h2 className={SECTION_HEADER}>What people search</h2>
