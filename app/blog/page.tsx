@@ -171,6 +171,12 @@ export default function BlogIndex() {
           >
             Planning 2027? Every tattoo convention, month by month &rarr;
           </Link>
+          <Link
+            href="/tattoo-artists"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Tattoo artists by city &rarr;
+          </Link>
         </div>
       </section>
 
@@ -226,6 +232,7 @@ export default function BlogIndex() {
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
+              <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
               <Link href="/store" className="hover:text-white transition-colors">Store</Link>
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
