@@ -4,6 +4,7 @@ import type { MetadataRoute } from 'next';
 import { getAllPostMeta, lastModifiedIso, shouldNoindex } from '@/lib/blog';
 import { AUTHORS } from '@/lib/authors';
 import { getCities } from '@/lib/cities';
+import { getStyles } from '@/lib/styles';
 
 const BASE_URL = 'https://tatulogue.com';
 
@@ -34,6 +35,20 @@ const STATIC_ROUTES: StaticRoute[] = [
     (c): StaticRoute => ({
       path: `/tattoo-artists/${c.slug}`,
       sources: ['app/tattoo-artists/[city]/page.tsx', 'lib/cities.ts', 'content/cities/cities.json'],
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    }),
+  ),
+  {
+    path: '/tattoo-styles',
+    sources: ['app/tattoo-styles/page.tsx', 'lib/styles.ts', 'content/styles/styles.json'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  ...getStyles().map(
+    (s): StaticRoute => ({
+      path: `/tattoo-styles/${s.slug}`,
+      sources: ['app/tattoo-styles/[style]/page.tsx', 'lib/styles.ts', 'content/styles/styles.json'],
       changeFrequency: 'monthly',
       priority: 0.8,
     }),

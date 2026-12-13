@@ -216,6 +216,10 @@ export default function CityPage({ params }: { params: { city: string } }) {
                 <Link href="/blog/tattoo-styles-guide-2026" className={ACCENT}>
                   tattoo styles guide
                 </Link>
+                , or see{' '}
+                <Link href="/tattoo-styles" className={ACCENT}>
+                  artists by style
+                </Link>
                 .
               </p>
             </div>

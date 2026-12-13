@@ -1,5 +1,6 @@
 import { getAllPostMeta, isNewsRoundup, shouldNoindex } from '@/lib/blog';
 import { getCities } from '@/lib/cities';
+import { getStyles, styleCopy } from '@/lib/styles';
 
 export const dynamic = 'force-static';
 
@@ -23,6 +24,8 @@ export function GET() {
     `- Tattoo conventions 2027 (US, Canada, Mexico): ${SITE_URL}/tattoo-conventions-2027`,
     `- Tattoo artists by city: ${SITE_URL}/tattoo-artists`,
     ...getCities().map(c => `- Tattoo artists in ${c.city}, ${c.stateName}: ${SITE_URL}/tattoo-artists/${c.slug}`),
+    `- Tattoo artists by style: ${SITE_URL}/tattoo-styles`,
+    ...getStyles().map(s => `- ${styleCopy(s).display} tattoos: ${SITE_URL}/tattoo-styles/${s.slug}`),
     `- Changelog: ${SITE_URL}/changelog`,
     '',
     '## Guides',
