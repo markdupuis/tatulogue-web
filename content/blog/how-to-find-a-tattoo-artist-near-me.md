@@ -111,7 +111,7 @@ A few things that help when you're hunting:
 
 - **Nearby first.** The For You feed puts artists near you at the top.
 - **Verified Artist badge.** Artists send in ID plus a bloodborne pathogens or business document, and our team reviews it before the badge goes on.
-- **Guest spots.** Artists can use travel mode and the guest-spot finder, so you can catch the ones passing through.
+- **Guest spots.** Artists can post their trips in travel mode, with the city and dates, so you can catch the ones passing through.
 
 It's still early, so not every city is stacked yet. Where one is, we've written it up: [tattoo artists in Salt Lake City](/tattoo-artists/salt-lake-city), [Ogden](/tattoo-artists/ogden) and [Chicago](/tattoo-artists/chicago), with the styles local artists actually do and how to book them. The full list is at [tattoo artists by city](/tattoo-artists). If your favorite local tattooer isn't on it, send them the link.
 
