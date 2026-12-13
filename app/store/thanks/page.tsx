@@ -13,7 +13,11 @@ export default function ThanksPage() {
         href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
         rel="stylesheet"
       />
-      <style>{`
+      <style
+        // Set as raw HTML: as a text child, React escapes the quotes on the server
+        // and the page fails hydration (React error #425) and re-renders from scratch.
+        dangerouslySetInnerHTML={{
+          __html: `
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-text-grad-blue {
@@ -23,7 +27,9 @@ export default function ThanksPage() {
         .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
         a:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
-      `}</style>
+      `,
+        }}
+      />
 
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
