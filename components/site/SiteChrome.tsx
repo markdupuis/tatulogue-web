@@ -62,6 +62,7 @@ export function SiteFooter() {
           <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
             <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
+            <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
             <Link href="/changelog" className="hover:text-white transition-colors">Changelog</Link>
             <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
             <Link href="/store" className="hover:text-white transition-colors">Store</Link>

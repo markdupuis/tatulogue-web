@@ -17,6 +17,12 @@ type StaticRoute = {
 const STATIC_ROUTES: StaticRoute[] = [
   { path: '/', sources: ['app/page.tsx', 'app/HomeClient.tsx'], changeFrequency: 'weekly', priority: 1.0 },
   { path: '/about', sources: ['app/about/page.tsx'], changeFrequency: 'monthly', priority: 0.7 },
+  {
+    path: '/tattoo-conventions-2027',
+    sources: ['app/tattoo-conventions-2027/page.tsx', 'lib/conventions.ts', 'content/conventions/conventions-2027.json'],
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  },
   { path: '/contact', sources: ['app/contact/page.tsx'], changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', sources: ['app/privacy/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', sources: ['app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
