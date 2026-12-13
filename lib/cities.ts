@@ -194,7 +194,7 @@ export const CITY_COPY: Record<string, CityCopy> = {
     rules: [
       {
         text:
-          'Utah: under 18, you can only be tattooed with a parent or legal guardian there in the room, who shows proof of who they are and that they’re your parent or guardian, and signs written permission.',
+          'Utah: a shop, or anyone tattooing for pay, can’t tattoo someone under 18 unless a parent or legal guardian is there in the room, shows proof of who they are and that they’re the parent or guardian, and signs written permission. Under this law, someone under 18 who is married or emancipated by a court isn’t counted as a minor.',
         source: { label: 'Utah Code 76-9-2001 and 2002', href: UTAH_MINORS_LAW },
       },
       {
@@ -204,7 +204,7 @@ export const CITY_COPY: Record<string, CityCopy> = {
       },
     ],
     ageAnswer:
-      '18 on your own. Under 18, Utah law allows a tattoo only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. The Tatulogue app itself is for people 18 and over.',
+      '18 on your own. Under 18, Utah law lets a shop or paid artist tattoo you only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. If you’re married or emancipated by a court, that rule doesn’t apply to you. The Tatulogue app itself is for people 18 and over.',
     healing:
       'The Wasatch Front is dry, and winter air is drier. A fresh tattoo can tighten and flake faster here, so follow your artist’s aftercare to the letter: thin layers, clean hands, no picking.',
   },
@@ -221,7 +221,7 @@ export const CITY_COPY: Record<string, CityCopy> = {
     rules: [
       {
         text:
-          'Utah: under 18, you can only be tattooed with a parent or legal guardian there in the room, who shows proof of who they are and that they’re your parent or guardian, and signs written permission.',
+          'Utah: a shop, or anyone tattooing for pay, can’t tattoo someone under 18 unless a parent or legal guardian is there in the room, shows proof of who they are and that they’re the parent or guardian, and signs written permission. Under this law, someone under 18 who is married or emancipated by a court isn’t counted as a minor.',
         source: { label: 'Utah Code 76-9-2001 and 2002', href: UTAH_MINORS_LAW },
       },
       {
@@ -236,7 +236,7 @@ export const CITY_COPY: Record<string, CityCopy> = {
       },
     ],
     ageAnswer:
-      '18 on your own. Under 18, Utah law allows a tattoo only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. The Tatulogue app itself is for people 18 and over.',
+      '18 on your own. Under 18, Utah law lets a shop or paid artist tattoo you only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. If you’re married or emancipated by a court, that rule doesn’t apply to you. The Tatulogue app itself is for people 18 and over.',
     healing:
       'Northern Utah air is dry, and winter air is drier. A fresh tattoo can tighten and flake faster here, so follow your artist’s aftercare to the letter: thin layers, clean hands, no picking.',
   },
