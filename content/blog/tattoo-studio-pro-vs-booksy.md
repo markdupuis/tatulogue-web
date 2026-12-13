@@ -39,7 +39,7 @@ Here's the side-by-side, from the vendors' own pages:
 | Free trial | 30 days | 14 days |
 | Consent forms | Digital consent and waiver forms, signed on a phone or tablet, saved as PDFs | "Custom Forms & Liability Waivers" listed on the pricing page |
 | Deposits | Deposit links sent with booking confirmations, paid through Stripe | Deposits at booking, or a card on file for late-cancel fees |
-| Card processing | Through Stripe (Stripe's own fees) | From 2.49% + $0.10 in person to 2.69% + $0.30 online |
+| Card processing | Through Stripe (Stripe's own fees) | From 2.49% + $0.10 with their card reader to 2.69% + $0.30 for mobile payments and keyed-in cards |
 | Finding new clients | No marketplace | Booksy marketplace, plus Boost: 30% of a new client's first visit, max $100 |
 
 Sources: [Tattoo Studio Pro pricing](https://tattoostudiopro.com/pricing/), [Tattoo Studio Pro features](https://tattoostudiopro.com), [Booksy pricing](https://biz.booksy.com/en-us/pricing).
@@ -50,7 +50,7 @@ Tattoo Studio Pro covers the day-to-day of a tattoo or piercing studio: online b
 
 It's made by Zadie Studio, LLC, and its [App Store listing](https://apps.apple.com/us/app/id1490817384) calls it the all-in-one app built only for tattoo studios. That focus shows in the details. Requests come in from Instagram, Google or your website and you approve them, instead of strangers grabbing open slots. A health inspector can get their own login. There's a free portfolio builder too.
 
-Pricing scales with your crew. Per its [pricing page](https://tattoostudiopro.com/pricing/), Core is $29 a month for you plus one staff spot, Crew is $69 for five, and the top Legion plan is $299 with no staff limit. Yearly billing knocks the price down. Text reminders are unlimited, with no per-text charge. Heads up: the plans sold inside the iPhone app carry different names and prices than the website, so compare before you subscribe.
+Pricing scales with your crew. Per its [pricing page](https://tattoostudiopro.com/pricing/), Solo (called Core on its home page) is $29 a month for you plus one staff spot, Crew is $69 for five, and the top Legion plan is $299 with no staff limit. Yearly billing knocks the price down. Text reminders are unlimited, with no per-text charge. Heads up: the plans sold inside the iPhone app carry different names and prices than the website, so compare before you subscribe.
 
 What it doesn't have is a marketplace. Nobody browsing finds you through Tattoo Studio Pro. It runs your book; filling it is still on you.
 
@@ -74,7 +74,7 @@ Whether that's worth it depends on your book. If you're new in town with empty w
 
 ## Pricing for a real shop: solo artist vs a six-person studio
 
-For a solo artist, the two start almost level: $29 a month for Tattoo Studio Pro's Core plan against $29.99 plus tax for Booksy. The gap opens with more artists. You plus five artists cost $69 a month on Tattoo Studio Pro's Crew plan, and $129.99 on Booksy at $20 for each extra team member, before tax and card fees.
+For a solo artist, the two start almost level: $29 a month for Tattoo Studio Pro's Solo plan against $29.99 plus tax for Booksy. The gap opens with more artists. You plus five artists cost $69 a month on Tattoo Studio Pro's Crew plan, and $129.99 on Booksy at $20 for each extra team member, before tax and card fees.
 
 The math for a shop of six (you plus five artists), monthly, before tax and processing:
 
@@ -100,7 +100,7 @@ Third-party reviews are thin for Tattoo Studio Pro so far. [Capterra](https://ww
 
 ## Where Tatulogue fits
 
-Tatulogue isn't booking software and doesn't take deposits. It's where collectors find tattooers by style and see their actual work. Your profile says how clients book you, by DM, email or a link to your booking page, so a Tattoo Studio Pro or Booksy link sits right next to your portfolio.
+Tatulogue isn't booking software and doesn't take deposits. It's where collectors find tattooers by style and see their actual work. Your profile says how clients book you, by DM or email, and the Links section of your profile holds a link to your booking page, so a Tattoo Studio Pro or Booksy link sits right next to your portfolio.
 
 That's the gap both tools leave. Booking software runs the appointment. It doesn't help someone who wants fine line or black and grey near them find you in the first place, the way a style-first portfolio does. Our guide on [how to find a tattoo artist near me](/blog/how-to-find-a-tattoo-artist-near-me) shows that search from the collector's side.
 
