@@ -43,19 +43,19 @@ Here's how they look in real shop policies:
 
 | Model | Example policy | What the client pays for drawing |
 |---|---|---|
-| Deposit covers the drawing | [Red Lotus Tattoo Company](https://www.redlotustattooco.com/shop-policies): $50 studio deposit to secure the spot and start the design | Nothing extra if they show; the deposit is kept as payment for drawing time if they cancel |
-| Separate drawing fee | [Liquid Amber Tattoo & Art Collective](https://www.liquidambertattoo.com/consultations), Vancouver: free consult, most artists charge $20 to $200 to see the drawing before the appointment | The fee, paid to the artist |
+| Deposit covers the drawing | [Red Lotus Tattoo Company](https://www.redlotustattooco.com/shop-policies): $50 studio deposit to secure the spot and start the design | Nothing extra if they show; the deposit is non-refundable and is lost if they cancel with less than 48 hours' notice |
+| Separate drawing fee | [Liquid Amber Tattoo & Art Collective](https://www.liquidambertattoo.com/consultations), Vancouver: free consult; your artist tells you at the consult whether a drawing fee applies, from $20 to $200 to see the drawing before the appointment | The fee, paid to the artist |
 | Drawing included | [One artist's FAQ](https://jobydorr.squarespace.com/faq): no fee for the consult or for designing; you pay only for time being tattooed, at $200 an hour | Nothing; a deposit is held and refunded as tattoo time |
 
 ### Deposit covers the drawing
 
-This is the default at a lot of shops because it's simple and it's fair to the client who shows up. Red Lotus is a clean example. The deposit secures the appointment and starts the design, and if the client cancels, the original deposit is forfeited as payment for the artist's drawing time.
+This is the default at a lot of shops because it's simple and it's fair to the client who shows up. Red Lotus is a clean example. The deposit secures the appointment and starts the design. It's non-refundable, and a client who cancels with less than 48 hours' notice loses it.
 
 [Silence Is Golden](https://silenceisgoldengallery.squarespace.com/deposit-policy) in Connecticut runs the same logic. Deposits always come off the final price, and short-notice changes lose the shop tattoo and drawing time.
 
 ### Separate design fee
 
-Some artists split the drawing off completely. Liquid Amber's consult is free, but most of its artists charge a drawing fee if you want to see the design before your appointment, from $20 to $200, paid straight to the artist. Their reason: some designs take several days.
+Some artists split the drawing off completely. Liquid Amber's consult is free, and your artist tells you at the consult whether there's a drawing fee to see the design before your appointment. Where there is one, it runs from $20 to $200, paid straight to the artist. Their reason: some designs take several days.
 
 [Bookedin](https://bookedin.com/blog/how-much-to-charge-for-tattoo-design/), a booking software company, puts a simple custom design at roughly $50 to $150 in its pricing guide. Treat that as a ballpark from a vendor, not an industry survey. The useful part is their point that a 30-minute design and a five-hour design shouldn't cost the same.
 
@@ -83,7 +83,7 @@ Bookedin suggests building one or two rounds of revisions into the base fee. Wha
 
 ## Should you send the drawing before the appointment?
 
-Many shops don't. Red Lotus, Silence Is Golden and The Inkuisition all say drawings aren't emailed or previewed before the appointment. Artists who do share a preview often charge a design fee for it, as at Liquid Amber, because a finished drawing in a client's inbox can walk out the door.
+Many shops don't. Red Lotus, Silence Is Golden and The Inkuisition all say drawings aren't emailed ahead of the appointment. The Inkuisition does offer an in-person "drawing check" appointment, so you can see the design without it leaving the shop. Artists who do share a preview often charge a design fee for it, as at Liquid Amber, because a finished drawing in a client's inbox can walk out the door.
 
 The reasons are practical. Drawings get tweaked on the day anyway, once the stencil goes on and the artist sees how it sits. And a design sent early can end up at another shop, tattooed cheaper by someone who didn't draw it.
 
@@ -130,7 +130,7 @@ It varies with size and detail. Published examples run from about $20 to $200 at
 
 ### Is a tattoo deposit for drawing time refundable?
 
-Usually not, but it normally comes off the price of the tattoo when you show up. If you cancel late or ask for an entirely new design, shops like [Red Lotus Tattoo Company](https://www.redlotustattooco.com/shop-policies) keep the deposit as payment for the drawing already done. Check the shop's written policy before you pay.
+Usually not, but it normally comes off the price of the tattoo when you show up. At shops like [Red Lotus Tattoo Company](https://www.redlotustattooco.com/shop-policies), the deposit is non-refundable and is lost if you cancel with less than 48 hours' notice, and asking for a brand-new drawing means a new deposit. Check the shop's written policy before you pay.
 
 ### Why won't my tattoo artist send me the drawing before my appointment?
 
@@ -166,7 +166,7 @@ Generally no. In the US the artist who draws an original design usually keeps th
       "name": "Is a tattoo deposit for drawing time refundable?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Usually not, but it normally comes off the price of the tattoo when you show up. If you cancel late or ask for an entirely new design, shops like Red Lotus Tattoo Company keep the deposit as payment for the drawing already done. Check the shop's written policy before you pay."
+        "text": "Usually not, but it normally comes off the price of the tattoo when you show up. At shops like Red Lotus Tattoo Company, the deposit is non-refundable and is lost if you cancel with less than 48 hours' notice, and asking for a brand-new drawing means a new deposit. Check the shop's written policy before you pay."
       }
     },
     {
