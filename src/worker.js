@@ -52,8 +52,16 @@ function detectPlatform(userAgent) {
 // Crawlers and link-preview fetchers (iMessage, WhatsApp, Slack, ...) open
 // links too. Their visits are stored with is_bot = true and left out of the
 // counts view, so a shared link doesn't look like a scan.
+//
+// AI assistants fetch a page when someone pastes a link into a chat. Their
+// crawlers mostly end in "bot" (ClaudeBot, Claude-SearchBot, GPTBot,
+// OAI-SearchBot, PerplexityBot, Applebot, Amazonbot, DuckAssistBot, CCBot) or
+// "spider" (Bytespider); the user-triggered fetchers don't, so they are named
+// here, from each vendor's published list: Claude-User and Claude-Agent
+// (Anthropic), ChatGPT-User (OpenAI), Perplexity-User, meta-externalagent and
+// meta-externalfetcher (Meta), MistralAI-User, cohere-ai.
 const BOT_UA =
-  /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|slack|embedly|skype|bitly|curl|wget|python|go-http|okhttp|java\/|axios|node-fetch|headless|lighthouse|pingdom|uptime|monitor/i;
+  /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|slack|embedly|skype|bitly|curl|wget|python|go-http|okhttp|java\/|axios|node-fetch|headless|lighthouse|pingdom|uptime|monitor|claude-|anthropic|chatgpt|openai|perplexity|meta-external|mistralai|cohere-ai/i;
 
 export function isBot(userAgent) {
   return !userAgent || BOT_UA.test(userAgent);
