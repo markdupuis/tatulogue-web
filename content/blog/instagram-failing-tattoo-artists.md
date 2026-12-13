@@ -44,7 +44,7 @@ What a working tattoo artist actually needs from a platform:
 
 - **A searchable portfolio** organized by style and findable by location, not by what posted on a Tuesday
 - **Healed work visibility**: fresh tattoos photograph differently than how they'll live. Collectors need to see settled, healed results to make informed decisions.
-- **Booking context**: whether books are open, how to reach the artist, where they're guest spotting next. Instagram has none of this natively.
+- **Booking context**: whether books are open, how to reach the artist, where they're guest spotting next. On Instagram it ends up scattered across a bio, a link and a DM thread.
 - **The right eyeballs**: not a general audience. People who are actively looking to get tattooed, not people passively scrolling.
 
 Instagram gives you a chronological feed that nobody sees, a Stories format that disappears in 24 hours, and a Reels tab that buries static portfolio work. It's a media entertainment platform that tattoo artists have tried to use as a booking tool. That adaptation was always going to break eventually.
@@ -53,7 +53,7 @@ Instagram gives you a chronological feed that nobody sees, a Stories format that
 
 ## The Discovery Problem for Collectors
 
-If you're a collector trying to find an Instagram tattoo artist who specializes in, say, Japanese irezumi with tight traditional packing. Good luck. You're searching a hashtag ocean. `#japanesetattoo` has over 8 million posts. `#irezumi` has another 2 million. There's no filter for "artists within 150 miles," no way to narrow it to one style, no way to tell who's actually taking bookings.
+If you're a collector trying to find an Instagram tattoo artist who specializes in, say, Japanese irezumi with tight traditional packing. Good luck. You're searching a hashtag ocean. `#japanesetattoo` has over 8 million posts. `#irezumi` has another 2 million. There's no filter for "artists within 150 miles," no way to tell who's actually taking bookings.
 
 What you actually end up doing: following every artist you've ever heard of and hoping the algorithm serves you their stuff when you're finally ready to book. It doesn't work. Most of the time you find your next artist through word-of-mouth from someone in a shop, a Reddit thread, or a convention, not through Instagram search.
 
