@@ -8,8 +8,8 @@ author: Eric Marshall
 category: education
 tags: [snake-tattoo, snake-tattoo-meaning, tattoo-meanings, japanese-tattoo, american-traditional, tattoo-symbolism]
 featured: false
-coverImage: "/images/blog/real-hand-drawn-tattoo-design.jpg"
-coverAlt: "Tattoo artist in a beanie drawing a design at a wooden desk, with a black and grey coiled snake tattoo on his upper arm"
+coverImage: "/images/blog/what-to-get-for-your-first-tattoo-1.jpg"
+coverAlt: "Tattoo artist drawing at a desk in front of framed American traditional flash on a pink wall"
 readTime: 9
 ---
 

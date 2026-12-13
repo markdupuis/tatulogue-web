@@ -9,7 +9,7 @@ category: education
 tags: [cuidados-tatuaje, tatuaje-nuevo, aftercare, cicatrizacion, tatuajes-mexico, espanol]
 featured: false
 coverImage: "/images/blog/tattoo-aftercare-guide-1.jpg"
-coverAlt: "Mano presionando una toalla de papel sobre un antebrazo tatuado apoyado en una superficie cubierta con plástico"
+coverAlt: "Antebrazo con un tatuaje de calavera recién hecho, apoyado sobre una superficie cubierta con plástico, mientras una mano lo seca con una toalla de papel"
 readTime: 9
 ---
 
