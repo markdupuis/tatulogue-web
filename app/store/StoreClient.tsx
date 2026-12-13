@@ -121,6 +121,12 @@ function minPriceCents(product: Product): number {
   return Math.min(...product.variants.map((v) => v.price_cents));
 }
 
+// The cheapest variant across the whole store, from the synced Printful
+// prices, so "From $X" in the hero can't drift from what's for sale.
+function storeMinPriceCents(products: Product[]): number {
+  return Math.min(...products.filter((p) => p.variants.length > 0).map(minPriceCents));
+}
+
 function uniqueInOrder(values: string[]): string[] {
   return values.filter((v, i) => v && values.indexOf(v) === i);
 }
@@ -413,8 +419,20 @@ function ComingSoonHero() {
 
 // ── Hero ───────────────────────────────────────────────────────────────
 
-function StoreHero({ featured, onSelect }: { featured: Product; onSelect: (p: Product) => void }) {
+function StoreHero({
+  featured,
+  products,
+  onSelect,
+}: {
+  featured: Product;
+  products: Product[];
+  onSelect: (p: Product) => void;
+}) {
+  // The featured card shows its own price; the line under the buttons speaks
+  // for the whole store, so it uses the store's lowest price.
   const lowest = formatShortPrice(minPriceCents(featured));
+  const storeLowestCents = storeMinPriceCents(products);
+  const storeLowest = Number.isFinite(storeLowestCents) ? formatShortPrice(storeLowestCents) : lowest;
   return (
     <section className="relative overflow-hidden tl-grain">
       {/* Phone: the photo sits behind the headline. */}
@@ -467,7 +485,7 @@ function StoreHero({ featured, onSelect }: { featured: Product; onSelect: (p: Pr
             </a>
           </div>
           <p className="mt-8 text-xs tracking-[0.2em] text-white/45">
-            FROM {lowest} · UNISEX {sizeRange(featured) || 'SIZES'} · SECURE CHECKOUT
+            FROM {storeLowest} · UNISEX {sizeRange(featured) || 'SIZES'} · SECURE CHECKOUT
           </p>
         </div>
 
@@ -1339,7 +1357,7 @@ function StoreUI({ products }: { products: Product[] }) {
         <ComingSoonHero />
       ) : (
         <>
-          <StoreHero featured={featured} onSelect={handleSelect} />
+          <StoreHero featured={featured} products={products} onSelect={handleSelect} />
           <ValuesTicker />
           <ProductGrid products={products} onSelect={handleSelect} />
           <BrandStory />
