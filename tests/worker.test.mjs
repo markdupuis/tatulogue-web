@@ -4,6 +4,7 @@
 // Supabase is never called: global fetch is replaced by a recorder.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker from '../src/worker.js';
 import { qrSvg } from '../src/qr-svg.js';
 
@@ -252,4 +253,29 @@ test('every other path is served from the static build', async () => {
   await get('/blog/what-is-tatulogue', UA.desktop);
   await get('/apps', UA.android);
   assert.deepEqual(assetsHit, ['/blog/what-is-tatulogue', '/apps']);
+});
+
+// The migration lets the public key insert only the columns the worker sends
+// (so nobody can choose created_at). If the worker starts sending another
+// column, every visit insert would be refused: keep the two lists equal.
+test('visit rows send exactly the columns the migration grants insert on, with return=minimal', async () => {
+  const sql = readFileSync(new URL('../supabase/migrations/20261213000001_app_link_visits.sql', import.meta.url), 'utf8');
+  const grant = sql.match(/grant insert \(([^)]+)\)\s+on public\.app_link_visits to anon, authenticated;/);
+  assert.ok(grant, 'column-level insert grant is in the migration');
+  assert.match(sql, /revoke insert on public\.app_link_visits from anon, authenticated;/);
+  const granted = grant[1].split(',').map((c) => c.trim()).sort();
+
+  const headers = [];
+  globalThis.fetch = async (url, init) => {
+    if (String(url).endsWith('/rest/v1/app_link_visits')) headers.push(new Headers(init.headers));
+    logged.push({ url: String(url), body: JSON.parse(init.body) });
+    return new Response(null, { status: 201 });
+  };
+  await get('/app?src=kit', UA.iphone);
+  await get('/get/wear?src=hoodie', UA.android);
+  await get('/app', UA.desktop);
+  assert.equal(visits().length, 3);
+  for (const row of visits()) assert.deepEqual(Object.keys(row).sort(), granted);
+  // Without return=minimal PostgREST would read the row back, which anon may not.
+  for (const h of headers) assert.equal(h.get('prefer'), 'return=minimal');
 });

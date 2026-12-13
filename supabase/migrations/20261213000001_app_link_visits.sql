@@ -56,6 +56,15 @@ create policy "app_link_visits_admin_select"
 revoke update, delete, truncate on public.app_link_visits from anon, authenticated;
 revoke select on public.app_link_visits from anon;
 
+-- Insert only the columns the worker sends. Supabase's default privileges
+-- grant insert on every column, which would let anyone holding the public key
+-- pick created_at (backdate or future-date visits) or id. With a column-level
+-- grant, id and created_at always take their defaults; an insert that names
+-- either is refused with "permission denied".
+revoke insert on public.app_link_visits from anon, authenticated;
+grant insert (link, code, src, platform, via, country, is_bot)
+  on public.app_link_visits to anon, authenticated;
+
 -- Weekly counts without bots, for the admin analytics page and the SQL editor.
 -- security_invoker makes the view run with the reader's rights, so the admin
 -- select policy above still decides who sees anything.
