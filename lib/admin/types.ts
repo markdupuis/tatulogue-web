@@ -76,6 +76,18 @@ export interface EventCountStat {
   count: number;
 }
 
+/** One row of the app_link_visit_counts view: bot-free visits to /app or
+ * /get/<code> in one week, for one source and one device type. */
+export interface AppLinkVisitStat {
+  week: string;
+  link: 'app' | 'get';
+  code: string | null;
+  src: string;
+  platform: 'ios' | 'android' | 'desktop';
+  visits: number;
+  qr_page_scans: number;
+}
+
 export interface ScreenVisitStat {
   screen: string;
   count: number;

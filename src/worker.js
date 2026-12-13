@@ -21,6 +21,15 @@
 // referral), anything else -> a QR page. It writes nothing to
 // attribution_events, which only holds affiliate codes.
 //
+// Visit counts: every visit to /app and /get/:code also writes one row to
+// app_link_visits (which link, its src or code, iPhone/Android/desktop, whether
+// it came from one of our QR pages, country, and a bot flag). No user agent,
+// IP address or anything else about the person is stored. The write runs in
+// ctx.waitUntil after the response has gone, so the redirect never waits on
+// it, and a failed write (table missing, Supabase down) changes nothing for
+// the visitor. Read the counts on /admin/analytics or from the
+// app_link_visit_counts view (supabase/migrations/20261213000001_app_link_visits.sql).
+//
 // Falls through to static asset serving (env.ASSETS) for every other path.
 
 import { qrSvg } from './qr-svg.js';
@@ -38,6 +47,58 @@ function detectPlatform(userAgent) {
   if (/iphone|ipad|ipod/.test(ua)) return 'ios';
   if (/android/.test(ua)) return 'android';
   return 'web';
+}
+
+// Crawlers and link-preview fetchers (iMessage, WhatsApp, Slack, ...) open
+// links too. Their visits are stored with is_bot = true and left out of the
+// counts view, so a shared link doesn't look like a scan.
+const BOT_UA =
+  /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|slack|embedly|skype|bitly|curl|wget|python|go-http|okhttp|java\/|axios|node-fetch|headless|lighthouse|pingdom|uptime|monitor/i;
+
+export function isBot(userAgent) {
+  return !userAgent || BOT_UA.test(userAgent);
+}
+
+const SAFE_TOKEN = /^[A-Za-z0-9_-]{1,48}$/;
+
+function srcParam(url) {
+  const raw = url.searchParams.get('src') || '';
+  return SAFE_TOKEN.test(raw) ? raw : 'direct';
+}
+
+// One row per visit to /app or /get/:code. Called through ctx.waitUntil, so it
+// must never throw.
+async function logVisit({ link, code, src, platform, via, country, bot }) {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/app_link_visits`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({
+        link,
+        code: code ?? null,
+        src,
+        platform: platform === 'web' ? 'desktop' : platform,
+        via: via ?? null,
+        country: typeof country === 'string' && /^[A-Z0-9]{2}$/.test(country) ? country : null,
+        is_bot: bot,
+      }),
+    });
+    if (!res.ok) console.error('app link visit log failed', res.status);
+  } catch (e) {
+    console.error('app link visit log failed', e);
+  }
+}
+
+// Run background work after the response when the runtime allows it
+// (Cloudflare passes ctx); otherwise (tests, other runtimes) just wait for it.
+async function inBackground(ctx, promise) {
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(promise);
+  else await promise;
 }
 
 async function logClick(code, platform, userAgent, via) {
@@ -194,9 +255,7 @@ function redirect(location) {
 }
 
 // /app?src=<where the link was shown>, e.g. home_header, blog, app_bar, hoodie.
-function smartLink(url, userAgent) {
-  const rawSrc = url.searchParams.get('src') || '';
-  const src = /^[A-Za-z0-9_-]{1,48}$/.test(rawSrc) ? rawSrc : 'direct';
+function smartLink(url, userAgent, src) {
   const platform = detectPlatform(userAgent);
 
   if (platform === 'android') {
@@ -211,18 +270,30 @@ function smartLink(url, userAgent) {
     desktopPage({
       title: 'Get Tatulogue on your phone',
       intro: 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Or join right here on the web.',
-      qrLink: `${url.origin}/app?src=${src}`,
+      // via=qr marks the phone visit as a scan of this page, so it isn't
+      // counted twice as a fresh visit from wherever the link was shown.
+      qrLink: `${url.origin}/app?src=${src}&via=qr`,
       webHref: webAppLink(`smart_link_${src}`),
     }),
   );
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const via = url.searchParams.get('via') === 'qr' ? 'qr' : undefined;
+    const country = request.cf?.country;
 
     if (url.pathname === '/app' || url.pathname === '/app/') {
-      return smartLink(url, request.headers.get('user-agent') || '');
+      const userAgent = request.headers.get('user-agent') || '';
+      const src = srcParam(url);
+      if (request.method === 'GET') {
+        await inBackground(
+          ctx,
+          logVisit({ link: 'app', src, platform: detectPlatform(userAgent), via, country, bot: isBot(userAgent) }),
+        );
+      }
+      return smartLink(url, userAgent, src);
     }
 
     const match = url.pathname.match(/^\/get\/([A-Za-z0-9_-]+)\/?$/);
@@ -232,8 +303,14 @@ export default {
       const userAgent = request.headers.get('user-agent') || '';
       const platform = detectPlatform(userAgent);
 
-      const via = url.searchParams.get('via') === 'qr' ? 'qr' : undefined;
-      await logClick(code, platform, userAgent, via);
+      // attribution_events only takes codes that exist in affiliates (a
+      // foreign key), so a code like "wear" that isn't one yet is lost there;
+      // app_link_visits counts every code.
+      const logs = [logClick(code, platform, userAgent, via)];
+      if (request.method === 'GET') {
+        logs.push(logVisit({ link: 'get', code, src: srcParam(url), platform, via, country, bot: isBot(userAgent) }));
+      }
+      await inBackground(ctx, Promise.all(logs));
 
       if (platform === 'android') {
         const ts = Math.floor(Date.now() / 1000);
