@@ -538,6 +538,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               <a href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</a>
               <a href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</a>
               <a href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</a>
+              <a href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
               <a href="/about" className="hover:text-white transition-colors">About</a>

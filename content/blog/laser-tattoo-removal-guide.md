@@ -154,7 +154,7 @@ This is not the same job as healing a new tattoo. Our [tattoo aftercare guide](/
 
 ## Removal or cover-up?
 
-A cover-up changes what the tattoo looks like. Laser changes what is in your skin. They are different answers to different problems, and we have a whole breakdown in our [cover-up guide](/blog/tattoo-cover-ups).
+A cover-up changes what the tattoo looks like. Laser changes what is in your skin. They are different answers to different problems, and we have a whole breakdown in our [cover-up guide](/blog/tattoo-cover-ups). To budget the new piece, our [tattoo cost calculator](/tattoo-cost-calculator) gives a range by size and placement.
 
 Our read, not a sourced claim: if the issue is the design, a skilled cover-up artist may solve it without a laser. If you just want the tattoo gone, removal is the honest path. Some people lighten first, so ask your cover-up artist whether that would help your piece.
 
