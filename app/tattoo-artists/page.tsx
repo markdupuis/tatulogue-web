@@ -27,9 +27,9 @@ const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 const cities = getCities();
 const SRC = citySrc('index');
 
-const DESCRIPTION = `Tattoo artists by city on Tatulogue: ${cities
+const DESCRIPTION = `Verified tattoo artists by city: ${cities
   .map(c => `${c.city} (${c.artists})`)
-  .join(', ')}. Verified artists, the styles they do, and how to book them. Counted ${countedMonth()}.`;
+  .join(', ')}. The styles they do and how to book them. Counted ${countedMonth()}.`;
 
 export const metadata: Metadata = {
   title: 'Tattoo Artists by City: Verified Artists & Styles | Tatulogue',
@@ -92,7 +92,7 @@ export default function TattooArtistsByCityPage() {
       </section>
 
       <div className="max-w-5xl mx-auto px-6 py-14 space-y-14">
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cities.map(c => (
             <li key={c.slug}>
               <Link
