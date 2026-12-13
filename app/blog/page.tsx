@@ -2,6 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllPostMeta, CATEGORY_LABELS, type PostMeta } from '@/lib/blog';
 import CategoryFilter from './components/CategoryFilter';
+import AppCta from '@/components/site/AppCta';
+import { HeaderJoinButton } from '@/components/site/SiteChrome';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/blog' },
@@ -17,7 +19,6 @@ export const metadata: Metadata = {
 };
 
 const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
-const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
 
 const CAT_COLORS: Record<string, string> = {
   education: 'bg-[#2B5876]/20 text-[#9db8d4] border-[#4E4376]/40',
@@ -114,12 +115,7 @@ export default function BlogIndex() {
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
-            <a
-              href="https://app.tatulogue.com"
-              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
-            >
-              Join Tatulogue
-            </a>
+            <HeaderJoinButton />
           </nav>
         </div>
       </header>
@@ -205,30 +201,13 @@ export default function BlogIndex() {
               }}
             />
           </div>
-          <div className="relative max-w-xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-black tracking-tight mb-3">
-              The articles are just the start.
-            </h2>
-            <p className="text-white/55 mb-7 leading-relaxed">
-              Browse portfolios, book sessions, and track your tattoo journey on Tatulogue.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                href="https://app.tatulogue.com"
-                target="_blank"
-                rel="noopener"
-                className="px-7 py-3.5 rounded-full font-semibold text-sm text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)] transition-[filter] hover:brightness-110"
-                style={{ background: ENERGY_GRADIENT }}
-              >
-                Open Tatulogue
-              </Link>
-              <Link
-                href="/blog"
-                className="px-7 py-3.5 rounded-full border border-white/20 font-medium text-sm text-white/80 transition-colors hover:border-[#F5AF19] hover:text-[#F5AF19] hover:bg-white/5"
-              >
-                More Articles
-              </Link>
-            </div>
+          <div className="relative max-w-3xl mx-auto text-left">
+            <AppCta
+              tag={{ medium: 'blog', campaign: 'blog_index_cta', content: 'blog' }}
+              placement="blog_index"
+              heading="The articles are just the start."
+              body="Find artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android."
+            />
           </div>
         </section>
       </div>

@@ -1,0 +1,207 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { appStoreUrl, playStoreUrl, webAppUrl, type AppPlatform, type CtaTag } from '@/lib/appLinks';
+
+// A light, dismissible "get the app" bar on every public page.
+// Phones: one tap to the right store. Desktop: a QR code to scan with a phone,
+// and "Join on the web" for the web app.
+// It also reports every click on an element with data-app-cta to Google
+// Analytics as the event "app_cta_click", so every install path on the site
+// can be measured, including the ones rendered on the server.
+
+const DISMISS_KEY = 'tl_app_bar_dismissed_at';
+const DISMISS_DAYS = 14;
+// Staff pages, and the store while it is being redesigned on its own branch.
+const HIDDEN_PREFIXES = ['/admin', '/store'];
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function clientPlatform(): AppPlatform {
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  // iPadOS Safari reports itself as a Mac; touch gives it away.
+  if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return 'ios';
+  if (/Android/i.test(ua)) return 'android';
+  return 'desktop';
+}
+
+// Mobile Safari shows Apple's own Smart App Banner (the apple-itunes-app meta
+// tag in app/layout.tsx), so the bar stays out of its way there. In-app
+// browsers (Instagram, Facebook, TikTok...) and other iOS browsers don't show
+// Apple's banner, so they get the bar.
+function showsAppleBanner(): boolean {
+  const ua = navigator.userAgent || '';
+  if (!/iPhone|iPod/i.test(ua)) return false;
+  if (!/Safari\//.test(ua)) return false;
+  return !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|Instagram|FBAN|FBAV|FB_IAB|Line\/|Snapchat|TikTok|musical_ly|Bytedance|GSA\//.test(ua);
+}
+
+function destinationOf(href: string): string {
+  if (href.includes('apps.apple.com')) return 'app_store';
+  if (href.includes('play.google.com')) return 'google_play';
+  if (href.includes('app.tatulogue.com')) return 'web_app';
+  if (/tatulogue\.com\/app\b|^\/app\b/.test(href)) return 'smart_link';
+  return 'other';
+}
+
+function recentlyDismissed(): boolean {
+  try {
+    const at = Number(window.localStorage.getItem(DISMISS_KEY) || 0);
+    return at > 0 && Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+  } catch {
+    return false;
+  }
+}
+
+export default function AppBar({ qrSvg }: { qrSvg: string }) {
+  const pathname = usePathname() || '/';
+  const [platform, setPlatform] = useState<AppPlatform | null>(null);
+  const [open, setOpen] = useState(false);
+
+  const hiddenHere = HIDDEN_PREFIXES.some(p => pathname === p || pathname.startsWith(`${p}/`));
+
+  // Click tracking for every [data-app-cta] link on the page.
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      const el = (e.target as Element | null)?.closest?.('[data-app-cta]') as HTMLAnchorElement | null;
+      if (!el) return;
+      window.gtag?.('event', 'app_cta_click', {
+        cta_placement: el.dataset.appCta,
+        cta_destination: destinationOf(el.getAttribute('href') || ''),
+        page_path: window.location.pathname,
+      });
+    }
+    document.addEventListener('click', onClick, { capture: true });
+    return () => document.removeEventListener('click', onClick, { capture: true });
+  }, []);
+
+  useEffect(() => {
+    if (hiddenHere) return;
+    const p = clientPlatform();
+    if (p === 'ios' && showsAppleBanner()) return;
+    if (recentlyDismissed()) return;
+    setPlatform(p);
+
+    // Wait until the visitor starts reading, so the bar never covers the hero.
+    // On desktop the floating card steps aside at the very end of the page,
+    // so it never sits on the footer links.
+    let waited = false;
+    const reveal = () => {
+      const nearEnd =
+        p === 'desktop' &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 280;
+      if (nearEnd) setOpen(false);
+      else if (waited || window.scrollY > 240) setOpen(true);
+    };
+    const timer = window.setTimeout(() => {
+      waited = true;
+      reveal();
+    }, 8000);
+    window.addEventListener('scroll', reveal, { passive: true });
+    reveal();
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', reveal);
+    };
+  }, [hiddenHere]);
+
+  if (hiddenHere || !platform) return null;
+
+  function dismiss() {
+    setOpen(false);
+    setPlatform(null);
+    try {
+      window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    } catch {
+      // Private windows can block storage; the bar just comes back next visit.
+    }
+  }
+
+  // "/blog/what-is-tatulogue" -> "blog_what-is-tatulogue", so the tag reads cleanly in store reports.
+  const page = pathname.replace(/^\/+|\/+$/g, '').replace(/\//g, '_') || 'home';
+  const tag: CtaTag = { medium: 'app_bar', campaign: 'sticky_app_bar', content: page };
+  const font = { fontFamily: "'Space Grotesk', system-ui, sans-serif" };
+  const slide = open ? 'translate-y-0 opacity-100' : 'translate-y-[140%] opacity-0 pointer-events-none';
+
+  if (platform === 'desktop') {
+    return (
+      <aside
+        aria-label="Get the Tatulogue app"
+        style={font}
+        className={`fixed bottom-5 right-5 z-40 w-[23rem] max-w-[calc(100vw-2.5rem)] transition-all duration-500 ease-out ${slide}`}
+      >
+        <div className="relative flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/95 p-3.5 pr-4 text-white shadow-[0_18px_60px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+          <div
+            className="h-[92px] w-[92px] flex-shrink-0 overflow-hidden rounded-xl bg-white p-0.5"
+            dangerouslySetInnerHTML={{ __html: qrSvg }}
+          />
+          <div className="min-w-0">
+            <p className="text-[15px] font-semibold leading-snug">Get the app on your phone</p>
+            <p className="mt-1 text-xs leading-relaxed text-white/55">Point your camera at the code. Free on iPhone and Android.</p>
+            <a
+              href={webAppUrl(tag)}
+              data-app-cta="app_bar"
+              target="_blank"
+              rel="noopener"
+              className="mt-2 inline-block text-sm font-semibold text-[#F5AF19] hover:text-white transition-colors"
+            >
+              Or join on the web &rarr;
+            </a>
+          </div>
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label="Dismiss"
+            className="absolute right-2 top-1.5 px-1.5 text-lg leading-none text-white/35 hover:text-white transition-colors"
+          >
+            &times;
+          </button>
+        </div>
+      </aside>
+    );
+  }
+
+  const storeHref = platform === 'ios' ? appStoreUrl(tag) : playStoreUrl(tag);
+  return (
+    <>
+      <div aria-hidden className="h-24" style={{ backgroundColor: '#07070d' }} />
+      <aside
+        aria-label="Get the Tatulogue app"
+        style={{ ...font, paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+        className={`fixed inset-x-0 bottom-0 z-40 px-3 transition-all duration-500 ease-out ${slide}`}
+      >
+        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/95 p-2.5 pl-3 text-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+          <img src="/images/qr-logo.png" alt="" width={40} height={40} className="h-10 w-10 flex-shrink-0 rounded-[10px]" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold leading-tight">Tatulogue is free</p>
+            <p className="truncate text-xs text-white/55">
+              {platform === 'ios' ? 'On the App Store' : 'On Google Play'} &middot; No AI. Real artists.
+            </p>
+          </div>
+          <a
+            href={storeHref}
+            data-app-cta="app_bar"
+            className="flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white"
+            style={{ background: 'linear-gradient(135deg, #F12711, #F5AF19)' }}
+          >
+            Get the app
+          </a>
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label="Dismiss"
+            className="flex-shrink-0 px-1 text-xl leading-none text-white/40 hover:text-white transition-colors"
+          >
+            &times;
+          </button>
+        </div>
+      </aside>
+    </>
+  );
+}

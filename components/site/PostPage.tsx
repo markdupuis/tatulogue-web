@@ -10,6 +10,7 @@ import { getAuthorByName, authorPersonSchema, SITE_URL } from '@/lib/authors';
 import { getPublicImageSize } from '@/lib/image-size';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from './SiteChrome';
 import { absoluteImage, postUrl, sectionPath } from './postMetadata';
+import AppCta from './AppCta';
 
 // Brand palette — blue identity gradient (#2B5876 → #4E4376),
 // red-orange energy gradient (#F12711 → #F5AF19). No violet/purple.
@@ -19,8 +20,6 @@ const BRAND = {
   energyFrom: '#F12711',
   energyTo: '#F5AF19',
 } as const;
-
-const ENERGY_GRADIENT = `linear-gradient(135deg, ${BRAND.energyFrom}, ${BRAND.energyTo})`;
 
 const CAT_COLORS: Record<string, string> = {
   education: 'bg-[#2B5876]/30 text-[#9fb6dd] border-[#4E4376]/50',
@@ -233,19 +232,16 @@ export default function PostPage({ post }: { post: Post }) {
               style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.18), rgba(245,175,25,0.08) 55%, transparent 75%)' }}
             />
           </div>
-          <div className="relative">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">Ready to find your next tattoo artist?</h2>
-            <p className="text-zinc-400 mb-6 leading-relaxed max-w-md">Discover artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue.</p>
-            <Link
-              href="https://app.tatulogue.com"
-              target="_blank"
-              rel="noopener"
-              className="inline-flex px-7 py-3.5 rounded-full font-semibold text-sm text-white transition-[filter] hover:brightness-110"
-              style={{ background: ENERGY_GRADIENT, boxShadow: '0 0 40px -8px rgba(241,39,17,0.8)' }}
-            >
-              Open Tatulogue →
-            </Link>
-          </div>
+          <AppCta
+            tag={{ medium: isChangelog ? 'changelog' : 'blog', campaign: 'post_end_cta', content: post.slug }}
+            placement={isChangelog ? 'changelog_end' : 'post_end'}
+            heading={isChangelog ? 'Get the latest Tatulogue' : 'Ready to find your next tattoo artist?'}
+            body={
+              isChangelog
+                ? 'Update or install the free app on iPhone and Android, or join on the web.'
+                : 'Discover artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android.'
+            }
+          />
         </div>
       </section>
 

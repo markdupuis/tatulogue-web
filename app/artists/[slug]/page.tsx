@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ARTISTS, buildCtaUrl, getSocialIcon } from '../../../lib/artists';
+import AppCta from '@/components/site/AppCta';
+import { HeaderJoinButton } from '@/components/site/SiteChrome';
 
 export function generateStaticParams() {
   return Object.values(ARTISTS)
@@ -81,12 +83,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
             </div>
-            <a
-              href={ctaUrl}
-              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
-            >
-              Join Tatulogue
-            </a>
+            <HeaderJoinButton webHref={ctaUrl} source={artist.utm.campaign} />
           </nav>
         </div>
       </header>
@@ -139,9 +136,19 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
                 ))}
               </div>
               <div className="mt-9 flex flex-wrap items-center gap-4">
+                {/* Phones go to the right store through the /app smart link; desktops open the web app. */}
+                <a
+                  href={`/app?src=${artist.utm.campaign}`}
+                  data-app-cta="artist_hero"
+                  className="md:hidden group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
+                >
+                  {artist.ctaLabel}{' '}
+                  <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </a>
                 <a
                   href={ctaUrl}
-                  className="group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
+                  data-app-cta="artist_hero"
+                  className="hidden md:inline-block group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
                 >
                   {artist.ctaLabel}{' '}
                   <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -309,20 +316,19 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         </div>
 
         {/* Closing CTA */}
-        <div className="mt-16 tl-surface rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden tl-grain">
-          <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em]">
-            Follow <span className="tl-text-grad-blue">{firstName}</span> on TATULOGUE
-          </h3>
-          <p className="mt-4 text-white/60 max-w-lg mx-auto">
-            Find artists by style and location. Alternative social media for People Over Profit,
-            made for tattooers and tattoo culture.
-          </p>
-          <a
-            href={ctaUrl}
-            className="tl-btn-energy inline-block mt-8 rounded-full px-8 py-4 font-bold text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
-          >
-            {artist.ctaLabel}
-          </a>
+        <div className="mt-16 tl-surface rounded-3xl p-8 sm:p-12 relative overflow-hidden tl-grain">
+          <AppCta
+            tag={{ medium: 'artist_page', campaign: artist.utm.campaign, content: artist.slug }}
+            placement="artist_end"
+            heading={
+              <>
+                Follow <span className="tl-text-grad-blue">{firstName}</span> on TATULOGUE
+              </>
+            }
+            body="Find artists by style and location. Alternative social media for People Over Profit, made for tattooers and tattoo culture. Free on iPhone and Android."
+            webHref={ctaUrl}
+            webLabel={artist.ctaLabel}
+          />
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ARTISTS } from '../../lib/artists';
+import { HeaderJoinButton } from '@/components/site/SiteChrome';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/investors' },
@@ -59,12 +60,7 @@ export default function InvestorsPage() {
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
             </div>
-            <a
-              href="https://app.tatulogue.com"
-              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
-            >
-              Join Tatulogue
-            </a>
+            <HeaderJoinButton />
           </nav>
         </div>
       </header>

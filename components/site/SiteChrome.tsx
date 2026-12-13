@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { webAppUrl } from '@/lib/appLinks';
 
 export const FONT_LINK =
   'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap';
@@ -23,15 +24,33 @@ export function SiteHeader() {
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
-          <a
-            href="https://app.tatulogue.com"
-            className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
-          >
-            Join Tatulogue
-          </a>
+          <HeaderJoinButton />
         </nav>
       </div>
     </header>
+  );
+}
+
+const HEADER_BTN =
+  'tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]';
+
+/**
+ * The header's call to action. Phones get "Get the app", which goes through the
+ * /app smart link (src/worker.js) to the right store; wider screens get "Join
+ * free", which opens the web app. Pure markup, so it works on every page,
+ * server-rendered or not.
+ */
+export function HeaderJoinButton({ webHref, source = 'header' }: { webHref?: string; source?: string }) {
+  const web = webHref ?? webAppUrl({ medium: 'header', campaign: 'header_join' });
+  return (
+    <>
+      <a href={`/app?src=${source}`} data-app-cta="header" className={`md:hidden ${HEADER_BTN}`}>
+        Get the app
+      </a>
+      <a href={web} data-app-cta="header" className={`hidden md:inline-block ${HEADER_BTN}`}>
+        Join free
+      </a>
+    </>
   );
 }
 
