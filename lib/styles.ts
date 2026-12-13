@@ -517,7 +517,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     whatItIs: [
       {
         text:
-          'A tattoo of a face, in black and grey or in color. Portraits are usually done in a realistic style, which leans on shading, subtle tones and a lot of detail, and they take real skill and study on the artist’s part.',
+          'A tattoo of a person, in black and grey or in color. Depending on the artist, portraits can be hyper-realistic or done in a looser, more artsy style, and they take real skill and study on the artist’s part.',
         source: SRC.certifiedPortrait,
       },
       {
