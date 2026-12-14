@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { webAppUrl } from '@/lib/appLinks';
+import { headerAppHref, headerStoreCountry } from '@/lib/headerLink';
 
 export const FONT_LINK =
   'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap';
@@ -11,7 +12,17 @@ export const SITE_STYLES = `
   .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
 `;
 
-export function SiteHeader({ source, webHref, appCc }: { source?: string; webHref?: string; appCc?: string } = {}) {
+/**
+ * lang is the page's language: a Spanish one ("es", "es-MX") gives the phone
+ * button the Mexican App Store (cc=mx) unless appCc says otherwise.
+ */
+export function SiteHeader({
+  source,
+  webHref,
+  appCc,
+  lang,
+}: { source?: string; webHref?: string; appCc?: string; lang?: string } = {}) {
+  const cc = appCc ?? headerStoreCountry(lang);
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
@@ -24,7 +35,7 @@ export function SiteHeader({ source, webHref, appCc }: { source?: string; webHre
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
-          <HeaderJoinButton source={source} webHref={webHref} appCc={appCc} />
+          <HeaderJoinButton source={source} webHref={webHref} appCc={cc} />
         </nav>
       </div>
     </header>
@@ -38,13 +49,13 @@ const HEADER_BTN =
  * The header's call to action. Phones get "Get the app", which goes through the
  * /app smart link (src/worker.js) to the right store; wider screens get "Join
  * free", which opens the web app. Pure markup, so it works on every page,
- * server-rendered or not. appCc picks the App Store country for iPhones (the
- * Spanish healing timeline passes "mx", like its own app links); without it
- * the link is as before.
+ * server-rendered or not. appCc picks the App Store country for iPhones
+ * (SiteHeader passes "mx" on Spanish pages, like their own app links); without
+ * it the link is as before (lib/headerLink.js).
  */
 export function HeaderJoinButton({ webHref, source = 'header', appCc }: { webHref?: string; source?: string; appCc?: string }) {
   const web = webHref ?? webAppUrl({ medium: 'header', campaign: 'header_join' });
-  const appHref = appCc ? `/app?src=${source}&cc=${appCc}` : `/app?src=${source}`;
+  const appHref = headerAppHref(source, appCc);
   return (
     <>
       <a href={appHref} data-app-cta="header" className={`md:hidden ${HEADER_BTN}`}>

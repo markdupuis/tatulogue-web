@@ -282,9 +282,11 @@ test('the 911 report is credited to both bodies its cover names', () => {
 test('the header\'s "Get the app" on this page opens the Mexican App Store too; English pages are unchanged', () => {
   assert.match(page, /<SiteHeader source=\{SRC\} webHref=\{web\} appCc="mx" \/>/);
   const chrome = read('components/site/SiteChrome.tsx');
-  assert.match(chrome, /const appHref = appCc \? `\/app\?src=\$\{source\}&cc=\$\{appCc\}` : `\/app\?src=\$\{source\}`;/);
+  // The link itself is built by lib/headerLink.js (tests/headerLink.test.mjs).
+  assert.match(chrome, /const appHref = headerAppHref\(source, appCc\);/);
   assert.match(chrome, /<a href=\{appHref\} data-app-cta="header"/);
-  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{appCc\} \/>/);
+  assert.match(chrome, /const cc = appCc \?\? headerStoreCountry\(lang\);/);
+  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{cc\} \/>/);
   // The English tool passes no country.
   assert.match(read('app/tattoo-healing-timeline/page.tsx'), /<SiteHeader source=\{SRC\} webHref=\{web\} \/>/);
 });
