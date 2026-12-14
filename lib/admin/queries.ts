@@ -751,6 +751,16 @@ export async function fetchEventCounts(): Promise<EventCountStat[]> {
  * app_link_visit_counts, which still counts sweeps, if that view is missing.
  * Empty until the app_link_visits migration is applied. */
 export async function fetchAppLinkVisits(): Promise<AppLinkVisitStat[]> {
+  // With how many were sent to each store (20261214210000_app_link_visit_store.sql),
+  // else without, until that migration is applied.
+  const withStore = await supabase
+    .from('app_link_visit_people_counts')
+    .select('week, link, code, src, platform, visits, qr_page_scans, sweep_visits, to_app_store, to_google_play')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (!withStore.error && withStore.data) return withStore.data as AppLinkVisitStat[];
+
   const people = await supabase
     .from('app_link_visit_people_counts')
     .select('week, link, code, src, platform, visits, qr_page_scans, sweep_visits')

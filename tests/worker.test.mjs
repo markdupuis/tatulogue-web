@@ -123,9 +123,9 @@ test('/get/:code counts every visit, also codes that are not affiliates yet', as
   await get('/get/wear?src=hoodie', UA.android);
   await get('/get/wear?via=qr', UA.desktop);
   assert.deepEqual(visits(), [
-    { link: 'get', code: 'wear', src: 'direct', platform: 'ios', via: null, country: null, is_bot: false },
-    { link: 'get', code: 'wear', src: 'hoodie', platform: 'android', via: null, country: null, is_bot: false },
-    { link: 'get', code: 'wear', src: 'direct', platform: 'desktop', via: 'qr', country: null, is_bot: false },
+    { link: 'get', code: 'wear', src: 'direct', platform: 'ios', via: null, country: null, is_bot: false, store: null },
+    { link: 'get', code: 'wear', src: 'hoodie', platform: 'android', via: null, country: null, is_bot: false, store: 'android' },
+    { link: 'get', code: 'wear', src: 'direct', platform: 'desktop', via: 'qr', country: null, is_bot: false, store: null },
   ]);
   // The affiliate click log is unchanged.
   assert.equal(clicks().length, 3);
@@ -135,7 +135,7 @@ test('visit rows hold no user agent or other personal data', async () => {
   await get('/app?src=blog', UA.iphone);
   await get('/get/inkmaster', UA.android);
   for (const row of visits()) {
-    assert.deepEqual(Object.keys(row).sort(), ['code', 'country', 'is_bot', 'link', 'platform', 'src', 'via']);
+    assert.deepEqual(Object.keys(row).sort(), ['code', 'country', 'is_bot', 'link', 'platform', 'src', 'store', 'via']);
     assert.ok(!JSON.stringify(row).includes('Mozilla'));
   }
 });
@@ -239,7 +239,7 @@ test('/app on Android: Play with a utm-only referrer the app never reads as a re
   assert.equal(androidAppReadsCode(ref), null);
   assert.equal(clicks().length, 0);
   assert.deepEqual(visits(), [
-    { link: 'app', code: null, src: 'home_header', platform: 'android', via: null, country: null, is_bot: false },
+    { link: 'app', code: null, src: 'home_header', platform: 'android', via: null, country: null, is_bot: false, store: 'android' },
   ]);
 });
 
@@ -249,7 +249,7 @@ test('/app on iPhone: straight to the App Store, the visit counted with its sour
   assert.equal(res.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
   assert.equal(clicks().length, 0);
   assert.deepEqual(visits(), [
-    { link: 'app', code: null, src: 'shopkit-card', platform: 'ios', via: null, country: null, is_bot: false },
+    { link: 'app', code: null, src: 'shopkit-card', platform: 'ios', via: null, country: null, is_bot: false, store: 'ios' },
   ]);
 });
 
@@ -263,6 +263,7 @@ test('/app on desktop: QR page that encodes the same smart link, marked as a sca
   assert.equal(clicks().length, 0);
   assert.equal(visits()[0].platform, 'desktop');
   assert.equal(visits()[0].via, null);
+  assert.equal(visits()[0].store, null);
 });
 
 test('scanning the /app QR page on a phone is counted as a scan of that source', async () => {
@@ -290,12 +291,16 @@ test('every other path is served from the static build', async () => {
 // The migration lets the public key insert only the columns the worker sends
 // (so nobody can choose created_at). If the worker starts sending another
 // column, every visit insert would be refused: keep the two lists equal.
-test('visit rows send exactly the columns the migration grants insert on, with return=minimal', async () => {
-  const sql = readFileSync(new URL('../supabase/migrations/20261213000001_app_link_visits.sql', import.meta.url), 'utf8');
-  const grant = sql.match(/grant insert \(([^)]+)\)\s+on public\.app_link_visits to anon, authenticated;/);
-  assert.ok(grant, 'column-level insert grant is in the migration');
+test('visit rows send exactly the columns the migrations grant insert on, with return=minimal', async () => {
+  const migration = (name) => readFileSync(new URL(`../supabase/migrations/${name}`, import.meta.url), 'utf8');
+  const sql = migration('20261213000001_app_link_visits.sql');
   assert.match(sql, /revoke insert on public\.app_link_visits from anon, authenticated;/);
-  const granted = grant[1].split(',').map((c) => c.trim()).sort();
+  // The first migration's grant, plus store from 20261214210000_app_link_visit_store.sql.
+  const granted = [sql, migration('20261214210000_app_link_visit_store.sql')]
+    .flatMap((text) => [...text.matchAll(/grant insert \(([^)]+)\)\s+on public\.app_link_visits to anon, authenticated;/g)])
+    .flatMap((m) => m[1].split(',').map((c) => c.trim()))
+    .sort();
+  assert.ok(granted.includes('link') && granted.includes('store'), 'column-level insert grants are in the migrations');
 
   const headers = [];
   globalThis.fetch = async (url, init) => {
@@ -322,7 +327,7 @@ test('a shared post link on iPhone goes to the App Store, counted as share_post'
   assert.equal(res.status, 302);
   assert.equal(res.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
   assert.deepEqual(visits(), [
-    { link: 'app', code: null, src: 'share_post', platform: 'ios', via: null, country: null, is_bot: false },
+    { link: 'app', code: null, src: 'share_post', platform: 'ios', via: null, country: null, is_bot: false, store: 'ios' },
   ]);
   assert.equal(clicks().length, 0);
   assert.deepEqual(assetsHit, []);
@@ -584,4 +589,134 @@ test('the /app and /get pages carry no share preview and make no lookup', async 
   assert.doesNotMatch(app, /og:image/);
   assert.doesNotMatch(invite, /og:image/);
   assert.equal(lookups.length, 0);
+});
+
+// Which store each visit was sent to (20261214210000_app_link_visit_store.sql):
+// 'ios' for the App Store, 'android' for Google Play, null for a page.
+
+test('an App Store badge tap on a computer goes to the App Store and is logged as store ios', async () => {
+  const res = await get('/app?src=blog_snake-tattoo-meaning&store=ios', UA.desktop);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
+  // A plain app button on a computer ends on the QR page: no store.
+  await get('/app?src=blog_snake-tattoo-meaning', UA.desktop);
+  assert.deepEqual(visits(), [
+    { link: 'app', code: null, src: 'blog_snake-tattoo-meaning', platform: 'desktop', via: null, country: null, is_bot: false, store: 'ios' },
+    { link: 'app', code: null, src: 'blog_snake-tattoo-meaning', platform: 'desktop', via: null, country: null, is_bot: false, store: null },
+  ]);
+});
+
+test('store=ios goes to the App Store from an Android phone too, logged as ios', async () => {
+  const res = await get('/app?src=home_modal&store=ios&cc=mx', UA.android);
+  assert.equal(res.headers.get('location'), 'https://apps.apple.com/mx/app/tatulogue/id6794140876');
+  assert.deepEqual(visits().map((v) => [v.platform, v.store]), [['android', 'ios']]);
+});
+
+test('store=android goes to Google Play on any device, with the utm-only referrer, logged as android', async () => {
+  for (const ua of [UA.desktop, UA.iphone]) {
+    const res = await get('/app?src=tattoo-styles&store=android', ua);
+    assert.equal(res.status, 302);
+    const ref = playReferrer(res.headers.get('location'));
+    assert.equal(ref, 'utm_source=tatulogue.com&utm_medium=smart_link&utm_campaign=tattoo-styles');
+    assert.equal(androidAppReadsCode(ref), null);
+  }
+  assert.deepEqual(visits().map((v) => [v.platform, v.store]), [['desktop', 'android'], ['ios', 'android']]);
+});
+
+test('an unknown store value is ignored: the device decides, as before', async () => {
+  const page = await get('/app?src=blog&store=web', UA.desktop);
+  assert.equal(page.status, 200);
+  const phone = await get('/app?src=blog&store=%3Cx%3E', UA.iphone);
+  assert.equal(phone.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
+  assert.deepEqual(visits().map((v) => v.store), [null, 'ios']);
+});
+
+test('the logged store matches where the response went, on every link', async () => {
+  const cases = [
+    ['/app?src=hoodie', UA.iphone, 'ios'],
+    ['/app?src=hoodie', UA.android, 'android'],
+    ['/app?src=hoodie', UA.desktop, null],
+    [POST, UA.iphone, 'ios'],
+    [POST, UA.android, 'android'],
+    [POST, UA.desktop, null],
+    // A crawler with a phone in its user agent gets the page, not the store.
+    [POST, CRAWLER.googlePhone, null],
+    [`${POST}?store=ios`, UA.desktop, 'ios'],
+    ['/get/inkmaster', UA.android, 'android'],
+    // The iPhone invite page and the computer QR page are pages, not a store.
+    ['/get/inkmaster', UA.iphone, null],
+    ['/get/inkmaster', UA.desktop, null],
+  ];
+  for (const [path, ua, store] of cases) {
+    logged = [];
+    const res = await get(path, ua);
+    const loc = res.headers.get('location') || '';
+    const wentTo = loc.startsWith('https://apps.apple.com/') ? 'ios' : loc.startsWith('https://play.google.com/') ? 'android' : null;
+    assert.equal(wentTo, store, `${path} went to ${wentTo}`);
+    assert.equal(visits()[0].store, store, `${path} logged ${visits()[0].store}`);
+  }
+});
+
+// Ship order: the Worker may go live before the migration. PostgREST then
+// refuses a row naming store (PGRST204, or 42501 before the grant), and the
+// row is written again without it, so no visit is lost.
+function supabaseWithout(storeError) {
+  const attempts = [];
+  globalThis.fetch = async (url, init) => {
+    const body = JSON.parse(init.body);
+    if (String(url).endsWith('/rest/v1/app_link_visits')) {
+      attempts.push(body);
+      if ('store' in body && storeError) return json(storeError.body, storeError.status);
+    }
+    logged.push({ url: String(url), body });
+    return new Response(null, { status: 201 });
+  };
+  return attempts;
+}
+
+test('before the store column exists, the visit is written again without it', async () => {
+  const attempts = supabaseWithout({
+    status: 400,
+    body: { code: 'PGRST204', details: null, hint: null, message: "Could not find the 'store' column of 'app_link_visits' in the schema cache" },
+  });
+  const res = await get('/app?src=blog&store=ios', UA.desktop);
+  assert.equal(res.status, 302);
+  assert.equal(attempts.length, 2);
+  assert.equal(attempts[0].store, 'ios');
+  assert.deepEqual(visits(), [
+    { link: 'app', code: null, src: 'blog', platform: 'desktop', via: null, country: null, is_bot: false },
+  ]);
+});
+
+test('before the store grant exists, the visit is written again without it', async () => {
+  const attempts = supabaseWithout({
+    status: 401,
+    body: { code: '42501', details: null, hint: null, message: 'permission denied for table app_link_visits' },
+  });
+  await get('/get/wear', UA.android);
+  assert.equal(attempts.length, 2);
+  assert.equal(visits().length, 1);
+  assert.equal('store' in visits()[0], false);
+});
+
+test('other refusals are not retried', async () => {
+  const origError = console.error;
+  console.error = () => {};
+  try {
+    const attempts = supabaseWithout({ status: 400, body: { code: '23514', message: 'violates check constraint' } });
+    await get('/app?src=blog', UA.iphone);
+    supabaseWithout({ status: 503, body: { message: 'down' } });
+    const res = await get('/app?src=blog', UA.iphone);
+    assert.equal(res.status, 302);
+    assert.equal(attempts.length, 1);
+  } finally {
+    console.error = origError;
+  }
+});
+
+test('once the column exists, one write carries the store', async () => {
+  const attempts = supabaseWithout(null);
+  await get('/app?src=blog&store=ios', UA.desktop);
+  assert.equal(attempts.length, 1);
+  assert.equal(visits()[0].store, 'ios');
 });

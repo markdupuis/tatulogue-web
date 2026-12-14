@@ -11,6 +11,10 @@ import { filterNote, sweepsLeftOut } from '../../lib/admin/appLinkSweepNote';
 // minutes) are left out; the sweeps are counted in a line under the table. If
 // the page had to fall back to the older view, sweeps are included and the
 // note says so (lib/admin/appLinkSweepNote.js).
+// Once the store column exists (20261214210000_app_link_visit_store.sql), two
+// more columns show how many of the visits were sent to the App Store and to
+// Google Play; on a computer, an App Store badge tap counts there, while a
+// plain app button click ends on the QR page and counts in neither.
 
 type Range = 'week' | 'four_weeks' | 'all';
 
@@ -31,6 +35,8 @@ interface SourceRow {
   desktop: number;
   qr: number;
   total: number;
+  appStore: number;
+  play: number;
 }
 
 /** Monday of the current week, as YYYY-MM-DD, matching Postgres date_trunc('week'). */
@@ -55,10 +61,12 @@ export function summarize(rows: AppLinkVisitStat[], since: string | null): Sourc
     if (row.visits === 0) continue; // this source only had sweeps
     const label = sourceLabel(row);
     const entry =
-      bySource.get(label) ?? { key: label, label, ios: 0, android: 0, desktop: 0, qr: 0, total: 0 };
+      bySource.get(label) ?? { key: label, label, ios: 0, android: 0, desktop: 0, qr: 0, total: 0, appStore: 0, play: 0 };
     entry[row.platform] += row.visits;
     entry.qr += row.qr_page_scans;
     entry.total += row.visits;
+    entry.appStore += row.to_app_store ?? 0;
+    entry.play += row.to_google_play ?? 0;
     bySource.set(label, entry);
   }
   return [...bySource.values()].sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
@@ -75,6 +83,8 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
   );
 
   const leftOut = sweepsLeftOut(rows);
+  // The view has the store counts once the store migration is applied.
+  const hasStore = rows.some((row) => row.to_app_store !== undefined);
 
   const totals = sources.reduce(
     (t, s) => ({
@@ -83,8 +93,10 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
       desktop: t.desktop + s.desktop,
       qr: t.qr + s.qr,
       total: t.total + s.total,
+      appStore: t.appStore + s.appStore,
+      play: t.play + s.play,
     }),
-    { ios: 0, android: 0, desktop: 0, qr: 0, total: 0 },
+    { ios: 0, android: 0, desktop: 0, qr: 0, total: 0, appStore: 0, play: 0 },
   );
 
   return (
@@ -123,6 +135,16 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
                 <th className={`${TH} text-right`} title="Phone visits that came from scanning the QR code on our own computer page">
                   From our QR page
                 </th>
+                {hasStore && (
+                  <>
+                    <th className={`${TH} text-right`} title="Visits sent straight to the App Store: iPhones, and App Store badge taps on any device. Visits before the store was recorded count in neither store column.">
+                      To App Store
+                    </th>
+                    <th className={`${TH} text-right`} title="Visits sent straight to Google Play: Android phones, and Google Play links with store=android on any device.">
+                      To Google Play
+                    </th>
+                  </>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -134,6 +156,12 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
                   <td className={`${TD_NUM} text-white/80`}>{s.desktop}</td>
                   <td className={`${TD_NUM} font-semibold text-white`}>{s.total}</td>
                   <td className={`${TD_NUM} text-white/40`}>{s.qr}</td>
+                  {hasStore && (
+                    <>
+                      <td className={`${TD_NUM} text-white/80`}>{s.appStore}</td>
+                      <td className={`${TD_NUM} text-white/80`}>{s.play}</td>
+                    </>
+                  )}
                 </tr>
               ))}
               <tr className="border-t border-white/15 bg-white/[0.03]">
@@ -143,6 +171,12 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
                 <td className={`${TD_NUM} text-white`}>{totals.desktop}</td>
                 <td className={`${TD_NUM} font-semibold text-white`}>{totals.total}</td>
                 <td className={`${TD_NUM} text-white/40`}>{totals.qr}</td>
+                {hasStore && (
+                  <>
+                    <td className={`${TD_NUM} text-white`}>{totals.appStore}</td>
+                    <td className={`${TD_NUM} text-white`}>{totals.play}</td>
+                  </>
+                )}
               </tr>
             </tbody>
           </table>
