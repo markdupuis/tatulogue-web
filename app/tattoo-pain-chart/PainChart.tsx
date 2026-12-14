@@ -130,6 +130,8 @@ function BodyMap({
   // picked spot's outline is drawn as a separate overlay on top instead.
   const ids = Array.from(new Set(shapes.map(s => s.spot as string)));
   // Spots drawn on both views get one tab stop, on the front view.
+  // On the back view those duplicates are also hidden from screen readers, so
+  // each spot is announced once; they still work with a mouse or a tap.
   const tabbable = (id: string) => view === 'front' || !FRONT.some(s => s.spot === id);
   return (
     <figure className="m-0">
@@ -159,6 +161,7 @@ function BodyMap({
               key={id}
               role="button"
               tabIndex={tabbable(id) ? 0 : -1}
+              aria-hidden={tabbable(id) ? undefined : true}
               aria-pressed={on}
               aria-label={`${spot.label}: ${level.label}`}
               onClick={pick}

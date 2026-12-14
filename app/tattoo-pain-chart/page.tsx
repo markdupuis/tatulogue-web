@@ -218,7 +218,8 @@ export default function TattooPainChartPage() {
               <a href={SOURCES.witkos.href} target="_blank" rel="noopener" className={ACCENT}>
                 2020 study of 1,092 tattooed adults
               </a>
-              , the factors that most increased pain were time, bleeding and the level of stress. Women and men
+              , the factors that increased pain during tattooing were time, bleeding, the level of stress and pain
+              medication taken before the session. Women and men
               reported the same pain during tattooing; women reported more after it.
             </p>
             <p>
@@ -228,8 +229,8 @@ export default function TattooPainChartPage() {
             </p>
             <p>
               For the day itself, Zensa says to arrive after a full night of sleep and eat a substantial meal, Removery
-              to take breaks in a long session, and Removery, Zensa and Kingpin all say to skip alcohol, which can thin
-              the blood. Some shops offer numbing cream, Kingpin notes: ask your artist before you use any. Soreness and swelling can
+              to take breaks in a long session, and all three say to skip alcohol: Removery and Zensa because it can thin
+              the blood, Kingpin because it can increase bleeding. Some shops offer numbing cream, Kingpin notes: ask your artist before you use any. Soreness and swelling can
               last up to a week, Medical News Today says; pain that lasts or gets worse is a reason to see a doctor. Our{' '}
               <Link href="/blog/tattoo-aftercare-guide" className={ACCENT}>
                 aftercare guide
