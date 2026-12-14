@@ -23,13 +23,15 @@ export const metadata: Metadata = {
 // Marketing copy keyed by product slug. The Printful sync also folds
 // description and seo_title into products.json, but reading copy.json here
 // means a copy edit goes live on the next build without a re-sync, and the
-// display-only fields (tagline, details, detail_image) need no sync at all.
+// display-only fields (tagline, details, detail_image, detail_label) need no
+// sync at all.
 interface StoreCopyEntry {
   description?: unknown;
   seo_title?: unknown;
   tagline?: unknown;
   details?: unknown;
   detail_image?: unknown;
+  detail_label?: unknown;
 }
 
 function readJson(file: string): unknown {
@@ -56,6 +58,9 @@ function getProducts(): Product[] {
       merged.details = entry.details.filter((d): d is string => typeof d === 'string');
     }
     if (typeof entry.detail_image === 'string') merged.detail_image = entry.detail_image;
+    if (typeof entry.detail_label === 'string' && entry.detail_label.trim()) {
+      merged.detail_label = entry.detail_label.trim();
+    }
     return merged;
   });
 }
