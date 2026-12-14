@@ -44,7 +44,9 @@
 //
 // Visit counts: every visit to /app, a shared link and /get/:code also writes one row to
 // app_link_visits (which link, its src or code, iPhone/Android/desktop, whether
-// it came from one of our QR pages, country, and a bot flag). No user agent,
+// it came from one of our QR pages, country, a bot flag, and the store the
+// response sends the visitor to: 'ios' for the App Store, 'android' for Google
+// Play, null for a page such as the QR page or the iPhone invite page). No user agent,
 // IP address or anything else about the person is stored. The write runs in
 // ctx.waitUntil after the response has gone, so the redirect never waits on
 // it, and a failed write (table missing, Supabase down) changes nothing for
@@ -52,6 +54,9 @@
 // app_link_visit_people_counts view, which also leaves out crawler sweeps that
 // pass the user-agent check (supabase/migrations/20261214000001_app_link_visit_sweeps.sql;
 // app_link_visit_counts from 20261213000001_app_link_visits.sql still counts them).
+// The store column comes from 20261214210000_app_link_visit_store.sql; until it
+// is applied, a write that names it is refused and logVisit writes the row
+// again without it, so the Worker may ship before or after that migration.
 //
 // Falls through to static asset serving (env.ASSETS) for every other path.
 
@@ -100,26 +105,53 @@ function srcParam(url) {
 
 // One row per visit to /app or /get/:code. Called through ctx.waitUntil, so it
 // must never throw.
-async function logVisit({ link, code, src, platform, via, country, bot }) {
+//
+// store ('ios', 'android' or null) is the newest column. If the database
+// doesn't have it yet (PostgREST answers PGRST204, "column not found") or the
+// public key may not insert it yet (42501, "permission denied"), the row is
+// written once more without it, so a visit is never lost to the ship order.
+const MISSING_COLUMN_CODES = new Set(['PGRST204', '42501']);
+
+async function insertVisit(row) {
+  return fetch(`${SUPABASE_URL}/rest/v1/app_link_visits`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    },
+    body: JSON.stringify(row),
+  });
+}
+
+async function refusedForMissingColumn(res) {
+  if (res.status < 400 || res.status >= 500) return false;
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/app_link_visits`, {
-      method: 'POST',
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal',
-      },
-      body: JSON.stringify({
-        link,
-        code: code ?? null,
-        src,
-        platform: platform === 'web' ? 'desktop' : platform,
-        via: via ?? null,
-        country: typeof country === 'string' && /^[A-Z0-9]{2}$/.test(country) ? country : null,
-        is_bot: bot,
-      }),
-    });
+    const body = await res.json();
+    return MISSING_COLUMN_CODES.has(body?.code);
+  } catch {
+    return false;
+  }
+}
+
+async function logVisit({ link, code, src, platform, via, country, bot, store }) {
+  try {
+    const row = {
+      link,
+      code: code ?? null,
+      src,
+      platform: platform === 'web' ? 'desktop' : platform,
+      via: via ?? null,
+      country: typeof country === 'string' && /^[A-Z0-9]{2}$/.test(country) ? country : null,
+      is_bot: bot,
+      store: store === 'ios' || store === 'android' ? store : null,
+    };
+    let res = await insertVisit(row);
+    if (!res.ok && (await refusedForMissingColumn(res))) {
+      const { store: _store, ...withoutStore } = row;
+      res = await insertVisit(withoutStore);
+    }
     if (!res.ok) console.error('app link visit log failed', res.status);
   } catch (e) {
     console.error('app link visit log failed', e);
@@ -305,7 +337,8 @@ function appStoreUrlFor(url) {
 // /app?src=<where the link was shown>, e.g. home_header, blog, app_bar, hoodie.
 // With &store=ios (the site's App Store badges, lib/appStoreLink.js) it goes
 // to the App Store on every device, the way the badge says, after the visit
-// has been counted under its src.
+// has been counted under its src. &store=android does the same for Google
+// Play, with the smart link's utm-only referrer.
 const APP_PAGE = {
   title: 'Get Tatulogue on your phone',
   intro: 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Or join right here on the web.',
@@ -471,24 +504,29 @@ async function sharePreview(shared, url) {
   return (shared.lookup && (await shared.lookup(url.pathname))) || shared.fallback;
 }
 
-async function smartLink(url, userAgent, src, page = APP_PAGE, shared = null) {
-  const platform = detectPlatform(userAgent);
-
-  if (url.searchParams.get('store') === 'ios') return redirect(appStoreUrlFor(url));
-
+// Where smartLink sends a visitor: 'ios' (the App Store), 'android' (Google
+// Play), or null for a page (the QR page, or a shared link's page). The visit
+// log records the same answer, so the two can't drift apart.
+export function smartLinkStore(url, userAgent, shared = null) {
+  const asked = url.searchParams.get('store');
+  if (asked === 'ios' || asked === 'android') return asked;
   // A link preview crawler gets the page with its tags, whatever device its
   // user agent names; a store redirect would show the store's preview instead.
-  if (shared && isBot(userAgent)) {
-    return sharePage(url, src, page, await sharePreview(shared, url));
-  }
+  if (shared && isBot(userAgent)) return null;
+  const platform = detectPlatform(userAgent);
+  return platform === 'web' ? null : platform;
+}
 
-  if (platform === 'android') {
+async function smartLink(url, userAgent, src, page = APP_PAGE, shared = null) {
+  const store = smartLinkStore(url, userAgent, shared);
+
+  if (store === 'ios') return redirect(appStoreUrlFor(url));
+  if (store === 'android') {
     const referrer = encodeURIComponent(
       `utm_source=tatulogue.com&utm_medium=smart_link&utm_campaign=${src}`,
     );
     return redirect(`${PLAY_STORE_URL}&referrer=${referrer}`);
   }
-  if (platform === 'ios') return redirect(appStoreUrlFor(url));
 
   if (shared) return sharePage(url, src, page, await sharePreview(shared, url));
 
@@ -529,7 +567,15 @@ export default {
       if (request.method === 'GET') {
         await inBackground(
           ctx,
-          logVisit({ link: 'app', src, platform: detectPlatform(userAgent), via, country, bot: isBot(userAgent) }),
+          logVisit({
+            link: 'app',
+            src,
+            platform: detectPlatform(userAgent),
+            via,
+            country,
+            bot: isBot(userAgent),
+            store: smartLinkStore(url, userAgent),
+          }),
         );
       }
       return smartLink(url, userAgent, src);
@@ -541,7 +587,15 @@ export default {
       if (request.method === 'GET') {
         await inBackground(
           ctx,
-          logVisit({ link: 'app', src: shared.src, platform: detectPlatform(userAgent), via, country, bot: isBot(userAgent) }),
+          logVisit({
+            link: 'app',
+            src: shared.src,
+            platform: detectPlatform(userAgent),
+            via,
+            country,
+            bot: isBot(userAgent),
+            store: smartLinkStore(url, userAgent, shared),
+          }),
         );
       }
       return smartLink(url, userAgent, shared.src, shared.page, shared);
@@ -559,7 +613,10 @@ export default {
       // app_link_visits counts every code.
       const logs = [logClick(code, platform, userAgent, via)];
       if (request.method === 'GET') {
-        logs.push(logVisit({ link: 'get', code, src: srcParam(url), platform, via, country, bot: isBot(userAgent) }));
+        // Android goes straight to Google Play; iPhone gets the invite page
+        // (its button opens the App Store) and computers the QR page: no store.
+        const store = platform === 'android' ? 'android' : null;
+        logs.push(logVisit({ link: 'get', code, src: srcParam(url), platform, via, country, bot: isBot(userAgent), store }));
       }
       await inBackground(ctx, Promise.all(logs));
 

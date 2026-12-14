@@ -88,6 +88,10 @@ export interface AppLinkVisitStat {
   platform: 'ios' | 'android' | 'desktop';
   visits: number;
   qr_page_scans: number;
+  /** Of visits, how many were sent to the App Store / Google Play (absent
+   * before 20261214210000_app_link_visit_store.sql; null-store visits got a page). */
+  to_app_store?: number;
+  to_google_play?: number;
   sweep_visits?: number;
 }
 

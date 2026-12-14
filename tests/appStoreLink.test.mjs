@@ -90,7 +90,8 @@ for (const [device, ua] of Object.entries(UA)) {
     assert.equal(res.headers.get('location'), APP_STORE);
     const platform = device === 'iphone' ? 'ios' : device;
     assert.deepEqual(rows, [
-      { link: 'app', code: null, src: 'style_blackwork', platform, via: null, country: null, is_bot: false },
+      // store: 'ios' tells a badge tap on a computer apart from a visit that ends on the QR page.
+      { link: 'app', code: null, src: 'style_blackwork', platform, via: null, country: null, is_bot: false, store: 'ios' },
     ]);
   });
 }
