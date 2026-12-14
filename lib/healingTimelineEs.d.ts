@@ -15,6 +15,8 @@ export interface FuenteEs {
   href: string;
   /** The page's own language: "en" pages are marked "en inglés". */
   lang: 'es' | 'en';
+  /** Read from a stored copy, not live on READ_ON: how a sentence names it, and the copy's date. */
+  storedCopy?: { label: string; date: string };
 }
 export type SourceIdEs =
   | 'cleveland'
@@ -63,3 +65,5 @@ export declare function stageFor(day: number | null | undefined): StageEs | null
 export declare function dayLabel(day: number): string;
 export declare function citedSources(): SourceIdEs[];
 export declare function healingFaq(): FaqItem[];
+export declare function storedCopySources(): SourceIdEs[];
+export declare function storedCopyPhrase(): string;

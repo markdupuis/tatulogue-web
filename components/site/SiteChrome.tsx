@@ -11,7 +11,7 @@ export const SITE_STYLES = `
   .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
 `;
 
-export function SiteHeader({ source, webHref }: { source?: string; webHref?: string } = {}) {
+export function SiteHeader({ source, webHref, appCc }: { source?: string; webHref?: string; appCc?: string } = {}) {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
@@ -24,7 +24,7 @@ export function SiteHeader({ source, webHref }: { source?: string; webHref?: str
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
-          <HeaderJoinButton source={source} webHref={webHref} />
+          <HeaderJoinButton source={source} webHref={webHref} appCc={appCc} />
         </nav>
       </div>
     </header>
@@ -38,13 +38,16 @@ const HEADER_BTN =
  * The header's call to action. Phones get "Get the app", which goes through the
  * /app smart link (src/worker.js) to the right store; wider screens get "Join
  * free", which opens the web app. Pure markup, so it works on every page,
- * server-rendered or not.
+ * server-rendered or not. appCc picks the App Store country for iPhones (the
+ * Spanish healing timeline passes "mx", like its own app links); without it
+ * the link is as before.
  */
-export function HeaderJoinButton({ webHref, source = 'header' }: { webHref?: string; source?: string }) {
+export function HeaderJoinButton({ webHref, source = 'header', appCc }: { webHref?: string; source?: string; appCc?: string }) {
   const web = webHref ?? webAppUrl({ medium: 'header', campaign: 'header_join' });
+  const appHref = appCc ? `/app?src=${source}&cc=${appCc}` : `/app?src=${source}`;
   return (
     <>
-      <a href={`/app?src=${source}`} data-app-cta="header" className={`md:hidden ${HEADER_BTN}`}>
+      <a href={appHref} data-app-cta="header" className={`md:hidden ${HEADER_BTN}`}>
         Get the app
       </a>
       <a href={web} data-app-cta="header" className={`hidden md:inline-block ${HEADER_BTN}`}>

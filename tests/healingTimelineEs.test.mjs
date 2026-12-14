@@ -21,6 +21,8 @@ import {
   dayLabel,
   citedSources,
   healingFaq,
+  storedCopySources,
+  storedCopyPhrase,
 } from '../lib/healingTimelineEs.js';
 import { showsBlogBanner, blogBannerHref, appCardSrc } from '../lib/blogBanner.js';
 
@@ -247,4 +249,42 @@ test('the Spanish aftercare guide and the Spanish price page link the tool; the 
   for (const post of ['cuidados-de-un-tatuaje-nuevo', 'cuanto-cuesta-un-tatuaje-en-mexico']) {
     assert.match(page, new RegExp(`href="/blog/${post}"`), post);
   }
+});
+
+test('"huméctalo" keeps its accent, like "lávalo"', () => {
+  const text = [...STAGES.flatMap(s => [s.summary, ...[...s.normal, ...s.todo, ...s.avoid].map(l => l.text)]), ...warningLines().map(l => l.text)].join('\n');
+  assert.doesNotMatch(text, /\b[Hh]umectalo\b/);
+  assert.match(STAGES.find(s => s.id === 'primera-semana').summary, /huméctalo/);
+});
+
+test('the page says which sources were read live on READ_ON and which from a stored copy', () => {
+  // The FDA page and the 911 report could only be read from stored copies.
+  assert.deepEqual(storedCopySources(), ['fda', 'gob911']);
+  assert.equal(SOURCES.fda.storedCopy.date, 'del 15 de noviembre de 2026');
+  assert.equal(SOURCES.gob911.storedCopy.date, 'sin fecha');
+  assert.equal(
+    storedCopyPhrase(),
+    'la FDA (copia del 15 de noviembre de 2026) y el reporte del 911 del Gobierno de México (copia sin fecha)',
+  );
+  // No line on the page claims every source was read on READ_ON.
+  assert.doesNotMatch(page, /todas leídas/);
+  assert.match(page, /Fuentes, leídas el \{readOnLong\(\)\}\s*\{copies\.length > 0 && ', salvo donde se indica'\}/);
+  assert.match(page, /\{s\.storedCopy && ` · leímos una copia guardada \$\{s\.storedCopy\.date\}`\}/);
+  assert.match(page, /salvo \$\{storedCopyPhrase\(\)\}: de esas fuentes leímos una copia guardada, no la página en vivo/);
+  assert.match(page, /en una copia guardada\)'\}/);
+});
+
+test('the 911 report is credited to both bodies its cover names', () => {
+  assert.match(SOURCES.gob911.name, /COMPREVNNA/);
+  assert.match(SOURCES.gob911.name, /Secretaría Ejecutiva del SIPINNA/);
+});
+
+test('the header\'s "Get the app" on this page opens the Mexican App Store too; English pages are unchanged', () => {
+  assert.match(page, /<SiteHeader source=\{SRC\} webHref=\{web\} appCc="mx" \/>/);
+  const chrome = read('components/site/SiteChrome.tsx');
+  assert.match(chrome, /const appHref = appCc \? `\/app\?src=\$\{source\}&cc=\$\{appCc\}` : `\/app\?src=\$\{source\}`;/);
+  assert.match(chrome, /<a href=\{appHref\} data-app-cta="header"/);
+  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{appCc\} \/>/);
+  // The English tool passes no country.
+  assert.match(read('app/tattoo-healing-timeline/page.tsx'), /<SiteHeader source=\{SRC\} webHref=\{web\} \/>/);
 });
