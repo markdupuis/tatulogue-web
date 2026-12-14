@@ -6,6 +6,8 @@ import type { AppLinkVisitStat } from '../../lib/admin/types';
 // Visits to tatulogue.com/app?src=… and tatulogue.com/get/<code>, counted by
 // the Cloudflare Worker before it sends the phone to its store. One row per
 // source (the QR code, merch item or page link), split by device type.
+// Bots and crawler sweeps (one machine opening many pages' app buttons within
+// minutes) are left out; the sweeps are counted in a line under the table.
 
 type Range = 'week' | 'four_weeks' | 'all';
 
@@ -47,6 +49,7 @@ export function summarize(rows: AppLinkVisitStat[], since: string | null): Sourc
   const bySource = new Map<string, SourceRow>();
   for (const row of rows) {
     if (since && row.week < since) continue;
+    if (row.visits === 0) continue; // this source only had sweeps
     const label = sourceLabel(row);
     const entry =
       bySource.get(label) ?? { key: label, label, ios: 0, android: 0, desktop: 0, qr: 0, total: 0 };
@@ -61,10 +64,12 @@ export function summarize(rows: AppLinkVisitStat[], since: string | null): Sourc
 export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
   const [range, setRange] = useState<Range>('four_weeks');
 
-  const sources = useMemo(() => {
-    const since = range === 'week' ? weekStart(0) : range === 'four_weeks' ? weekStart(3) : null;
-    return summarize(rows, since);
-  }, [rows, range]);
+  const since = range === 'week' ? weekStart(0) : range === 'four_weeks' ? weekStart(3) : null;
+  const sources = useMemo(() => summarize(rows, since), [rows, since]);
+  const sweeps = useMemo(
+    () => rows.reduce((n, row) => (since && row.week < since ? n : n + (row.sweep_visits ?? 0)), 0),
+    [rows, since],
+  );
 
   const totals = sources.reduce(
     (t, s) => ({
@@ -81,7 +86,7 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-white/40">
-          Visits to the app links before they go to the App Store or Google Play. Weeks start on Monday (UTC). Bots and link previews are left out.
+          Visits to the app links before they go to the App Store or Google Play. Weeks start on Monday (UTC). Bots, link previews and crawler sweeps are left out.
         </p>
         <div className="flex gap-1 rounded-lg border border-white/8 bg-white/[0.02] p-1">
           {RANGES.map((r) => (
@@ -137,6 +142,12 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
             </tbody>
           </table>
         </div>
+      )}
+      {sweeps > 0 && (
+        <p className="mt-3 text-xs text-white/40">
+          {sweeps} more {sweeps === 1 ? 'visit' : 'visits'} in this range came from crawler sweeps: computer visits that hit 3 or more
+          different pages&apos; app buttons within 3 minutes. They are kept in the log but not counted above.
+        </p>
       )}
     </div>
   );

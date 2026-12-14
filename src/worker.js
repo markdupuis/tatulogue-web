@@ -29,7 +29,9 @@
 // ctx.waitUntil after the response has gone, so the redirect never waits on
 // it, and a failed write (table missing, Supabase down) changes nothing for
 // the visitor. Read the counts on /admin/analytics or from the
-// app_link_visit_counts view (supabase/migrations/20261213000001_app_link_visits.sql).
+// app_link_visit_people_counts view, which also leaves out crawler sweeps that
+// pass the user-agent check (supabase/migrations/20261214000001_app_link_visit_sweeps.sql;
+// app_link_visit_counts from 20261213000001_app_link_visits.sql still counts them).
 //
 // Falls through to static asset serving (env.ASSETS) for every other path.
 
