@@ -5,6 +5,7 @@ description: "Cuidados de un tatuaje nuevo, día por día: cuánto dejar el plá
 date: 2026-12-13
 dateModified: 2026-12-13
 author: Tatulogue Team
+lang: es-MX
 category: education
 tags: [cuidados-tatuaje, tatuaje-nuevo, aftercare, cicatrizacion, tatuajes-mexico, espanol]
 featured: false
