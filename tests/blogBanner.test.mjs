@@ -257,3 +257,10 @@ test('the desktop card keeps clear of the text on the tool pages and the store, 
   assert.equal(appCardLayout({ viewportWidth: 1440, contentRight: right(1440) }), 'compact');
   assert.equal(appCardLayout({ viewportWidth: 1920, contentRight: right(1920) }), 'full');
 });
+
+test('the desktop card keeps clear of the text on the tattoo meanings index pages', () => {
+  const en = read('../app/tattoo-meanings/page.tsx');
+  assert.match(en, /<section data-app-bar-avoid className="relative overflow-hidden/);
+  assert.match(en, /<div data-app-bar-avoid className="max-w-5xl mx-auto/);
+  assert.match(read('../app/significado-de-los-tatuajes/page.tsx'), /<article lang="es-MX" data-app-bar-avoid>/);
+});

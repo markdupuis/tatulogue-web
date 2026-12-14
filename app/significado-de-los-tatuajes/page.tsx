@@ -95,7 +95,8 @@ export default function SignificadoDeLosTatuajesPage() {
 
       <SiteHeader source={SRC} webHref={web} />
 
-      <article lang="es-MX">
+      {/* data-app-bar-avoid: the desktop app card (AppBar) keeps clear of this page's columns. */}
+      <article lang="es-MX" data-app-bar-avoid>
         <section className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
           <div
             className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
