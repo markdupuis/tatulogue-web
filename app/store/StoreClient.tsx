@@ -1433,8 +1433,10 @@ function StoreUI({ products }: { products: Product[] }) {
   // Feature the hoodie in the hero when it exists; otherwise the first product.
   const featured = products.find((p) => p.slug === 'tatulogue-hoodie') ?? products[0];
 
+  // data-app-bar-avoid: the desktop app card (AppBar) keeps clear of the store's
+  // columns, so it never sits on a product card's name.
   return (
-    <main className="min-h-screen bg-[#07070d] text-white overflow-x-hidden antialiased font-body">
+    <main data-app-bar-avoid className="min-h-screen bg-[#07070d] text-white overflow-x-hidden antialiased font-body">
       <BrandStyles />
       <StoreNav onOpenCart={() => setCartOpen(true)} />
 

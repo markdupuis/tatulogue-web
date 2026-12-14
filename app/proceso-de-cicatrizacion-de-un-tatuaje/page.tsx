@@ -5,7 +5,16 @@ import InlineStyle from '@/components/site/InlineStyle';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import { webAppUrl } from '@/lib/appLinks';
 import { faqSchema, jsonLd } from '@/lib/cities';
-import { READ_ON, SOURCES, STAGES, WARNINGS, citedSources, healingFaq } from '@/lib/healingTimelineEs';
+import {
+  READ_ON,
+  SOURCES,
+  STAGES,
+  WARNINGS,
+  citedSources,
+  healingFaq,
+  storedCopyPhrase,
+  storedCopySources,
+} from '@/lib/healingTimelineEs';
 import LineaDeTiempo from './LineaDeTiempo';
 import ListaConFuentes, { STAGE_COLOURS, SourceLinks } from './ListaConFuentes';
 
@@ -103,6 +112,8 @@ const CTA_LABELS = {
 export default function ProcesoDeCicatrizacionPage() {
   const faq = healingFaq();
   const web = webAppUrl({ medium: 'heal_tool_es', campaign: SRC }, SRC);
+  // Sources read from a stored copy, not live on READ_ON: the page says which.
+  const copies = storedCopySources();
 
   return (
     <main className="min-h-screen bg-[#07070d] text-white antialiased font-body overflow-x-hidden">
@@ -112,9 +123,10 @@ export default function ProcesoDeCicatrizacionPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageSchema()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(faq)) }} />
 
-      <SiteHeader source={SRC} webHref={web} />
+      <SiteHeader source={SRC} webHref={web} appCc="mx" />
 
-      <article lang="es-MX">
+      {/* data-app-bar-avoid: the desktop app card (AppBar) keeps clear of this page's columns. */}
+      <article lang="es-MX" data-app-bar-avoid>
         {/* Hero */}
         <section className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
           <div
@@ -136,7 +148,8 @@ export default function ProcesoDeCicatrizacionPage() {
               ¿Esto es normal? Elige el día que te tatuaste y ve en qué etapa de la cicatrización vas: qué es normal
               ahorita, qué hacer, qué evitar y las señales de que tienes que ir al médico. Cada línea de la herramienta y
               de las señales de alerta liga a la fuente de salud de donde sale, leída el{' '}
-              <time dateTime={READ_ON}>{readOnLong()}</time>. Los rangos de días son una guía aproximada. Lo que te diga
+              <time dateTime={READ_ON}>{readOnLong()}</time>
+              {copies.length > 0 && ' (o, donde lo decimos en las fuentes, en una copia guardada)'}. Los rangos de días son una guía aproximada. Lo que te diga
               tu tatuador va primero, y esto no es un consejo médico.
             </p>
           </div>
@@ -247,7 +260,10 @@ export default function ProcesoDeCicatrizacionPage() {
                 KidsHealth, el tríptico sobre tatuajes de la Secretaría de Salud del Estado de México, y las páginas sobre
                 cuidados e infección de tatuajes de la Academia Estadounidense de Dermatología (AAD) y de Cleveland
                 Clinic, y la del NHS sobre celulitis, que solo existen en inglés (las marcamos con EN). Todo lo leímos el{' '}
-                {readOnLong()}. Cada línea liga a las páginas en las que se basa.
+                {readOnLong()}
+                {copies.length > 0 &&
+                  `, salvo ${storedCopyPhrase()}: de esas fuentes leímos una copia guardada, no la página en vivo`}
+                . Cada línea liga a las páginas en las que se basa.
               </p>
               <p>
                 El NHS es el servicio de salud del Reino Unido, y su página dice que llames al 999, el número de
@@ -319,7 +335,8 @@ export default function ProcesoDeCicatrizacionPage() {
           {/* Sources */}
           <section aria-labelledby="fuentes" className="max-w-4xl">
             <h2 id="fuentes" className="font-display text-xl md:text-2xl font-black tracking-tight mb-4">
-              Fuentes, todas leídas el {readOnLong()}
+              Fuentes, leídas el {readOnLong()}
+              {copies.length > 0 && ', salvo donde se indica'}
             </h2>
             <ul className="space-y-2 text-sm text-white/60">
               {citedSources().map(id => {
@@ -331,6 +348,7 @@ export default function ProcesoDeCicatrizacionPage() {
                     </a>
                     , &ldquo;{s.title}&rdquo; · {s.kind} · {s.dated}
                     {s.lang === 'en' && ' · en inglés'}
+                    {s.storedCopy && ` · leímos una copia guardada ${s.storedCopy.date}`}
                   </li>
                 );
               })}

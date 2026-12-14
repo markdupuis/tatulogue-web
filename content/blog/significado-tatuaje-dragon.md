@@ -84,7 +84,7 @@ Si vas a hacerte algo japonés completo, aprende las reglas de fondo, nubes, vie
 
 El dragón es uno de los doce animales del horóscopo chino. Un Año del Dragón llega una vez cada doce años. 2024 fue el último, así que el siguiente cae en 2036. Hay quien se tatúa su animal del horóscopo chino por su año de nacimiento.
 
-[National Geographic en español](https://www.nationalgeographicla.com/historia/2024/02/ano-nuevo-chino-2024-cuando-comienza-y-que-animal-lo-representara) lo confirma: "2024 es el año del dragón". Y sobre el horóscopo chino dice: "Tiene 12 signos y está formado por animales en un ciclo que se repite cada 12 años". Cuenta hacia atrás de doce en doce desde 2024 para revisar el tuyo: 2012, 2000, 1988, 1976.
+El [Museo de Historia Natural del Condado de Los Ángeles](https://nhm.org/stories/year-dragon) (en inglés) lo confirma: el Año Nuevo lunar de 2024 abrió el Año del Dragón, que llega una vez cada doce años. Cuenta hacia atrás de doce en doce desde 2024 para revisar el tuyo: 2012, 2000, 1988, 1976.
 
 Un detalle si naciste en enero o febrero: el año del horóscopo chino empieza con el Año Nuevo chino, no el 1 de enero, y el Año Nuevo lunar puede caer entre el 21 de enero y el 20 de febrero, según [National Geographic Education](https://education.nationalgeographic.org/resource/lunar-new-year/) (en inglés). El Año del Dragón de 2024, por ejemplo, empezó el 10 de febrero: "En 2024, el Año Nuevo chino se celebrará el sábado 10 de febrero", dice [National Geographic en español](https://www.nationalgeographicla.com/historia/2024/02/ano-nuevo-chino-2024-cuando-comienza-y-que-animal-lo-representara). Así que revisa la fecha del Año Nuevo chino de tu año antes de tatuarte el dragón por eso.
 
@@ -96,7 +96,7 @@ En las historias europeas, el dragón casi siempre es el villano. El ejemplo má
 
 [Vatican News](https://www.vaticannews.va/es/santos/04/23/s--jorge--martir.html) cuenta la leyenda de San Jorge así: "Se cuenta que en la ciudad de Selem en Libia, había un gran estanque donde vivía un terrible dragón". Un día le tocó a la hija del rey, y Jorge "mató al dragón clavándole su lanza". Un tatuaje de San Jorge y el dragón habla de valor: enfrentar a la bestia, no ser la bestia.
 
-La [Wikipedia en español](https://es.wikipedia.org/wiki/N%C3%AD%C3%B0h%C3%B6ggr) dice que Níðhöggr vive donde crece una de las raíces del árbol Yggdrasil, "la cual roe sin cesar hasta que venga el Ragnarök". Esa es una opción más oscura, buena para blackwork pesado.
+La [Wikipedia](https://en.wikipedia.org/wiki/Nidhogg) (en inglés) lo describe como un dragón germánico de la mitología nórdica del que se dice que roe las raíces del árbol del mundo, Yggdrasil. Esa es una opción más oscura, buena para blackwork pesado.
 
 Y luego están los galeses. El [Flag Institute](https://www.flaginstitute.org/wp/flags/wales-flag/) (en inglés) explica que la bandera de Gales, el Dragón Rojo o *Y Ddraig Goch*, es la bandera nacional de Gales, y que su diseño, un gran dragón rojo sobre un fondo blanco y verde, se adoptó oficialmente en 1959. Para quien tiene raíces galesas, es una pieza de herencia.
 

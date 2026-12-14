@@ -32,7 +32,9 @@ import {
 // Spanish post its code is counted as src=app_bar_es and its web link as
 // utm_campaign=sticky_app_bar_es. And on a post it keeps to the space beside
 // the text (the post's article carries data-app-bar-avoid): the full card if it
-// fits, a narrow one if only that fits, none if neither does.
+// fits, a narrow one if only that fits, none if neither does. The tool pages
+// (healing timeline in English and Spanish, cost calculator, pain chart) and
+// the store carry data-app-bar-avoid too, so the card covers no text there.
 
 const DISMISS_KEY = 'tl_app_bar_dismissed_at';
 const DISMISS_DAYS = 14;
@@ -42,8 +44,8 @@ const HIDDEN_PREFIXES = ['/admin'];
 // screen the bar steps aside, so the visitor never sees two sets of app buttons
 // at once (the store's "Get the app" section does this).
 const YIELD_SELECTOR = '[data-app-bar-yield]';
-// Text the desktop card must never cover: the centred columns of a post.
-const AVOID_SELECTOR = '[data-app-bar-avoid] .mx-auto';
+// Text the desktop card must never cover: the centred columns of a post, a tool page or the store.
+const AVOID_SELECTOR = '[data-app-bar-avoid] .mx-auto, .mx-auto[data-app-bar-avoid]';
 
 // Where the post's text and pictures end on the right (inside each column's
 // padding), in CSS px, or null when the page has nothing to keep clear of.

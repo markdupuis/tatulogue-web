@@ -99,8 +99,8 @@ export default function TattooPainChartPage() {
 
       <SiteHeader source={SRC} webHref={web} />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
+      {/* Hero. data-app-bar-avoid here and on the body: the desktop app card (AppBar) keeps clear of their columns. */}
+      <section data-app-bar-avoid className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
@@ -125,7 +125,7 @@ export default function TattooPainChartPage() {
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-6 py-12 space-y-16">
+      <div data-app-bar-avoid className="max-w-5xl mx-auto px-6 py-12 space-y-16">
         <section aria-label="Pain chart">
           <PainChart appHref={appHref} />
         </section>

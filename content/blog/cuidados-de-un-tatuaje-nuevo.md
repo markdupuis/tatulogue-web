@@ -144,7 +144,7 @@ Y si algo no se ve bien, no lo adivines. Médico primero.
 
 ¿Y la que sigue? Si todavía no decides qué te vas a hacer, en [significado de los tatuajes](/significado-de-los-tatuajes) te contamos qué quiere decir una mariposa, una rosa o un dragón según la cultura y el estilo.
 
-¿Buscas tu próxima pieza? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas tus ideas en colecciones. La app es gratis y está en español: <a href="/app?src=es_cuidados_tatuaje_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
+¿Buscas tu próxima pieza? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas en carpetas las publicaciones que te inspiran. La app es gratis y está en español: <a href="/app?src=es_cuidados_tatuaje_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
 
 ---
 
