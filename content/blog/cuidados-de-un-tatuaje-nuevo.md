@@ -86,7 +86,7 @@ Nada de sol mientras sana. [Mayo Clinic](https://www.mayoclinic.org/healthy-life
 
 Ya sano, el bloqueador es tu mejor amigo. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/caring-for-tattooed-skin) dice que la luz ultravioleta puede deslavar algunas tintas, y recomienda bloqueador de amplio espectro, resistente al agua, FPS 30 o más, 15 minutos antes de salir y otra vez por lo menos cada dos horas. También pide evitar las camas de bronceado.
 
-## ¿Qué no comer con un tatuaje nuevo? Cerdo, chile y mariscos
+## ¿Hay que evitar cerdo, chile o mariscos con un tatuaje nuevo?
 
 Seguro alguien ya te dijo que no comas carne de puerco, chile o mariscos mientras sana. Revisamos las páginas de cuidados de Cleveland Clinic, Mayo Clinic, la AAD y KidsHealth que usamos en esta guía: ninguna menciona comida que haya que evitar. El [folleto de salud del Estado de México](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) tampoco habla de comida.
 
@@ -94,7 +94,7 @@ Lo que sí sale en esas fuentes es lo de arriba: lavar, humectar, nada de sol ni
 
 ## ¿Puedo hacer ejercicio con un tatuaje nuevo?
 
-Las fuentes médicas de esta guía no dan una regla para el gimnasio. Lo que sí dicen aplica igual cuando entrenas: Cleveland Clinic pide ropa holgada y que deja respirar, y Mayo Clinic evitar lo que se pueda pegar al tatuaje. Nada de alberca hasta que sane. Si tu tatuaje está en una zona que roza con la máquina o la ropa del gym, pregúntale a tu tatuador cuándo volver.
+Las fuentes médicas de esta guía no dan una regla para el gimnasio. Lo que sí dicen aplica igual cuando entrenas: Cleveland Clinic pide ropa holgada y transpirable, y Mayo Clinic evitar lo que se pueda pegar al tatuaje. Nada de alberca hasta que sane. Si tu tatuaje está en una zona que roza con la máquina o la ropa del gym, pregúntale a tu tatuador cuándo volver.
 
 ## Lo que no debes hacer con un tatuaje nuevo
 
@@ -107,11 +107,11 @@ Las fuentes médicas de esta guía no dan una regla para el gimnasio. Lo que sí
 
 ## Tatuaje infectado: síntomas y cuándo ir al médico
 
-Algo de rojez e hinchazón los primeros días es normal. Lo que no es normal es que empeore. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions) dice que veas a tu médico o a un dermatólogo de inmediato si tienes señales de infección, y [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) que busques atención médica enseguida. Las señales que dan:
+Algo de rojez e hinchazón los primeros días es normal. Lo que no es normal es que empeore. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions) dice que veas a tu médico o a un dermatólogo de inmediato si tienes señales de infección, y [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) que veas a un médico si notas alguna. Las señales que dan:
 
 - Rojez que se oscurece o se extiende en vez de bajar, o que se aleja cada vez más del tatuaje.
 - Rayas rojas que salen del tatuaje hacia el centro del cuerpo.
-- Fiebre, escalofríos, temblores o sudoración.
+- Fiebre, escalofríos o temblores.
 - Pus o llagas abiertas en el tatuaje.
 - Mal olor, o mucho líquido saliendo del tatuaje.
 - Dolor que sigue o aumenta en vez de bajar.
