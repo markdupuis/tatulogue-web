@@ -102,7 +102,7 @@ Reserve the high-visibility real estate intentionally. Hands and necks are usual
 
 ## Pain Tradeoffs by Area
 
-Pain scales with placement and it's worth knowing before you book a long session. The most painful spots have thin skin, little fat, and nerve endings close to the surface: ribs, spine, hands, feet, sternum, armpit. The least painful have padding and fewer nerves: outer thigh, outer forearm, outer shoulder, upper back. Plan session length around what you can actually sit.
+Pain scales with placement and it's worth knowing before you book a long session. The most painful spots have thin skin, little fat, and nerve endings close to the surface: ribs, spine, hands, feet, sternum, armpit. The least painful have padding and fewer nerves: outer thigh, outer forearm, outer shoulder, upper back. Plan session length around what you can actually sit. To check a single spot, tap it on our [tattoo pain chart](/tattoo-pain-chart).
 
 The pattern is consistent across every [tattoo pain chart](https://www.healthline.com/health/body-modification/pain-tattoos-chart) out there: the more bone and nerve near the surface, the worse it bites. Ribs are notorious. Hands and feet have bones, tendons, and nerves stacked right under thin skin. The sternum sits directly over bone.
 

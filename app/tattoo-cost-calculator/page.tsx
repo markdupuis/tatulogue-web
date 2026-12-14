@@ -333,7 +333,11 @@ export default function TattooCostCalculatorPage() {
             <Link href="/contact" className="underline hover:text-white">
               contact page
             </Link>
-            . More on how pricing works:{' '}
+            . Wondering how the spot will feel? Our{' '}
+            <Link href="/tattoo-pain-chart" className="underline hover:text-white">
+              tattoo pain chart
+            </Link>{' '}
+            shows it by body part. More on how pricing works:{' '}
             <Link href="/blog/how-much-do-tattoos-cost" className="underline hover:text-white">
               how much tattoos cost
             </Link>{' '}

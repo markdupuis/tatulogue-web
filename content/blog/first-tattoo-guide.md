@@ -73,7 +73,7 @@ You show up, fill out a consent form, and get shown to the station. The artist p
 
 The stencil stage is the most important thirty seconds of the whole day. Take your time here. Move around, twist, check it standing straight and relaxed, not just frozen in a mirror pose. If a stencil only looks right when you're holding yourself stiff, it won't sit right on a moving body. Speak up now; once the needle's in, it's permanent.
 
-Then the machine starts and your brain recalibrates fast. The first few lines are the worst because of anticipation, not pain. After ten minutes most people settle in. It's an irritating scratch-burn, not the torture you built up in your head. Bring headphones, keep your phone charged, and don't watch the whole time if it makes you tense.
+Then the machine starts and your brain recalibrates fast. The first few lines are the worst because of anticipation, not pain. After ten minutes most people settle in. It's an irritating scratch-burn, not the torture you built up in your head. Bring headphones, keep your phone charged, and don't watch the whole time if it makes you tense. Still choosing the spot? Our [tattoo pain chart](/tattoo-pain-chart) shows how much each part of the body tends to hurt.
 
 ---
 
