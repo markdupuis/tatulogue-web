@@ -95,6 +95,14 @@ export function styleSrc(s: StyleRecord | 'index'): string {
   return s === 'index' ? 'style_index' : `style_${s.slug}`;
 }
 
+/** "The largest groups are in Utah (20), Illinois (6) and Idaho (5)." or, with one, "The largest group is in Utah (8)." */
+export function largestGroupsSentence(s: StyleRecord): string {
+  if (s.topRegions.length === 0) return '';
+  return s.topRegions.length === 1
+    ? `The largest group is in ${regionList(s)}.`
+    : `The largest groups are in ${regionList(s)}.`;
+}
+
 /** "Utah (20), Illinois (6) and Idaho (5)". */
 export function regionList(s: StyleRecord): string {
   const parts = s.topRegions.map(r => `${r.name} (${r.artists})`);
@@ -142,6 +150,12 @@ export interface StyleCopy {
   /** Suits you if / think twice if. */
   suits: string;
   thinkTwice: string;
+  /**
+   * For a style the blog already covers in depth: the page aims at finding an
+   * artist, not at the style itself, so it doesn't compete with the guide for
+   * the same search. Title tag, H1 and the start of the meta description.
+   */
+  artistFocus?: { title: string; heading: string; summary: string };
 }
 
 const SRC = {
@@ -166,6 +180,29 @@ const SRC = {
     href: 'https://www.chronicinktattoo.com/blog/what-are-realism-tattoos/',
   },
   certifiedRealism: { label: 'Certified Tattoo Studios: realism', href: 'https://certifiedtattoo.com/blog/realism-tattoos' },
+  inkpplBlackwork: {
+    label: 'iNKPPL: blackwork, the complete guide',
+    href: 'https://inkppl.com/en/magazine/styles/blackwork-tattoos-the-complete-guide-to-bold-black-ink',
+  },
+  tattoodoBlackwork: { label: 'Tattoodo: blackwork', href: 'https://tattoodo.com/guides/styles/blackwork' },
+  storiesFineLine: { label: 'Stories & Ink: fine line tattoos', href: 'https://www.storiesandink.com/blogs/journal/fine-line-tattoos' },
+  monolithFineLine: { label: 'Monolith Studio: fine line', href: 'https://monolithstudio.com/tattoo-styles/fine-line-tattoo' },
+  certifiedFineLine: {
+    label: 'Certified Tattoo Studios: fine line longevity',
+    href: 'https://certifiedtattoo.com/blog/fine-line-tattoos-tips-for-longevity',
+  },
+  certifiedPortrait: {
+    label: 'Certified Tattoo Studios: portrait and realism',
+    href: 'https://certifiedtattoo.com/blog/what-you-need-to-know-about-portrait-and-realism-tattoos',
+  },
+  certifiedPortraitTips: {
+    label: 'Certified Tattoo Studios: getting a portrait right',
+    href: 'https://certifiedtattoo.com/blog/how-to-make-sure-your-portrait-tattoo-is-perfect',
+  },
+  tattooLifePortrait: {
+    label: 'Tattoo Life: portraits in a realistic style',
+    href: 'https://www.tattoolife.com/portraits-on-skin-in-a-realistic-style/',
+  },
 };
 
 export const STYLE_COPY: Record<string, StyleCopy> = {
@@ -333,7 +370,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
   realism: {
     display: 'Realism',
     inSentence: 'realism',
-    alsoCalled: ['realistic tattoos', 'photorealism', 'portrait tattoos'],
+    alsoCalled: ['realistic tattoos', 'photorealism', 'photorealistic tattoos'],
     lead:
       '39 of the 119 verified artists on Tatulogue tag realism, and 32 of them also tag black and grey. It is the style where the artist’s skill shows most, so it pays to look hard before you book.',
     whatItIs: [
@@ -372,6 +409,151 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     ],
     suits: 'you want a portrait, a pet, or anything that should look like a photo, and you’re happy to give it size and time.',
     thinkTwice: 'you want it small and packed with detail, or done fast and cheap.',
+  },
+  blackwork: {
+    display: 'Blackwork',
+    inSentence: 'blackwork',
+    alsoCalled: ['black work', 'blackout tattoos', 'solid black tattoos'],
+    lead:
+      '30 of the 119 verified artists on Tatulogue tag blackwork. Solid black, bold shapes and bare skin left on purpose. Here is what it is, how it holds up and what to ask before you book.',
+    whatItIs: [
+      {
+        text:
+          'Any tattoo done only in black ink. That covers a lot of ground: a solid blackout sleeve and a delicate botanical line piece both count.',
+        source: SRC.inkpplBlackwork,
+      },
+      {
+        text:
+          'The look most people mean is thick outlines and bold, solid black areas set against negative space, the bare skin left between them on purpose.',
+        source: SRC.tattoodoBlackwork,
+      },
+      {
+        text:
+          'It is old: black-only markings go back thousands of years, as far as the hand-poked marks on Ötzi the Iceman, from roughly 3300 BCE. Because solid black hides what is under it, it is also used to cover old tattoos, though that takes a skilled hand.',
+        source: SRC.inkpplBlackwork,
+      },
+      {
+        text:
+          'On Tatulogue, blackwork artists most often also tag black and grey (18), illustrative (16) and traditional (13).',
+      },
+    ],
+    aging: [
+      {
+        text:
+          'Black pigment, usually carbon-based, is the most stable tattoo ink there is. Sunscreen, once it has healed, does the most to keep it dark.',
+        source: SRC.inkpplBlackwork,
+      },
+      {
+        text:
+          'Even, solid black over a large area takes a specific technique, and most full blackout pieces are done in stages. Healed photos are the proof: a portfolio with no healed work at all is a warning sign.',
+        source: SRC.inkpplBlackwork,
+      },
+    ],
+    ask: [
+      'Can I see healed solid black of yours, with no patchy spots?',
+      'How would you use bare skin in this design?',
+      'For a large or blackout piece, how many sessions would it take?',
+      'Could this cover an old tattoo, and how would you plan it?',
+    ],
+    suits: 'you want bold, graphic work that reads from across the room and stays dark for years.',
+    thinkTwice: 'you want color or soft grey shading, or aren’t ready for several sessions on a large solid piece.',
+  },
+  'fine-line': {
+    display: 'Fine Line',
+    inSentence: 'fine line',
+    alsoCalled: ['fine line tattoo artist', 'single needle tattoos', 'fineline tattoos'],
+    lead:
+      '29 of the 119 verified artists on Tatulogue tag fine line. It is the style where healed work tells you the most, so this page is about finding an artist who does it well, and what to ask first.',
+    whatItIs: [
+      {
+        text:
+          'Tattoos made of very fine lines, done with one single needle or several very small ones, for a delicate look.',
+        source: SRC.storiesFineLine,
+      },
+      {
+        text:
+          'Our fine line guide goes deep on how it ages, where it holds and what it costs. This page is the short version, plus who does it on Tatulogue.',
+      },
+      {
+        text:
+          'On Tatulogue, fine line artists most often also tag black and grey (20), illustrative (16) and neo traditional (9).',
+      },
+    ],
+    aging: [
+      {
+        text: 'Most tattooers agree fine line fades faster than bolder work.',
+        source: SRC.storiesFineLine,
+      },
+      {
+        text:
+          'The smaller and more intricate the design, the higher the risk it blurs, and spots that move all day or rub against things are the hardest on it. That is why healed work matters most here: look for healed fine line, and treat a portfolio of fuzzy healed pieces as a red flag.',
+        source: SRC.certifiedFineLine,
+      },
+      {
+        text: 'Touch-ups may be needed to keep the lines sharp.',
+        source: SRC.monolithFineLine,
+      },
+    ],
+    ask: [
+      'Can I see fine line of yours that has healed, a year or more old?',
+      'Single needle or a small grouping for this design, and why?',
+      'How big does it need to be so the lines don’t close up?',
+      'Do you do touch-ups, and what do they cost?',
+    ],
+    suits: 'you want delicate script, botanicals or small line drawings, and you’re fine with sun care and the odd touch-up.',
+    thinkTwice: 'you want it tiny and packed with detail, or on a spot that moves and rubs all day.',
+    artistFocus: {
+      title: 'Fine Line Tattoo Artists: How to Find One Who Does It Well | Tatulogue',
+      heading: 'Fine line tattoo artists',
+      summary: 'How to find a fine line tattoo artist: what to look for in healed work and what to ask before you book.',
+    },
+  },
+  portrait: {
+    display: 'Portrait',
+    inSentence: 'portrait',
+    alsoCalled: ['portrait tattoos', 'memorial portrait tattoos', 'pet portrait tattoos'],
+    lead:
+      '22 of the 119 verified artists on Tatulogue tag portrait, and 17 of them also tag black and grey. A face has nowhere to hide, so here is what to look for and what to ask before you book.',
+    whatItIs: [
+      {
+        text:
+          'A tattoo of a person, in black and grey or in color. Depending on the artist, portraits can be hyper-realistic or done in a looser, more artsy style, and they take real skill and study on the artist’s part.',
+        source: SRC.certifiedPortrait,
+      },
+      {
+        text:
+          'Light makes it: variations of light, and the texture of skin or fur, are what turn a photo into a tattoo with presence.',
+        source: SRC.tattooLifePortrait,
+      },
+      {
+        text:
+          'It starts with your reference. Pick a photo that is well-lit and clear, and look at whether the artist’s portfolio actually has portraits in it.',
+        source: SRC.certifiedPortraitTips,
+      },
+      {
+        text:
+          'On Tatulogue, portrait artists most often also tag black and grey (17), realism (14) and neo traditional (8).',
+      },
+    ],
+    aging: [
+      {
+        text:
+          'Sun can damage tattoo ink and make it fade early, and a portrait can take several sessions of several hours each.',
+        source: SRC.certifiedPortraitTips,
+      },
+      {
+        text:
+          'We couldn’t find a solid source on how small portraits hold up over the years, so we won’t put a number on it. Ask the artist what size your reference needs, and look at their healed work.',
+      },
+    ],
+    ask: [
+      'Can I see healed portraits you’ve done, not only fresh photos?',
+      'Is my reference photo good enough? What would make it better?',
+      'Black and grey or color for this face, and why?',
+      'How big does it need to be, and how many sessions will it take?',
+    ],
+    suits: 'you want a loved one, a pet or a hero on your skin, and you can give the artist a good photo, size and time.',
+    thinkTwice: 'you want it small and fast, or only have a blurry, dark photo to work from.',
   },
 };
 
