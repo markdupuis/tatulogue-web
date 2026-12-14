@@ -23,7 +23,7 @@ That's the whole argument for charging for tattoo draw time, right there. The dr
 
 This one is mostly for artists figuring out how to bill drawing without scaring off good clients. If you're the client wondering why there's a fee before the needle even comes out, stick around too. The answer is pretty fair once you see the numbers.
 
-Clients budgeting for the tattoo itself can get a range from our [tattoo cost calculator](/tattoo-cost-calculator), built from published shop prices.
+Clients budgeting for the tattoo itself can get a range from our [tattoo cost calculator](/tattoo-cost-calculator), built from published price guides and shop prices.
 
 ---
 

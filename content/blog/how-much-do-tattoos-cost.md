@@ -24,7 +24,7 @@ This is the no-spin breakdown. Prices by size. Prices by city. Hourly versus pie
 
 One note on the numbers. We label every figure with where it came from, who published it, and the year. Shop pricing pages are the strongest source. Cost guides that don't explain their method are labeled as estimates. If this is your first piece, read our [first tattoo guide](/blog/first-tattoo-guide) alongside this one.
 
-Want a range for your own idea? Our [tattoo cost calculator](/tattoo-cost-calculator) works one out from size, placement, colour and detail, using published shop prices it links.
+Want a range for your own idea? Our [tattoo cost calculator](/tattoo-cost-calculator) works one out from size, placement, colour and detail, using published price guides and shop prices it links.
 
 ![Tattoo artist in a mask and black gloves tattooing a forearm with a machine](/images/blog/how-much-do-tattoos-cost-1.jpg)
 
