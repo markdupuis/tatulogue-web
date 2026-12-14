@@ -30,7 +30,7 @@ Want the why behind tipping, and what to do if you're unhappy with the piece? Th
 Find your tattoo's price in the left column. The other columns are the tip at each percentage. All of it is our arithmetic, rounded to the cent.
 
 | Tattoo price | 15% | 18% | 20% | 25% |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | $50 | $7.50 | $9 | $10 | $12.50 |
 | $80 | $12 | $14.40 | $16 | $20 |
 | $100 | $15 | $18 | $20 | $25 |
@@ -69,12 +69,12 @@ Round to a bill you actually have. Nobody at a tattoo shop wants $127.83 in exac
 The middle is 20%. Most named artists and shops land between 15 and 25%, a couple go lower, and nobody we found called a tip mandatory. Here's who said what.
 
 | Who | What they said | Source |
-|---|---|---|
+| --- | --- | --- |
 | Pablo Gomez, Atelier Eva, Brooklyn | 15 to 25% of the total cost is a good tip | [Yahoo Life (InStyle), June 2, 2023](https://www.yahoo.com/lifestyle/much-tip-tattoo-artist-153500810.html) |
 | Dim, Blindreason Tattoo | 20% of the total price is the average people tip | Same Yahoo Life piece |
 | Lina Shuliar, tattoo artist | "In general, 20 percent is typical" | [Yahoo Life (Cosmopolitan), Nov 24, 2022](https://www.yahoo.com/lifestyle/youre-getting-inked-heres-much-180000763.html) |
 | Megan Clifton, HandCraft Tattoo, Cincinnati | 20% of the tattoo price, "if you're not sure" | [Female Tattooers](https://www.femaletattooers.com/?p=1553) (undated) |
-| Pat Sinatra, founding member of the Alliance of Professional Tattooists | 20 to 25% is the accepted standard for personal services | [WTOP (U.S. News)](https://wtop.com/news/2022/08/how-much-should-you-tip-a-tattoo-artist/), 2022 |
+| Pat Sinatra, founding member of the Alliance of Professional Tattooists | 20 to 25% is the accepted standard for personal services | [WTOP (U.S. News)](https://wtop.com/news/2022/08/how-much-should-you-tip-a-tattoo-artist/), updated September 2025 |
 | Patrick Cornolo, Speakeasy Custom Tattoo, Chicago | 15 to 20%, and it varies | Same WTOP piece |
 | Paper Crane Tattoo, Long Beach (shop blog) | 10 to 20% of your total cost | [Paper Crane Tattoo](https://papercranetattoo.squarespace.com/blog/tattoo-etiquette-paper-crane-primer) |
 | iNKPPL tattoo magazine | Around 15 to 20% in the US, a custom, not a rule | [iNKPPL, Dec 10, 2026](https://inkppl.com/en/magazine/knowledge/tattoo-tipping) |
@@ -96,7 +96,7 @@ Our take: yes, tip on the whole price, deposit included. Most shops take the dep
 Here's how it plays out on a $500 tattoo with a $100 deposit:
 
 | | Amount | 20% tip on it |
-|---|---|---|
+| --- | --- | --- |
 | What's left to pay on the day | $400 | $80 |
 | The full price of the tattoo | $500 | $100 |
 
@@ -115,7 +115,7 @@ Patrick Cornolo told [U.S. News via WTOP](https://wtop.com/news/2022/08/how-much
 Say your back piece is three sessions billed at $800 each, $2,400 in all. A 20% tip is $480 either way:
 
 | Plan | Session 1 | Session 2 | Session 3 | Total tip |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Even, every session | $160 | $160 | $160 | $480 |
 | A little each time, more at the end | $100 | $100 | $280 | $480 |
 

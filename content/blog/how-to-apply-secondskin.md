@@ -21,7 +21,7 @@ Tattoo aftercare instructions with second skin come down to four moments: puttin
 
 Disclosure: Eric runs SecondSkin Tattoo Aftercare. The numbered steps below are the official ones, word for word. Everything around them is how to actually pull them off on real skin.
 
-SecondSkin™ is a clear adhesive film that goes over a fresh tattoo. The [Coalition Supply product listing](https://www.coalitionsupplypdx.com/products/secondskin-roll) describes it as latex-free, waterproof, breathable and hypoallergenic, and sells it as a 6" x 33' roll or a personal pack of four 5" x 7" sheets. Before you put any adhesive on fresh skin, read our post on [when not to use a second-skin bandage](/blog/second-skin-bandage-when-not-to-use). It covers patch testing and what an adhesive reaction looks like.
+SecondSkin™ is a clear adhesive film that goes over a fresh tattoo. The [Coalition Supply product listing](https://www.coalitionsupplypdx.com/products/secondskin-roll) describes it as latex-free, waterproof, breathable and hypoallergenic, and sells it as a 6" x 33' roll or a personal pack of four 5" x 7" sheets. Waterproof doesn't mean swim-ready, though: our guide on [how long after a tattoo you can swim](/blog/swimming-with-new-tattoo) explains why. Before you put any adhesive on fresh skin, read our post on [when not to use a second-skin bandage](/blog/second-skin-bandage-when-not-to-use). It covers patch testing and what an adhesive reaction looks like.
 
 ## How to apply SecondSkin, step by step
 

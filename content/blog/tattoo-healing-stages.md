@@ -58,7 +58,7 @@ What you should be doing during this window:
 
 - Keep moisturizing but scale back the frequency: skin shouldn't look greasy
 - Stay out of direct sun entirely: UV exposure at this stage can permanently fade new ink
-- No soaking (pools, baths, ocean): the new epidermis is fragile
+- No soaking (pools, baths, ocean): the new epidermis is fragile. Our guide on [how long after a tattoo you can swim](/blog/swimming-with-new-tattoo) has the full timeline
 - Stop wearing tight clothing or anything that rubs the area
 
 If you're getting [fine line work](/blog/fine-line-tattoos-complete-guide), this phase matters even more. Fine lines heal with less margin for error: picking or rubbing during weeks two and three can cause dropout that looks like the artist missed lines. They didn't. You wrecked the heal.
@@ -92,17 +92,20 @@ The best way to vet an artist before booking is to look at their healed work, no
 Most of what happens during healing is normal. Some things aren't. Here's where to pay attention.
 
 **Week 1 red flags:**
+
 - Spreading redness beyond the tattoo border (not just around it)
 - Hot, swollen, and getting worse after day three instead of better
 - Green or yellow discharge: that's infected, not just plasma
 - Fever or red streaks tracking away from the area: get to a doctor immediately
 
 **Weeks 2–3 red flags:**
+
 - Raised bumps filled with fluid that aren't just normal peeling texture
 - Itching so intense it's keeping you up: could indicate an [allergic reaction to specific pigments](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-reactions), particularly red, yellow, and some blue pigments (per the American Academy of Dermatology)
 - Large sections of ink visibly missing before the peel phase is over: this usually means something disrupted the heal
 
 **Weeks 4–6 red flags:**
+
 - Raised, thickened areas that feel like scar tissue forming: keloid response
 - Persistent ink fallout in specific spots without explanation
 
