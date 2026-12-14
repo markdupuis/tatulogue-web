@@ -114,5 +114,237 @@
         "image": "https://files.cdn.printful.com/files/f46/f4653dd3fad72c46161c3c1315980b19_preview.png"
       }
     ]
+  },
+  {
+    "id": 508631788,
+    "slug": "the-traditional-tee",
+    "name": "The Traditional Tee",
+    "description": "Old-school flash across the back: two swallows flying in on the blackletter T, a banner reading PEOPLE OVER PROFIT, and a red rose under it. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Traditional Tee — Swallows and Rose Tattoo Shirt",
+    "thumbnail": "/images/store/the-traditional-tee-back.webp",
+    "variants": [
+      {
+        "sync_variant_id": "@6b20298d45dbe3",
+        "name": "S",
+        "size": "S",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-traditional-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b20298d45dc26",
+        "name": "M",
+        "size": "M",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-traditional-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b20298d45dc61",
+        "name": "L",
+        "size": "L",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-traditional-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b20298d45dc93",
+        "name": "XL",
+        "size": "XL",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-traditional-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b20298d45dcc2",
+        "name": "2XL",
+        "size": "2XL",
+        "color": "",
+        "price_cents": 3400,
+        "image": "/images/store/the-traditional-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b20298d45dce1",
+        "name": "3XL",
+        "size": "3XL",
+        "color": "",
+        "price_cents": 3600,
+        "image": "/images/store/the-traditional-tee-back.webp"
+      }
+    ]
+  },
+  {
+    "id": 508631924,
+    "slug": "the-rebel-tee",
+    "name": "The Rebel Tee",
+    "description": "A skull with the blackletter T on its forehead, a red rose either side, and a banner underneath: ALTERNATIVE SOCIAL MEDIA FOR PEOPLE OVER PROFIT. A red ribbon carries tatulogue.com. TATULOGUE up top. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Rebel Tee — Skull and Roses Tattoo Shirt",
+    "thumbnail": "/images/store/the-rebel-tee-back.webp",
+    "variants": [
+      {
+        "sync_variant_id": "@6b2029bd763653",
+        "name": "S",
+        "size": "S",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-rebel-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029bd763683",
+        "name": "M",
+        "size": "M",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-rebel-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029bd7636a3",
+        "name": "L",
+        "size": "L",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-rebel-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029bd7636b1",
+        "name": "XL",
+        "size": "XL",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-rebel-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029bd7636d2",
+        "name": "2XL",
+        "size": "2XL",
+        "color": "",
+        "price_cents": 3400,
+        "image": "/images/store/the-rebel-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029bd7636e4",
+        "name": "3XL",
+        "size": "3XL",
+        "color": "",
+        "price_cents": 3600,
+        "image": "/images/store/the-rebel-tee-back.webp"
+      }
+    ]
+  },
+  {
+    "id": 508632082,
+    "slug": "the-artist-tee",
+    "name": "The Artist Tee",
+    "description": "A tattooer's hands at work on a sleeved forearm, coil machine and all, under a banner reading PROTECT THE ART over the blackletter T. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Artist Tee — Protect the Art Tattoo Machine Shirt",
+    "thumbnail": "/images/store/the-artist-tee-back.webp",
+    "variants": [
+      {
+        "sync_variant_id": "@6b2029ed19d852",
+        "name": "S",
+        "size": "S",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-artist-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029ed19d872",
+        "name": "M",
+        "size": "M",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-artist-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029ed19d896",
+        "name": "L",
+        "size": "L",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-artist-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029ed19d8a6",
+        "name": "XL",
+        "size": "XL",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-artist-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029ed19d8c2",
+        "name": "2XL",
+        "size": "2XL",
+        "color": "",
+        "price_cents": 3400,
+        "image": "/images/store/the-artist-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b2029ed19d8d5",
+        "name": "3XL",
+        "size": "3XL",
+        "color": "",
+        "price_cents": 3600,
+        "image": "/images/store/the-artist-tee-back.webp"
+      }
+    ]
+  },
+  {
+    "id": 508632181,
+    "slug": "the-community-tee",
+    "name": "The Community Tee",
+    "description": "A handshake across a red heart with rays, under a banner reading FIND YOUR ARTIST. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Community Tee — Find Your Artist Tattoo Shirt",
+    "thumbnail": "/images/store/the-community-tee-back.webp",
+    "variants": [
+      {
+        "sync_variant_id": "@6b202a19a69c16",
+        "name": "S",
+        "size": "S",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-community-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b202a19a69c31",
+        "name": "M",
+        "size": "M",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-community-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b202a19a69c46",
+        "name": "L",
+        "size": "L",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-community-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b202a19a69c63",
+        "name": "XL",
+        "size": "XL",
+        "color": "",
+        "price_cents": 3200,
+        "image": "/images/store/the-community-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b202a19a69c74",
+        "name": "2XL",
+        "size": "2XL",
+        "color": "",
+        "price_cents": 3400,
+        "image": "/images/store/the-community-tee-back.webp"
+      },
+      {
+        "sync_variant_id": "@6b202a19a69c82",
+        "name": "3XL",
+        "size": "3XL",
+        "color": "",
+        "price_cents": 3600,
+        "image": "/images/store/the-community-tee-back.webp"
+      }
+    ]
   }
 ]

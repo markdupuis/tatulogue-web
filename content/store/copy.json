@@ -31,5 +31,61 @@
       "Embroidered blackletter T",
       "One size fits most"
     ]
+  },
+  "the-traditional-tee": {
+    "description": "Old-school flash across the back: two swallows flying in on the blackletter T, a banner reading PEOPLE OVER PROFIT, and a red rose under it. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Traditional Tee — Swallows and Rose Tattoo Shirt",
+    "tagline": "Two swallows, one rose. Old school.",
+    "details": [
+      "Full back print, small chest logo",
+      "Bone, red and green ink on black",
+      "Unisex fit, S–3XL",
+      "Printed when you order it: no warehouse, no leftovers",
+      "Wash cold, inside out. Tumble dry low. Don't iron the print"
+    ],
+    "detail_image": "/images/store/the-traditional-tee-back.webp",
+    "detail_label": "Back"
+  },
+  "the-rebel-tee": {
+    "description": "A skull with the blackletter T on its forehead, a red rose either side, and a banner underneath: ALTERNATIVE SOCIAL MEDIA FOR PEOPLE OVER PROFIT. A red ribbon carries tatulogue.com. TATULOGUE up top. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Rebel Tee — Skull and Roses Tattoo Shirt",
+    "tagline": "Skull and roses, straight off the flash wall.",
+    "details": [
+      "Full back print, small chest logo",
+      "Bone, red and green ink on black",
+      "Unisex fit, S–3XL",
+      "Printed when you order it: no warehouse, no leftovers",
+      "Wash cold, inside out. Tumble dry low. Don't iron the print"
+    ],
+    "detail_image": "/images/store/the-rebel-tee-back.webp",
+    "detail_label": "Back"
+  },
+  "the-artist-tee": {
+    "description": "A tattooer's hands at work on a sleeved forearm, coil machine and all, under a banner reading PROTECT THE ART over the blackletter T. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Artist Tee — Protect the Art Tattoo Machine Shirt",
+    "tagline": "For the hands that do the work.",
+    "details": [
+      "Full back print, small chest logo",
+      "Bone ink on black",
+      "Unisex fit, S–3XL",
+      "Printed when you order it: no warehouse, no leftovers",
+      "Wash cold, inside out. Tumble dry low. Don't iron the print"
+    ],
+    "detail_image": "/images/store/the-artist-tee-back.webp",
+    "detail_label": "Back"
+  },
+  "the-community-tee": {
+    "description": "A handshake across a red heart with rays, under a banner reading FIND YOUR ARTIST. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
+    "seo_title": "The Community Tee — Find Your Artist Tattoo Shirt",
+    "tagline": "Find your artist. Shake on it.",
+    "details": [
+      "Full back print, small chest logo",
+      "Bone and red ink on black",
+      "Unisex fit, S–3XL",
+      "Printed when you order it: no warehouse, no leftovers",
+      "Wash cold, inside out. Tumble dry low. Don't iron the print"
+    ],
+    "detail_image": "/images/store/the-community-tee-back.webp",
+    "detail_label": "Back"
   }
 }
