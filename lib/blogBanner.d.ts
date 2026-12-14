@@ -20,3 +20,29 @@ export declare function showsBlogBanner(input: {
   platform: 'ios' | 'android' | 'desktop';
   viewportWidth: number;
 }): boolean;
+
+export declare const APP_CARD_SRC: 'app_bar';
+export declare const APP_CARD_SRC_ES: 'app_bar_es';
+export declare const APP_CARD_CAMPAIGN: 'sticky_app_bar';
+export declare const APP_CARD_CAMPAIGN_ES: 'sticky_app_bar_es';
+export interface AppCardText {
+  label: string;
+  title: string;
+  sub: string;
+  shortTitle: string;
+  shortSub: string;
+  web: string;
+  shortWeb: string;
+  dismiss: string;
+  qr: string;
+}
+export declare const APP_CARD_TEXT: { en: AppCardText; es: AppCardText };
+export declare function appCardText(lang?: string | null): AppCardText;
+export declare function appCardSrc(lang?: string | null): 'app_bar' | 'app_bar_es';
+export declare function appCardCampaign(lang?: string | null): 'sticky_app_bar' | 'sticky_app_bar_es';
+export declare function appCardQrLink(base: string, lang?: string | null): string;
+export declare const APP_CARD_WIDTH: { full: number; compact: number };
+export declare const APP_CARD_RIGHT: number;
+export declare const APP_CARD_GAP: number;
+export type AppCardLayout = 'full' | 'compact' | 'none';
+export declare function appCardLayout(input: { viewportWidth: number; contentRight: number | null }): AppCardLayout;

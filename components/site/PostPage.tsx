@@ -162,7 +162,8 @@ export default function PostPage({ post }: { post: Post }) {
 
       <SiteHeader />
 
-      <article lang={post.lang}>
+      {/* data-app-bar-avoid: the desktop app card (AppBar) keeps clear of this article's columns. */}
+      <article lang={post.lang} data-app-bar-avoid>
         <header className="pt-28 pb-10 border-b border-white/[0.08]">
           <div className="max-w-3xl mx-auto px-6">
             <p
