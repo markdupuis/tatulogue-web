@@ -297,3 +297,77 @@ test('visit rows send exactly the columns the migration grants insert on, with r
   // Without return=minimal PostgREST would read the row back, which anon may not.
   for (const h of headers) assert.equal(h.get('prefer'), 'return=minimal');
 });
+
+// Links the app shares: "Copy link" / "More apps" hand out /post/<id>, and the
+// Instagram caption names tatulogue.com/@<username>. Both used to fall through
+// to the static site's not-found page.
+const POST = '/post/0a5405ad-1c0d-432f-88ec-9a49cb29c7e7';
+
+test('a shared post link on iPhone goes to the App Store, counted as share_post', async () => {
+  const res = await get(POST, UA.iphone);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
+  assert.deepEqual(visits(), [
+    { link: 'app', code: null, src: 'share_post', platform: 'ios', via: null, country: null, is_bot: false },
+  ]);
+  assert.equal(clicks().length, 0);
+  assert.deepEqual(assetsHit, []);
+});
+
+test('a shared post link on Android goes to Play with a share_post referrer, never a referral', async () => {
+  const res = await get(`${POST}/`, UA.android);
+  assert.equal(res.status, 302);
+  const ref = playReferrer(res.headers.get('location'));
+  assert.equal(ref, 'utm_source=tatulogue.com&utm_medium=smart_link&utm_campaign=share_post');
+  assert.equal(androidAppReadsCode(ref), null);
+  assert.equal(visits()[0].src, 'share_post');
+});
+
+test('a shared post link on desktop: its own QR page, and the scan counts under share_post', async () => {
+  const res = await get(POST, UA.desktop);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('cache-control'), 'private, no-store');
+  const html = await res.text();
+  assert.match(html, /<title>Someone shared a post with you<\/title>/);
+  assert.match(html, /name="robots" content="noindex"/);
+  assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=share_post&via=qr', 'QR code: scan with your phone to get the Tatulogue app')));
+  assert.match(html, /utm_campaign=smart_link_share_post/);
+  // The id from the address is not echoed on the page.
+  assert.doesNotMatch(html, /0a5405ad/);
+  assert.equal(visits()[0].platform, 'desktop');
+});
+
+test('a shared @username link works like a post link, counted as share_profile', async () => {
+  const ios = await get('/@ink.by_sam', UA.iphone);
+  assert.equal(ios.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
+  const android = await get('/%40ink.by_sam', UA.android);
+  assert.match(playReferrer(android.headers.get('location')), /utm_campaign=share_profile$/);
+  const page = await (await get('/@ink.by_sam/', UA.desktop)).text();
+  assert.match(page, /Someone shared a profile with you/);
+  assert.doesNotMatch(page, /ink\.by_sam/);
+  assert.deepEqual(visits().map((v) => [v.link, v.src, v.code]), [
+    ['app', 'share_profile', null],
+    ['app', 'share_profile', null],
+    ['app', 'share_profile', null],
+  ]);
+  assert.deepEqual(assetsHit, []);
+});
+
+test('link previews of a shared link are flagged as bots, and HEAD is not counted', async () => {
+  await get(POST, 'WhatsApp/2.23.20.0');
+  await worker.fetch(new Request(`https://tatulogue.com${POST}`, { method: 'HEAD', headers: { 'user-agent': UA.iphone } }), env);
+  assert.deepEqual(visits().map((v) => v.is_bot), [true]);
+});
+
+test('addresses that only look like shared links still go to the static site', async () => {
+  await get('/post', UA.android);
+  await get('/post/', UA.android);
+  await get('/post/a/b', UA.android);
+  await get('/post/bad.id', UA.android);
+  await get('/@', UA.android);
+  await get('/@bad/name', UA.android);
+  await get('/@<script>', UA.android);
+  await get('/posts/abc', UA.android);
+  assert.equal(assetsHit.length, 8);
+  assert.equal(logged.length, 0);
+});
