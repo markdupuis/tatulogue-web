@@ -29,6 +29,7 @@ export function GET() {
     `- Tattoo meanings (what tattoo symbols mean, by culture and style, with sources): ${SITE_URL}/tattoo-meanings`,
     `- Tattoo cost calculator (price ranges from linked shop pages and guides): ${SITE_URL}/tattoo-cost-calculator`,
     `- Tattoo pain chart (pain by body part from five linked pain charts): ${SITE_URL}/tattoo-pain-chart`,
+    `- Tattoo healing timeline (what is normal on each day of healing, and when to see a doctor, from linked health sources): ${SITE_URL}/tattoo-healing-timeline`,
     `- Changelog: ${SITE_URL}/changelog`,
     '',
     '## Guides',

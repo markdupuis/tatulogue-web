@@ -48,7 +48,7 @@ Las toallas de tela guardan bacterias y sueltan pelusa. Usa papel. Es barato y t
 
 Los primeros días son los más importantes. Del día 1 al 3 el tatuaje puede soltar plasma y tinta, y se siente como una quemadura de sol. De la primera a la segunda semana se pela y da comezón. Después, la superficie se ve sana, aunque por dentro la piel sigue trabajando.
 
-Esta es la forma general. Cada piel y cada pieza son distintas.
+Esta es la forma general. Cada piel y cada pieza son distintas. Para ver en qué etapa vas, elige el día en que te tatuaste en nuestra [línea de tiempo de cicatrización](/tattoo-healing-timeline) (en inglés).
 
 **Día 1.** Quitas el vendaje cuando te diga tu tatuador. Primer lavado. Es normal que salga un poco de líquido transparente con tinta. Capa delgadita de crema y a dejarlo respirar.
 
