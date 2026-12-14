@@ -36,6 +36,8 @@ Booksy has a marketplace component too: clients can search for service providers
 
 The commission model is also worth knowing. Booksy charges a subscription fee to artists, which is straightforward. But the platform takes a percentage on new clients booked through their marketplace: it varies by plan. For a haircut, that math is easy. For a multi-session sleeve where the first appointment is a consultation, the pricing structure gets complicated fast.
 
+Weighing Booksy against software built only for tattoo shops? Our [Tattoo Studio Pro vs Booksy](/blog/tattoo-studio-pro-vs-booksy) comparison covers per-artist pricing, deposits and consent forms.
+
 ---
 
 ## What StyleSeat Does (and Does Well)
