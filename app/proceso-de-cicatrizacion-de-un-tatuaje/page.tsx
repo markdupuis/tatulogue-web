@@ -102,7 +102,7 @@ const CTA_LABELS = {
 
 export default function ProcesoDeCicatrizacionPage() {
   const faq = healingFaq();
-  const web = webAppUrl({ medium: 'heal_tool_es', campaign: SRC });
+  const web = webAppUrl({ medium: 'heal_tool_es', campaign: SRC }, SRC);
 
   return (
     <main className="min-h-screen bg-[#07070d] text-white antialiased font-body overflow-x-hidden">

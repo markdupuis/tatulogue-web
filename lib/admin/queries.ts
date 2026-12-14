@@ -20,6 +20,7 @@ import type {
   TeamMember,
   VerificationStatus,
   WaitlistEntry,
+  WebSignupSourceStat,
 } from './types';
 
 const ANALYTICS_ROW_CAP = 10000;
@@ -767,6 +768,20 @@ export async function fetchAppLinkVisits(): Promise<AppLinkVisitStat[]> {
 
   if (error || !data) return [];
   return data as AppLinkVisitStat[];
+}
+
+/** Weekly sign-ups credited to the tatulogue.com page whose link brought them
+ * (the web app records the link's src on each new account). Empty until the
+ * signup_sources migration is applied and the web app update is live. */
+export async function fetchWebSignupSources(): Promise<WebSignupSourceStat[]> {
+  const { data, error } = await supabase
+    .from('signup_source_counts')
+    .select('week, src, platform, signups')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (error || !data) return [];
+  return data as WebSignupSourceStat[];
 }
 
 export async function fetchScreenVisits(): Promise<ScreenVisitStat[]> {

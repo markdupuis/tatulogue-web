@@ -1,16 +1,17 @@
 // One place for every link that sends a visitor into the app.
 //
 // Every call to action on the marketing site tags its link so the click can be
-// measured: utm_* on the web app link, and the same utm_* inside Google Play's
+// measured: utm_* and src=<page> on the web app link (the web app credits a new
+// account to that src), and the same utm_* inside Google Play's
 // `referrer` parameter (Play Console's acquisition reports read it). The
 // Android app's install-referrer parser only looks for `affiliate_code=`
 // (MainActivity.kt), so a referrer holding utm_* alone never sets a
 // "Referred by" code. Affiliate links keep going through /get/<code> in
 // src/worker.js, which is the only path that writes attribution_events.
 
-import { APP_STORE_ID, appStoreHref } from './appStoreLink';
+import { APP_STORE_ID, appStoreHref, webAppSrc } from './appStoreLink';
 
-export { APP_STORE_ID, srcTag, tagAppStoreLinks } from './appStoreLink';
+export { APP_STORE_ID, srcTag, tagAppStoreLinks, tagWebAppLinks, webAppSrc } from './appStoreLink';
 export const ANDROID_PACKAGE = 'com.tatulogue.app';
 
 export const APP_STORE_URL = `https://apps.apple.com/us/app/tatulogue/id${APP_STORE_ID}`;
@@ -43,8 +44,16 @@ function utmPairs(tag: CtaTag): [string, string][] {
   return pairs;
 }
 
-export function webAppUrl(tag: CtaTag): string {
-  return `${WEB_APP_URL}/?${new URLSearchParams(utmPairs(tag)).toString()}`;
+/**
+ * The web app link for a call to action: its utm_* tags, and src=<page> so a
+ * sign-up that starts here is credited to this page (lib/appStoreLink.js).
+ * Pass the page's own src (the one its App Store badge and /app links use)
+ * when it has one; without it the src is built from the tag.
+ */
+export function webAppUrl(tag: CtaTag, src?: string): string {
+  const pairs = utmPairs(tag);
+  pairs.push(['src', webAppSrc(tag, src)]);
+  return `${WEB_APP_URL}/?${new URLSearchParams(pairs).toString()}`;
 }
 
 export function playStoreUrl(tag: CtaTag): string {

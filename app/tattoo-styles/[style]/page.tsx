@@ -104,7 +104,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
   const copy = styleCopy(s);
   const src = styleSrc(s);
   const appHref = smartLinkUrl(src);
-  const web = webAppUrl({ medium: 'style_page', campaign: src, content: s.slug });
+  const web = webAppUrl({ medium: 'style_page', campaign: src, content: s.slug }, src);
   const faq = styleFaq(s);
   const cities = styleInCities(s);
   const guide = styleBlogGuide(s);

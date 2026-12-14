@@ -61,7 +61,7 @@ const itemList = {
 };
 
 export default function TattooStylesPage() {
-  const web = webAppUrl({ medium: 'style_page', campaign: SRC, content: 'index' });
+  const web = webAppUrl({ medium: 'style_page', campaign: SRC, content: 'index' }, SRC);
   const all = allStyleCounts();
   const max = all[0]?.artists ?? 1;
 

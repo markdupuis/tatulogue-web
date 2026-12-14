@@ -125,7 +125,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
   const copy = cityCopy(c);
   const src = citySrc(c);
   const appHref = smartLinkUrl(src);
-  const web = webAppUrl({ medium: 'city_page', campaign: src, content: c.slug });
+  const web = webAppUrl({ medium: 'city_page', campaign: src, content: c.slug }, src);
   const faq = cityFaq(c);
   const conventions = cityConventions(c);
   const artistPages = cityArtistPages(c);

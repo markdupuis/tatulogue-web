@@ -788,7 +788,7 @@ function GetTheApp() {
           <p className="mt-6 text-sm text-white/45">
             Free on iPhone and Android. On a computer?{' '}
             <a
-              href={webAppUrl(storeAppTag('store_app_block'))}
+              href={webAppUrl(storeAppTag('store_app_block'), 'store_app_block')}
               data-app-cta="store_app_block"
               onClick={() => trackAppClick('web', 'store_app_block')}
               className="text-white/80 underline underline-offset-4 hover:text-[#F5AF19]"

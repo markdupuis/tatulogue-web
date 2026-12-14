@@ -91,6 +91,15 @@ export interface AppLinkVisitStat {
   sweep_visits?: number;
 }
 
+/** Weekly web app sign-ups by the tatulogue.com page whose link brought them
+ * (signup_source_counts, from the Tat-logue repository's signup_sources). */
+export interface WebSignupSourceStat {
+  week: string;
+  src: string;
+  platform: 'web' | 'ios' | 'android';
+  signups: number;
+}
+
 export interface ScreenVisitStat {
   screen: string;
   count: number;
