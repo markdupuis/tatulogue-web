@@ -2,12 +2,12 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { CartProvider, MAX_ITEM_QTY, useCart, type CartItem } from '@/lib/store/cart';
+import { CartProvider, MAX_ITEM_QTY, useCart, type CartItem, type SyncVariantRef } from '@/lib/store/cart';
 import { startCheckout } from '@/lib/store/checkout';
 import { appStoreUrl, playStoreUrl, webAppUrl, type CtaTag } from '@/lib/appLinks';
 
 export interface ProductVariant {
-  sync_variant_id: number;
+  sync_variant_id: SyncVariantRef;
   name: string;
   size: string;
   color: string;
@@ -570,14 +570,23 @@ function ValuesTicker() {
 function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Product) => void }) {
   const sizes = productSizes(product);
   const range = sizeRange(product);
+  // A tee whose design is on the back (a labelled detail view) leads with
+  // that print: its front is only a small chest logo. Other products keep
+  // their garment shot.
+  const backFirst = Boolean(product.detail_label && product.detail_image);
   return (
     <article className="tl-card group relative tl-surface rounded-3xl overflow-hidden flex flex-col">
-      <div className="relative aspect-square overflow-hidden" style={{ background: GARMENT_BACKDROP }}>
+      <div
+        className="relative aspect-square overflow-hidden"
+        style={{ background: backFirst ? '#07070d' : GARMENT_BACKDROP }}
+      >
         <img
-          src={garmentImage(product)}
-          alt={`${product.name}, front`}
+          src={backFirst ? product.detail_image : garmentImage(product)}
+          alt={backFirst ? `${product.detail_label} print of ${product.name}` : `${product.name}, front`}
           loading="lazy"
-          className="tl-card-img absolute inset-0 w-full h-full object-contain p-6 sm:p-10"
+          className={`tl-card-img absolute inset-0 w-full h-full object-contain ${
+            backFirst ? 'px-8 pt-14 pb-5 sm:px-12 sm:pt-16 sm:pb-8' : 'p-6 sm:p-10'
+          }`}
         />
         {range && (
           <span className="absolute top-4 left-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
@@ -851,7 +860,11 @@ function ProductDetail({
   const [size, setSize] = useState(sizes[0] ?? '');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [view, setView] = useState<'garment' | 'detail'>('garment');
+  // Open on the view the product card showed: the back print for a tee
+  // whose design is on the back, the garment otherwise.
+  const [view, setView] = useState<'garment' | 'detail'>(
+    product.detail_label && product.detail_image ? 'detail' : 'garment'
+  );
 
   useEffect(() => {
     if (!sizes.includes(size)) setSize(sizes[0] ?? '');
@@ -915,14 +928,19 @@ function ProductDetail({
   // A labelled detail view (a back print) is a whole design, so it gets
   // visible captions and less padding than the small chest mark.
   const labelledDetail = Boolean(product.detail_label);
-  const views: { key: 'garment' | 'detail'; label: string }[] = product.detail_image
+  // A product with no front picture of its own (its garment image is the
+  // detail image itself) shows that one view alone, never a "Front" button
+  // that would show the back.
+  const garmentSrc = variant?.image || product.thumbnail;
+  const hasOwnFront = Boolean(garmentSrc) && garmentSrc !== product.detail_image;
+  const views: { key: 'garment' | 'detail'; label: string }[] = product.detail_image && hasOwnFront
     ? [
         { key: 'garment', label: 'Front' },
         { key: 'detail', label: product.detail_label || 'The mark' },
       ]
     : [];
   const detailAlt = labelledDetail
-    ? `${product.detail_label} print of the ${product.name}`
+    ? `${product.detail_label} print of ${product.name}`
     : `The blackletter T printed on the ${product.name}`;
 
   return (
@@ -949,7 +967,7 @@ function ProductDetail({
               className="relative aspect-[5/4] md:aspect-square rounded-2xl overflow-hidden"
               style={{ background: view === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
             >
-              {view === 'detail' && product.detail_image ? (
+              {(view === 'detail' || !hasOwnFront) && product.detail_image ? (
                 <img
                   src={product.detail_image}
                   alt={detailAlt}

@@ -68,7 +68,9 @@ function getProducts(): Product[] {
 // One Product node per item so search engines can show price and stock.
 function productSchema(product: Product) {
   const prices = product.variants.map((v) => v.price_cents);
-  const image = product.variants[0]?.image || product.thumbnail;
+  const raw = product.variants[0]?.image || product.thumbnail;
+  // Search engines want a full address; a picture served from public/ starts with "/".
+  const image = raw && raw.startsWith('/') ? `${SITE_URL}${raw}` : raw;
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
