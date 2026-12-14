@@ -30,6 +30,21 @@
 // their store, desktops get the QR page with its own wording. The post id and
 // username are not stored (app_link_visits keeps a code only for /get links).
 //
+// Link previews: when a shared link is pasted into iMessage, WhatsApp,
+// Instagram or Facebook messages, X, Slack or Telegram, their crawler reads
+// Open Graph and Twitter card tags from this first HTML response (no script
+// runs), so the share page carries them. Crawlers always get that page, even
+// with a phone in their user agent, never a store redirect. A profile link
+// shows the person's avatar, name and bio, read with the public key from the
+// users_public view, which anyone may read. A post link shows the post's photo
+// and author only through the share_post_preview database function, which
+// returns those for posts that are fine to show (not deleted, not NSFW, author
+// not hiding posts); posts themselves can only be read when signed in. Until
+// that function exists, and whenever a lookup fails, is slow or finds nothing,
+// the page uses the branded card /images/share/share-card.jpg and general
+// wording. Only image addresses on media.tatulogue.com (public, unsigned) are
+// ever used.
+//
 // Visit counts: every visit to /app, a shared link and /get/:code also writes one row to
 // app_link_visits (which link, its src or code, iPhone/Android/desktop, whether
 // it came from one of our QR pages, country, and a bot flag). No user agent,
@@ -192,7 +207,7 @@ function webAppLink(campaign) {
 // Desktop page for /get/:code and /app: scan the QR code with a phone, or use
 // a store link, or join on the web. Brand dark theme, no external scripts,
 // no web fonts: it has to load fast for someone who just clicked a link.
-function desktopPage({ title, intro, qrLink, webHref, referralCode }) {
+function desktopPage({ title, intro, qrLink, webHref, referralCode, docTitle = title, head = '' }) {
   const referral = referralCode
     ? `<p class="ref">Signing up on the web? Enter referral code <strong>${escapeHtml(referralCode)}</strong> under &ldquo;Referred by&rdquo;.</p>`
     : '';
@@ -202,7 +217,7 @@ function desktopPage({ title, intro, qrLink, webHref, referralCode }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${escapeHtml(title)}</title>
+<title>${escapeHtml(docTitle)}</title>${head ? `\n${head}` : ''}
 <style>
   * { box-sizing: border-box; }
   body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
@@ -290,8 +305,157 @@ const APP_PAGE = {
   intro: 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Or join right here on the web.',
 };
 
-// Shared links: the path, the src they count under, and their desktop page.
-// The wording never repeats the id or username from the address.
+// --- Link previews for shared links ------------------------------------------
+
+// The only images a preview may show: files on the app's public media host,
+// with no query string (so never a signed or expiring link).
+const MEDIA_ORIGIN = 'https://media.tatulogue.com';
+const IMAGE_FILE = /\.(?:jpe?g|png|webp|gif)$/i;
+
+export function publicImage(value) {
+  if (typeof value !== 'string' || value.length > 500) return null;
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== MEDIA_ORIGIN || parsed.search || parsed.hash || parsed.username || parsed.password) return null;
+  if (!parsed.pathname.startsWith('/uploads/') || !IMAGE_FILE.test(parsed.pathname)) return null;
+  return parsed.href;
+}
+
+// The branded card used when there is no photo to show (1200 x 630, in public/).
+const SHARE_CARD = {
+  path: '/images/share/share-card.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Tatulogue, the free app made for tattooers and tattoo culture',
+};
+
+const APP_LINE = 'the free app made for tattooers and tattoo culture';
+
+// One line of plain text, cut at a word near max characters.
+function oneLine(value, max) {
+  const text = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,.;:!?-]+$/, '')}\u2026`;
+}
+
+// A lookup must never hold up the page for long: crawlers give up after a few
+// seconds, and a slow answer just means the branded card.
+const LOOKUP_TIMEOUT_MS = 1500;
+
+async function supabaseRead(path, init = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), LOOKUP_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${SUPABASE_URL}${path}`, {
+      ...init,
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const USERNAME = /^[a-z0-9._]{1,30}$/;
+const handleOf = (username) => (typeof username === 'string' && USERNAME.test(username) ? `@${username}` : null);
+
+// /@<username>: the public profile fields anyone may read (users_public).
+async function profilePreview(username) {
+  const query = new URLSearchParams({
+    select: 'username,display_name,bio,avatar,user_type',
+    username: `eq.${username.toLowerCase()}`,
+    limit: '1',
+  });
+  const rows = await supabaseRead(`/rest/v1/users_public?${query}`);
+  const user = Array.isArray(rows) ? rows[0] : null;
+  const handle = handleOf(user?.username);
+  if (!handle) return null;
+  const name = oneLine(user.display_name, 60);
+  const fallbackDescription =
+    user.user_type === 'artist'
+      ? `Tattoo artist on Tatulogue. See their work in ${APP_LINE}.`
+      : `On Tatulogue, ${APP_LINE}.`;
+  return {
+    title: name && name !== handle ? `${name} (${handle}) on Tatulogue` : `${handle} on Tatulogue`,
+    description: oneLine(user.bio, 160) || fallbackDescription,
+    image: publicImage(user.avatar),
+    imageAlt: `${name || handle} on Tatulogue`,
+    // An avatar is a small square: a thumbnail card suits it better.
+    card: 'summary',
+  };
+}
+
+// /post/<id>: only what the share_post_preview function hands out (photo,
+// type, article title, author's username and display name). Posts can't be
+// read without signing in, so without that function this finds nothing.
+async function postPreview(id) {
+  const rows = await supabaseRead('/rest/v1/rpc/share_post_preview', {
+    method: 'POST',
+    body: JSON.stringify({ p_id: id }),
+  });
+  const post = Array.isArray(rows) ? rows[0] : null;
+  if (!post || typeof post !== 'object') return null;
+  const handle = handleOf(post.username);
+  const name = oneLine(post.display_name, 60) || handle;
+  const image = publicImage(post.image_url);
+  if (!name && !image) return null;
+  const articleTitle = post.content_type === 'article' ? oneLine(post.article_title, 90) : '';
+  let title = 'A post shared with you on Tatulogue';
+  if (name && articleTitle) title = `${articleTitle}, by ${name} on Tatulogue`;
+  else if (name) title = `${name}\u2019s ${post.content_type === 'video' ? 'video' : 'tattoo'} on Tatulogue`;
+  return {
+    title,
+    description: `${handle ? `By ${handle}. ` : ''}See it on Tatulogue, ${APP_LINE}.`,
+    image,
+    imageAlt: title,
+    card: 'summary_large_image',
+  };
+}
+
+// The tags crawlers read. Every value is escaped; the image is either a
+// checked media.tatulogue.com file or the site's own card. There is no og:url:
+// crawlers use the address they fetched, and the page never repeats it.
+export function previewTags(preview, url) {
+  const image = preview.image
+    ? { url: preview.image, alt: preview.imageAlt || preview.title }
+    : { url: `${url.origin}${SHARE_CARD.path}`, alt: SHARE_CARD.alt, width: SHARE_CARD.width, height: SHARE_CARD.height };
+  const card = preview.image ? preview.card || 'summary_large_image' : 'summary_large_image';
+  const tags = [
+    ['name', 'description', preview.description],
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', 'Tatulogue'],
+    ['property', 'og:title', preview.title],
+    ['property', 'og:description', preview.description],
+    ['property', 'og:image', image.url],
+    ['property', 'og:image:alt', image.alt],
+    ...(image.width ? [['property', 'og:image:width', String(image.width)], ['property', 'og:image:height', String(image.height)]] : []),
+    ['name', 'twitter:card', card],
+    ['name', 'twitter:title', preview.title],
+    ['name', 'twitter:description', preview.description],
+    ['name', 'twitter:image', image.url],
+    ['name', 'twitter:image:alt', image.alt],
+  ];
+  return tags.map(([attr, key, value]) => `<meta ${attr}="${key}" content="${escapeHtml(value)}">`).join('\n');
+}
+
+// Shared links: the path, the src they count under, their desktop page, the
+// preview used when nothing is found, and the lookup for a better one.
+// The page body never repeats the id or username from the address; the
+// preview names a person only when the lookup found them.
 const SHARED_LINKS = [
   {
     path: /^\/post\/[A-Za-z0-9_-]{1,64}\/?$/,
@@ -300,6 +464,11 @@ const SHARED_LINKS = [
       title: 'Someone shared a post with you',
       intro: 'It\u2019s on Tatulogue, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
     },
+    fallback: {
+      title: 'A post shared with you on Tatulogue',
+      description: `See it on Tatulogue, ${APP_LINE}. Get the app free, or join on the web.`,
+    },
+    lookup: (pathname) => postPreview(pathname.split('/')[2]),
   },
   {
     // Some apps send the @ as %40.
@@ -309,13 +478,28 @@ const SHARED_LINKS = [
       title: 'Someone shared a profile with you',
       intro: 'It\u2019s on Tatulogue, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
     },
+    fallback: {
+      title: 'A profile shared with you on Tatulogue',
+      description: `See it on Tatulogue, ${APP_LINE}. Get the app free, or join on the web.`,
+    },
+    lookup: (pathname) => profilePreview(pathname.replace(/^\/(?:@|%40)/i, '').replace(/\/$/, '')),
   },
 ];
 
-function smartLink(url, userAgent, src, page = APP_PAGE) {
+async function sharePreview(shared, url) {
+  return (await shared.lookup(url.pathname)) || shared.fallback;
+}
+
+async function smartLink(url, userAgent, src, page = APP_PAGE, shared = null) {
   const platform = detectPlatform(userAgent);
 
   if (url.searchParams.get('store') === 'ios') return redirect(appStoreUrlFor(url));
+
+  // A link preview crawler gets the page with its tags, whatever device its
+  // user agent names; a store redirect would show the store's preview instead.
+  if (shared && isBot(userAgent)) {
+    return sharePage(url, src, page, await sharePreview(shared, url));
+  }
 
   if (platform === 'android') {
     const referrer = encodeURIComponent(
@@ -325,12 +509,27 @@ function smartLink(url, userAgent, src, page = APP_PAGE) {
   }
   if (platform === 'ios') return redirect(appStoreUrlFor(url));
 
+  if (shared) return sharePage(url, src, page, await sharePreview(shared, url));
+
   return htmlResponse(
     desktopPage({
       title: page.title,
       intro: page.intro,
       // via=qr marks the phone visit as a scan of this page, so it isn't
       // counted twice as a fresh visit from wherever the link was shown.
+      qrLink: `${url.origin}/app?src=${src}&via=qr`,
+      webHref: webAppLink(`smart_link_${src}`),
+    }),
+  );
+}
+
+function sharePage(url, src, page, preview) {
+  return htmlResponse(
+    desktopPage({
+      title: page.title,
+      intro: page.intro,
+      docTitle: preview.title,
+      head: previewTags(preview, url),
       qrLink: `${url.origin}/app?src=${src}&via=qr`,
       webHref: webAppLink(`smart_link_${src}`),
     }),
@@ -364,7 +563,7 @@ export default {
           logVisit({ link: 'app', src: shared.src, platform: detectPlatform(userAgent), via, country, bot: isBot(userAgent) }),
         );
       }
-      return smartLink(url, userAgent, shared.src, shared.page);
+      return smartLink(url, userAgent, shared.src, shared.page, shared);
     }
 
     const match = url.pathname.match(/^\/get\/([A-Za-z0-9_-]+)\/?$/);
