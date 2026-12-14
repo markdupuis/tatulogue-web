@@ -49,7 +49,7 @@ Fuente: [Cronoshare, enero de 2026](https://www.cronoshare.com.mx/cuanto-cuesta/
 | [Ink Society Studio](https://tatuajescancun.com/precios/) | Cancún | Minimalista desde $1,800; pequeño (2.5 a 8 cm) $2,500 – $4,200; mediano (8 a 15 cm) $4,000 – $9,500; grande (20 cm o más) desde $8,800 – $13,000 |
 | [Moonsglare PDC](https://agendapro.com/mp/mx/tatuaje-grande-quintana-roo) | Quintana Roo | Mini a color hasta 5 cm $1,500; de 6 a 10 cm en blanco y negro $2,200; de 6 a 10 cm a color $2,800 |
 | [Por Amor al Arte](https://agendapro.com/mp/mx/tatuaje-mediano-nuevo-leon) | San Nicolás de los Garza, N.L. | Mini desde $1,000; mediano desde $2,000; grande desde $5,000 |
-| [Beatus Tattoo](https://www.fresha.com/lp/en/tt/tattoo-shops/in/mx-guadalajara) | Zona Guadalajara | Pequeño o flash desde $1,000 |
+| [Beatus Tattoo](https://www.fresha.com/lp/en/bt/tattoo-and-piercing/in/mx-guadalajara) | Zona Guadalajara | Pequeño o flash desde $1,000 |
 | [Gold Line Tattoo Studio](https://anthrax832.com.mx/cotiza/) | Zapopan | Costo mínimo $1,500 |
 
 Fíjate en algo: los estudios de zonas turísticas cobran bastante más que el rango nacional. Ink Society aclara que sus precios son una estimación y no un precio final. Lo mismo aplica para todos.
@@ -70,7 +70,7 @@ Un detalle de Estudio 6 que vale la pena leer antes de agendar: ahí la hora se 
 
 Para la Ciudad de México, Cronoshare da un rango de $700 a $8,000 pesos. Finan.mx dice que cuestan más los estudios de la Roma, la Condesa y Polanco, San Pedro Garza García en Monterrey, Providencia en Guadalajara y las zonas hoteleras de Cancún y Playa del Carmen.
 
-Según esa misma [guía de Finan.mx](https://finan.mx/blog/educacion-financiera/cuanto-cuesta-un-tatuaje/), en ciudades medianas o en la periferia el mínimo y la hora pueden salir entre 20% y 35% más baratos por un diseño parecido.
+Según esa misma [guía de Finan.mx](https://finan.mx/blog/educacion-financiera/cuanto-cuesta-un-tatuaje/), en ciudades del interior del país o en zonas alejadas el mínimo y la hora pueden salir entre 20% y 35% más baratos por un diseño parecido.
 
 Lo que encontramos por ciudad, en estudios que publican sus precios:
 
@@ -109,7 +109,7 @@ Sobre estilos: ninguna fuente mexicana que leímos publica precios separados par
 
 ## ¿Cuánto es el anticipo para un tatuaje?
 
-Casi todos los estudios piden anticipo para apartar tu cita. Según Finan.mx, la gran mayoría pide entre $300 y $1,500 pesos. Lo normal es que se descuente del precio final y que no te lo regresen si cancelas o cambias la cita fuera de tiempo.
+Casi todos los estudios piden anticipo para apartar tu cita. Según Finan.mx, la gran mayoría pide entre $300 y $1,500 pesos. Lo normal es que se descuente del precio final y que no te lo regresen si cancelas tarde o no llegas a tu cita.
 
 Así lo manejan algunos estudios, según sus propias páginas:
 
@@ -155,11 +155,11 @@ Si vas a tatuarte en Estados Unidos, la cuenta cambia por completo: lee [cuánto
 
 Tres cosas para llevarte:
 
-1. **Un tatuaje pequeño en México anda entre $700 y $3,000 pesos** según la guía nacional, pero en estudios de zonas caras o turísticas el mínimo pasa de $1,500.
+1. **Un tatuaje pequeño en México anda entre $700 y $3,000 pesos** según la guía nacional, pero en estudios de zonas caras o turísticas el mínimo arranca en $1,500.
 2. **El anticipo es normal** y casi siempre se descuenta del total. Pregunta las reglas de cambio de cita antes de pagar.
 3. **La propina es voluntaria.** El regateo, mejor no.
 
-¿Ya sabes qué te quieres hacer pero no quién? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas tus ideas en colecciones. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
+¿Ya sabes qué te quieres hacer pero no quién? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas tus ideas en colecciones. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza.
 
 ---
 
