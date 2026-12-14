@@ -106,3 +106,5 @@ export declare function estimate(input: {
 export declare function money(n: number, currency?: string): string;
 export declare function rangeText(low: number, high: number, currency?: string): string;
 export declare function costFaq(): { q: string; a: string }[];
+
+export declare function regionFromQuery(search: string | null | undefined): 'us' | 'mx' | null;

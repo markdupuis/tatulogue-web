@@ -23,6 +23,7 @@ import {
   fullSpread,
   estimate,
   costFaq,
+  regionFromQuery,
 } from '../lib/costEstimator.js';
 
 const page = readFileSync(new URL('../app/tattoo-cost-calculator/page.tsx', import.meta.url), 'utf8');
@@ -276,5 +277,38 @@ test('both footers, the sitemap and the price posts link the calculator', () => 
   ]) {
     const md = readFileSync(new URL(`../content/blog/${post}.md`, import.meta.url), 'utf8');
     assert.match(md, /\]\(\/tattoo-cost-calculator\)/, post);
+  }
+});
+
+test('?region=mx opens the calculator on México, and nothing else changes the default', () => {
+  assert.equal(regionFromQuery('?region=mx'), 'mx');
+  assert.equal(regionFromQuery('?region=MX&utm_source=x'), 'mx');
+  assert.equal(regionFromQuery('?region=us'), 'us');
+  assert.equal(regionFromQuery('?region=mex'), null);
+  assert.equal(regionFromQuery(''), null);
+  assert.equal(regionFromQuery(undefined), null);
+  assert.match(client, /regionFromQuery\(window\.location\.search\)/);
+});
+
+test('the Spanish Mexico price post is marked es-MX, quotes Cronoshare as the calculator does, and links both', () => {
+  const md = readFileSync(new URL('../content/blog/cuanto-cuesta-un-tatuaje-en-mexico.md', import.meta.url), 'utf8');
+  assert.match(md, /^lang: es-MX$/m);
+  assert.match(md, /\]\(\/tattoo-cost-calculator\?region=mx\)/);
+  // Its own /app src, which the worker accepts, and the Mexican App Store.
+  const app = md.match(/\]\((\/app\?src=([^)&]+)&cc=mx)\)/);
+  assert.ok(app, 'tracked app link');
+  assert.match(app[2], /^[A-Za-z0-9_-]{1,48}$/);
+  assert.ok(md.includes(SOURCES.cronoshare.href));
+  const fmt = n => `$${n.toLocaleString('en-US')}`;
+  const row = (label, a, b) => `| ${label} | ${fmt(a[0])} – ${fmt(a[1])} | ${b ? `${fmt(b[0])} – ${fmt(b[1])}` : '—'} |`;
+  const { sizes } = MEXICO;
+  for (const line of [
+    row('Pequeño', sizes.small.bw, sizes.small.colour),
+    row('Mediano', sizes.medium.bw, sizes.medium.colour),
+    row('Grande', sizes.large.bw, sizes.large.colour),
+    row('Medio brazo', sizes['half-sleeve'].any),
+    row('Brazo completo', sizes['full-sleeve'].any),
+  ]) {
+    assert.ok(md.includes(line), line);
   }
 });

@@ -29,6 +29,21 @@ export function AndroidIcon({ className = 'w-5 h-5' }: { className?: string }) {
   );
 }
 
+/** The block's fixed words; Spanish posts pass their own (PostPage). */
+export interface AppCtaLabels {
+  downloadOn: string;
+  getItOn: string;
+  orWeb: string;
+  scan: string;
+}
+
+const EN_LABELS: AppCtaLabels = {
+  downloadOn: 'Download on the',
+  getItOn: 'Get it on',
+  orWeb: 'Or join on the web',
+  scan: 'Scan with your phone',
+};
+
 const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
 
 export default function AppCta({
@@ -40,6 +55,8 @@ export default function AppCta({
   webHref,
   webLabel = 'Join free on the web',
   qrSrc,
+  appStoreCountry,
+  labels = EN_LABELS,
 }: {
   tag: CtaTag;
   /** The page's /app src tag for the App Store badge, e.g. "style_blackwork". */
@@ -53,6 +70,9 @@ export default function AppCta({
   webLabel?: string;
   /** src tag for the QR code's /app smart link; defaults to tag.medium. */
   qrSrc?: string;
+  /** Two-letter App Store country for the badge, e.g. "mx" (lib/appStoreLink.js). */
+  appStoreCountry?: string;
+  labels?: AppCtaLabels;
 }) {
   const web = webHref ?? webAppUrl(tag);
   // Kept short so the code stays coarse and easy to scan; per-page detail is in the click events.
@@ -66,17 +86,17 @@ export default function AppCta({
         <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight mb-3">{heading}</h2>
         <p className="text-zinc-400 mb-6 leading-relaxed max-w-md">{body}</p>
         <div className="flex flex-wrap items-center gap-3">
-          <a href={appStoreUrl(src)} data-app-cta={placement} target="_blank" rel="noopener" className={storeBtn}>
+          <a href={appStoreUrl(src, appStoreCountry)} data-app-cta={placement} target="_blank" rel="noopener" className={storeBtn}>
             <AppleIcon />
             <span className="text-left leading-tight">
-              <span className="block text-[10px] font-medium uppercase tracking-wider text-white/55">Download on the</span>
+              <span className="block text-[10px] font-medium uppercase tracking-wider text-white/55">{labels.downloadOn}</span>
               App Store
             </span>
           </a>
           <a href={playStoreUrl(tag)} data-app-cta={placement} target="_blank" rel="noopener" className={storeBtn}>
             <AndroidIcon />
             <span className="text-left leading-tight">
-              <span className="block text-[10px] font-medium uppercase tracking-wider text-white/55">Get it on</span>
+              <span className="block text-[10px] font-medium uppercase tracking-wider text-white/55">{labels.getItOn}</span>
               Google Play
             </span>
           </a>
@@ -98,7 +118,7 @@ export default function AppCta({
           rel="noopener"
           className="md:hidden inline-block mt-4 text-sm font-semibold text-[#F5AF19]"
         >
-          Or join on the web &rarr;
+          {labels.orWeb} &rarr;
         </a>
       </div>
       <div data-app-qr="" className="hidden md:flex flex-col items-center gap-2.5">
@@ -106,7 +126,7 @@ export default function AppCta({
           className="h-[150px] w-[150px] overflow-hidden rounded-2xl bg-white p-1 shadow-[0_0_50px_-12px_rgba(245,175,25,0.45)]"
           dangerouslySetInnerHTML={{ __html: qr }}
         />
-        <p className="text-xs text-white/50">Scan with your phone</p>
+        <p className="text-xs text-white/50">{labels.scan}</p>
       </div>
     </div>
   );
