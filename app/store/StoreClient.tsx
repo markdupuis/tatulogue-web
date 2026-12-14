@@ -413,7 +413,7 @@ function ComingSoonHero() {
             App Store
           </a>
           <a
-            href={playStoreUrl(storeAppTag('coming_soon'))}
+            href={playStoreUrl('store_coming_soon')}
             data-app-cta="store_coming_soon"
             target="_blank"
             rel="noopener noreferrer"
@@ -774,7 +774,7 @@ function GetTheApp() {
               Download on the App Store
             </a>
             <a
-              href={playStoreUrl(storeAppTag('store_app_block'))}
+              href={playStoreUrl('store_app_block')}
               data-app-cta="store_app_block"
               target="_blank"
               rel="noopener noreferrer"

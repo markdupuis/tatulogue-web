@@ -93,7 +93,7 @@ export default function AppCta({
               App Store
             </span>
           </a>
-          <a href={playStoreUrl(tag)} data-app-cta={placement} target="_blank" rel="noopener" className={storeBtn}>
+          <a href={playStoreUrl(src)} data-app-cta={placement} target="_blank" rel="noopener" className={storeBtn}>
             <AndroidIcon />
             <span className="text-left leading-tight">
               <span className="block text-[10px] font-medium uppercase tracking-wider text-white/55">{labels.getItOn}</span>

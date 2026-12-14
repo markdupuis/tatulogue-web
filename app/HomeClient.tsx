@@ -620,7 +620,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               </a>
 
               <a
-                href={playStoreUrl(MODAL_TAG)}
+                href={playStoreUrl('home_modal')}
                 data-app-cta="home_modal"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -86,8 +86,9 @@ function showsAppleBanner(): boolean {
 
 function destinationOf(href: string): string {
   if (href.includes('apps.apple.com')) return 'app_store';
-  // The App Store badges go through the /app smart link (lib/appStoreLink.js).
+  // The store badges go through the /app smart link (lib/appStoreLink.js).
   if (/[?&]store=ios\b/.test(href)) return 'app_store';
+  if (/[?&]store=android\b/.test(href)) return 'google_play';
   if (href.includes('play.google.com')) return 'google_play';
   if (href.includes('app.tatulogue.com')) return 'web_app';
   if (/tatulogue\.com\/app\b|^\/app\b/.test(href)) return 'smart_link';
@@ -355,8 +356,9 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
     );
   }
 
-  // On iPhone the bar's button is this page's App Store badge: "bar_<page>".
-  const storeHref = platform === 'ios' ? appStoreUrl(srcTag('bar', page)) : playStoreUrl(tag);
+  // The bar's button is this page's store badge, App Store on iPhone and
+  // Google Play elsewhere, both counted as "bar_<page>".
+  const storeHref = platform === 'ios' ? appStoreUrl(srcTag('bar', page)) : playStoreUrl(srcTag('bar', page));
   return (
     <>
       <div aria-hidden className="h-24" style={{ backgroundColor: '#07070d' }} />
