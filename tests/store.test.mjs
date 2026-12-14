@@ -37,12 +37,18 @@ test('the slug is the kebab-case Printful name, as the sync script makes it', ()
   }
 });
 
+// store_checkout (Supabase) takes a numeric Printful sync variant id, or a
+// Printful external id written as "@<hex>": the same rule as its
+// printful_variant.ts, so nothing listed here is refused at checkout.
+const EXTERNAL_REF = /^@[0-9a-f]{6,32}$/i;
+const isVariantRef = (id) => (Number.isSafeInteger(id) && id > 0) || (typeof id === 'string' && EXTERNAL_REF.test(id));
+
 test('every variant has a real Printful sync variant id and a price', () => {
   const all = products.flatMap((p) => p.variants.map((v) => ({ ...v, slug: p.slug })));
-  const ids = all.map((v) => v.sync_variant_id);
+  const ids = all.map((v) => String(v.sync_variant_id).toLowerCase());
   assert.equal(new Set(ids).size, ids.length, 'a sync_variant_id is used twice');
   for (const v of all) {
-    assert.ok(Number.isInteger(v.sync_variant_id) && v.sync_variant_id > 0, `${v.slug} ${v.size}: sync_variant_id`);
+    assert.ok(isVariantRef(v.sync_variant_id), `${v.slug} ${v.size}: sync_variant_id`);
     assert.ok(Number.isInteger(v.price_cents) && v.price_cents > 0, `${v.slug} ${v.size}: price_cents`);
     assert.ok(v.size, `${v.slug}: size`);
   }
@@ -83,14 +89,14 @@ test('every detail image named in copy.json is in public/', () => {
   }
 });
 
-// The four tees join products.json once their Printful sync variant ids are
-// read (npm run sync:store -- --add <ids>); checkout prices and fulfils every
-// size by that id, so they are never typed in by hand. Until then this checks
-// each one that is listed.
-test('each back-print tee on sale is priced $32 S–XL, $34 2XL, $36 3XL', () => {
+// The four tees are listed with Printful's external ids ("@<hex>"), as the
+// Printful dashboard shows them; checkout prices each size from Printful by
+// that id. A later `npm run sync:store -- --add <ids>` with an API key may
+// swap them for the numeric ids: both work.
+test('the four back-print tees are on sale, priced $32 S–XL, $34 2XL, $36 3XL', () => {
   for (const slug of BACK_PRINT_TEES) {
     const p = products.find((x) => x.slug === slug);
-    if (!p) continue;
+    assert.ok(p, `${slug}: not in products.json`);
     assert.deepEqual(
       p.variants.map((v) => v.size),
       Object.keys(TEE_PRICES),
@@ -98,7 +104,16 @@ test('each back-print tee on sale is priced $32 S–XL, $34 2XL, $36 3XL', () =>
     );
     for (const v of p.variants) {
       assert.equal(v.price_cents, TEE_PRICES[v.size], `${slug} ${v.size}: price`);
+      assert.ok(isVariantRef(v.sync_variant_id), `${slug} ${v.size}: sync_variant_id`);
+      assert.equal(v.color, '', `${slug} ${v.size}: one colour, no picker`);
     }
+  }
+});
+
+test('the store-checkout id rule refuses anything but a number or "@" and hex', () => {
+  for (const ok of [5352280623, '@6b20298d45dbe3']) assert.ok(isVariantRef(ok), String(ok));
+  for (const bad of [0, -1, 1.5, '5352280623', '6b20298d45dbe3', '@', '@xyz123', '@6b20298d45dbe3/x', '']) {
+    assert.ok(!isVariantRef(bad), String(bad));
   }
 });
 

@@ -14,8 +14,12 @@ const CART_STORAGE_KEY = 'tatu_cart_v1';
 // the cart never builds an order that checkout will reject.
 export const MAX_ITEM_QTY = 10;
 
+// A Printful sync variant: its numeric sync variant ID, or its Printful
+// external ID written as "@<hex>" (store_checkout takes both).
+export type SyncVariantRef = number | string;
+
 export interface CartItem {
-  sync_variant_id: number;
+  sync_variant_id: SyncVariantRef;
   product_slug: string;
   name: string;
   variant_name: string;
@@ -27,8 +31,8 @@ export interface CartItem {
 interface CartContextValue {
   items: CartItem[];
   add: (item: Omit<CartItem, 'qty'>, qty?: number) => void;
-  remove: (syncVariantId: number) => void;
-  setQty: (syncVariantId: number, qty: number) => void;
+  remove: (syncVariantId: SyncVariantRef) => void;
+  setQty: (syncVariantId: SyncVariantRef, qty: number) => void;
   clear: () => void;
   count: number;
   subtotalCents: number;
@@ -79,11 +83,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const remove = useCallback((syncVariantId: number) => {
+  const remove = useCallback((syncVariantId: SyncVariantRef) => {
     setItems((prev) => prev.filter((i) => i.sync_variant_id !== syncVariantId));
   }, []);
 
-  const setQty = useCallback((syncVariantId: number, qty: number) => {
+  const setQty = useCallback((syncVariantId: SyncVariantRef, qty: number) => {
     setItems((prev) =>
       qty <= 0
         ? prev.filter((i) => i.sync_variant_id !== syncVariantId)

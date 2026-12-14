@@ -7,7 +7,8 @@ const SUPABASE_ANON =
 const CHECKOUT_ENDPOINT = `${SUPABASE_URL}/functions/v1/store_checkout`;
 
 export interface CheckoutItem {
-  sync_variant_id: number;
+  // Numeric Printful sync variant ID, or Printful external ID as "@<hex>".
+  sync_variant_id: number | string;
   quantity: number;
 }
 
