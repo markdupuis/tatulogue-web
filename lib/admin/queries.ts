@@ -745,9 +745,20 @@ export async function fetchEventCounts(): Promise<EventCountStat[]> {
     .sort((a, b) => b.count - a.count);
 }
 
-/** Weekly app link visits (tatulogue.com/app and /get/<code>), newest first.
+/** Weekly app link visits (tatulogue.com/app and /get/<code>), newest first,
+ * from people only: bots and crawler sweeps are left out (see
+ * supabase/migrations/20261214000001_app_link_visit_sweeps.sql). Falls back to
+ * app_link_visit_counts, which still counts sweeps, if that view is missing.
  * Empty until the app_link_visits migration is applied. */
 export async function fetchAppLinkVisits(): Promise<AppLinkVisitStat[]> {
+  const people = await supabase
+    .from('app_link_visit_people_counts')
+    .select('week, link, code, src, platform, visits, qr_page_scans, sweep_visits')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (!people.error && people.data) return people.data as AppLinkVisitStat[];
+
   const { data, error } = await supabase
     .from('app_link_visit_counts')
     .select('week, link, code, src, platform, visits, qr_page_scans')

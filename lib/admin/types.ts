@@ -76,8 +76,10 @@ export interface EventCountStat {
   count: number;
 }
 
-/** One row of the app_link_visit_counts view: bot-free visits to /app or
- * /get/<code> in one week, for one source and one device type. */
+/** One row of the app_link_visit_people_counts view: visits from people to
+ * /app or /get/<code> in one week, for one source and one device type.
+ * sweep_visits counts the crawler-sweep visits left out of visits; it is
+ * missing when the page falls back to app_link_visit_counts. */
 export interface AppLinkVisitStat {
   week: string;
   link: 'app' | 'get';
@@ -86,6 +88,7 @@ export interface AppLinkVisitStat {
   platform: 'ios' | 'android' | 'desktop';
   visits: number;
   qr_page_scans: number;
+  sweep_visits?: number;
 }
 
 export interface ScreenVisitStat {
