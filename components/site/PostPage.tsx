@@ -3,6 +3,7 @@ import {
   getAllPostMeta,
   lastModifiedIso,
   wasUpdated,
+  isSpanish,
   CATEGORY_LABELS,
   type Post,
 } from '@/lib/blog';
@@ -35,6 +36,39 @@ const CAT_COLORS: Record<string, string> = {
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const shortDateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+// The page's own words around a post written in Spanish (front matter
+// `lang: es-MX`), so a Spanish reader doesn't meet English labels and an
+// English end block. The site's header and footer stay in English.
+const ES = {
+  dateFormat: new Intl.DateTimeFormat('es-MX', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+  shortDateFormat: new Intl.DateTimeFormat('es-MX', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+  categories: {
+    education: 'Guías',
+    spotlight: 'Artistas',
+    trends: 'Tendencias',
+    updates: 'Novedades',
+    about: 'Sobre Tatulogue',
+  } as Record<string, string>,
+  articles: 'ARTÍCULOS',
+  readTime: (n: number) => `${n} min de lectura`,
+  updated: 'Actualizado',
+  aboutAuthor: 'Sobre el autor',
+  writtenBy: 'Escrito por',
+  portrait: (name: string) => `Retrato de ${name}`,
+  moreFrom: (first: string) => `Más de ${first}`,
+  related: 'Más artículos',
+  ctaHeading: '¿Buscas a tu próximo tatuador?',
+  ctaBody:
+    'Busca tatuadores por estilo y ubicación, mira su trabajo y guarda tus ideas en Tatulogue. Gratis en iPhone y Android, y la app está en español.',
+  cta: {
+    downloadOn: 'Descárgala en el',
+    getItOn: 'Disponible en',
+    orWeb: 'O únete en la web',
+    scan: 'Escanea con tu celular',
+  },
+  webLabel: 'Únete gratis en la web',
+};
 
 const PROSE = `prose prose-invert prose-lg max-w-none
               prose-headings:font-bold prose-headings:tracking-tight
@@ -71,10 +105,18 @@ export default function PostPage({ post }: { post: Post }) {
   const catColor = CAT_COLORS[post.category] ?? CAT_COLORS.updates;
   const author = getAuthorByName(post.author);
   const updated = wasUpdated(post);
+  const es = isSpanish(post);
+  const fmt = es ? ES.dateFormat : dateFormat;
+  const shortFmt = es ? ES.shortDateFormat : shortDateFormat;
+  const catText = es ? (ES.categories[post.category] ?? catLabel) : catLabel;
 
-  const related = getAllPostMeta(post.section)
-    .filter(p => p.slug !== post.slug && (isChangelog || p.category === post.category))
-    .slice(0, 3);
+  const others = getAllPostMeta(post.section).filter(p => p.slug !== post.slug);
+  // A Spanish post lists the other Spanish posts first.
+  const related = (
+    es
+      ? [...others.filter(isSpanish), ...others.filter(p => !isSpanish(p) && p.category === post.category)]
+      : others.filter(p => isChangelog || p.category === post.category)
+  ).slice(0, 3);
 
   const url = postUrl(post);
   // The Events call-out (lib/eventsCallout.js): only on the posts listed there,
@@ -105,6 +147,7 @@ export default function PostPage({ post }: { post: Post }) {
     image: [absoluteImage(post.coverImage)],
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
+    ...(post.lang ? { inLanguage: post.lang } : {}),
   };
 
   return (
@@ -119,7 +162,7 @@ export default function PostPage({ post }: { post: Post }) {
 
       <SiteHeader />
 
-      <article>
+      <article lang={post.lang}>
         <header className="pt-28 pb-10 border-b border-white/[0.08]">
           <div className="max-w-3xl mx-auto px-6">
             <p
@@ -131,7 +174,7 @@ export default function PostPage({ post }: { post: Post }) {
                 color: 'transparent',
               }}
             >
-              {isChangelog ? 'CHANGELOG' : 'ARTICLES'}
+              {isChangelog ? 'CHANGELOG' : es ? ES.articles : 'ARTICLES'}
             </p>
             <div className="flex items-center gap-3 mb-6">
               {isChangelog ? (
@@ -146,10 +189,10 @@ export default function PostPage({ post }: { post: Post }) {
                   href={`/blog?category=${post.category}`}
                   className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest border ${catColor}`}
                 >
-                  {catLabel}
+                  {catText}
                 </Link>
               )}
-              <span className="text-zinc-500 text-sm">{post.readTime} min read</span>
+              <span className="text-zinc-500 text-sm">{es ? ES.readTime(post.readTime) : `${post.readTime} min read`}</span>
             </div>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1] mb-5">{post.title}</h1>
             <p className="text-zinc-400 text-xl leading-relaxed mb-6">{post.description}</p>
@@ -162,12 +205,13 @@ export default function PostPage({ post }: { post: Post }) {
                 <span className="text-zinc-300 font-medium">{post.author}</span>
               )}
               <span>·</span>
-              <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+              <time dateTime={post.date}>{fmt.format(new Date(post.date))}</time>
               {updated && (
                 <>
                   <span>·</span>
                   <span>
-                    Updated <time dateTime={lastModifiedIso(post)}>{dateFormat.format(new Date(lastModifiedIso(post)))}</time>
+                    {es ? ES.updated : 'Updated'}{' '}
+                    <time dateTime={lastModifiedIso(post)}>{fmt.format(new Date(lastModifiedIso(post)))}</time>
                   </span>
                 </>
               )}
@@ -210,11 +254,11 @@ export default function PostPage({ post }: { post: Post }) {
         )}
 
         {author && (
-          <aside className="max-w-3xl mx-auto px-6 pb-10" aria-label="About the author">
+          <aside className="max-w-3xl mx-auto px-6 pb-10" aria-label={es ? ES.aboutAuthor : 'About the author'}>
             <div className="flex gap-5 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
               <img
                 src={author.image}
-                alt={`Portrait of ${author.name}`}
+                alt={es ? ES.portrait(author.name) : `Portrait of ${author.name}`}
                 width={72}
                 height={72}
                 loading="lazy"
@@ -222,7 +266,7 @@ export default function PostPage({ post }: { post: Post }) {
                 className="h-[72px] w-[72px] rounded-full object-cover flex-shrink-0"
               />
               <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">Written by</p>
+                <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">{es ? ES.writtenBy : 'Written by'}</p>
                 <p className="font-semibold text-white">
                   <Link href={`/authors/${author.slug}`} className="hover:text-[#b9c6e6] transition-colors">
                     {author.name}
@@ -234,7 +278,7 @@ export default function PostPage({ post }: { post: Post }) {
                   href={`/authors/${author.slug}`}
                   className="inline-block mt-3 text-sm text-[#8ea4cf] hover:text-[#b9c6e6] transition-colors"
                 >
-                  More from {author.name.split(' ')[0]} →
+                  {es ? ES.moreFrom(author.name.split(' ')[0]) : `More from ${author.name.split(' ')[0]}`} →
                 </Link>
               </div>
             </div>
@@ -243,7 +287,10 @@ export default function PostPage({ post }: { post: Post }) {
       </article>
 
       {/* data-app-bar-yield: the app bar (or the blog banner) steps aside while this block's own app buttons are on screen. */}
-      <section data-app-bar-yield className="border-t border-b border-white/[0.08] py-14 my-8" style={{ backgroundColor: '#0c0c14' }}>
+      <section data-app-bar-yield lang={post.lang}
+        className="border-t border-b border-white/[0.08] py-14 my-8"
+        style={{ backgroundColor: '#0c0c14' }}
+      >
         <div className="max-w-3xl mx-auto px-6 relative">
           <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
             <div
@@ -255,20 +302,23 @@ export default function PostPage({ post }: { post: Post }) {
             tag={{ medium: isChangelog ? 'changelog' : 'blog', campaign: 'post_end_cta', content: post.slug }}
             src={pageSrc}
             placement={isChangelog ? 'changelog_end' : 'post_end'}
-            heading={isChangelog ? 'Get the latest Tatulogue' : 'Ready to find your next tattoo artist?'}
+            heading={isChangelog ? 'Get the latest Tatulogue' : es ? ES.ctaHeading : 'Ready to find your next tattoo artist?'}
             body={
               isChangelog
                 ? 'Update or install the free app on iPhone and Android, or join on the web.'
-                : 'Discover artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android.'
+                : es
+                  ? ES.ctaBody
+                  : 'Discover artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android.'
             }
+            {...(es ? { labels: ES.cta, webLabel: ES.webLabel, appStoreCountry: 'mx' } : {})}
           />
         </div>
       </section>
 
       {related.length > 0 && (
-        <section className="max-w-6xl mx-auto px-6 pb-16">
+        <section lang={post.lang} className="max-w-6xl mx-auto px-6 pb-16">
           <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-6">
-            {isChangelog ? 'More updates' : `More from ${catLabel}`}
+            {isChangelog ? 'More updates' : es ? ES.related : `More from ${catLabel}`}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {related.map(p => (
@@ -277,7 +327,7 @@ export default function PostPage({ post }: { post: Post }) {
                 href={`${basePath}/${p.slug}`}
                 className="group block rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 hover:border-[#4E4376]/55 transition-all hover:-translate-y-0.5"
               >
-                <p className="text-zinc-500 text-xs mb-2">{shortDateFormat.format(new Date(p.date))}</p>
+                <p className="text-zinc-500 text-xs mb-2">{shortFmt.format(new Date(p.date))}</p>
                 <h3 className="font-semibold leading-snug mb-2 transition-colors line-clamp-2 group-hover:text-[#b9c6e6]">{p.title}</h3>
                 <p className="text-zinc-400 text-sm line-clamp-2 leading-relaxed">{p.description}</p>
               </Link>

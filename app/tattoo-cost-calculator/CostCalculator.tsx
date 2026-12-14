@@ -4,7 +4,7 @@
 // live in lib/costEstimator.js; this file only lets the reader pick and shows
 // each step of the sum, so nothing here can drift from the sources.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   COLOUR,
   DETAILS,
@@ -18,6 +18,7 @@ import {
   fullSpread,
   money,
   rangeText,
+  regionFromQuery,
 } from '@/lib/costEstimator';
 
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
@@ -74,6 +75,13 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
   const [style, setStyle] = useState('fine-line');
   const [detail, setDetail] = useState('simple');
   const [colour, setColour] = useState(false);
+
+  // A link with ?region=mx (the Spanish cost post) opens on México. Read after
+  // the first render: the page is static, so the server has no query string.
+  useEffect(() => {
+    const fromLink = regionFromQuery(window.location.search);
+    if (fromLink) setRegion(fromLink);
+  }, []);
 
   const result = estimate({ size, placement, detail, colour, region });
   const cur = result.currency;

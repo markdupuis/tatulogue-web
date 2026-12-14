@@ -2,12 +2,15 @@
 
 import { useMemo, useState } from 'react';
 import type { AppLinkVisitStat } from '../../lib/admin/types';
+import { filterNote, sweepsLeftOut } from '../../lib/admin/appLinkSweepNote';
 
 // Visits to tatulogue.com/app?src=… and tatulogue.com/get/<code>, counted by
 // the Cloudflare Worker before it sends the phone to its store. One row per
 // source (the QR code, merch item or page link), split by device type.
 // Bots and crawler sweeps (one machine opening many pages' app buttons within
-// minutes) are left out; the sweeps are counted in a line under the table.
+// minutes) are left out; the sweeps are counted in a line under the table. If
+// the page had to fall back to the older view, sweeps are included and the
+// note says so (lib/admin/appLinkSweepNote.js).
 
 type Range = 'week' | 'four_weeks' | 'all';
 
@@ -71,6 +74,8 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
     [rows, since],
   );
 
+  const leftOut = sweepsLeftOut(rows);
+
   const totals = sources.reduce(
     (t, s) => ({
       ios: t.ios + s.ios,
@@ -86,7 +91,7 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-white/40">
-          Visits to the app links before they go to the App Store or Google Play. Weeks start on Monday (UTC). Bots, link previews and crawler sweeps are left out.
+          Visits to the app links before they go to the App Store or Google Play. Weeks start on Monday (UTC). {filterNote(leftOut)}
         </p>
         <div className="flex gap-1 rounded-lg border border-white/8 bg-white/[0.02] p-1">
           {RANGES.map((r) => (

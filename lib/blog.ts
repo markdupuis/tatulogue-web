@@ -35,6 +35,10 @@ export interface PostMeta {
   coverAlt?: string;
   featured: boolean;
   readTime: number;
+  // BCP 47 language of a post written in another language than the site's
+  // English, e.g. "es-MX". Set with `lang:` in the front matter; the page
+  // marks the article with it and shows its labels in that language.
+  lang?: string;
 }
 
 export interface Post extends PostMeta {
@@ -71,6 +75,16 @@ function toIso(value: unknown): string | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 }
 
+// Only a plain language tag ("es", "es-MX") is kept; anything else is ignored.
+function postLang(value: unknown): string | undefined {
+  return typeof value === 'string' && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(value) ? value : undefined;
+}
+
+/** True for a post in Spanish (lang "es" or "es-XX"). */
+export function isSpanish(meta: Pick<PostMeta, 'lang'>): boolean {
+  return Boolean(meta.lang && /^es\b/.test(meta.lang));
+}
+
 function buildMeta(slug: string, section: Section, data: Record<string, unknown>, content: string): PostMeta {
   return {
     slug,
@@ -88,6 +102,7 @@ function buildMeta(slug: string, section: Section, data: Record<string, unknown>
     coverAlt: data.coverAlt as string | undefined,
     featured: (data.featured as boolean) ?? false,
     readTime: (data.readTime as number) ?? estimateReadTime(content),
+    lang: postLang(data.lang),
   };
 }
 
