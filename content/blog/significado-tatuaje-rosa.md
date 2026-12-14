@@ -62,7 +62,7 @@ Así que una rosa sin espinas en una pieza de la Virgen no es un detalle de esti
 
 En México, la rosa tiene otra historia que pesa mucho: la de la Virgen de Guadalupe y Juan Diego. Según el relato, la Virgen le pidió a Juan Diego que cortara flores en el cerro, él las llevó en su tilma, y al abrirla ante el obispo apareció la imagen de la Virgen.
 
-El [Nican Mopohua](https://www.aciprensa.com/juanpabloii/viajes/mexico/nican.htm), el relato de las apariciones, cuenta que Juan Diego subió al cerro "para que allí cortara diversas rosas de Castilla", y que eso fue en un tiempo en que "arreciaba el hielo". Y en la homilía de canonización de Juan Diego, en 2002, Juan Pablo II lo resumió así, según el [Vaticano](https://www.vatican.va/content/john-paul-ii/es/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html): "Ella le regala, como señal, unas rosas preciosas".
+El [Nican Mopohua](https://www.aciprensa.com/juanpabloii/viajes/mexico/nican.htm), el relato de las apariciones, cuenta que la Virgen mandó a Juan Diego a la cumbre del cerrillo a cortar flores, y que estaban florecidas cuando todavía no era su tiempo, porque en esos días "arreciaba el hielo". Luego Juan Diego le contó al obispo que la Virgen lo mandó al cerrito "para que allí cortara diversas rosas de Castilla". Y en la homilía de canonización de Juan Diego, en 2002, Juan Pablo II lo resumió así, según el [Vaticano](https://www.vatican.va/content/john-paul-ii/es/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html): "Ella le regala, como señal, unas rosas preciosas".
 
 Así que en una Guadalupana tatuada, las rosas no son adorno. Son la señal del relato.
 
@@ -98,7 +98,7 @@ La rosa es básica en el flash tradicional americano, las hojas de diseños que 
 
 El [Museo Nacional de Historia Estadounidense del Smithsonian](https://si.edu/object/rose-no-mans-land:nmah_670846) (en inglés) guarda la partitura de 1918: la canción se escribió como homenaje a las enfermeras de la Cruz Roja en la Primera Guerra Mundial.
 
-En una nota del [Museo Nacional del Aire y el Espacio](https://airandspace.si.edu/stories/editorial/body-art-world-war-2-tattoo) (en inglés) sobre los tatuajes en la Segunda Guerra Mundial, el curador de la colección de arte del tatuaje Lyle Tuttle explica que el diseño sirve para darles las gracias a las enfermeras de campo y a las que salvaban vidas en tiempos de guerra. No encontramos una fuente que feche el diseño en sí.
+En una nota del [Museo Nacional del Aire y el Espacio](https://airandspace.si.edu/stories/editorial/body-art-world-war-2-tattoo) (en inglés) sobre los tatuajes en la Segunda Guerra Mundial, quien está a cargo de la Colección de Arte del Tatuaje Lyle Tuttle explica que el diseño sirve para darles las gracias a las enfermeras de campo y a las que salvaban vidas en tiempos de guerra. No encontramos una fuente que feche el diseño en sí.
 
 Sobre qué es el flash, el [Servicio de Parques Nacionales de Estados Unidos](https://www.nps.gov/safr/blogs/sea-stories-on-the-skin-a-brief-consideration-of-maritime-tattoos.htm) (en inglés) lo define como un póster ilustrado que los tatuadores exhiben con los diseños que tienen disponibles. La misma página nombra a "Sailor Jerry", de Honolulu, entre una generación posterior de tatuadores.
 
@@ -168,11 +168,11 @@ Casi todos leen una rosa con espinas como belleza y dolor juntos, o un amor que 
 
 ### ¿Qué tienen que ver las rosas con la Virgen de Guadalupe?
 
-Según el Nican Mopohua, Juan Diego cortó rosas de Castilla en el cerro, en tiempo de hielo, y las llevó en su tilma, donde apareció la imagen de la Virgen. En su homilía de canonización de Juan Diego, Juan Pablo II dijo que la Virgen le regaló unas rosas preciosas como señal. Por eso, en un tatuaje guadalupano, las rosas son la señal del relato, no un adorno.
+Según el Nican Mopohua, la Virgen mandó a Juan Diego a cortar flores en el cerro, en tiempo de hielo; él las llevó en su tilma, le contó al obispo que eran rosas de Castilla, y al extender la tilma apareció la imagen de la Virgen. En su homilía de canonización de Juan Diego, Juan Pablo II dijo que la Virgen le regaló unas rosas preciosas como señal. Por eso, en un tatuaje guadalupano, las rosas son la señal del relato, no un adorno.
 
 ### ¿Qué es el tatuaje Rose of No Man's Land?
 
-Es un diseño clásico del flash que les da las gracias a las enfermeras de guerra. Comparte nombre con una canción de 1918 escrita como homenaje a las enfermeras de la Cruz Roja en la Primera Guerra Mundial, y el curador de la colección de arte del tatuaje Lyle Tuttle lo describe como una forma de darles las gracias a las enfermeras de campo.
+Es un diseño clásico del flash que les da las gracias a las enfermeras de guerra. Comparte nombre con una canción de 1918 escrita como homenaje a las enfermeras de la Cruz Roja en la Primera Guerra Mundial, y quien está a cargo de la Colección de Arte del Tatuaje Lyle Tuttle lo describe como una forma de darles las gracias a las enfermeras de campo.
 
 ```json
 {
@@ -209,7 +209,7 @@ Es un diseño clásico del flash que les da las gracias a las enfermeras de guer
       "name": "¿Qué tienen que ver las rosas con la Virgen de Guadalupe?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Según el Nican Mopohua, Juan Diego cortó rosas de Castilla en el cerro, en tiempo de hielo, y las llevó en su tilma, donde apareció la imagen de la Virgen. En su homilía de canonización de Juan Diego, Juan Pablo II dijo que la Virgen le regaló unas rosas preciosas como señal. Por eso, en un tatuaje guadalupano, las rosas son la señal del relato, no un adorno."
+        "text": "Según el Nican Mopohua, la Virgen mandó a Juan Diego a cortar flores en el cerro, en tiempo de hielo; él las llevó en su tilma, le contó al obispo que eran rosas de Castilla, y al extender la tilma apareció la imagen de la Virgen. En su homilía de canonización de Juan Diego, Juan Pablo II dijo que la Virgen le regaló unas rosas preciosas como señal. Por eso, en un tatuaje guadalupano, las rosas son la señal del relato, no un adorno."
       }
     },
     {
@@ -217,7 +217,7 @@ Es un diseño clásico del flash que les da las gracias a las enfermeras de guer
       "name": "¿Qué es el tatuaje Rose of No Man's Land?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Es un diseño clásico del flash que les da las gracias a las enfermeras de guerra. Comparte nombre con una canción de 1918 escrita como homenaje a las enfermeras de la Cruz Roja en la Primera Guerra Mundial, y el curador de la colección de arte del tatuaje Lyle Tuttle lo describe como una forma de darles las gracias a las enfermeras de campo."
+        "text": "Es un diseño clásico del flash que les da las gracias a las enfermeras de guerra. Comparte nombre con una canción de 1918 escrita como homenaje a las enfermeras de la Cruz Roja en la Primera Guerra Mundial, y quien está a cargo de la Colección de Arte del Tatuaje Lyle Tuttle lo describe como una forma de darles las gracias a las enfermeras de campo."
       }
     }
   ]

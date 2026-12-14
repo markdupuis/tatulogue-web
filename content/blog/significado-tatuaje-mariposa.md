@@ -74,7 +74,7 @@ Si estás pensando en una pieza japonesa con mariposas y peonías o crisantemos,
 
 ## Mariposas cristianas: la resurrección
 
-En el simbolismo cristiano, la mariposa representa la resurrección. La oruga es la vida, el capullo es la sepultura y la mariposa con alas es la vida nueva después.
+En el simbolismo cristiano, la mariposa representa la resurrección. La oruga es la vida de Cristo en la tierra, el capullo es su muerte y su sepultura, y la mariposa con alas es su resurrección.
 
 La [Diócesis de Lansing](https://www.dioceseoflansing.org/sites/default/files/2020-04/Profundizando%20las%20mariposas%20y%20la%20pascua.pdf), en su material de Pascua en español, lo explica así: "La metamorfosis de la oruga en una mariposa es un símbolo de resurrección". Y: "La etapa del capullo representa la muerte de Cristo en la cruz y su sepultura".
 
@@ -158,7 +158,7 @@ Muchas veces, memoria. Las monarcas llegan a México cerca de Día de Muertos, y
 
 ### ¿Qué significaba la mariposa para los mexicas?
 
-Según el INAH, los guerreros muertos en batalla o en sacrificio, después de acompañar al sol durante cuatro años, se convertían en aves o mariposas. Las mariposas también aparecen en el arte de Teotihuacan, y el nombre de la diosa Itzpapálotl quiere decir mariposa de obsidiana o mariposa con garras.
+Según el INAH, los guerreros muertos en batalla o en sacrificio, después de guiar al sol durante cuatro años, se convertían en aves o mariposas. Las mariposas también aparecen en el arte de Teotihuacan, y el nombre de la diosa Itzpapálotl quiere decir mariposa de obsidiana o mariposa con garras.
 
 ### ¿La mariposa es símbolo del lupus?
 
@@ -195,7 +195,7 @@ Fíjate en las antenas. Las mariposas tienen antenas delgadas con una bolita en 
       "name": "¿Qué significaba la mariposa para los mexicas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Según el INAH, los guerreros muertos en batalla o en sacrificio, después de acompañar al sol durante cuatro años, se convertían en aves o mariposas. Las mariposas también aparecen en el arte de Teotihuacan, y el nombre de la diosa Itzpapálotl quiere decir mariposa de obsidiana o mariposa con garras."
+        "text": "Según el INAH, los guerreros muertos en batalla o en sacrificio, después de guiar al sol durante cuatro años, se convertían en aves o mariposas. Las mariposas también aparecen en el arte de Teotihuacan, y el nombre de la diosa Itzpapálotl quiere decir mariposa de obsidiana o mariposa con garras."
       }
     },
     {
