@@ -22,7 +22,15 @@
 // site's App Store badge: the App Store on every device. It writes nothing to
 // attribution_events, which only holds affiliate codes.
 //
-// Visit counts: every visit to /app and /get/:code also writes one row to
+// Shared links from the app: tatulogue.com/post/<id> (the share sheet's "Copy
+// link" and "More apps") and tatulogue.com/@<username> (the caption of an
+// Instagram share). The site has no public post or profile pages (posts can
+// only be read when signed in), so these work exactly like the /app smart link
+// with a source of their own: src=share_post or src=share_profile. Phones go to
+// their store, desktops get the QR page with its own wording. The post id and
+// username are not stored (app_link_visits keeps a code only for /get links).
+//
+// Visit counts: every visit to /app, a shared link and /get/:code also writes one row to
 // app_link_visits (which link, its src or code, iPhone/Android/desktop, whether
 // it came from one of our QR pages, country, and a bot flag). No user agent,
 // IP address or anything else about the person is stored. The write runs in
@@ -275,7 +283,34 @@ function appStoreUrlFor(url) {
 // With &store=ios (the site's App Store badges, lib/appStoreLink.js) it goes
 // to the App Store on every device, the way the badge says, after the visit
 // has been counted under its src.
-function smartLink(url, userAgent, src) {
+const APP_PAGE = {
+  title: 'Get Tatulogue on your phone',
+  intro: 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Or join right here on the web.',
+};
+
+// Shared links: the path, the src they count under, and their desktop page.
+// The wording never repeats the id or username from the address.
+const SHARED_LINKS = [
+  {
+    path: /^\/post\/[A-Za-z0-9_-]{1,64}\/?$/,
+    src: 'share_post',
+    page: {
+      title: 'Someone shared a post with you',
+      intro: 'It\u2019s on Tatulogue, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
+    },
+  },
+  {
+    // Some apps send the @ as %40.
+    path: /^\/(?:@|%40)[A-Za-z0-9._]{1,30}\/?$/i,
+    src: 'share_profile',
+    page: {
+      title: 'Someone shared a profile with you',
+      intro: 'It\u2019s on Tatulogue, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
+    },
+  },
+];
+
+function smartLink(url, userAgent, src, page = APP_PAGE) {
   const platform = detectPlatform(userAgent);
 
   if (url.searchParams.get('store') === 'ios') return redirect(appStoreUrlFor(url));
@@ -290,8 +325,8 @@ function smartLink(url, userAgent, src) {
 
   return htmlResponse(
     desktopPage({
-      title: 'Get Tatulogue on your phone',
-      intro: 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Or join right here on the web.',
+      title: page.title,
+      intro: page.intro,
       // via=qr marks the phone visit as a scan of this page, so it isn't
       // counted twice as a fresh visit from wherever the link was shown.
       qrLink: `${url.origin}/app?src=${src}&via=qr`,
@@ -316,6 +351,18 @@ export default {
         );
       }
       return smartLink(url, userAgent, src);
+    }
+
+    const shared = SHARED_LINKS.find((l) => l.path.test(url.pathname));
+    if (shared) {
+      const userAgent = request.headers.get('user-agent') || '';
+      if (request.method === 'GET') {
+        await inBackground(
+          ctx,
+          logVisit({ link: 'app', src: shared.src, platform: detectPlatform(userAgent), via, country, bot: isBot(userAgent) }),
+        );
+      }
+      return smartLink(url, userAgent, shared.src, shared.page);
     }
 
     const match = url.pathname.match(/^\/get\/([A-Za-z0-9_-]+)\/?$/);
