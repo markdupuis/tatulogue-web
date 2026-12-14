@@ -31,6 +31,8 @@ Same tattooer, different models. A lot of artists use all of them. Flash on the 
 
 Nobody is hiding the ball here. You just have to ask which one you're on.
 
+Want a ballpark before you ask? Our [tattoo cost calculator](/tattoo-cost-calculator) gives a range by size, placement, colour and detail, from published shop prices.
+
 ![Overhead view of a tattooer in black gloves working on a client's forearm sleeve with a coil machine](/images/blog/how-tattoo-artists-price-tattoos.jpg)
 
 ## Flat rate: how flash and wannados get priced
