@@ -37,6 +37,8 @@ export function buildPostMetadata(post: Post): Metadata {
       modifiedTime: lastModifiedIso(post),
       authors: author ? [authorUrl(author)] : undefined,
       images: [{ url: absoluteImage(post.coverImage) }],
+      // "es-MX" -> "es_MX", the form Open Graph uses.
+      locale: post.lang ? post.lang.replace('-', '_') : undefined,
     },
     twitter: {
       card: 'summary_large_image',
