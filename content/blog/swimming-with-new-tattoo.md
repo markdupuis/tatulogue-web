@@ -48,7 +48,7 @@ So our number, 4 to 6 weeks, is a shop rule, not a medical one. It sits past the
 
 ## The Swim Timeline, Week by Week
 
-The mistake is reading "looks healed" as "is healed." Our [tattoo healing stages guide](/blog/tattoo-healing-stages) goes deep on what's happening underneath. Here's the short version for water.
+The mistake is reading "looks healed" as "is healed." Our [tattoo healing stages guide](/blog/tattoo-healing-stages) goes deep on what's happening underneath, and our [tattoo healing timeline](/tattoo-healing-timeline) shows where your own tattoo is: pick the day you got it. Here's the short version for water.
 
 **Weeks 1 to 2: showers only.** It's an open wound, full stop. The [CDC counts recent tattoos as open wounds](https://www.cdc.gov/vibrio/prevention/index.html), right alongside cuts, scrapes and surgery sites. Showering is fine. Mayo Clinic's one note: avoid direct streams of water on newly tattooed skin.
 

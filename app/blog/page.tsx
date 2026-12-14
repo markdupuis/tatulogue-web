@@ -178,6 +178,12 @@ export default function BlogIndex() {
             Tattoo artists by city &rarr;
           </Link>
           <Link
+            href="/tattoo-healing-timeline"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Is my tattoo healing normally? &rarr;
+          </Link>
+          <Link
             href="/tattoo-cost-calculator"
             className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
           >
@@ -247,6 +253,7 @@ export default function BlogIndex() {
               <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
               <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
               <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>
+              <Link href="/tattoo-healing-timeline" className="hover:text-white transition-colors">Tattoo healing timeline</Link>
               <Link href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</Link>
               <Link href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>

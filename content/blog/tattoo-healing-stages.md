@@ -19,7 +19,7 @@ readTime: 8
 
 It's day three. Your piece is red around the edges, ink looks patchy, and there's this weird film forming across the surface. You're spiraling a little. Is it infected? Did your artist mess up? Is it supposed to look like this?
 
-Yes. It's supposed to look like this. This post covers what's happening at each stage; for the full care routine, start with our [tattoo aftercare guide](/blog/tattoo-aftercare-guide).
+Yes. It's supposed to look like this. This post covers what's happening at each stage; for the full care routine, start with our [tattoo aftercare guide](/blog/tattoo-aftercare-guide). Want to know where you are right now? Pick the day you got tattooed in our [tattoo healing timeline](/tattoo-healing-timeline).
 
 Tattoo healing stages confuse people because nobody tells you the whole arc before you sit down. You get the basics: wrap it, moisturize it, stay out of the sun, but the week-by-week reality of how skin actually repairs itself after a tattoo session is almost never explained. So the milky phase hits at week two and people panic. They start picking. They book a touch-up too early. They wreck the work.
 

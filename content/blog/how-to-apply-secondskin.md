@@ -89,7 +89,7 @@ The general technique most shops teach:
 - Stretch it along the skin to break the adhesive bond, rather than yanking.
 - Go slow. If a section fights you, let more water run over it and try again.
 
-Once it's off, wash gently and switch to the routine in our [tattoo aftercare guide](/blog/tattoo-aftercare-guide).
+Once it's off, wash gently and switch to the routine in our [tattoo aftercare guide](/blog/tattoo-aftercare-guide). Our [tattoo healing timeline](/tattoo-healing-timeline) shows what's normal on each day from here.
 
 ## Common mistakes when you apply second skin
 
