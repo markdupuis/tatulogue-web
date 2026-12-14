@@ -15,6 +15,7 @@ import {
   showsBlogBanner,
   type AppCardLayout,
 } from '@/lib/blogBanner';
+import { APP_CARD_END, pageContentRight } from '@/lib/appCardRoom';
 
 // A light, dismissible "get the app" bar on every public page.
 // Phones: one tap to the right store. Desktop: a QR code to scan with a phone,
@@ -30,12 +31,12 @@ import {
 // Spanish healing timeline) gets that Spanish banner on phones too.
 // On a computer, the floating QR card reads in the post's language too: on a
 // Spanish post its code is counted as src=app_bar_es and its web link as
-// utm_campaign=sticky_app_bar_es. And on a post it keeps to the space beside
-// the text (the post's article carries data-app-bar-avoid): the full card if it
-// fits, a narrow one if only that fits, none if neither does. The tool pages
-// (healing timeline in English and Spanish, cost calculator, pain chart), the
-// tattoo meanings index pages (English and Spanish) and the store carry
-// data-app-bar-avoid too, so the card covers no text there.
+// utm_campaign=sticky_app_bar_es. And on every page it keeps to the free
+// margin beside the page's content (lib/appCardRoom.js measures where the
+// text, pictures and boxes end): the full card if it fits, a narrow one if
+// only that fits, none if neither does. Columns marked data-app-bar-avoid (a
+// post's article, the tool pages, the meanings index pages, the store) count
+// whole, padding aside, as before.
 
 const DISMISS_KEY = 'tl_app_bar_dismissed_at';
 const DISMISS_DAYS = 14;
@@ -45,17 +46,18 @@ const HIDDEN_PREFIXES = ['/admin'];
 // screen the bar steps aside, so the visitor never sees two sets of app buttons
 // at once (the store's "Get the app" section does this).
 const YIELD_SELECTOR = '[data-app-bar-yield]';
-// Text the desktop card must never cover: the centred columns of a post, a tool page or the store.
+// Columns the desktop card keeps clear of whole: the centred columns of a post, a tool page or the store.
 const AVOID_SELECTOR = '[data-app-bar-avoid] .mx-auto, .mx-auto[data-app-bar-avoid]';
 
-// Where the post's text and pictures end on the right (inside each column's
-// padding), in CSS px, or null when the page has nothing to keep clear of.
-function avoidRight(): number | null {
+// Where the page's content ends on the right, in CSS px, or null when there is
+// nothing for the card to keep clear of: the furthest of the marked columns
+// (inside their padding) and everything lib/appCardRoom.js finds on the page.
+function contentRight(): number | null {
   const cols = Array.from(document.querySelectorAll<HTMLElement>(AVOID_SELECTOR));
-  if (cols.length === 0) return null;
-  return Math.max(
-    ...cols.map(el => el.getBoundingClientRect().right - (parseFloat(getComputedStyle(el).paddingRight) || 0)),
-  );
+  const edges = cols.map(el => el.getBoundingClientRect().right - (parseFloat(getComputedStyle(el).paddingRight) || 0));
+  const found = pageContentRight(window);
+  if (found !== null) edges.push(found);
+  return edges.length ? Math.max(...edges) : null;
 }
 
 declare global {
@@ -149,14 +151,47 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
     return () => observer.disconnect();
   }, [hiddenHere, pathname]);
 
-  // Desktop: size the card to the room beside the post, again on every resize.
+  // Desktop: size the card to the free margin beside the page's content, and
+  // again whenever the window or the page changes (pictures and fonts
+  // loading, a tool's answer, the store's products).
   useEffect(() => {
     if (hiddenHere || platform !== 'desktop') return;
-    const measure = () =>
-      setCardLayout(appCardLayout({ viewportWidth: document.documentElement.clientWidth, contentRight: avoidRight() }));
+    let frame = 0;
+    let last = 0;
+    const measure = () => {
+      frame = 0;
+      last = Date.now();
+      setCardLayout(appCardLayout({ viewportWidth: document.documentElement.clientWidth, contentRight: contentRight() }));
+    };
+    // At most about twice a second, and never while a measure is already due.
+    let timer = 0;
+    const soon = () => {
+      if (frame || timer) return;
+      const wait = Math.max(0, 500 - (Date.now() - last));
+      timer = window.setTimeout(() => {
+        timer = 0;
+        frame = window.requestAnimationFrame(measure);
+      }, wait);
+    };
     measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    window.addEventListener('resize', soon);
+    window.addEventListener('load', soon);
+    document.fonts?.ready.then(soon);
+    // The card's own changes (it sits in <body> too) are left out.
+    const changes = new MutationObserver(records => {
+      if (records.some(r => !(r.target instanceof Element && r.target.closest('[data-app-card]')))) soon();
+    });
+    changes.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(soon);
+    sizes?.observe(document.body);
+    return () => {
+      window.removeEventListener('resize', soon);
+      window.removeEventListener('load', soon);
+      changes.disconnect();
+      sizes?.disconnect();
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+    };
   }, [hiddenHere, pathname, platform]);
 
   useEffect(() => {
@@ -179,7 +214,7 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
     const reveal = () => {
       const nearEnd =
         p === 'desktop' &&
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 280;
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - APP_CARD_END;
       if (nearEnd || qrOnScreen.size > 0) setOpen(false);
       else if (waited || window.scrollY > 240) setOpen(true);
     };
@@ -233,7 +268,7 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
   const slide = open && !yielding ? 'translate-y-0 opacity-100' : 'translate-y-[140%] opacity-0 pointer-events-none';
 
   if (platform === 'desktop') {
-    // No room beside the post's text: no card (the post's end block has a code).
+    // No room beside the page's content: no card.
     if (cardLayout === 'none') return null;
     const spanish = blogBannerLang(postLang) === 'es';
     const words = appCardText(postLang);
