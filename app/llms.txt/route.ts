@@ -30,6 +30,7 @@ export function GET() {
     `- Tattoo cost calculator (price ranges from linked shop pages and guides): ${SITE_URL}/tattoo-cost-calculator`,
     `- Tattoo pain chart (pain by body part from five linked pain charts): ${SITE_URL}/tattoo-pain-chart`,
     `- Tattoo healing timeline (what is normal on each day of healing, and when to see a doctor, from linked health sources): ${SITE_URL}/tattoo-healing-timeline`,
+    `- Proceso de cicatrización de un tatuaje (the healing timeline in Spanish, for Mexico, with Mexico's emergency number 911): ${SITE_URL}/proceso-de-cicatrizacion-de-un-tatuaje`,
     `- Changelog: ${SITE_URL}/changelog`,
     '',
     '## Guides',

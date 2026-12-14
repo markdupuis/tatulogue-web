@@ -26,7 +26,8 @@ import {
 // instead (lib/blogBanner.js): its link is counted as src=blog_banner, and
 // dismissing either one hides both, so a reader never gets two app bars.
 // On a post in Spanish (its <article lang="es-MX">) the banner reads in
-// Spanish and counts as src=blog_banner_es.
+// Spanish and counts as src=blog_banner_es; any other page in Spanish (the
+// Spanish healing timeline) gets that Spanish banner on phones too.
 // On a computer, the floating QR card reads in the post's language too: on a
 // Spanish post its code is counted as src=app_bar_es and its web link as
 // utm_campaign=sticky_app_bar_es. And on a post it keeps to the space beside
@@ -160,8 +161,9 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
     if (p === 'ios' && showsAppleBanner()) return;
     if (recentlyDismissed()) return;
     setPlatform(p);
-    setBlogBanner(showsBlogBanner({ pathname, platform: p, viewportWidth: window.innerWidth }));
-    setPostLang(document.querySelector('article[lang]')?.getAttribute('lang') ?? null);
+    const lang = document.querySelector('article[lang]')?.getAttribute('lang') ?? null;
+    setBlogBanner(showsBlogBanner({ pathname, platform: p, viewportWidth: window.innerWidth, lang }));
+    setPostLang(lang);
 
     // Wait until the visitor starts reading, so the bar never covers the hero.
     // On desktop the floating card steps aside at the very end of the page,

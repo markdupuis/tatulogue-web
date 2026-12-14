@@ -30,7 +30,11 @@ function readOnLong(): string {
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: HEAL_URL },
+  // The Spanish (Mexico) version is /proceso-de-cicatrizacion-de-un-tatuaje.
+  alternates: {
+    canonical: HEAL_URL,
+    languages: { 'en-US': HEAL_URL, 'es-MX': `${SITE_URL}/proceso-de-cicatrizacion-de-un-tatuaje`, 'x-default': HEAL_URL },
+  },
   openGraph: {
     title: 'Tattoo healing timeline: what’s normal on your day',
     description: DESCRIPTION,
@@ -241,6 +245,10 @@ export default function TattooHealingTimelinePage() {
               . En español:{' '}
               <Link href="/blog/cuidados-de-un-tatuaje-nuevo" className={ACCENT} hrefLang="es">
                 cuidados de un tatuaje nuevo
+              </Link>
+              , y la{' '}
+              <Link href="/proceso-de-cicatrizacion-de-un-tatuaje" className={ACCENT} hrefLang="es">
+                línea de tiempo de cicatrización en español
               </Link>
               .
             </p>

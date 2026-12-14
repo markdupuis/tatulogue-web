@@ -46,7 +46,7 @@ El [folleto de salud del Estado de México (CEVECE)](https://cevece.edomex.gob.m
 
 ## Cuidados del tatuaje día por día
 
-Esta es la forma general, la misma de nuestra [línea de tiempo de cicatrización](/tattoo-healing-timeline) (en inglés), donde eliges el día en que te tatuaste y ves en qué etapa vas. Cada piel y cada pieza son distintas: [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) dice que un tatuaje chico en la mano, la muñeca o el brazo suele sanar más rápido que uno que cubre el pecho o la espalda.
+Esta es la forma general, la misma de nuestra [herramienta del proceso de cicatrización de un tatuaje, día por día](/proceso-de-cicatrizacion-de-un-tatuaje), donde eliges el día en que te tatuaste y ves en qué etapa vas, qué es normal y cuándo ir al médico. Cada piel y cada pieza son distintas: [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) dice que un tatuaje chico en la mano, la muñeca o el brazo suele sanar más rápido que uno que cubre el pecho o la espalda.
 
 **Días 0 y 1.** Quitas el vendaje cuando te diga tu tatuador y haces el primer lavado. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions) dice que es normal algo de rojez, hinchazón y dolor, y que salga un líquido transparente del tatuaje. La [FDA, en su guía en español](https://www.fda.gov/consumers/articulos-para-el-consumidor-en-espanol/piense-antes-de-tatuarse-la-seguridad-de-los-tatuajes), lo dice así: "Después de un tatuaje, es posible que note algo de enrojecimiento, hinchazón o calor en la piel."
 

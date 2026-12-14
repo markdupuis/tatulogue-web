@@ -19,6 +19,8 @@ export declare function showsBlogBanner(input: {
   pathname: string;
   platform: 'ios' | 'android' | 'desktop';
   viewportWidth: number;
+  /** The page's content language, from its <article lang>, if any. */
+  lang?: string | null;
 }): boolean;
 
 export declare const APP_CARD_SRC: 'app_bar';
