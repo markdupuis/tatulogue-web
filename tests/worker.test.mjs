@@ -19,17 +19,15 @@ const androidAppReadsCode = (referrer) => referrer.match(/affiliate_code=([^&]+)
 
 let logged;
 let assetsHit;
-// Reads made for link previews (users_public and the share_post_preview
-// function), and what the fake Supabase answers them. By default it answers as
-// the live database does today: no such profile, and no such function.
+// Reads made for link previews (users_public, and any other Supabase read),
+// and what the fake Supabase answers them. By default: no such profile.
 let lookups;
 let answerLookup;
 const env = { ASSETS: { fetch: async (req) => { assetsHit.push(new URL(req.url).pathname); return new Response('asset'); } } };
 
-const isLookup = (url) => /\/rest\/v1\/(users_public|rpc\/share_post_preview)/.test(url);
+const isLookup = (url) => /\/rest\/v1\/(?!app_link_visits|attribution_events)/.test(url);
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
-const DEFAULT_LOOKUP = (url) =>
-  url.includes('/rpc/share_post_preview') ? json({ code: 'PGRST202', message: 'Could not find the function' }, 404) : json([]);
+const DEFAULT_LOOKUP = () => json([]);
 
 beforeEach(() => {
   logged = [];
@@ -391,8 +389,8 @@ test('addresses that only look like shared links still go to the static site', a
 
 // Link previews: iMessage, WhatsApp, Instagram/Facebook, X, Slack and Telegram
 // read Open Graph / Twitter card tags from the first HTML response of a shared
-// link. Profiles show what users_public lets anyone read; posts show only what
-// the share_post_preview function returns; anything else gets the branded card.
+// link. Profiles show what users_public lets anyone read; posts can't be read
+// without signing in, so a post link always gets the branded card.
 const CRAWLER = {
   imessage: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0',
   whatsapp: 'WhatsApp/2.23.20.0 A',
@@ -401,7 +399,6 @@ const CRAWLER = {
   googlePhone: 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
 };
 const AVATAR = 'https://media.tatulogue.com/uploads/e186f8ce-5c19-4284-ad3e-6ef220d76a33/1772755303143000_avatar.jpg';
-const PHOTO = 'https://media.tatulogue.com/uploads/e186f8ce-5c19-4284-ad3e-6ef220d76a33/1772755303143000_post.jpg';
 const SAM = { username: 'ink.by_sam', display_name: 'Sam Ink', bio: 'Fine line and blackwork.\n Books open.', avatar: AVATAR, user_type: 'artist' };
 
 // <meta property|name="key" content="..."> values, unescaped back.
@@ -419,7 +416,7 @@ const page = async (path, ua) => {
   return { html, tags: metaTags(html), head: html.slice(0, html.indexOf('</head>')) };
 };
 
-test('a shared post link with no preview data: branded card and general wording, in the first HTML', async () => {
+test('a shared post link: branded card and general wording, in the first HTML, with no lookup', async () => {
   for (const ua of Object.values(CRAWLER)) {
     const { tags, head } = await page(POST, ua);
     assert.equal(tags['og:title'], 'A post shared with you on Tatulogue');
@@ -437,15 +434,8 @@ test('a shared post link with no preview data: branded card and general wording,
     assert.doesNotMatch(head, /<script/);
     assert.doesNotMatch(head, /0a5405ad/);
   }
-  // It asked the function, with the public key, and nothing else.
-  assert.ok(lookups.length > 0);
-  for (const l of lookups) {
-    assert.equal(l.url, 'https://wvndcypeecniuzrnwnmx.supabase.co/rest/v1/rpc/share_post_preview');
-    assert.equal(l.method, 'POST');
-    assert.deepEqual(l.body, { p_id: '0a5405ad-1c0d-432f-88ec-9a49cb29c7e7' });
-    assert.match(l.headers.get('authorization'), /^Bearer eyJ/);
-    assert.equal(JSON.parse(atob(l.headers.get('apikey').split('.')[1])).role, 'anon');
-  }
+  // Posts can't be read without signing in, so nothing is asked for.
+  assert.equal(lookups.length, 0);
 });
 
 test('the branded card is in the site, a 1200 x 630 JPEG small enough for WhatsApp', () => {
@@ -499,6 +489,8 @@ test('a shared profile link shows the public avatar, name and bio', async () => 
   assert.equal(q.searchParams.get('limit'), '1');
   assert.equal(l.method, 'GET');
   assert.doesNotMatch(l.url, /email|full_name|address|latitude/);
+  assert.equal(JSON.parse(atob(l.headers.get('apikey').split('.')[1])).role, 'anon');
+  assert.equal(lookups.length, 1);
 });
 
 test('a profile link looks the name up in lower case, also with %40 and a trailing slash', async () => {
@@ -559,30 +551,11 @@ test('profile text is escaped and cut to one short line', async () => {
   assert.ok(tags['og:description'].endsWith('…'));
 });
 
-test('a post the preview function returns: its photo and the author in the title', async () => {
-  answerLookup = () => json([{ image_url: PHOTO, content_type: 'single', article_title: null, username: 'ink.by_sam', display_name: 'Sam Ink' }]);
-  const { tags, html } = await page(POST, CRAWLER.imessage);
-  assert.equal(tags['og:title'], 'Sam Ink’s tattoo on Tatulogue');
-  assert.equal(tags['og:description'], 'By @ink.by_sam. See it on Tatulogue, the free app made for tattooers and tattoo culture.');
-  assert.equal(tags['og:image'], PHOTO);
-  assert.equal(tags['twitter:card'], 'summary_large_image');
-  assert.match(html, /<h1>Someone shared a post with you<\/h1>/);
-});
-
-test('an article post uses its title; a video post with no picture gets the card', async () => {
-  answerLookup = () => json([{ image_url: PHOTO, content_type: 'article', article_title: 'Healing a new tattoo', username: 'ink.by_sam', display_name: null }]);
-  assert.equal((await page(POST, CRAWLER.twitter)).tags['og:title'], 'Healing a new tattoo, by @ink.by_sam on Tatulogue');
-  answerLookup = () => json([{ image_url: null, content_type: 'video', article_title: null, username: 'ink.by_sam', display_name: 'Sam Ink' }]);
-  const video = (await page(POST, CRAWLER.twitter)).tags;
-  assert.equal(video['og:title'], 'Sam Ink’s video on Tatulogue');
-  assert.equal(video['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
-});
-
-test('a hidden, deleted or missing post (no row), or a broken answer, gets the general preview', async () => {
-  for (const answer of [() => json([]), () => json({ oops: true }), () => new Response('not json', { status: 200 }), () => json(null), async () => { throw new Error('network'); }]) {
+test('a broken or failed profile lookup gets the general preview', async () => {
+  for (const answer of [() => json({ oops: true }), () => new Response('not json', { status: 200 }), () => json(null), () => json({ message: 'down' }, 503), async () => { throw new Error('network'); }]) {
     answerLookup = answer;
-    const { tags } = await page(POST, CRAWLER.whatsapp);
-    assert.equal(tags['og:title'], 'A post shared with you on Tatulogue');
+    const { tags } = await page('/@ink.by_sam', CRAWLER.whatsapp);
+    assert.equal(tags['og:title'], 'A profile shared with you on Tatulogue');
     assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
   }
 });

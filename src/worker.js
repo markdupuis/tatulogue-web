@@ -36,14 +36,11 @@
 // runs), so the share page carries them. Crawlers always get that page, even
 // with a phone in their user agent, never a store redirect. A profile link
 // shows the person's avatar, name and bio, read with the public key from the
-// users_public view, which anyone may read. A post link shows the post's photo
-// and author only through the share_post_preview database function, which
-// returns those for posts that are fine to show (not deleted, not NSFW, author
-// not hiding posts); posts themselves can only be read when signed in. Until
-// that function exists, and whenever a lookup fails, is slow or finds nothing,
-// the page uses the branded card /images/share/share-card.jpg and general
-// wording. Only image addresses on media.tatulogue.com (public, unsigned) are
-// ever used.
+// users_public view, which anyone may read. A post link makes no lookup: posts
+// can only be read when signed in, so it always shows the branded card
+// /images/share/share-card.jpg with general wording. So does a profile link
+// whose lookup fails, is slow or finds nothing. Only image addresses on
+// media.tatulogue.com (public, unsigned) are ever used.
 //
 // Visit counts: every visit to /app, a shared link and /get/:code also writes one row to
 // app_link_visits (which link, its src or code, iPhone/Android/desktop, whether
@@ -399,33 +396,6 @@ async function profilePreview(username) {
   };
 }
 
-// /post/<id>: only what the share_post_preview function hands out (photo,
-// type, article title, author's username and display name). Posts can't be
-// read without signing in, so without that function this finds nothing.
-async function postPreview(id) {
-  const rows = await supabaseRead('/rest/v1/rpc/share_post_preview', {
-    method: 'POST',
-    body: JSON.stringify({ p_id: id }),
-  });
-  const post = Array.isArray(rows) ? rows[0] : null;
-  if (!post || typeof post !== 'object') return null;
-  const handle = handleOf(post.username);
-  const name = oneLine(post.display_name, 60) || handle;
-  const image = publicImage(post.image_url);
-  if (!name && !image) return null;
-  const articleTitle = post.content_type === 'article' ? oneLine(post.article_title, 90) : '';
-  let title = 'A post shared with you on Tatulogue';
-  if (name && articleTitle) title = `${articleTitle}, by ${name} on Tatulogue`;
-  else if (name) title = `${name}\u2019s ${post.content_type === 'video' ? 'video' : 'tattoo'} on Tatulogue`;
-  return {
-    title,
-    description: `${handle ? `By ${handle}. ` : ''}See it on Tatulogue, ${APP_LINE}.`,
-    image,
-    imageAlt: title,
-    card: 'summary_large_image',
-  };
-}
-
 // The tags crawlers read. Every value is escaped; the image is either a
 // checked media.tatulogue.com file or the site's own card. There is no og:url:
 // crawlers use the address they fetched, and the page never repeats it.
@@ -468,7 +438,9 @@ const SHARED_LINKS = [
       title: 'A post shared with you on Tatulogue',
       description: `See it on Tatulogue, ${APP_LINE}. Get the app free, or join on the web.`,
     },
-    lookup: (pathname) => postPreview(pathname.split('/')[2]),
+    // No lookup: posts can't be read without signing in, so a post link always
+    // gets the branded card and this wording.
+    lookup: null,
   },
   {
     // Some apps send the @ as %40.
@@ -487,7 +459,7 @@ const SHARED_LINKS = [
 ];
 
 async function sharePreview(shared, url) {
-  return (await shared.lookup(url.pathname)) || shared.fallback;
+  return (shared.lookup && (await shared.lookup(url.pathname))) || shared.fallback;
 }
 
 async function smartLink(url, userAgent, src, page = APP_PAGE, shared = null) {
