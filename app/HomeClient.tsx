@@ -387,6 +387,10 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
           <a href="/tattoo-pain-chart" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
             tattoo pain chart
           </a>
+          {' · '}
+          <a href="/tattoo-healing-timeline" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
+            tattoo healing timeline
+          </a>
         </p>
       </section>
 
@@ -549,6 +553,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               <a href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</a>
               <a href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</a>
               <a href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</a>
+              <a href="/tattoo-healing-timeline" className="hover:text-white transition-colors">Tattoo healing timeline</a>
               <a href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</a>
               <a href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</a>
               <a href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</a>

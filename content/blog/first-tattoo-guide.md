@@ -103,7 +103,7 @@ Aftercare is boring, repetitive, and the part that actually determines how your 
 
 When the wrap comes off, the tattoo looks wet, shiny, maybe slimy. That's plasma: blood, lymph, and excess ink weeping out. Totally normal. [Mad Rabbit's first-48-hours timeline](https://www.madrabbit.com/blogs/forever-brighter/tattoo-care-first-48-hours) walks through exactly what you'll see and when. The goal of that first wash is clearing the weep so it doesn't dry into thick scabs, which are the enemy of a clean heal.
 
-Then comes the itch. Around days four to seven it'll flake and peel like a sunburn and itch like hell. Do not scratch and do not pick the scabs: that's how you pull ink out and end up with patchy spots that need touching up. Slap it if you must, leave it otherwise. Our full [tattoo aftercare guide](/blog/tattoo-aftercare-guide) and the [tattoo healing stages](/blog/tattoo-healing-stages) breakdown cover the whole timeline day by day so you're not guessing at 2am wondering if that flaking is normal. It is.
+Then comes the itch. Around days four to seven it'll flake and peel like a sunburn and itch like hell. Do not scratch and do not pick the scabs: that's how you pull ink out and end up with patchy spots that need touching up. Slap it if you must, leave it otherwise. Our full [tattoo aftercare guide](/blog/tattoo-aftercare-guide) and the [tattoo healing stages](/blog/tattoo-healing-stages) breakdown cover the whole timeline, and our [tattoo healing timeline](/tattoo-healing-timeline) shows what's normal on your exact day, so you're not guessing at 2am wondering if that flaking is normal. It is.
 
 ---
 
