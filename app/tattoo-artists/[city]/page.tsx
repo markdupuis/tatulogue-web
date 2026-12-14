@@ -306,7 +306,11 @@ export default function CityPage({ params }: { params: { city: string } }) {
             <Link href="/blog/how-much-to-tip-a-tattoo-artist" className={ACCENT}>
               tipping
             </Link>{' '}
-            help you go in knowing the numbers.
+            help you go in knowing the numbers, and our{' '}
+            <Link href="/tattoo-cost-calculator" className={ACCENT}>
+              tattoo cost calculator
+            </Link>{' '}
+            gives a range for your own idea.
           </p>
         </section>
 

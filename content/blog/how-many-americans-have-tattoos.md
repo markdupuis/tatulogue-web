@@ -82,7 +82,7 @@ Source: Pew Research Center, July 2023. Pew defines middle income as two-thirds 
 
 **Place barely matters.** Pew says roughly a third of people in urban, suburban and rural areas have a tattoo. If you picture tattoos as a big-city thing, the data disagrees.
 
-If you're thinking about cost, our guide on [how much tattoos cost](/blog/how-much-do-tattoos-cost) covers the money side of building a collection.
+If you're thinking about cost, our guide on [how much tattoos cost](/blog/how-much-do-tattoos-cost) covers the money side of building a collection, and our [tattoo cost calculator](/tattoo-cost-calculator) gives a range for a single piece.
 
 ---
 

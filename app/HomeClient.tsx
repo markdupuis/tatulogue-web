@@ -377,6 +377,17 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             </a>
           ))}
         </div>
+
+        <p data-animate="" className="mt-10 text-sm text-white/45">
+          Free tools:{' '}
+          <a href="/tattoo-cost-calculator" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
+            tattoo cost calculator
+          </a>
+          {' · '}
+          <a href="/tattoo-pain-chart" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
+            tattoo pain chart
+          </a>
+        </p>
       </section>
 
       {/* ── BROWSE BY TOPIC ── */}

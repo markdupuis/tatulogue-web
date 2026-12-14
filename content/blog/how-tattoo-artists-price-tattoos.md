@@ -57,7 +57,7 @@ An hourly rate should not include drawing time, stencil prep and placement, and 
 
 Some shops make that mechanical. [Marked Studios in Reno](https://www.thumbtack.com/Marked-Studios-Inc-Reno-NV/service/1996240) says each artist's machine has a timer that records actual tattooing time, and you don't pay for breaks or down time. The artist behind [GabTatts](https://form.jotform.com/233524952962160) says the same thing in plainer words: they only charge for actual tattoo time.
 
-The guesstimate is the part people get burned on. Your skin, the placement and how well you sit all change the pace. Spots that hurt more usually mean more breaks and a slower session, so check the [tattoo pain chart](/blog/tattoo-pain-chart) before you assume a time estimate is a promise.
+The guesstimate is the part people get burned on. Your skin, the placement and how well you sit all change the pace. Spots that hurt more usually mean more breaks and a slower session, so check your spot on our [interactive pain chart](/tattoo-pain-chart), or the [full pain guide](/blog/tattoo-pain-chart), before you assume a time estimate is a promise.
 
 Hourly makes sense for custom work where nobody can honestly promise how long it takes. Just know the estimate is an estimate.
 
