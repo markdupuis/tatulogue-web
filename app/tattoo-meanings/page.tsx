@@ -7,6 +7,7 @@ import { smartLinkUrl, webAppUrl } from '@/lib/appLinks';
 import { getAllPostMeta } from '@/lib/blog';
 import { jsonLd } from '@/lib/cities';
 import { MEANINGS, MEANINGS_SRC, MEANINGS_URL, meaningPath } from '@/lib/tattooMeanings';
+import { MEANINGS_ES_PATH, MEANINGS_ES_URL } from '@/lib/tattooMeaningsEs';
 
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 const SRC = MEANINGS_SRC;
@@ -24,7 +25,10 @@ const DESCRIPTION = `Tattoo meanings, symbol by symbol: what a ${symbolList} tat
 export const metadata: Metadata = {
   title: 'Tattoo Meanings: What Your Tattoo Symbol Says | Tatulogue',
   description: DESCRIPTION,
-  alternates: { canonical: MEANINGS_URL },
+  alternates: {
+    canonical: MEANINGS_URL,
+    languages: { 'en-US': MEANINGS_URL, 'es-MX': MEANINGS_ES_URL, 'x-default': MEANINGS_URL },
+  },
   openGraph: {
     title: 'Tattoo meanings, symbol by symbol',
     description: DESCRIPTION,
@@ -150,6 +154,13 @@ export default function TattooMeaningsPage() {
           How we write these: every claim about history, myth or religion links to the source it comes from,
           and we lean on museums, encyclopedias, government pages and published books wherever we can. Where we couldn&apos;t find a solid source for a popular
           &ldquo;meaning&rdquo;, we say so. More symbols are on the way.
+        </p>
+
+        <p className="text-sm text-white/55 max-w-3xl leading-relaxed" lang="es-MX">
+          ¿En español?{' '}
+          <Link href={MEANINGS_ES_PATH} hrefLang="es-MX" className={ACCENT}>
+            Significado de los tatuajes: mariposa, rosa y dragón
+          </Link>
         </p>
       </div>
 

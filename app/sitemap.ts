@@ -60,6 +60,12 @@ const STATIC_ROUTES: StaticRoute[] = [
     priority: 0.8,
   },
   {
+    path: '/significado-de-los-tatuajes',
+    sources: ['app/significado-de-los-tatuajes/page.tsx', 'lib/tattooMeaningsEs.js'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/tattoo-cost-calculator',
     sources: ['app/tattoo-cost-calculator/page.tsx', 'app/tattoo-cost-calculator/CostCalculator.tsx', 'lib/costEstimator.js'],
     changeFrequency: 'monthly',
