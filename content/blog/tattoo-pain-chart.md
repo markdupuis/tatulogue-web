@@ -53,7 +53,7 @@ Hold those three in your head and the rest of this chart makes sense.
 
 **Hands, fingers, and feet** combine everything bad: thin skin, bone close to the surface, and next to no padding. On top of the pain, these spots heal inconsistently and fade fast, but that's a placement-and-aging conversation. If you want the long view on how hand and finger work holds up, read [How Tattoos Age: What Actually Happens to Your Ink Over Time](/blog/how-tattoos-age).
 
-**Sternum, armpit, inner elbow, and groin** round out the worst tier: thin skin, nerve clusters, and in the armpit's case, a spot so rough most artists will talk you out of it. [Removery's pain chart](https://removery.com/blog/tattoo-pain-chart/) flags these high-nerve, low-fat zones as the ones that consistently push people to the edge of what they can sit through.
+**Sternum, armpit, inner elbow, and groin** round out the worst tier: thin skin, nerve clusters, and in the armpit's case, a spot so rough most artists will talk you out of it. [Zensa's pain chart](https://www.zensaskincare.com/en-us/blogs/news/tattoo-pain-scale-least-to-most-painful-spots) puts the armpit and groin at 9 to 10 out of 10 and the sternum at 7 to 8, which it says hurts less than the ribcage but stays firmly among the more painful spots. Not every chart agrees on the sternum: [Removery's pain chart](https://removery.com/blog/tattoo-pain-chart/) rates it 8 out of 10 yet lists it among its less painful spots, while noting that some people do find it a sensitive area.
 
 ---
 
@@ -108,7 +108,7 @@ Use this to plan placement, not to rule spots out. A rib piece you love beats an
 
 **Outer thigh** is the gentlest spot on the body for most people. It carries more fat and muscle padding than anywhere else, and the nerve endings are sparse. You can knock out a big piece here in one long sitting and walk out wondering what the fuss was about. If you're nervous and want a real tattoo without the trauma, this is the move.
 
-**Outer forearm** is the other classic easy sit: fleshy, barely any bone in the firing line, low nerve density. It usually rates around a 3 out of 10. It's also prime real estate: visible, ages well, sits flat. A lot of people's first piece lives here for exactly these reasons.
+**Outer forearm** is the other classic easy sit: fleshy, barely any bone in the firing line, low nerve density. [Zensa](https://www.zensaskincare.com/en-us/blogs/news/tattoo-pain-scale-least-to-most-painful-spots) rates it 2 to 3 out of 10. [Removery](https://removery.com/blog/tattoo-pain-chart/) rates it 7, though still on its less painful list, and warns that the radial nerve running through it can make it surprisingly painful. It's also prime real estate: visible, ages well, sits flat. A lot of people's first piece lives here for exactly these reasons.
 
 **Calf** is fleshy and well-padded with muscle, which makes it a frequent artist recommendation. The meat of the calf takes a needle comfortably; just know the area down near the ankle bone climbs the pain scale fast as the padding runs out.
 
@@ -172,7 +172,7 @@ If you want more straight talk on placement, healing, and how work actually hold
       "name": "Do hands and fingers hurt more than the forearm to tattoo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, significantly. Pain charts put the palm and fingers in the high-to-severe tier: thin skin, bone close to the surface, and almost no fat to cushion the needle. The outer forearm is fleshy with few nerve endings and little bone, which is why it rates around a 3 out of 10 while hands sit in the severe tier."
+        "text": "Yes, significantly. Pain charts put the palm and fingers in the high-to-severe tier: thin skin, bone close to the surface, and almost no fat to cushion the needle. The outer forearm is fleshy with few nerve endings and little bone. Zensa rates it 2 to 3 out of 10 and Removery rates it 7, while both rate hands at 8 out of 10 or higher."
       }
     },
     {
