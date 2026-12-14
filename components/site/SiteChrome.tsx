@@ -66,6 +66,7 @@ export function SiteFooter() {
             <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
             <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>
             <Link href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</Link>
+            <Link href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</Link>
             <Link href="/changelog" className="hover:text-white transition-colors">Changelog</Link>
             <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
             <Link href="/store" className="hover:text-white transition-colors">Store</Link>

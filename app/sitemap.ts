@@ -59,6 +59,12 @@ const STATIC_ROUTES: StaticRoute[] = [
     changeFrequency: 'monthly',
     priority: 0.8,
   },
+  {
+    path: '/tattoo-pain-chart',
+    sources: ['app/tattoo-pain-chart/page.tsx', 'app/tattoo-pain-chart/PainChart.tsx', 'lib/painChart.js'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
   { path: '/contact', sources: ['app/contact/page.tsx'], changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', sources: ['app/privacy/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', sources: ['app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },

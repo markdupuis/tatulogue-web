@@ -23,6 +23,8 @@ A tattoo pain chart isn't about scaring you off. It's about walking in informed 
 
 Get those three factors and you can predict almost any spot. Nervous first-timer choosing placement? Start where the chart is kind. Here's the honest breakdown, most painful to least, and what each one actually feels like in the chair.
 
+Want to check one spot fast? Our [interactive tattoo pain chart](/tattoo-pain-chart) lets you tap the body and see what five published pain charts say about it.
+
 ---
 
 ## The Three Things That Decide How Much a Tattoo Hurts
