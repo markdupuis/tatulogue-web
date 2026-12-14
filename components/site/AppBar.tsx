@@ -3,7 +3,18 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { appStoreUrl, playStoreUrl, srcTag, webAppUrl, type AppPlatform, type CtaTag } from '@/lib/appLinks';
-import { blogBannerHref, blogBannerLang, blogBannerSrc, blogBannerText, showsBlogBanner } from '@/lib/blogBanner';
+import {
+  appCardCampaign,
+  appCardLayout,
+  appCardSrc,
+  appCardText,
+  blogBannerHref,
+  blogBannerLang,
+  blogBannerSrc,
+  blogBannerText,
+  showsBlogBanner,
+  type AppCardLayout,
+} from '@/lib/blogBanner';
 
 // A light, dismissible "get the app" bar on every public page.
 // Phones: one tap to the right store. Desktop: a QR code to scan with a phone,
@@ -16,6 +27,11 @@ import { blogBannerHref, blogBannerLang, blogBannerSrc, blogBannerText, showsBlo
 // dismissing either one hides both, so a reader never gets two app bars.
 // On a post in Spanish (its <article lang="es-MX">) the banner reads in
 // Spanish and counts as src=blog_banner_es.
+// On a computer, the floating QR card reads in the post's language too: on a
+// Spanish post its code is counted as src=app_bar_es and its web link as
+// utm_campaign=sticky_app_bar_es. And on a post it keeps to the space beside
+// the text (the post's article carries data-app-bar-avoid): the full card if it
+// fits, a narrow one if only that fits, none if neither does.
 
 const DISMISS_KEY = 'tl_app_bar_dismissed_at';
 const DISMISS_DAYS = 14;
@@ -25,6 +41,18 @@ const HIDDEN_PREFIXES = ['/admin'];
 // screen the bar steps aside, so the visitor never sees two sets of app buttons
 // at once (the store's "Get the app" section does this).
 const YIELD_SELECTOR = '[data-app-bar-yield]';
+// Text the desktop card must never cover: the centred columns of a post.
+const AVOID_SELECTOR = '[data-app-bar-avoid] .mx-auto';
+
+// Where the post's text and pictures end on the right (inside each column's
+// padding), in CSS px, or null when the page has nothing to keep clear of.
+function avoidRight(): number | null {
+  const cols = Array.from(document.querySelectorAll<HTMLElement>(AVOID_SELECTOR));
+  if (cols.length === 0) return null;
+  return Math.max(
+    ...cols.map(el => el.getBoundingClientRect().right - (parseFloat(getComputedStyle(el).paddingRight) || 0)),
+  );
+}
 
 declare global {
   interface Window {
@@ -71,7 +99,7 @@ function recentlyDismissed(): boolean {
   }
 }
 
-export default function AppBar({ qrSvg }: { qrSvg: string }) {
+export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: string }) {
   const pathname = usePathname() || '/';
   const [platform, setPlatform] = useState<AppPlatform | null>(null);
   const [open, setOpen] = useState(false);
@@ -79,6 +107,8 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
   const [blogBanner, setBlogBanner] = useState(false);
   // The post's own language, from its <article lang> (components/site/PostPage.tsx).
   const [postLang, setPostLang] = useState<string | null>(null);
+  // Desktop only: which card fits beside a post's text.
+  const [cardLayout, setCardLayout] = useState<AppCardLayout>('full');
 
   const hiddenHere = HIDDEN_PREFIXES.some(p => pathname === p || pathname.startsWith(`${p}/`));
 
@@ -113,6 +143,16 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
     blocks.forEach(b => observer.observe(b));
     return () => observer.disconnect();
   }, [hiddenHere, pathname]);
+
+  // Desktop: size the card to the room beside the post, again on every resize.
+  useEffect(() => {
+    if (hiddenHere || platform !== 'desktop') return;
+    const measure = () =>
+      setCardLayout(appCardLayout({ viewportWidth: document.documentElement.clientWidth, contentRight: avoidRight() }));
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [hiddenHere, pathname, platform]);
 
   useEffect(() => {
     if (hiddenHere) return;
@@ -187,38 +227,80 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
   const slide = open && !yielding ? 'translate-y-0 opacity-100' : 'translate-y-[140%] opacity-0 pointer-events-none';
 
   if (platform === 'desktop') {
+    // No room beside the post's text: no card (the post's end block has a code).
+    if (cardLayout === 'none') return null;
+    const spanish = blogBannerLang(postLang) === 'es';
+    const words = appCardText(postLang);
+    const cardSrc = appCardSrc(postLang);
+    const cardTag: CtaTag = { ...tag, campaign: appCardCampaign(postLang) };
+    const qr = spanish ? qrSvgEs : qrSvg;
+    const close = (
+      <button
+        type="button"
+        onClick={dismiss}
+        aria-label={words.dismiss}
+        className="absolute right-2 top-1.5 px-1.5 text-lg leading-none text-white/35 hover:text-white transition-colors"
+      >
+        &times;
+      </button>
+    );
+    if (cardLayout === 'compact') {
+      return (
+        <aside
+          aria-label={words.label}
+          data-app-card="compact"
+          lang={spanish ? postLang ?? undefined : undefined}
+          style={font}
+          className={`fixed bottom-5 right-5 z-40 w-[11rem] transition-all duration-500 ease-out ${slide}`}
+        >
+          <div className="relative flex flex-col items-center rounded-2xl border border-white/[0.1] bg-[#0c0c14]/95 px-3 pb-3 pt-4 text-center text-white shadow-[0_18px_60px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+            <div
+              className="h-[100px] w-[100px] overflow-hidden rounded-xl bg-white p-0.5"
+              dangerouslySetInnerHTML={{ __html: qr }}
+            />
+            <p className="mt-2.5 text-sm font-semibold leading-snug">{words.shortTitle}</p>
+            <p className="mt-0.5 text-[11px] leading-snug text-white/55">{words.shortSub}</p>
+            <a
+              href={webAppUrl(cardTag)}
+              data-app-cta={cardSrc}
+              target="_blank"
+              rel="noopener"
+              className="mt-1.5 inline-block text-xs font-semibold text-[#F5AF19] hover:text-white transition-colors"
+            >
+              {words.shortWeb} &rarr;
+            </a>
+            {close}
+          </div>
+        </aside>
+      );
+    }
     return (
       <aside
-        aria-label="Get the Tatulogue app"
+        aria-label={words.label}
+        data-app-card="full"
+        lang={spanish ? postLang ?? undefined : undefined}
         style={font}
         className={`fixed bottom-5 right-5 z-40 w-[23rem] max-w-[calc(100vw-2.5rem)] transition-all duration-500 ease-out ${slide}`}
       >
         <div className="relative flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/95 p-3.5 pr-4 text-white shadow-[0_18px_60px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
           <div
             className="h-[92px] w-[92px] flex-shrink-0 overflow-hidden rounded-xl bg-white p-0.5"
-            dangerouslySetInnerHTML={{ __html: qrSvg }}
+            dangerouslySetInnerHTML={{ __html: qr }}
           />
           <div className="min-w-0">
-            <p className="text-[15px] font-semibold leading-snug">Get the app on your phone</p>
-            <p className="mt-1 text-xs leading-relaxed text-white/55">Point your camera at the code. Free on iPhone and Android.</p>
+            <p className="text-[15px] font-semibold leading-snug">{words.title}</p>
+            <p className="mt-1 text-xs leading-relaxed text-white/55">{words.sub}</p>
             <a
-              href={webAppUrl(tag)}
-              data-app-cta="app_bar"
+              href={webAppUrl(cardTag)}
+              data-app-cta={cardSrc}
               target="_blank"
               rel="noopener"
               className="mt-2 inline-block text-sm font-semibold text-[#F5AF19] hover:text-white transition-colors"
             >
-              Or join on the web &rarr;
+              {words.web} &rarr;
             </a>
           </div>
-          <button
-            type="button"
-            onClick={dismiss}
-            aria-label="Dismiss"
-            className="absolute right-2 top-1.5 px-1.5 text-lg leading-none text-white/35 hover:text-white transition-colors"
-          >
-            &times;
-          </button>
+          {close}
         </div>
       </aside>
     );

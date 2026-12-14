@@ -18,6 +18,15 @@ import {
   isBlogPostPath,
   isSpanishLang,
   showsBlogBanner,
+  APP_CARD_GAP,
+  APP_CARD_RIGHT,
+  APP_CARD_TEXT,
+  APP_CARD_WIDTH,
+  appCardCampaign,
+  appCardLayout,
+  appCardQrLink,
+  appCardSrc,
+  appCardText,
 } from '../lib/blogBanner.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -155,6 +164,79 @@ test('the app bar becomes the banner, and both yield to the post-end app block',
   assert.equal(bar.match(/localStorage\.setItem\(/g).length, 1);
   assert.match(bar, /const DISMISS_DAYS = \d+;/);
   const post = read('../components/site/PostPage.tsx');
-  assert.match(post, /<article lang=\{post\.lang\}>/);
+  assert.match(post, /<article lang=\{post\.lang\} data-app-bar-avoid>/);
   assert.match(post, /<section data-app-bar-yield [^>]*>\s*<div[^>]*>\s*<div[^>]*>[\s\S]*?<AppCta/);
+});
+
+// The desktop QR card (the same app bar, on computers).
+
+test('the desktop card reads in Spanish on a Spanish post, and stays as it was in English', () => {
+  // English pages: the card's words, QR link, src and campaign are unchanged.
+  assert.equal(appCardText(undefined), APP_CARD_TEXT.en);
+  assert.equal(APP_CARD_TEXT.en.title, 'Get the app on your phone');
+  assert.equal(APP_CARD_TEXT.en.sub, 'Point your camera at the code. Free on iPhone and Android.');
+  assert.equal(APP_CARD_TEXT.en.web, 'Or join on the web');
+  assert.equal(APP_CARD_TEXT.en.label, 'Get the Tatulogue app');
+  assert.equal(APP_CARD_TEXT.en.qr, 'QR code: scan with your phone to get the Tatulogue app');
+  assert.equal(appCardSrc(), 'app_bar');
+  assert.equal(appCardCampaign('en'), 'sticky_app_bar');
+  assert.equal(appCardQrLink('https://tatulogue.com/app'), 'https://tatulogue.com/app?src=app_bar');
+  // Spanish posts: every word in Spanish, a src and campaign of their own.
+  const es = appCardText('es-MX');
+  assert.equal(es, APP_CARD_TEXT.es);
+  for (const key of Object.keys(APP_CARD_TEXT.en)) {
+    assert.ok(es[key] && es[key] !== APP_CARD_TEXT.en[key], key);
+  }
+  assert.equal(appCardSrc('es-MX'), 'app_bar_es');
+  assert.match(appCardSrc('es'), /^[A-Za-z0-9_-]{1,48}$/);
+  assert.equal(appCardCampaign('es-MX'), 'sticky_app_bar_es');
+  assert.equal(appCardQrLink('https://tatulogue.com/app', 'es-MX'), 'https://tatulogue.com/app?src=app_bar_es&cc=mx');
+});
+
+test('a scan of the Spanish card is counted as app_bar_es, and iPhones get the Mexican store', async () => {
+  const scan = (ua, lang) => worker.fetch(new Request(appCardQrLink('https://tatulogue.com/app', lang), { headers: { 'user-agent': ua } }), env);
+  const ios = await scan(UA.iphone, 'es-MX');
+  assert.match(ios.headers.get('location'), /^https:\/\/apps\.apple\.com\/mx\//);
+  const android = await scan(UA.android, 'es-MX');
+  assert.match(decodeURIComponent(new URL(android.headers.get('location')).searchParams.get('referrer')), /utm_campaign=app_bar_es/);
+  const iosEn = await scan(UA.iphone);
+  assert.match(iosEn.headers.get('location'), /^https:\/\/apps\.apple\.com\/us\//);
+  assert.deepEqual(
+    visits().map((v) => [v.src, v.platform]),
+    [['app_bar_es', 'ios'], ['app_bar_es', 'android'], ['app_bar', 'ios']],
+  );
+});
+
+test('the desktop card keeps clear of a post\'s text: full, narrow, or none', () => {
+  const need = (w) => w + APP_CARD_RIGHT + APP_CARD_GAP;
+  // Pages with no post keep the full card.
+  assert.equal(appCardLayout({ viewportWidth: 1024, contentRight: null }), 'full');
+  // A post's 720px text column, centred: (width + 720) / 2 is where it ends.
+  const post = (w) => appCardLayout({ viewportWidth: w, contentRight: (w + 720) / 2 });
+  assert.equal(post(1920), 'full');
+  assert.equal(post(1280), 'compact');
+  assert.equal(post(1440), 'compact');
+  assert.equal(post(1024), 'none');
+  // Exactly at the edges.
+  assert.equal(appCardLayout({ viewportWidth: 1000, contentRight: 1000 - need(APP_CARD_WIDTH.full) }), 'full');
+  assert.equal(appCardLayout({ viewportWidth: 1000, contentRight: 1000 - need(APP_CARD_WIDTH.full) + 1 }), 'compact');
+  assert.equal(appCardLayout({ viewportWidth: 1000, contentRight: 1000 - need(APP_CARD_WIDTH.compact) }), 'compact');
+  assert.equal(appCardLayout({ viewportWidth: 1000, contentRight: 1000 - need(APP_CARD_WIDTH.compact) + 1 }), 'none');
+});
+
+test('the desktop card takes its words, code and src from the post\'s lang', () => {
+  const bar = read('../components/site/AppBar.tsx');
+  assert.match(bar, /const words = appCardText\(postLang\);/);
+  assert.match(bar, /const cardSrc = appCardSrc\(postLang\);/);
+  assert.match(bar, /const qr = spanish \? qrSvgEs : qrSvg;/);
+  assert.equal(bar.match(/data-app-cta=\{cardSrc\}/g).length, 2);
+  assert.doesNotMatch(bar, />\s*Get the app on your phone\s*</, 'card words come from appCardText');
+  assert.match(bar, /\[data-app-bar-avoid\] \.mx-auto/);
+  // Its widths match the ones the layout is worked out with.
+  assert.match(bar, new RegExp(`w-\\[${APP_CARD_WIDTH.full / 16}rem\\]`));
+  assert.match(bar, new RegExp(`w-\\[${APP_CARD_WIDTH.compact / 16}rem\\]`));
+  assert.match(bar, new RegExp(`bottom-5 right-5`));
+  assert.equal(APP_CARD_RIGHT, 20);
+  const layout = read('../app/layout.tsx');
+  assert.match(layout, /<AppBar qrSvg=\{APP_BAR_QR\} qrSvgEs=\{APP_BAR_QR_ES\} \/>/);
 });

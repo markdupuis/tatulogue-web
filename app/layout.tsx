@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import AppBar from '@/components/site/AppBar';
-import { APP_STORE_ID, smartLinkUrl } from '@/lib/appLinks';
+import { APP_STORE_ID, SMART_LINK_URL } from '@/lib/appLinks';
+import { APP_CARD_TEXT, appCardQrLink } from '@/lib/blogBanner';
 import { qrSvg } from '@/lib/qrSvg';
 
 export const metadata: Metadata = {
@@ -27,7 +28,10 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
 };
 
-const APP_BAR_QR = qrSvg(smartLinkUrl('app_bar'), 'QR code: scan with your phone to get the Tatulogue app');
+// The desktop app card's QR code, in English and, for Spanish posts, in Spanish
+// (counted as src=app_bar_es; lib/blogBanner.js).
+const APP_BAR_QR = qrSvg(appCardQrLink(SMART_LINK_URL, 'en'), APP_CARD_TEXT.en.qr);
+const APP_BAR_QR_ES = qrSvg(appCardQrLink(SMART_LINK_URL, 'es'), APP_CARD_TEXT.es.qr);
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -47,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <AppBar qrSvg={APP_BAR_QR} />
+        <AppBar qrSvg={APP_BAR_QR} qrSvgEs={APP_BAR_QR_ES} />
       </body>
     </html>
   );
