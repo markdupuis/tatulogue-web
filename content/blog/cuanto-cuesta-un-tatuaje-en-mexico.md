@@ -161,6 +161,8 @@ Tres cosas para llevarte:
 
 Y cuando salgas del estudio, lo que pagaste depende de cómo lo cuides. Aquí van los [cuidados de un tatuaje nuevo](/blog/cuidados-de-un-tatuaje-nuevo), día por día y con fuentes médicas, y en nuestra [herramienta de cicatrización](/proceso-de-cicatrizacion-de-un-tatuaje) eliges el día en que te tatuaste y ves qué es normal en esa etapa.
 
+¿Todavía no decides el diseño? En [significado de los tatuajes](/significado-de-los-tatuajes) te contamos qué quiere decir una mariposa, una rosa o un dragón según la cultura y el estilo, con la fuente de cada dato.
+
 ¿Ya sabes qué te quieres hacer pero no quién? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas tus ideas en colecciones. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza.
 
 ---
