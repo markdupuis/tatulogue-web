@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { webAppUrl } from '@/lib/appLinks';
 import { headerAppHref, headerStoreCountry } from '@/lib/headerLink';
+import HtmlLang from './HtmlLang';
 
 export const FONT_LINK =
   'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap';
@@ -14,7 +15,9 @@ export const SITE_STYLES = `
 
 /**
  * lang is the page's language: a Spanish one ("es", "es-MX") gives the phone
- * button the Mexican App Store (cc=mx) unless appCc says otherwise.
+ * button the Mexican App Store (cc=mx) unless appCc says otherwise, and any
+ * language but English keeps <html lang> on it during in-site navigation
+ * (HtmlLang).
  */
 export function SiteHeader({
   source,
@@ -25,6 +28,7 @@ export function SiteHeader({
   const cc = appCc ?? headerStoreCountry(lang);
   return (
     <header className="fixed top-0 inset-x-0 z-50">
+      {lang && !/^en(-|$)/i.test(lang) && <HtmlLang lang={lang} />}
       <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
         <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>

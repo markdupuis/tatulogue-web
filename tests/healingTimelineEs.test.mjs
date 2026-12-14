@@ -280,7 +280,7 @@ test('the 911 report is credited to both bodies its cover names', () => {
 });
 
 test('the header\'s "Get the app" on this page opens the Mexican App Store too; English pages are unchanged', () => {
-  assert.match(page, /<SiteHeader source=\{SRC\} webHref=\{web\} appCc="mx" \/>/);
+  assert.match(page, /<SiteHeader source=\{SRC\} webHref=\{web\} appCc="mx" lang="es-MX" \/>/);
   const chrome = read('components/site/SiteChrome.tsx');
   // The link itself is built by lib/headerLink.js (tests/headerLink.test.mjs).
   assert.match(chrome, /const appHref = headerAppHref\(source, appCc\);/);
