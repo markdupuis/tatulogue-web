@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { appStoreUrl, playStoreUrl, srcTag, webAppUrl, type AppPlatform, type CtaTag } from '@/lib/appLinks';
+import { BLOG_BANNER_SRC, blogBannerHref, showsBlogBanner } from '@/lib/blogBanner';
 
 // A light, dismissible "get the app" bar on every public page.
 // Phones: one tap to the right store. Desktop: a QR code to scan with a phone,
@@ -10,6 +11,9 @@ import { appStoreUrl, playStoreUrl, srcTag, webAppUrl, type AppPlatform, type Ct
 // It also reports every click on an element with data-app-cta to Google
 // Analytics as the event "app_cta_click", so every install path on the site
 // can be measured, including the ones rendered on the server.
+// On a blog post, on a phone-sized screen, the bar is the slimmer blog banner
+// instead (lib/blogBanner.js): its link is counted as src=blog_banner, and
+// dismissing either one hides both, so a reader never gets two app bars.
 
 const DISMISS_KEY = 'tl_app_bar_dismissed_at';
 const DISMISS_DAYS = 14;
@@ -70,6 +74,7 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
   const [platform, setPlatform] = useState<AppPlatform | null>(null);
   const [open, setOpen] = useState(false);
   const [yielding, setYielding] = useState(false);
+  const [blogBanner, setBlogBanner] = useState(false);
 
   const hiddenHere = HIDDEN_PREFIXES.some(p => pathname === p || pathname.startsWith(`${p}/`));
 
@@ -111,6 +116,7 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
     if (p === 'ios' && showsAppleBanner()) return;
     if (recentlyDismissed()) return;
     setPlatform(p);
+    setBlogBanner(showsBlogBanner({ pathname, platform: p, viewportWidth: window.innerWidth }));
 
     // Wait until the visitor starts reading, so the bar never covers the hero.
     // On desktop the floating card steps aside at the very end of the page,
@@ -210,6 +216,46 @@ export default function AppBar({ qrSvg }: { qrSvg: string }) {
           </button>
         </div>
       </aside>
+    );
+  }
+
+  if (blogBanner) {
+    // Slim, one row, fixed to the bottom: it covers nothing until the reader
+    // scrolls, and the spacer at the end of the page keeps the footer clear.
+    return (
+      <>
+        <div aria-hidden className="h-16" style={{ backgroundColor: '#07070d' }} />
+        <aside
+          aria-label="Get the Tatulogue app"
+          data-blog-banner=""
+          style={{ ...font, paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
+          className={`fixed inset-x-0 bottom-0 z-40 px-2.5 transition-all duration-500 ease-out ${slide}`}
+        >
+          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#0c0c14]/95 py-1.5 pl-2 pr-1.5 text-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+            <img src="/images/qr-logo.png" alt="" width={28} height={28} className="h-7 w-7 flex-shrink-0 rounded-[7px]" />
+            <p className="min-w-0 flex-1 truncate text-[13px] leading-tight">
+              <span className="font-semibold">Find your artist</span>
+              <span className="text-white/55"> &middot; free app</span>
+            </p>
+            <a
+              href={blogBannerHref()}
+              data-app-cta={BLOG_BANNER_SRC}
+              className="flex-shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white"
+              style={{ background: 'linear-gradient(135deg, #F12711, #F5AF19)' }}
+            >
+              Get the app
+            </a>
+            <button
+              type="button"
+              onClick={dismiss}
+              aria-label="Dismiss"
+              className="flex-shrink-0 px-1.5 text-lg leading-none text-white/40 hover:text-white transition-colors"
+            >
+              &times;
+            </button>
+          </div>
+        </aside>
+      </>
     );
   }
 
