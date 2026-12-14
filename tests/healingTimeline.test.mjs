@@ -318,11 +318,10 @@ test('the footers, home page, blog index, sitemap and llms.txt link the timeline
   assert.match(page, /href="\/tattoo-pain-chart"/);
 });
 
-test('the aftercare posts, English and Spanish, link the timeline', () => {
+test('the English aftercare posts link the timeline (the Spanish guide links the Spanish one)', () => {
   for (const post of [
     'tattoo-aftercare-guide',
     'tattoo-healing-stages',
-    'cuidados-de-un-tatuaje-nuevo',
     'swimming-with-new-tattoo',
     'how-to-apply-secondskin',
     'first-tattoo-guide',

@@ -153,7 +153,7 @@ test('a Spanish banner tap is counted apart as blog_banner_es, and iPhones get t
 
 test('the app bar becomes the banner, and both yield to the post-end app block', () => {
   const bar = read('../components/site/AppBar.tsx');
-  assert.match(bar, /showsBlogBanner\(\{ pathname, platform: p, viewportWidth: window\.innerWidth \}\)/);
+  assert.match(bar, /showsBlogBanner\(\{ pathname, platform: p, viewportWidth: window\.innerWidth, lang \}\)/);
   // The banner's words, link and src follow the post's <article lang>.
   assert.match(bar, /document\.querySelector\('article\[lang\]'\)/);
   assert.match(bar, /href=\{blogBannerHref\(postLang\)\}/);

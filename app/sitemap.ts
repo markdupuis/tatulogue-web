@@ -82,6 +82,17 @@ const STATIC_ROUTES: StaticRoute[] = [
     changeFrequency: 'monthly',
     priority: 0.8,
   },
+  {
+    path: '/proceso-de-cicatrizacion-de-un-tatuaje',
+    sources: [
+      'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
+      'app/proceso-de-cicatrizacion-de-un-tatuaje/LineaDeTiempo.tsx',
+      'app/proceso-de-cicatrizacion-de-un-tatuaje/ListaConFuentes.tsx',
+      'lib/healingTimelineEs.js',
+    ],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
   { path: '/contact', sources: ['app/contact/page.tsx'], changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', sources: ['app/privacy/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', sources: ['app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
