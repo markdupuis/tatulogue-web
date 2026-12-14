@@ -64,7 +64,7 @@ The trad canon is small, deliberate, and loaded. Every image on the wall earned 
 
 - **Eagle**: freedom, patriotism, the all-American chest piece. Wings spread, packed black, reads from across the room.
 - **Panther**: crawling, snarling, usually solid black with a green eye. Owen Jensen's panther and eagle work helped lock these animals into the canon.
-- **Rose**: the universal filler and the universal banger. Bold petals, solid red, black line. Ages forever.
+- **Rose**: the universal filler and the universal banger. Bold petals, solid red, black line. Ages forever. What it means is its own story: see our [rose tattoo meaning guide](/blog/rose-tattoo-meaning).
 - **Dagger**: often through a heart, a snake, or a swallow. Loyalty, betrayal, sacrifice, take your pick.
 - **Swallow**: the sailor's bird. Traditionally marked sea miles or a safe return home. Two swallows, chest, done.
 
