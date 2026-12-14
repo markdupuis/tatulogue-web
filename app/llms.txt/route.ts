@@ -26,6 +26,7 @@ export function GET() {
     ...getCities().map(c => `- Tattoo artists in ${c.city}, ${c.stateName}: ${SITE_URL}/tattoo-artists/${c.slug}`),
     `- Tattoo artists by style: ${SITE_URL}/tattoo-styles`,
     ...getStyles().map(s => `- ${styleCopy(s).display} tattoos: ${SITE_URL}/tattoo-styles/${s.slug}`),
+    `- Tattoo meanings (what tattoo symbols mean, by culture and style, with sources): ${SITE_URL}/tattoo-meanings`,
     `- Tattoo cost calculator (price ranges from linked shop pages and guides): ${SITE_URL}/tattoo-cost-calculator`,
     `- Tattoo pain chart (pain by body part from five linked pain charts): ${SITE_URL}/tattoo-pain-chart`,
     `- Changelog: ${SITE_URL}/changelog`,
