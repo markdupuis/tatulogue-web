@@ -27,6 +27,10 @@ export interface Product {
   tagline?: string;
   details?: string[];
   detail_image?: string;
+  // Names the detail_image view, e.g. "Back" for a back print. When set, the
+  // view buttons get visible captions; when unset the image is the chest
+  // mark and the buttons look as they always have.
+  detail_label?: string;
 }
 
 const GRAD_BLUE = 'linear-gradient(135deg, #2B5876, #4E4376)';
@@ -908,12 +912,18 @@ function ProductDetail({
     onAdded();
   }
 
+  // A labelled detail view (a back print) is a whole design, so it gets
+  // visible captions and less padding than the small chest mark.
+  const labelledDetail = Boolean(product.detail_label);
   const views: { key: 'garment' | 'detail'; label: string }[] = product.detail_image
     ? [
         { key: 'garment', label: 'Front' },
-        { key: 'detail', label: 'The mark' },
+        { key: 'detail', label: product.detail_label || 'The mark' },
       ]
     : [];
+  const detailAlt = labelledDetail
+    ? `${product.detail_label} print of the ${product.name}`
+    : `The blackletter T printed on the ${product.name}`;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-6">
@@ -942,8 +952,10 @@ function ProductDetail({
               {view === 'detail' && product.detail_image ? (
                 <img
                   src={product.detail_image}
-                  alt={`The blackletter T printed on the ${product.name}`}
-                  className="absolute inset-0 w-full h-full object-contain p-12 sm:p-16"
+                  alt={detailAlt}
+                  className={`absolute inset-0 w-full h-full object-contain ${
+                    labelledDetail ? 'p-4 sm:p-6' : 'p-12 sm:p-16'
+                  }`}
                 />
               ) : (
                 <img
@@ -955,25 +967,43 @@ function ProductDetail({
             </div>
             {views.length > 0 && (
               <div className="mt-3 flex gap-3" role="group" aria-label="Product images">
-                {views.map((v) => (
-                  <button
-                    key={v.key}
-                    type="button"
-                    onClick={() => setView(v.key)}
-                    aria-pressed={view === v.key}
-                    className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-colors ${
-                      view === v.key ? 'border-[#F5AF19]' : 'border-white/10 hover:border-white/40'
-                    }`}
-                    style={{ background: v.key === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
-                  >
-                    <img
-                      src={v.key === 'detail' ? product.detail_image : variant.image || product.thumbnail}
-                      alt=""
-                      className={`w-full h-full object-contain ${v.key === 'detail' ? 'p-4' : 'p-1.5'}`}
-                    />
-                    <span className="sr-only">{v.label}</span>
-                  </button>
-                ))}
+                {views.map((v) => {
+                  const thumb = (
+                    <button
+                      key={v.key}
+                      type="button"
+                      onClick={() => setView(v.key)}
+                      aria-pressed={view === v.key}
+                      className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-colors ${
+                        view === v.key ? 'border-[#F5AF19]' : 'border-white/10 hover:border-white/40'
+                      }`}
+                      style={{ background: v.key === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
+                    >
+                      <img
+                        src={v.key === 'detail' ? product.detail_image : variant.image || product.thumbnail}
+                        alt=""
+                        className={`w-full h-full object-contain ${
+                          v.key === 'detail' ? (labelledDetail ? 'p-1' : 'p-4') : 'p-1.5'
+                        }`}
+                      />
+                      <span className="sr-only">{v.label}</span>
+                    </button>
+                  );
+                  if (!labelledDetail) return thumb;
+                  return (
+                    <div key={v.key} className="flex flex-col items-center gap-1.5">
+                      {thumb}
+                      <span
+                        aria-hidden="true"
+                        className={`text-[11px] tracking-[0.2em] uppercase ${
+                          view === v.key ? 'text-[#F5AF19]' : 'text-white/50'
+                        }`}
+                      >
+                        {v.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
