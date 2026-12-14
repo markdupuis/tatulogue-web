@@ -19,7 +19,8 @@ import {
 // Everything inside <article lang="es-MX"> reads in Spanish, and the site's
 // app bar (components/site/AppBar.tsx) picks that up: the Spanish phone
 // banner and the Spanish desktop QR card. The header and footer stay English,
-// as on the Spanish blog posts.
+// as on the Spanish blog posts; lang="es-MX" on the header sends its phone
+// button to the Mexican App Store.
 
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 const SRC = MEANINGS_ES_SRC;
@@ -93,7 +94,7 @@ export default function SignificadoDeLosTatuajesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(itemList) }} />
 
-      <SiteHeader source={SRC} webHref={web} />
+      <SiteHeader source={SRC} webHref={web} lang="es-MX" />
 
       {/* data-app-bar-avoid: the desktop app card (AppBar) keeps clear of this page's columns. */}
       <article lang="es-MX" data-app-bar-avoid>

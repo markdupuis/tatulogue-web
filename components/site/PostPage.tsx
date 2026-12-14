@@ -162,7 +162,7 @@ export default function PostPage({ post }: { post: Post }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(post.faqSchema) }} />
       )}
 
-      <SiteHeader webHref={webAppUrl({ medium: 'header', campaign: 'header_join' }, pageSrc)} />
+      <SiteHeader webHref={webAppUrl({ medium: 'header', campaign: 'header_join' }, pageSrc)} lang={post.lang} />
 
       {/* data-app-bar-avoid: the desktop app card (AppBar) keeps clear of this article's columns. */}
       <article lang={post.lang} data-app-bar-avoid>
