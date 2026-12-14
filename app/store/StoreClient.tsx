@@ -570,14 +570,23 @@ function ValuesTicker() {
 function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Product) => void }) {
   const sizes = productSizes(product);
   const range = sizeRange(product);
+  // A tee whose design is on the back (a labelled detail view) leads with
+  // that print: its front is only a small chest logo. Other products keep
+  // their garment shot.
+  const backFirst = Boolean(product.detail_label && product.detail_image);
   return (
     <article className="tl-card group relative tl-surface rounded-3xl overflow-hidden flex flex-col">
-      <div className="relative aspect-square overflow-hidden" style={{ background: GARMENT_BACKDROP }}>
+      <div
+        className="relative aspect-square overflow-hidden"
+        style={{ background: backFirst ? '#07070d' : GARMENT_BACKDROP }}
+      >
         <img
-          src={garmentImage(product)}
-          alt={`${product.name}, front`}
+          src={backFirst ? product.detail_image : garmentImage(product)}
+          alt={backFirst ? `${product.detail_label} print of ${product.name}` : `${product.name}, front`}
           loading="lazy"
-          className="tl-card-img absolute inset-0 w-full h-full object-contain p-6 sm:p-10"
+          className={`tl-card-img absolute inset-0 w-full h-full object-contain ${
+            backFirst ? 'px-8 pt-14 pb-5 sm:px-12 sm:pt-16 sm:pb-8' : 'p-6 sm:p-10'
+          }`}
         />
         {range && (
           <span className="absolute top-4 left-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
@@ -851,7 +860,11 @@ function ProductDetail({
   const [size, setSize] = useState(sizes[0] ?? '');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [view, setView] = useState<'garment' | 'detail'>('garment');
+  // Open on the view the product card showed: the back print for a tee
+  // whose design is on the back, the garment otherwise.
+  const [view, setView] = useState<'garment' | 'detail'>(
+    product.detail_label && product.detail_image ? 'detail' : 'garment'
+  );
 
   useEffect(() => {
     if (!sizes.includes(size)) setSize(sizes[0] ?? '');
@@ -922,7 +935,7 @@ function ProductDetail({
       ]
     : [];
   const detailAlt = labelledDetail
-    ? `${product.detail_label} print of the ${product.name}`
+    ? `${product.detail_label} print of ${product.name}`
     : `The blackletter T printed on the ${product.name}`;
 
   return (

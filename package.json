@@ -10,7 +10,7 @@
     "build": "next build",
     "lint": "next lint",
     "sync:store": "node scripts/sync-printful.mjs",
-    "test": "node --test tests/worker.test.mjs tests/appStoreLink.test.mjs tests/eventsCallout.test.mjs tests/cities.test.mjs tests/conventions.test.mjs tests/styles.test.mjs tests/costEstimator.test.mjs tests/painChart.test.mjs tests/appLinkSweeps.test.mjs tests/tattooMeanings.test.mjs"
+    "test": "node --test tests/worker.test.mjs tests/appStoreLink.test.mjs tests/eventsCallout.test.mjs tests/cities.test.mjs tests/conventions.test.mjs tests/styles.test.mjs tests/costEstimator.test.mjs tests/painChart.test.mjs tests/appLinkSweeps.test.mjs tests/tattooMeanings.test.mjs tests/store.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.1",
