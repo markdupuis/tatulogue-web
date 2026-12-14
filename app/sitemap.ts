@@ -54,6 +54,12 @@ const STATIC_ROUTES: StaticRoute[] = [
     }),
   ),
   {
+    path: '/tattoo-meanings',
+    sources: ['app/tattoo-meanings/page.tsx', 'lib/tattooMeanings.js'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/tattoo-cost-calculator',
     sources: ['app/tattoo-cost-calculator/page.tsx', 'app/tattoo-cost-calculator/CostCalculator.tsx', 'lib/costEstimator.js'],
     changeFrequency: 'monthly',

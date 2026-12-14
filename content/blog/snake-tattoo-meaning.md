@@ -49,7 +49,7 @@ If you want the rest of the trad canon, eagles, panthers, swallows, we went deep
 
 ### Snake and rose, snake and skull
 
-You'll see a lot of confident claims online about what a snake and rose "officially" means. We couldn't find a credible source for any single meaning. Most shops read it as beauty and danger in the same piece, love with teeth. Treat that as shop talk, not history.
+You'll see a lot of confident claims online about what a snake and rose "officially" means. We couldn't find a credible source for any single meaning. Most shops read it as beauty and danger in the same piece, love with teeth. Treat that as shop talk, not history. The rose on its own has plenty of history, though: see our [rose tattoo meaning guide](/blog/rose-tattoo-meaning).
 
 Snake and skull is easier. Death and survival, the thing that keeps moving after everything else stops.
 
@@ -126,7 +126,7 @@ Look for healed snake work in their portfolio, not just fresh photos. Check how 
 
 A snake tattoo means what its style says it means. Trad snake with a dagger: survival. Japanese hebi: protection and luck. Ouroboros: forever. Rod of Asclepius: healing. Medusa: survival of a different kind. Get clear on which snake you want before you book.
 
-Then go big enough for the scales to hold, let it wrap with the body, and find someone who draws snakes in your style all the time.
+Then go big enough for the scales to hold, let it wrap with the body, and find someone who draws snakes in your style all the time. More symbols, from dragons to butterflies, are in our [tattoo meanings index](/tattoo-meanings).
 
 That last part is where [Tatulogue](https://tatulogue.com) comes in. Search artists by style and location, look at their actual work, and follow the ones whose snakes you'd wear. It's free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=snake-tattoo-meaning) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dsnake-tattoo-meaning).
 

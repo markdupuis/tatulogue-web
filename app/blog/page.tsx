@@ -189,6 +189,12 @@ export default function BlogIndex() {
           >
             Tattoo pain chart &rarr;
           </Link>
+          <Link
+            href="/tattoo-meanings"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            What does my tattoo mean? &rarr;
+          </Link>
         </div>
       </section>
 
@@ -249,6 +255,7 @@ export default function BlogIndex() {
               <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>
               <Link href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</Link>
               <Link href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</Link>
+              <Link href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
               <Link href="/store" className="hover:text-white transition-colors">Store</Link>
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
