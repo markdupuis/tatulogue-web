@@ -20,16 +20,17 @@ import {
 } from '@/lib/painChart';
 
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
-const SKIN = '#2a2a3a';
+export const SKIN = '#2a2a3a';
 const VOTE_WORD: Record<number, string> = { 1: 'lower', 2: 'middle', 3: 'higher' };
 
-type Shape =
+export type Shape =
   | { spot?: string; e: [number, number, number, number] }
   | { spot?: string; p: string };
 
-// One body outline, used for both views; the back view is the front one's
+// One body outline, used for both views (the Spanish chart,
+// app/donde-duele-mas-tatuarse, draws the same shapes); the back view is the front one's
 // outline with the back's spots on it. Coordinates: x 110-390, y 50-710.
-const OUTLINE: Shape[] = [
+export const OUTLINE: Shape[] = [
   { e: [250, 95, 34, 38] },
   { p: '238,130 262,130 262,150 238,150' },
   { p: '188,150 312,150 302,330 288,382 212,382 198,330' },
@@ -59,7 +60,7 @@ const LIMBS: Shape[] = [
   { spot: 'feet', e: [274, 689, 24, 11] },
 ];
 
-const FRONT: Shape[] = [
+export const FRONT: Shape[] = [
   ...LIMBS,
   { spot: 'collarbone', p: '192,152 236,152 236,163 196,163' },
   { spot: 'collarbone', p: '264,152 308,152 304,163 264,163' },
@@ -90,7 +91,7 @@ const FRONT: Shape[] = [
   { spot: 'shin', p: '262,558 284,558 282,636 264,636' },
 ];
 
-const BACK: Shape[] = [
+export const BACK: Shape[] = [
   ...LIMBS,
   { spot: 'upper-back', p: '198,156 302,156 298,256 202,256' },
   { spot: 'shoulder-blade', e: [222, 198, 19, 26] },
@@ -109,7 +110,7 @@ const BACK: Shape[] = [
   { spot: 'calf', p: '262,558 286,558 284,638 264,638' },
 ];
 
-function ShapeEl({ s, fill, stroke, strokeWidth, opacity }: { s: Shape; fill: string; stroke: string; strokeWidth: number; opacity?: number }) {
+export function ShapeEl({ s, fill, stroke, strokeWidth, opacity }: { s: Shape; fill: string; stroke: string; strokeWidth: number; opacity?: number }) {
   const common = { fill, stroke, strokeWidth, opacity, strokeLinejoin: 'round' as const };
   if ('e' in s) return <ellipse cx={s.e[0]} cy={s.e[1]} rx={s.e[2]} ry={s.e[3]} {...common} />;
   return <polygon points={s.p} {...common} />;

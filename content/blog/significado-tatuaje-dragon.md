@@ -96,7 +96,7 @@ En las historias europeas, el dragón casi siempre es el villano. El ejemplo má
 
 [Vatican News](https://www.vaticannews.va/es/santos/04/23/s--jorge--martir.html) cuenta la leyenda de San Jorge así: "Se cuenta que en la ciudad de Selem en Libia, había un gran estanque donde vivía un terrible dragón". Un día le tocó a la hija del rey, y Jorge "mató al dragón clavándole su lanza". Un tatuaje de San Jorge y el dragón habla de valor: enfrentar a la bestia, no ser la bestia.
 
-La [Wikipedia](https://en.wikipedia.org/wiki/Nidhogg) (en inglés) lo describe como un dragón germánico de la mitología nórdica del que se dice que roe las raíces del árbol del mundo, Yggdrasil. Esa es una opción más oscura, buena para blackwork pesado.
+La [entrada de Wikipedia sobre Níðhöggr](https://en.wikipedia.org/wiki/Nidhogg) (en inglés) lo describe como un dragón germánico de la mitología nórdica del que se dice que roe las raíces del árbol del mundo, Yggdrasil. Esa es una opción más oscura, buena para blackwork pesado.
 
 Y luego están los galeses. El [Flag Institute](https://www.flaginstitute.org/wp/flags/wales-flag/) (en inglés) explica que la bandera de Gales, el Dragón Rojo o *Y Ddraig Goch*, es la bandera nacional de Gales, y que su diseño, un gran dragón rojo sobre un fondo blanco y verde, se adoptó oficialmente en 1959. Para quien tiene raíces galesas, es una pieza de herencia.
 

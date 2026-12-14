@@ -140,6 +140,7 @@ test('the pages are linked from the header, footer, home page, sitemap and posts
     assert.match(read(`content/blog/${slug}.md`), /pásale \[esta página para tatuadores\]\(\/app-para-tatuadores\)/, slug);
   }
   assert.match(read('app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx'), /href="\/app-para-tatuadores"/);
+  assert.match(read('app/donde-duele-mas-tatuarse/page.tsx'), /href="\/app-para-tatuadores"/);
 });
 
 test('the page uses only colours the site already uses', () => {

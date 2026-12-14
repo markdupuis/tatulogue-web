@@ -61,7 +61,7 @@ test('each Spanish page in app/ sets openGraph.locale es_MX and the header lang'
   };
   walk(join(ROOT, 'app'));
   const spanish = pages.filter((p) => /<article lang="es-MX"/.test(readFileSync(p, 'utf8')));
-  assert.ok(spanish.length >= 2, 'the Spanish meanings index and healing timeline');
+  assert.ok(spanish.length >= 3, 'the Spanish meanings index, healing timeline and pain chart');
   for (const p of spanish) {
     const src = readFileSync(p, 'utf8');
     assert.match(src, /locale:\s*'es_MX'/, p);
@@ -79,8 +79,8 @@ function spanishPosts() {
     .map((f) => `blog/${f.slice(0, -3)}`);
 }
 
-const SPANISH_PAGES = ['significado-de-los-tatuajes', 'proceso-de-cicatrizacion-de-un-tatuaje', 'app-para-tatuadores', ...spanishPosts()];
-const ENGLISH_PAGES = ['index', 'blog', 'store', 'tattoo-meanings', 'tattoo-healing-timeline', 'for-tattoo-artists', 'blog/tattoo-aftercare-guide', 'blog/rose-tattoo-meaning'];
+const SPANISH_PAGES = ['significado-de-los-tatuajes', 'proceso-de-cicatrizacion-de-un-tatuaje', 'donde-duele-mas-tatuarse', 'app-para-tatuadores', ...spanishPosts()];
+const ENGLISH_PAGES = ['index', 'blog', 'store', 'tattoo-meanings', 'tattoo-healing-timeline', 'tattoo-pain-chart', 'for-tattoo-artists', 'blog/tattoo-aftercare-guide', 'blog/rose-tattoo-meaning'];
 
 const built = existsSync(join(OUT, 'significado-de-los-tatuajes.html'));
 const skip = built ? false : 'out/ has no fresh build: run npm run build first';
@@ -144,6 +144,6 @@ test('built: hreflang pairs point both ways and match the pages’ languages', {
       assert.equal(htmlLangOf(target).split('-')[0], hreflang.split('-')[0], `${url} declares ${hreflang}`);
     }
   }
-  // Meanings index, healing timeline, three symbol guides: both sides each.
-  assert.ok(pairs >= 10, `${pairs} pages with hreflang`);
+  // Meanings index, healing timeline, pain chart, three symbol guides: both sides each.
+  assert.ok(pairs >= 12, `${pairs} pages with hreflang`);
 });
