@@ -48,9 +48,21 @@ test('tagWebAppLinks adds the post\'s src to every link into the web app', () =>
   assert.equal(out[2], '<a href="https://app.tatulogue.com/?src=blog_how-to-apply-secondskin#/events">events</a>');
 });
 
+test('tagWebAppLinks reads "&" the way markdown writes it in an href', () => {
+  // remark-html writes "&" in a markdown link's href as "&#x26;".
+  const html = [
+    '<a href="https://app.tatulogue.com/?utm_source=tatulogue.com&#x26;utm_medium=blog">browse</a>',
+    '<a href="https://app.tatulogue.com/#/events?a=1&#38;b=2">events</a>',
+  ].join('\n');
+  const out = tagWebAppLinks(html, 'blog_x').split('\n');
+  assert.equal(out[0], '<a href="https://app.tatulogue.com/?utm_source=tatulogue.com&amp;utm_medium=blog&amp;src=blog_x">browse</a>');
+  assert.equal(out[1], '<a href="https://app.tatulogue.com/?src=blog_x#/events?a=1&amp;b=2">events</a>');
+});
+
 test('tagWebAppLinks leaves other links, and links that have a src, alone', () => {
   const html = [
     '<a href="https://app.tatulogue.com/?src=artist_adam_harper">kept</a>',
+    '<a href="https://app.tatulogue.com/#/events?src=artist_adam_harper">kept, src in the hash route</a>',
     '<a href="https://app.tatulogue.community/">another site</a>',
     '<a href="https://tatulogue.com/app?src=blog">smart link</a>',
     '<p>There is also a web version at app.tatulogue.com.</p>',

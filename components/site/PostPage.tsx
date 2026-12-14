@@ -12,6 +12,7 @@ import { getPublicImageSize } from '@/lib/image-size';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from './SiteChrome';
 import { absoluteImage, postUrl, sectionPath } from './postMetadata';
 import AppCta from './AppCta';
+import { webAppUrl } from '@/lib/appLinks';
 import EventsCallout from './EventsCallout';
 import { eventsCalloutFor, splitForCallout } from '@/lib/eventsCallout';
 import { srcTag, tagAppStoreLinks, tagWebAppLinks } from '@/lib/appStoreLink';
@@ -161,7 +162,7 @@ export default function PostPage({ post }: { post: Post }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(post.faqSchema) }} />
       )}
 
-      <SiteHeader />
+      <SiteHeader webHref={webAppUrl({ medium: 'header', campaign: 'header_join' }, pageSrc)} />
 
       {/* data-app-bar-avoid: the desktop app card (AppBar) keeps clear of this article's columns. */}
       <article lang={post.lang} data-app-bar-avoid>

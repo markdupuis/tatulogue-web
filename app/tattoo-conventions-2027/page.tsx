@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import AppCta from '@/components/site/AppCta';
+import { webAppUrl } from '@/lib/appLinks';
 import EventsCallout from '@/components/site/EventsCallout';
 import InlineStyle from '@/components/site/InlineStyle';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
@@ -111,7 +112,7 @@ export default function TattooConventionsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(events) }} />
 
-      <SiteHeader />
+      <SiteHeader webHref={webAppUrl({ medium: 'header', campaign: 'header_join' }, `conventions_${CONVENTION_YEAR}`)} />
 
       {/* Hero */}
       <section className="relative overflow-hidden pt-32 pb-12 border-b border-white/8">
