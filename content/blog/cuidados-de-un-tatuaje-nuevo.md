@@ -22,7 +22,7 @@ Saliste del estudio con el brazo envuelto, la pieza brillando y el tatuador dici
 
 Tranquilo. Aquí va todo, ordenado.
 
-Los cuidados de un tatuaje nuevo cuentan. Esta guía junta lo que dicen Cleveland Clinic, Mayo Clinic, la Academia Americana de Dermatología (AAD), la FDA de Estados Unidos, KidsHealth y el folleto de salud del Estado de México. Cada consejo de salud lleva la liga a la página que lo dice; revisamos esas páginas el 14 de diciembre de 2026.
+Lo que hagas las primeras semanas cuenta. Esta guía junta lo que dicen Cleveland Clinic, Mayo Clinic, la Academia Americana de Dermatología (AAD), la FDA de Estados Unidos, KidsHealth y el folleto de salud del Estado de México. Cada consejo de salud lleva la liga a la página que lo dice; revisamos esas páginas el 14 de diciembre de 2026.
 
 Un aviso: esto no es consejo médico. Si algo se ve mal, ve con un doctor. Y si tu tatuador te dio otras instrucciones, pregúntale: la FDA dice que tu tatuador debe aconsejarte cómo cuidar la zona recién tatuada.
 
@@ -102,7 +102,7 @@ Las fuentes médicas de esta guía no dan una regla para el gimnasio. Lo que sí
 - **No lo frotes ni lo talles.** Toquecitos al secar y ya.
 - **No uses vaselina.** Lo dicen KidsHealth, Cleveland Clinic y la AAD.
 - **No uses ropa ajustada encima** ni nada que se le pegue (Cleveland Clinic, Mayo Clinic, KidsHealth).
-- **No lo remojes.** Nada de alberca, tina, jacuzzi, mar, ríos ni lagos hasta que sane (Mayo Clinic).
+- **No lo remojes.** Nada de alberca, tina, jacuzzi, mar, ríos ni lagos hasta que sane (Mayo Clinic, KidsHealth).
 - **No lo asolees** hasta que sane (Mayo Clinic, KidsHealth).
 
 ## Tatuaje infectado: síntomas y cuándo ir al médico
