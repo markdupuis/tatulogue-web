@@ -33,8 +33,9 @@ import {
 // utm_campaign=sticky_app_bar_es. And on a post it keeps to the space beside
 // the text (the post's article carries data-app-bar-avoid): the full card if it
 // fits, a narrow one if only that fits, none if neither does. The tool pages
-// (healing timeline in English and Spanish, cost calculator, pain chart) and
-// the store carry data-app-bar-avoid too, so the card covers no text there.
+// (healing timeline in English and Spanish, cost calculator, pain chart), the
+// tattoo meanings index pages (English and Spanish) and the store carry
+// data-app-bar-avoid too, so the card covers no text there.
 
 const DISMISS_KEY = 'tl_app_bar_dismissed_at';
 const DISMISS_DAYS = 14;
