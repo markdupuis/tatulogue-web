@@ -1,9 +1,9 @@
 ---
 title: "Cuidados de un tatuaje nuevo: guía día por día para que sane bien"
 seoTitle: "Cuidados de un tatuaje nuevo: guía día por día"
-description: "Cuidados de un tatuaje nuevo, día por día: cuánto dejar el plástico, cómo lavarlo, qué crema usar, sol, alberca y señales de infección. Con fuentes médicas."
+description: "Cuidados de un tatuaje nuevo, día por día: cuánto dejar el vendaje, cómo lavarlo, qué crema usar, sol, alberca, comida y señales de infección. Con fuentes médicas."
 date: 2026-12-13
-dateModified: 2026-12-13
+dateModified: 2026-12-14
 author: Tatulogue Team
 lang: es-MX
 category: education
@@ -11,10 +11,10 @@ tags: [cuidados-tatuaje, tatuaje-nuevo, aftercare, cicatrizacion, tatuajes-mexic
 featured: false
 coverImage: "/images/blog/tattoo-aftercare-guide-1.jpg"
 coverAlt: "Antebrazo con un tatuaje de calavera recién hecho, apoyado sobre una superficie cubierta con plástico, mientras una mano lo seca con una toalla de papel"
-readTime: 9
+readTime: 10
 ---
 
-> **En corto:** Los cuidados de un tatuaje nuevo son simples, pero hay que hacerlos diario. Deja el vendaje el tiempo que te diga tu tatuador. Lávalo dos veces al día con jabón suave y agua tibia, sécalo a toquecitos y ponle una capa delgada de crema. Nada de sol directo, alberca, mar ni ríos mientras sana. No te arranques las costras. Si tienes fiebre, la piel muy caliente o rayas rojas, ve al médico.
+> **En corto:** Deja el vendaje el tiempo que te diga tu tatuador. Lava el tatuaje con suavidad, con jabón suave sin perfume y agua tibia, y sécalo a toquecitos. Ponle crema sencilla, sin vaselina. Nada de sol, alberca, tina, mar, ríos ni lagos hasta que sane. No te arranques las costras. Si la rojez se extiende, sale pus o tienes fiebre, ve al médico.
 
 ---
 
@@ -22,110 +22,127 @@ Saliste del estudio con el brazo envuelto, la pieza brillando y el tatuador dici
 
 Tranquilo. Aquí va todo, ordenado.
 
-Los cuidados de un tatuaje nuevo deciden cómo se va a ver esa pieza en cinco años. Un tatuaje bien hecho puede quedar manchado o deslavado si lo cuidas mal. Esta guía junta lo que dicen fuentes médicas como Cleveland Clinic, Mayo Clinic y la Academia Americana de Dermatología, más el folleto de salud del Estado de México. Un aviso: esto no es consejo médico. Si algo se ve mal, ve con un doctor. Y si tu tatuador te dio otras instrucciones, hazle caso a él: conoce su trabajo y tu piel.
+Lo que hagas las primeras semanas cuenta. Esta guía junta lo que dicen Cleveland Clinic, Mayo Clinic, la Academia Americana de Dermatología (AAD), la FDA de Estados Unidos, KidsHealth y el folleto de salud del Estado de México. Cada consejo de salud lleva la liga a la página que lo dice; revisamos esas páginas el 14 de diciembre de 2026.
+
+Un aviso: esto no es consejo médico. Si algo se ve mal, ve con un doctor. Y si tu tatuador te dio otras instrucciones, pregúntale: la FDA dice que tu tatuador debe aconsejarte cómo cuidar la zona recién tatuada.
 
 ---
 
 ## ¿Cuánto tiempo dejo el plástico o vendaje?
 
-El tiempo que te indique tu tatuador. Cleveland Clinic habla de por lo menos tres horas, o más según el tamaño del tatuaje. Para quitarlo, lávate las manos, moja el vendaje con agua tibia y despégalo despacio. No lo arranques en seco.
+El tiempo que te indique tu tatuador. [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) dice que puede que tengas que dejar el vendaje por lo menos tres horas o más, según el tamaño del tatuaje, y que sigas las instrucciones de tu tatuador sobre cuánto tiempo dejarlo cubierto. [KidsHealth](https://www.nemours.org/kidshealth/teens/articles/tattoos.html) habla de 24 horas, o lo que te indiquen.
 
-Ese dato viene de la [guía de cuidados de Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare), que también aclara que cada tatuador tiene su método. Hay quien usa plástico normal y hay quien usa vendaje adhesivo transparente, de esos que se quedan varios días. Son cuidados distintos.
+Para quitarlo, Cleveland Clinic recomienda lavarte las manos, remojar el vendaje con agua tibia para aflojarlo y despegarlo con cuidado. No lo arranques en seco.
 
-Si te pusieron vendaje adhesivo, sigue al pie de la letra lo que te dijo tu tatuador sobre cuándo quitarlo.
+Hay tatuadores que usan plástico y otros que usan vendaje adhesivo transparente. Si te pusieron uno de esos, sigue al pie de la letra lo que te dijo tu tatuador sobre cuándo quitarlo. En [cuándo no usar el vendaje tipo second skin](/blog/second-skin-bandage-when-not-to-use) (en inglés) lo vemos a fondo.
 
 ## ¿Cómo lavar un tatuaje nuevo?
 
-Lávalo dos veces al día con jabón suave, sin perfume, y agua tibia, no caliente. Usa las manos limpias, nada de esponjas ni estropajos. Sécalo dando toquecitos con una toalla de papel limpia. No lo frotes.
+Lávalo con suavidad, con jabón suave sin perfume y agua tibia, no caliente. Sécalo dando toquecitos con una toalla de papel limpia. No lo frotes ni lo talles.
 
-Así lo dicen [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) y [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067), que además recomienda no poner el tatuaje directo bajo el chorro de la regadera.
+Así lo dice [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare), que pide lavarlo y humectarlo dos veces al día. [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067) agrega que, al bañarte, evites que el chorro de agua le pegue directo al tatuaje.
 
-El [folleto de salud del Estado de México (CEVECE)](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) va en la misma línea: agua y jabón común con suavidad, y toques suaves al secar, sin frotar.
-
-Las toallas de tela guardan bacterias y sueltan pelusa. Usa papel. Es barato y te ahorra problemas.
+El [folleto de salud del Estado de México (CEVECE)](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) va en la misma línea: "Usa agua y jabón común con suavidad." Y para secar: "da toques suaves, no frotes".
 
 ## Cuidados del tatuaje día por día
 
-Los primeros días son los más importantes. Del día 1 al 3 el tatuaje puede soltar plasma y tinta, y se siente como una quemadura de sol. De la primera a la segunda semana se pela y da comezón. Después, la superficie se ve sana, aunque por dentro la piel sigue trabajando.
+Esta es la forma general, la misma de nuestra [línea de tiempo de cicatrización](/tattoo-healing-timeline) (en inglés), donde eliges el día en que te tatuaste y ves en qué etapa vas. Cada piel y cada pieza son distintas: [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) dice que un tatuaje chico en la mano, la muñeca o el brazo suele sanar más rápido que uno que cubre el pecho o la espalda.
 
-Esta es la forma general. Cada piel y cada pieza son distintas. Para ver en qué etapa vas, elige el día en que te tatuaste en nuestra [línea de tiempo de cicatrización](/tattoo-healing-timeline) (en inglés).
+**Días 0 y 1.** Quitas el vendaje cuando te diga tu tatuador y haces el primer lavado. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions) dice que es normal algo de rojez, hinchazón y dolor, y que salga un líquido transparente del tatuaje. La [FDA, en su guía en español](https://www.fda.gov/consumers/articulos-para-el-consumidor-en-espanol/piense-antes-de-tatuarse-la-seguridad-de-los-tatuajes), lo dice así: "Después de un tatuaje, es posible que note algo de enrojecimiento, hinchazón o calor en la piel."
 
-**Día 1.** Quitas el vendaje cuando te diga tu tatuador. Primer lavado. Es normal que salga un poco de líquido transparente con tinta. Capa delgadita de crema y a dejarlo respirar.
+**Días 2 a 6.** Sigue rojo y sensible. Cleveland Clinic dice que en tatuajes grandes la rojez y la hinchazón pueden durar más. Lava y humecta dos veces al día, usa ropa holgada y mantenlo fuera del sol y del agua.
 
-**Días 2 a 3.** Puede estar rojo, algo inflamado y caliente al tacto. La [FDA, en su guía en español](https://www.fda.gov/consumers/articulos-para-el-consumidor-en-espanol/piense-antes-de-tatuarse-la-seguridad-de-los-tatuajes), menciona que puedes notar enrojecimiento, hinchazón o calor después de tatuarte. Lava dos veces al día.
+**Días 7 a 14.** Llega la comezón y empieza a pelarse. Pueden salir costritas, y Cleveland Clinic dice que eso es normal. No te rasques y no arranques nada: deja que las costras se caigan solas. Cleveland Clinic explica que arrancar costras o pellejitos puede irritar la zona o causar una infección.
 
-**Días 4 a 14.** Empieza a pelarse, como piel quemada por el sol. Va a dar comezón. No te rasques y no arranques nada. Si te gana, da palmaditas suaves.
+**Días 15 a 28.** Hacia las tres semanas, dice Cleveland Clinic, las costras van sanando y se pela menos. Ojo: todavía no está sano del todo. [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067) dice que la mayoría de los tatuajes tardan unas dos semanas en sanar, y el folleto del CEVECE dice "hasta 2 semanas". Eso es la superficie.
 
-**Semana 2 en adelante.** [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067) dice que la mayoría de los tatuajes tardan unas dos semanas en sanar, y el [folleto del CEVECE](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) habla de hasta 2 semanas. Eso es la superficie.
-
-**Hasta 2 meses o más.** [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) explica que la capa de arriba de la piel queda sana alrededor de los dos meses, y las capas profundas pueden tardar varios meses más. Por eso un tatuaje "ya sano" todavía puede verse un poco opaco al principio.
+**Del día 29 en adelante.** [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) explica que la capa de arriba de la piel suele estar sana alrededor de los dos meses, y que las capas de abajo pueden tardar varios meses más. Los tatuajes grandes pueden tardar unos meses en sanar por completo.
 
 Si quieres ver las etapas con más detalle, las tenemos en [las etapas de cicatrización de un tatuaje](/blog/tattoo-healing-stages) (en inglés).
 
 ## ¿Qué crema usar para un tatuaje nuevo?
 
-Una crema o loción suave, sin perfume, en capa delgada. Que se absorba, no que deje el tatuaje nadando en grasa. Mientras sana, ponla después de cada lavado. Cuando ya esté sano, la Academia Americana de Dermatología recomienda una loción o crema a base de agua.
+Una crema humectante sencilla o la pomada que te recomiende tu tatuador. [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) dice que uses una crema sencilla o una pomada recomendada dos veces al día para que la piel no se reseque, se agriete ni sangre.
 
-[Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) recomienda hidratar dos veces al día durante las primeras semanas. La [Academia Americana de Dermatología (AAD)](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/caring-for-tattooed-skin) sugiere una loción o crema a base de agua para el cuidado del tatuaje.
+Cuántas veces al día cambia según la fuente: Cleveland Clinic dice dos, [KidsHealth](https://www.nemours.org/kidshealth/teens/articles/tattoos.html) de dos a tres veces al día durante una semana, y [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067) varias veces al día. El [folleto del CEVECE](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) también dice "varias veces al día". Pregúntale a tu tatuador cuál te conviene.
 
-Aquí la regla del estudio: menos es más. Demasiada pomada tapa la piel, la deja húmeda y puede hacer que el tatuaje sane feo. Si tu tatuador te recomendó una marca, usa esa.
+### ¿Vaselina en un tatuaje nuevo?
 
-Con la vaselina pura hay opiniones divididas. Si tienes dudas, pregúntale a tu tatuador o a un dermatólogo antes de usarla.
+No. KidsHealth dice que no uses vaselina. Cleveland Clinic explica que la vaselina puede tapar los poros, lo que puede llevar a que crezcan bacterias y a más inflamación mientras sana. Y la [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/caring-for-tattooed-skin) dice que los productos a base de petróleo, como la vaselina, pueden hacer que la tinta se deslave.
 
 ## ¿Me puedo bañar con un tatuaje nuevo?
 
-Sí, te puedes bañar en regadera desde el primer día. Lo que no puedes es meterte a la alberca, al jacuzzi, a la tina, al mar, a ríos ni a lagos hasta que sane. Báñate rápido, sin poner el tatuaje directo bajo el chorro, y sécalo a toquecitos.
+Sí, en regadera. Lo que no puedes es remojarlo. [KidsHealth](https://www.nemours.org/kidshealth/teens/articles/tattoos.html) dice que bañarte en regadera está bien, pero que evites nadar y la tina hasta que el tatuaje sane por completo. Báñate sin poner el tatuaje directo bajo el chorro y sécalo a toquecitos.
 
-[Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067) pide no meterse a albercas, jacuzzis, ríos ni lagos mientras sana. El folleto del [CEVECE](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) dice lo mismo: nada de piscinas, ríos ni lagos.
+## ¿Cuándo me puedo meter a la alberca o al mar?
 
-Esto importa mucho en vacaciones. Si tienes viaje a la playa en dos semanas, mejor tatúate después del viaje, no antes. El agua estancada y el agua de mar pueden traer bacterias, y remojar la piel abierta la ablanda y saca tinta. En [nadar con un tatuaje nuevo](/blog/swimming-with-new-tattoo) (en inglés) lo explicamos a fondo.
+Hasta que sane. [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067) pide no meterte a albercas, jacuzzis, ríos, lagos ni otros cuerpos de agua mientras el tatuaje sana. El folleto del [CEVECE](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) dice lo mismo: fuera de piscinas, tinas de agua caliente, ríos y lagos mientras se cura.
+
+Esto importa mucho en vacaciones. Si tienes viaje a la playa en dos semanas, mejor tatúate después del viaje, no antes. En [nadar con un tatuaje nuevo](/blog/swimming-with-new-tattoo) (en inglés) lo explicamos a fondo.
 
 ## El sol y tu tatuaje
 
-Nada de sol directo mientras sana. Cleveland Clinic recomienda evitar el sol el primer mes y no poner bloqueador sobre el tatuaje hasta que haya sanado. Ya sano, usa bloqueador de amplio espectro FPS 30 o más, como recomienda la AAD. El sol es lo que más deslava un tatuaje con los años.
+Nada de sol mientras sana. [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-and-piercings/art-20045067) dice que mantengas el tatuaje fuera del sol hasta que sane, y [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) que la zona tatuada puede estar sensible al sol directo mientras sana. El [folleto del CEVECE](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) lo pone así: "No expongas el área tatuada al sol durante por lo menos algunas semanas." Cleveland Clinic también pide no ponerle bloqueador hasta que haya sanado por completo. Mientras tanto, cúbrelo con ropa holgada si vas a estar afuera.
 
-Mientras sana, cúbrelo con ropa holgada si vas a estar afuera. Ropa ajustada roza, se pega y puede levantar las costras.
+Ya sano, el bloqueador es tu mejor amigo. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/caring-for-tattooed-skin) dice que la luz ultravioleta puede deslavar algunas tintas, y recomienda bloqueador de amplio espectro, resistente al agua, FPS 30 o más, 15 minutos antes de salir y otra vez por lo menos cada dos horas. También pide evitar las camas de bronceado.
 
-Una vez sano, el bloqueador es tu mejor amigo. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/caring-for-tattooed-skin) recomienda bloqueador de amplio espectro, resistente al agua, FPS 30 o más. Las líneas finas y los colores claros son los que más sufren. Bloqueador diario y tu pieza se va a ver bien mucho más tiempo.
+## ¿Qué no comer con un tatuaje nuevo? Cerdo, chile y mariscos
+
+Seguro alguien ya te dijo que no comas carne de puerco, chile o mariscos mientras sana. Revisamos las páginas de cuidados de Cleveland Clinic, Mayo Clinic, la AAD y KidsHealth que usamos en esta guía: ninguna menciona comida que haya que evitar. El [folleto de salud del Estado de México](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) tampoco habla de comida.
+
+Lo que sí sale en esas fuentes es lo de arriba: lavar, humectar, nada de sol ni agua estancada, no rascar. Si tienes alguna alergia o una condición de salud, pregúntale a tu médico.
+
+## ¿Puedo hacer ejercicio con un tatuaje nuevo?
+
+Las fuentes médicas de esta guía no dan una regla para el gimnasio. Lo que sí dicen aplica igual cuando entrenas: Cleveland Clinic pide ropa holgada y que deja respirar, y Mayo Clinic evitar lo que se pueda pegar al tatuaje. Nada de alberca hasta que sane. Si tu tatuaje está en una zona que roza con la máquina o la ropa del gym, pregúntale a tu tatuador cuándo volver.
 
 ## Lo que no debes hacer con un tatuaje nuevo
 
-Lo básico: no rascarte, no arrancar costras, no meterte al agua, no asolearte, no ponerte ropa ajustada encima y no ponerle capas gruesas de pomada. Cada una de estas puede sacar tinta y dejar huecos o manchas que luego hay que retocar.
-
-- **No arranques las costras.** Se llevan tinta con ellas. Deja que se caigan solas.
-- **No te rasques.** La comezón es normal, rascarte no.
-- **No lo frotes al secar.** Toquecitos y ya.
-- **No uses ropa ajustada encima.** Se pega a la piel.
-- **No lo sumerjas.** Nada de alberca, tina, mar, ríos ni lagos hasta que sane.
-- **No te automediques.** Si algo se ve mal, ve al médico.
+- **No arranques las costras ni te rasques.** Cleveland Clinic dice que puede irritar la zona o causar una infección. Deja que se caigan solas.
+- **No lo frotes ni lo talles.** Toquecitos al secar y ya.
+- **No uses vaselina.** Lo dicen KidsHealth, Cleveland Clinic y la AAD.
+- **No uses ropa ajustada encima** ni nada que se le pegue (Cleveland Clinic, Mayo Clinic, KidsHealth).
+- **No lo remojes.** Nada de alberca, tina, jacuzzi, mar, ríos ni lagos hasta que sane (Mayo Clinic, KidsHealth).
+- **No lo asolees** hasta que sane (Mayo Clinic, KidsHealth).
 
 ## Tatuaje infectado: síntomas y cuándo ir al médico
 
-Ve al médico si tienes fiebre, si la piel está muy caliente al tacto, si sale pus o hay mal olor, si el dolor aumenta en vez de bajar, o si ves rayas rojas o enrojecimiento que se extiende. Un poco de enrojecimiento los primeros días puede pasar. Que empeore con los días, no.
+Algo de rojez e hinchazón los primeros días es normal. Lo que no es normal es que empeore. La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions) dice que veas a tu médico o a un dermatólogo de inmediato si tienes señales de infección, y [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare) que busques atención médica enseguida. Las señales que dan:
 
-Esas señales vienen de [Cleveland Clinic](https://health.clevelandclinic.org/tattoo-aftercare). La [FDA](https://www.fda.gov/consumers/articulos-para-el-consumidor-en-espanol/piense-antes-de-tatuarse-la-seguridad-de-los-tatuajes) agrega que las infecciones graves pueden causar fiebre alta, temblores, escalofríos y sudoración, y que hay que avisar al médico y al tatuador si el tatuaje parece no estar cicatrizando o sale un sarpullido o bultos.
+- Rojez que se oscurece o se extiende en vez de bajar, o que se aleja cada vez más del tatuaje.
+- Rayas rojas que salen del tatuaje hacia el centro del cuerpo.
+- Fiebre, escalofríos, temblores o sudoración.
+- Pus o llagas abiertas en el tatuaje.
+- Mal olor, o mucho líquido saliendo del tatuaje.
+- Dolor que sigue o aumenta en vez de bajar.
+- Piel caliente al tacto.
+- Ronchas o bultos rojos, con comezón y dolor, en el tatuaje.
 
-La FDA también sugiere pedirle a tu tatuador la marca, el color y el número de lote de la tinta. Si hay una reacción, ese dato ayuda al médico.
+La [FDA](https://www.fda.gov/consumers/articulos-para-el-consumidor-en-espanol/piense-antes-de-tatuarse-la-seguridad-de-los-tatuajes) dice: "Las infecciones más agresivas pueden causar fiebre alta, temblores, escalofríos y sudoración." Y si el área parece no estar cicatrizando, o notas una erupción, enrojecimiento o bultos cerca del tatuaje, pide que te comuniques con el tatuador y con tu médico, sobre todo si tienes fiebre.
+
+**Emergencia, ya.** La [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions) pide atención médica inmediata si ves una reacción en el tatuaje y además tienes dificultad para respirar, el corazón acelerado, opresión en el pecho, mareo, dolor de estómago, hinchazón intensa, dolor fuerte, enrojecimiento repentino de la piel o ronchas.
+
+La FDA también sugiere pedirle a tu tatuador la marca, el color y el número de lote de la tinta. Si hay una reacción, ese dato ayuda a saber de dónde viene el problema y cómo tratarlo.
 
 ## Lo que pide la ley en México
 
 En México, quien tatúa necesita autorización sanitaria, y está prohibido tatuar a menores de 18 años salvo que vayan con su madre, padre o tutor, o tengan su autorización por escrito. Lo dice la Ley General de Salud en sus artículos 268 Bis y 268 Bis 1.
 
-Puedes leer esos artículos en [esta copia de la Ley General de Salud](https://mexico.justia.com/federales/leyes/ley-general-de-salud/titulo-decimo-segundo/capitulo-viii). La [guía de COFEPRIS para tatuadores](https://www.gob.mx/cms/uploads/attachment/file/910517/Guia_obtencion_de_tarjeta_control_sanitario_tatuadores.pdf) explica que los tatuadores tramitan una tarjeta de control sanitario, y que en una visita de verificación el estudio debe mostrar su aviso de funcionamiento.
+Puedes leer esos artículos en [esta copia de la Ley General de Salud](https://mexico.justia.com/federales/leyes/ley-general-de-salud/titulo-decimo-segundo/capitulo-viii). La [guía de COFEPRIS para tatuadores](https://www.gob.mx/cms/uploads/attachment/file/910517/Guia_obtencion_de_tarjeta_control_sanitario_tatuadores.pdf) explica que los tatuadores tramitan una tarjeta de control sanitario, y que en una visita sanitaria se le pide al estudio que muestre su aviso de funcionamiento.
 
 El folleto del [CEVECE](https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2022/Semana34.pdf) pide que la tarjeta del tatuador esté a la vista. Si no la ves, pregunta. Un estudio serio te contesta sin problema.
 
-Los buenos cuidados empiezan antes de la sesión: con un tatuador que trabaja limpio. Para revisar a un tatuador antes de reservar, mira [cómo evaluar a un tatuador](/blog/how-to-vet-a-tattoo-artist) (en inglés).
+Los buenos cuidados empiezan antes de la sesión: con un tatuador que trabaja limpio. Para revisar a un tatuador antes de agendar, mira [cómo evaluar a un tatuador](/blog/how-to-vet-a-tattoo-artist) (en inglés). Y si todavía estás haciendo cuentas, lee [cuánto cuesta un tatuaje en México](/blog/cuanto-cuesta-un-tatuaje-en-mexico): precios en pesos por tamaño, anticipo y propina.
 
 ---
 
 ## Para cerrar
 
-Tres cosas que importan más que cualquier producto: lavar suave dos veces al día, crema en capa delgada y nada de sol ni agua estancada mientras sana. Lo demás es paciencia. La superficie sana en unas semanas, pero la piel sigue trabajando por meses.
+Tres cosas que importan más que cualquier producto: lavar con suavidad, humectar sin vaselina y nada de sol ni agua estancada mientras sana. Lo demás es paciencia. La superficie sana en unas semanas, pero la piel sigue trabajando por meses.
 
 Y si algo no se ve bien, no lo adivines. Médico primero.
 
-¿Buscas tu próxima pieza? En [Tatulogue](https://tatulogue.com) buscas tatuadores por estilo y ubicación, ves su trabajo real y sigues a los que te laten. La app está en español y es gratis en el [App Store](https://apps.apple.com/mx/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=cuidados-de-un-tatuaje-nuevo) y en [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&hl=es_419&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dcuidados-de-un-tatuaje-nuevo). La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
+¿Buscas tu próxima pieza? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas tus ideas en colecciones. La app es gratis y está en español: <a href="/app?src=es_cuidados_tatuaje_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
 
 ---
 
@@ -133,23 +150,31 @@ Y si algo no se ve bien, no lo adivines. Médico primero.
 
 ### ¿Cuánto tarda en sanar un tatuaje?
 
-Por fuera, unas dos semanas según Mayo Clinic. Por dentro tarda más: Cleveland Clinic dice que la capa superior de la piel sana alrededor de los dos meses y las capas profundas pueden tardar varios meses más. Tamaño, zona y cuidados cambian los tiempos.
+Por fuera, unas dos semanas según Mayo Clinic. Por dentro tarda más: Cleveland Clinic dice que la capa de arriba de la piel suele sanar alrededor de los dos meses y las capas de abajo pueden tardar varios meses más. El tamaño y la zona cambian los tiempos.
 
 ### ¿Cuántas veces al día se lava un tatuaje nuevo?
 
-Dos veces al día, con jabón suave sin perfume y agua tibia, según Cleveland Clinic y Mayo Clinic. Lávalo con las manos limpias, sin esponja, y sécalo dando toquecitos con una toalla de papel limpia.
+Cleveland Clinic dice que lo laves y lo humectes dos veces al día, con jabón suave sin perfume y agua tibia, y que lo seques a toquecitos con una toalla de papel limpia.
 
 ### ¿Me puedo meter a la alberca con un tatuaje nuevo?
 
-No hasta que sane. Mayo Clinic recomienda evitar albercas, jacuzzis, ríos y lagos durante la cicatrización. Sí te puedes bañar en regadera, sin poner el tatuaje directo bajo el chorro.
+No hasta que sane. Mayo Clinic pide evitar albercas, jacuzzis, ríos, lagos y otros cuerpos de agua mientras sana. Sí te puedes bañar en regadera, sin poner el tatuaje directo bajo el chorro.
 
-### ¿Cómo saber si mi tatuaje está infectado?
+### ¿Puedo ponerle vaselina a mi tatuaje?
 
-Señales de alarma según Cleveland Clinic: fiebre, piel muy caliente, pus o mal olor, dolor que aumenta y rayas rojas o enrojecimiento que se extiende. Si tienes alguna, ve al médico y avísale a tu tatuador.
+No. KidsHealth dice que no la uses, Cleveland Clinic que puede tapar los poros y la AAD que los productos a base de petróleo pueden deslavar la tinta. Usa una crema sencilla o la pomada que te recomiende tu tatuador.
+
+### ¿Qué no debo comer si me acabo de tatuar?
+
+Las páginas de cuidados de Cleveland Clinic, Mayo Clinic, la AAD y KidsHealth no mencionan comida que haya que evitar, ni la carne de cerdo, ni el chile, ni los mariscos. Si tienes una alergia o una condición de salud, pregúntale a tu médico.
 
 ### ¿Puedo donar sangre si me acabo de tatuar?
 
-Hay que esperar. La infografía de donación del IMSS pide que los tatuajes tengan más de un año. Las reglas se actualizan, así que confirma con tu banco de sangre antes de ir.
+Todavía no. La [infografía de donación del IMSS](https://www.imss.gob.mx/sites/all/statics/salud/infografiasl/Donacion-altruista-sangre.pdf) dice: "Los tatuajes, perforaciones, tratamiento con acupuntura, los aretes en mucosas como nariz, boca o genitales deberán tener más de un año." Las reglas de donación se actualizan, así que confirma con tu banco de sangre antes de ir.
+
+### ¿Cómo saber si mi tatuaje está infectado?
+
+Según la AAD y Cleveland Clinic: rojez que se extiende en vez de bajar, rayas rojas, fiebre o escalofríos, pus, mal olor, dolor que aumenta y piel caliente al tacto. Si tienes alguna, ve al médico de inmediato y avísale a tu tatuador.
 
 ```json
 {
@@ -162,7 +187,7 @@ Hay que esperar. La infografía de donación del IMSS pide que los tatuajes teng
       "name": "¿Cuánto tarda en sanar un tatuaje?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Por fuera, unas dos semanas según Mayo Clinic. Por dentro tarda más: Cleveland Clinic dice que la capa superior de la piel sana alrededor de los dos meses y las capas profundas pueden tardar varios meses más. Tamaño, zona y cuidados cambian los tiempos."
+        "text": "Por fuera, unas dos semanas según Mayo Clinic. Por dentro tarda más: Cleveland Clinic dice que la capa de arriba de la piel suele sanar alrededor de los dos meses y las capas de abajo pueden tardar varios meses más. El tamaño y la zona cambian los tiempos."
       }
     },
     {
@@ -170,7 +195,7 @@ Hay que esperar. La infografía de donación del IMSS pide que los tatuajes teng
       "name": "¿Cuántas veces al día se lava un tatuaje nuevo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dos veces al día, con jabón suave sin perfume y agua tibia, según Cleveland Clinic y Mayo Clinic. Lávalo con las manos limpias, sin esponja, y sécalo dando toquecitos con una toalla de papel limpia."
+        "text": "Cleveland Clinic dice que lo laves y lo humectes dos veces al día, con jabón suave sin perfume y agua tibia, y que lo seques a toquecitos con una toalla de papel limpia."
       }
     },
     {
@@ -178,15 +203,23 @@ Hay que esperar. La infografía de donación del IMSS pide que los tatuajes teng
       "name": "¿Me puedo meter a la alberca con un tatuaje nuevo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No hasta que sane. Mayo Clinic recomienda evitar albercas, jacuzzis, ríos y lagos durante la cicatrización. Sí te puedes bañar en regadera, sin poner el tatuaje directo bajo el chorro."
+        "text": "No hasta que sane. Mayo Clinic pide evitar albercas, jacuzzis, ríos, lagos y otros cuerpos de agua mientras sana. Sí te puedes bañar en regadera, sin poner el tatuaje directo bajo el chorro."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Cómo saber si mi tatuaje está infectado?",
+      "name": "¿Puedo ponerle vaselina a mi tatuaje?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Señales de alarma según Cleveland Clinic: fiebre, piel muy caliente, pus o mal olor, dolor que aumenta y rayas rojas o enrojecimiento que se extiende. Si tienes alguna, ve al médico y avísale a tu tatuador."
+        "text": "No. KidsHealth dice que no la uses, Cleveland Clinic que puede tapar los poros y la AAD que los productos a base de petróleo pueden deslavar la tinta. Usa una crema sencilla o la pomada que te recomiende tu tatuador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué no debo comer si me acabo de tatuar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las páginas de cuidados de Cleveland Clinic, Mayo Clinic, la AAD y KidsHealth no mencionan comida que haya que evitar, ni la carne de cerdo, ni el chile, ni los mariscos. Si tienes una alergia o una condición de salud, pregúntale a tu médico."
       }
     },
     {
@@ -194,7 +227,15 @@ Hay que esperar. La infografía de donación del IMSS pide que los tatuajes teng
       "name": "¿Puedo donar sangre si me acabo de tatuar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hay que esperar. La infografía de donación del IMSS pide que los tatuajes tengan más de un año. Las reglas se actualizan, así que confirma con tu banco de sangre antes de ir."
+        "text": "Todavía no. La infografía de donación del IMSS dice que los tatuajes deben tener más de un año. Las reglas de donación se actualizan, así que confirma con tu banco de sangre antes de ir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo saber si mi tatuaje está infectado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Según la AAD y Cleveland Clinic: rojez que se extiende en vez de bajar, rayas rojas, fiebre o escalofríos, pus, mal olor, dolor que aumenta y piel caliente al tacto. Si tienes alguna, ve al médico de inmediato y avísale a tu tatuador."
       }
     }
   ]

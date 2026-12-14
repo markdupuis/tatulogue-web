@@ -159,6 +159,8 @@ Tres cosas para llevarte:
 2. **El anticipo es normal** y casi siempre se descuenta del total. Pregunta las reglas de cambio de cita antes de pagar.
 3. **La propina es voluntaria.** El regateo, mejor no.
 
+Y cuando salgas del estudio, lo que pagaste depende de cómo lo cuides. Aquí van los [cuidados de un tatuaje nuevo](/blog/cuidados-de-un-tatuaje-nuevo), día por día y con fuentes médicas.
+
 ¿Ya sabes qué te quieres hacer pero no quién? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas tus ideas en colecciones. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza.
 
 ---
