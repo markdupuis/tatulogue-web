@@ -250,6 +250,7 @@ test('the desktop card keeps clear of the text on the tool pages and the store, 
     assert.match(src, /<div data-app-bar-avoid className="max-w-5xl mx-auto/, page);
   }
   assert.match(read('../app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx'), /<article lang="es-MX" data-app-bar-avoid>/);
+  assert.match(read('../app/donde-duele-mas-tatuarse/page.tsx'), /<article lang="es-MX" data-app-bar-avoid>/);
   assert.match(read('../app/store/StoreClient.tsx'), /<main data-app-bar-avoid className=/);
   // A tool page's columns (max-w-5xl, px-6) at common desktop widths.
   const right = (w) => (w + 1024) / 2 - 24;

@@ -98,7 +98,7 @@ Cronoshare lista lo que mueve el precio. Nada de esto es misterio, pero conviene
 
 - **Tamaño.** El que más pesa.
 - **Color.** Ya lo viste arriba.
-- **Zona del cuerpo.** Según [Cronoshare](https://www.cronoshare.com.mx/cuanto-cuesta/tatuaje), manos y dedos cuestan alrededor de $800, pies desde $1,200, y cara y cuello desde $2,500.
+- **Zona del cuerpo.** Según [Cronoshare](https://www.cronoshare.com.mx/cuanto-cuesta/tatuaje), manos y dedos cuestan alrededor de $800, pies desde $1,200, y cara y cuello desde $2,500. Si todavía estás eligiendo zona, mira en nuestro [mapa del dolor](/donde-duele-mas-tatuarse) dónde duele más tatuarse.
 - **Complejidad y estilo.** Realismo y retrato llevan más horas. Un diseño de catálogo, o flash, sale más barato que uno hecho a tu medida.
 - **Reputación del tatuador.** Un artista con agenda llena y años de oficio cobra más. Y tiene por qué.
 - **Ubicación del estudio.** Ciudad grande y colonia cara, precio más alto.

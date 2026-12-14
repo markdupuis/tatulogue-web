@@ -78,6 +78,18 @@ const STATIC_ROUTES: StaticRoute[] = [
     priority: 0.8,
   },
   {
+    path: '/donde-duele-mas-tatuarse',
+    sources: [
+      'app/donde-duele-mas-tatuarse/page.tsx',
+      'app/donde-duele-mas-tatuarse/MapaDelDolor.tsx',
+      'app/tattoo-pain-chart/PainChart.tsx',
+      'lib/painChart.js',
+      'lib/painChartEs.js',
+    ],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/tattoo-healing-timeline',
     sources: [
       'app/tattoo-healing-timeline/page.tsx',

@@ -124,7 +124,7 @@ Una mariposa es simétrica, así que se ve mejor en lugares simétricos: el este
 
 Las alas necesitan espacio. Una mariposa donde el patrón de las alas es lo importante no aguanta del tamaño de una uña. Las chiquitas funcionan como contorno sencillo.
 
-Revisa [cómo envejecen los tatuajes](/blog/how-tattoos-age) antes de irte a lo micro, y lee la [guía de ubicación](/blog/tattoo-placement-guide) (las dos en inglés) para ver cómo se mueve y se estira cada zona.
+Revisa [cómo envejecen los tatuajes](/blog/how-tattoos-age) antes de irte a lo micro, y lee la [guía de ubicación](/blog/tattoo-placement-guide) (las dos en inglés) para ver cómo se mueve y se estira cada zona. Y para saber cuánto duele tatuarse en cada una, usa nuestro [mapa del dolor](/donde-duele-mas-tatuarse).
 
 ## Encuentra al tatuador para tu mariposa
 
