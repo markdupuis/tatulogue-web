@@ -240,3 +240,20 @@ test('the desktop card takes its words, code and src from the post\'s lang', () 
   const layout = read('../app/layout.tsx');
   assert.match(layout, /<AppBar qrSvg=\{APP_BAR_QR\} qrSvgEs=\{APP_BAR_QR_ES\} \/>/);
 });
+
+test('the desktop card keeps clear of the text on the tool pages and the store, not only on posts', () => {
+  const bar = read('../components/site/AppBar.tsx');
+  assert.match(bar, /const AVOID_SELECTOR = '\[data-app-bar-avoid\] \.mx-auto, \.mx-auto\[data-app-bar-avoid\]';/);
+  for (const page of ['tattoo-healing-timeline', 'tattoo-cost-calculator', 'tattoo-pain-chart']) {
+    const src = read(`../app/${page}/page.tsx`);
+    assert.match(src, /<section data-app-bar-avoid className="relative overflow-hidden/, page);
+    assert.match(src, /<div data-app-bar-avoid className="max-w-5xl mx-auto/, page);
+  }
+  assert.match(read('../app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx'), /<article lang="es-MX" data-app-bar-avoid>/);
+  assert.match(read('../app/store/StoreClient.tsx'), /<main data-app-bar-avoid className=/);
+  // A tool page's columns (max-w-5xl, px-6) at common desktop widths.
+  const right = (w) => (w + 1024) / 2 - 24;
+  assert.equal(appCardLayout({ viewportWidth: 1280, contentRight: right(1280) }), 'none');
+  assert.equal(appCardLayout({ viewportWidth: 1440, contentRight: right(1440) }), 'compact');
+  assert.equal(appCardLayout({ viewportWidth: 1920, contentRight: right(1920) }), 'full');
+});
