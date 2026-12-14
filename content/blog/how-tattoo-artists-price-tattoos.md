@@ -1,6 +1,7 @@
 ---
 title: "How Tattoo Artists Price Tattoos: Flat Rate, Hourly, Day Rate and Tap-Out"
-description: "How tattoo artists price tattoos: flat rate flash, hourly, day and half day rates, tap-outs, deposits, and how to budget a multi-session sleeve."
+seoTitle: "Hourly vs Flat Rate Tattoo Pricing: How Artists Charge"
+description: "Hourly vs flat rate tattoo pricing: how artists charge for flash and custom work, day and half-day rates, tap-outs, what the hourly clock covers, and deposits."
 date: 2026-11-02
 author: Eric Marshall
 category: education

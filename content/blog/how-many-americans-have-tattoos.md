@@ -1,7 +1,7 @@
 ---
 title: "How Many People Have Tattoos? What Pew's Data Actually Shows"
-seoTitle: "How Many People Have Tattoos? What Pew's Data Shows"
-description: "How many people have tattoos in the US? Pew found 32% of adults, while two newer polls say about 25%. Here is the breakdown by age, gender, income and more."
+seoTitle: "How Many People Have Tattoos? 32% of US Adults"
+description: "What percentage of people have tattoos? Pew found 32% of US adults and 46% of those 30 to 49. Newer polls say about 25%. By age, gender, income and regret."
 date: 2026-10-13
 author: Charlie Padilla
 category: culture

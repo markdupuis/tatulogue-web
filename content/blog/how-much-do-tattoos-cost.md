@@ -1,6 +1,7 @@
 ---
 title: "How Much Do Tattoos Cost? A Real 2026 Pricing Breakdown"
-description: "How much do tattoos cost in 2026? Real numbers on hourly rates, shop minimums, what drives price, tipping, and why a cheap quote is a red flag."
+seoTitle: "How Much Do Tattoos Cost? 2026 Prices Per Hour and Size"
+description: "How much tattoos cost in 2026: most US shop rates we read run $150 to $250 an hour, with $100+ minimums. Tattoo prices by size, city and day rate, sourced."
 date: 2026-05-29
 dateModified: 2026-12-13
 author: Charlie Padilla

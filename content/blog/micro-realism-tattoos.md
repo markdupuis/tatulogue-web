@@ -1,7 +1,7 @@
 ---
 title: "Micro Realism Tattoos: Are They Really Booked Out, and Does Tiny Detail Blur?"
-seoTitle: "Micro Realism Tattoos: Do They Blur Over Time?"
-description: "A micro realism tattoo looks like a photograph the size of a coin. Here is what named artists and a dermatologist say about demand, waiting lists, and whether tiny detail blurs."
+seoTitle: "Micro Realism Tattoos: What They Are and How They Age"
+description: "What is a micro realism tattoo, and do they last? What artists and a dermatologist say about tiny detail blurring with age, and how to book one without regret."
 date: 2026-10-05
 author: Mark Dupuis
 category: trends
