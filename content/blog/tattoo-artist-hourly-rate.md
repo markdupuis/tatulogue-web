@@ -32,7 +32,7 @@ Most of what you'll see on US shop pages sits between $150 and $250 an hour. Our
 For this post we went looking in places that table doesn't cover: the South, the Midwest, Texas and Florida, plus one London shop for comparison. Here's what nine more shops print on their own sites.
 
 | Place | Shop (own website, read December 14, 2026) | Hourly rate, as printed | Shop minimum, as printed |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Austin, TX | [Electric 13 Tattoo](https://electric13tattoo.com/faq.php) | Varies by artist, starts at $200 an hour | $100 |
 | Charlotte, NC | [Canvas Tattoos](https://canvastattoos.com/faqs/) | $140 apprentices, $200 junior artists (1 to 3 years), $300 senior artists (3+ years) | Varies by artist level |
 | St. Petersburg, FL | [Tattoos by Moxie](https://www.tattoosbymoxie.com/pricing) | $200 an hour, flat rates for smaller designs | $100 |
@@ -56,7 +56,7 @@ Nine shops isn't a survey. It's what these shops say today, and rates change. Bu
 The clearest example we found is [Canvas Tattoos in Charlotte](https://canvastattoos.com/faqs/), which prints its rates by experience:
 
 | Artist level, as printed | Hourly rate |
-|---|---|
+| --- | --- |
 | Apprentices | $140 |
 | Junior artists (1 to 3 years of experience) | $200 |
 | Senior artists (3+ years of experience) | $300 |
@@ -82,7 +82,7 @@ So a $200 hour can be closer to $100 for the person doing the work. That's part 
 Your artist's estimate beats any chart. But here's what shops publish as rough guides.
 
 | Piece | Rough time | Source |
-|---|---|---|
+| --- | --- | --- |
 | Medium piece | 2 to 5 hours, depending on style | [Tim Lease Tattoos, Winter Park](https://www.timleasetattoos.com/blog/2025/small-medium-and-large-tattoos-what-basic-tattoos-cost-in-orlando-fl.html) (December 26, 2025) |
 | Full sleeve | 15 to 30+ hours total, spread over months | Same page |
 | Full-day session | About 6 to 8 hours | Same page; [Canvas Tattoos](https://canvastattoos.com/faqs/) says 6 to 8 hours, with breaks as needed |
@@ -91,10 +91,10 @@ Placement changes the pace. Spots that hurt more usually mean more breaks and a 
 
 ## Turning an hourly rate into a budget
 
-Multiply the rate by the hours, then add a tip. Here's the arithmetic at three common rates, with a 20% tip on top. These are our numbers, not a quote from any shop.
+Multiply the rate by the hours, then add a tip (our guide on [how much to tip a tattoo artist](/blog/how-much-to-tip-a-tattoo-artist) covers what artists say is normal). Here's the arithmetic at three common rates, with a 20% tip on top. These are our numbers, not a quote from any shop.
 
 | Hours | At $150/hr | At $200/hr | At $250/hr | At $200/hr plus a 20% tip |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | $150 | $200 | $250 | $240 |
 | 2 | $300 | $400 | $500 | $480 |
 | 3 | $450 | $600 | $750 | $720 |
