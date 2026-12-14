@@ -123,7 +123,7 @@ export default function ProcesoDeCicatrizacionPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageSchema()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(faq)) }} />
 
-      <SiteHeader source={SRC} webHref={web} appCc="mx" />
+      <SiteHeader source={SRC} webHref={web} appCc="mx" lang="es-MX" />
 
       {/* data-app-bar-avoid: the desktop app card (AppBar) keeps clear of this page's columns. */}
       <article lang="es-MX" data-app-bar-avoid>

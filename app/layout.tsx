@@ -34,6 +34,8 @@ const APP_BAR_QR = qrSvg(appCardQrLink(SMART_LINK_URL, 'en'), APP_CARD_TEXT.en.q
 const APP_BAR_QR_ES = qrSvg(appCardQrLink(SMART_LINK_URL, 'es'), APP_CARD_TEXT.es.qr);
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // English is every page's language here; the build (scripts/set-html-lang.mjs)
+  // then gives the Spanish pages lang="es-MX" in their HTML, from their og:locale.
   return (
     <html lang="en">
       <head>
