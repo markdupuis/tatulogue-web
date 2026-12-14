@@ -130,7 +130,7 @@ Revisa [cómo envejecen los tatuajes](/blog/how-tattoos-age) antes de irte a lo 
 
 El significado vive en el estilo, así que busca a alguien que trabaje ese estilo cada semana. Busca mariposas ya sanadas en su portafolio, no solo fotos recién hechas. Revisa si las alas siguen simétricas, si las líneas finas aguantaron y si el color sigue intenso.
 
-En la app gratis de Tatulogue buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_mariposa_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
+En la app gratis de Tatulogue buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_mariposa_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale [esta página para tatuadores](/app-para-tatuadores).
 
 Y antes de la cita, revisa [cuánto cuesta un tatuaje en México](/blog/cuanto-cuesta-un-tatuaje-en-mexico) y, cuando salgas, los [cuidados de un tatuaje nuevo](/blog/cuidados-de-un-tatuaje-nuevo).
 

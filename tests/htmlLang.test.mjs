@@ -79,8 +79,8 @@ function spanishPosts() {
     .map((f) => `blog/${f.slice(0, -3)}`);
 }
 
-const SPANISH_PAGES = ['significado-de-los-tatuajes', 'proceso-de-cicatrizacion-de-un-tatuaje', ...spanishPosts()];
-const ENGLISH_PAGES = ['index', 'blog', 'store', 'tattoo-meanings', 'tattoo-healing-timeline', 'blog/tattoo-aftercare-guide', 'blog/rose-tattoo-meaning'];
+const SPANISH_PAGES = ['significado-de-los-tatuajes', 'proceso-de-cicatrizacion-de-un-tatuaje', 'app-para-tatuadores', ...spanishPosts()];
+const ENGLISH_PAGES = ['index', 'blog', 'store', 'tattoo-meanings', 'tattoo-healing-timeline', 'for-tattoo-artists', 'blog/tattoo-aftercare-guide', 'blog/rose-tattoo-meaning'];
 
 const built = existsSync(join(OUT, 'significado-de-los-tatuajes.html'));
 const skip = built ? false : 'out/ has no fresh build: run npm run build first';
