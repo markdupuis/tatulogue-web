@@ -242,7 +242,8 @@ export default function PostPage({ post }: { post: Post }) {
         )}
       </article>
 
-      <section className="border-t border-b border-white/[0.08] py-14 my-8" style={{ backgroundColor: '#0c0c14' }}>
+      {/* data-app-bar-yield: the app bar (or the blog banner) steps aside while this block's own app buttons are on screen. */}
+      <section data-app-bar-yield className="border-t border-b border-white/[0.08] py-14 my-8" style={{ backgroundColor: '#0c0c14' }}>
         <div className="max-w-3xl mx-auto px-6 relative">
           <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
             <div
