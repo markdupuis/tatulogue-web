@@ -83,7 +83,7 @@ Your artist's estimate beats any chart. But here's what shops publish as rough g
 
 | Piece | Rough time | Source |
 |---|---|---|
-| Medium piece | 2 to 5 hours, depending on style | [Tim Lease Tattoos, Orlando](https://www.timleasetattoos.com/blog/2025/small-medium-and-large-tattoos-what-basic-tattoos-cost-in-orlando-fl.html) (December 26, 2025) |
+| Medium piece | 2 to 5 hours, depending on style | [Tim Lease Tattoos, Winter Park](https://www.timleasetattoos.com/blog/2025/small-medium-and-large-tattoos-what-basic-tattoos-cost-in-orlando-fl.html) (December 26, 2025) |
 | Full sleeve | 15 to 30+ hours total, spread over months | Same page |
 | Full-day session | About 6 to 8 hours | Same page; [Canvas Tattoos](https://canvastattoos.com/faqs/) says 6 to 8 hours, with breaks as needed |
 
@@ -113,7 +113,7 @@ Hourly is the default for custom and larger work. It isn't the only model.
 
 - **Flat rate.** Small pieces and flash are often a set price. Tattoos by Moxie, for one, charges $200 an hour with flat rates for smaller designs.
 - **Shop minimum.** Every US shop in our table that prints one flat minimum lists $80 to $150. [Canvas Tattoos](https://canvastattoos.com/faqs/) says its minimums cover supplies, setup and studio time, even for quick tattoos.
-- **Day rate.** One price for a long session. Tim Lease says a full day of about 6 to 8 hours in Orlando generally costs $1,000 to $2,000. Southgate SG in London lists a day session at £550 to £800. Divide it out and the Orlando figure works out to roughly $125 to $333 an hour (our math), depending on the artist and how long the day runs.
+- **Day rate.** One price for a long session. Tim Lease, a Winter Park shop, says a full day of about 6 to 8 hours in the Orlando market generally costs $1,000 to $2,000. Southgate SG in London lists a day session at £550 to £800. Divide it out and the Orlando figure works out to roughly $125 to $333 an hour (our math), depending on the artist and how long the day runs.
 
 Our guide to [how tattoo artists price tattoos](/blog/how-tattoo-artists-price-tattoos) goes deeper on each model, tap-outs, and what the clock should and shouldn't cover.
 
@@ -147,11 +147,11 @@ Usually not. Artists who work in a shop commonly pay it a share of each tattoo. 
 
 ### How many hours does a tattoo take?
 
-It depends on size, detail and placement. One Orlando shop says a medium piece typically takes 2 to 5 hours and a full sleeve 15 to 30 or more hours over several sessions. Ask your artist for an estimate.
+It depends on size, detail and placement. One shop in Winter Park, near Orlando, says a medium piece typically takes 2 to 5 hours and a full sleeve 15 to 30 or more hours, spread out over months. Ask your artist for an estimate.
 
 ### Is it cheaper to pay hourly or a day rate?
 
-It depends on how long your piece takes and how fast your artist works. A day rate is one price for a long session, often about 6 to 8 hours. One Orlando shop says a full day there generally costs $1,000 to $2,000.
+It depends on how long your piece takes and how fast your artist works. A day rate is one price for a long session, often about 6 to 8 hours. One shop near Orlando says a full day in the Orlando market generally costs $1,000 to $2,000.
 
 ### Why do tattoo hourly rates vary so much?
 
@@ -183,7 +183,7 @@ Experience moves it most. Many shops say the rate depends on the artist, and one
       "name": "How many hours does a tattoo take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on size, detail and placement. One Orlando shop says a medium piece typically takes 2 to 5 hours and a full sleeve 15 to 30 or more hours over several sessions. Ask your artist for an estimate."
+        "text": "It depends on size, detail and placement. One shop in Winter Park, near Orlando, says a medium piece typically takes 2 to 5 hours and a full sleeve 15 to 30 or more hours, spread out over months. Ask your artist for an estimate."
       }
     },
     {
@@ -191,7 +191,7 @@ Experience moves it most. Many shops say the rate depends on the artist, and one
       "name": "Is it cheaper to pay hourly or a day rate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on how long your piece takes and how fast your artist works. A day rate is one price for a long session, often about 6 to 8 hours. One Orlando shop says a full day there generally costs $1,000 to $2,000."
+        "text": "It depends on how long your piece takes and how fast your artist works. A day rate is one price for a long session, often about 6 to 8 hours. One shop near Orlando says a full day in the Orlando market generally costs $1,000 to $2,000."
       }
     },
     {

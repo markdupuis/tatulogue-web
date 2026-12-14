@@ -54,12 +54,12 @@ That is a spread from 10% to 25%, and the honest read is that nobody agrees. The
 
 If you want dollar figures, the U.S. News piece gave two examples. These are that source's suggestion, not a standard.
 
-| Tattoo price | Suggested tip (U.S. News via WTOP, 2022) | Works out to |
+| Tattoo | Suggested tip (U.S. News via WTOP, 2022) | Works out to |
 |---|---|---|
-| $100 touch-up or smaller piece | $15 to $25 | 15 to 25% |
+| Smaller artwork or a touch-up | $15 to $25 | No price given |
 | $500 tattoo | $75 to $125 | 15 to 25% |
 
-The "works out to" column is our arithmetic. Building a budget? Our [tattoo cost guide](/blog/how-much-do-tattoos-cost) covers what the price itself tends to look like, and our [tattoo cost calculator](/tattoo-cost-calculator) gives a range for your piece before you add the tip.
+The "works out to" column is our arithmetic. The source gives no price for the smaller piece, so there's no percentage to work out. Building a budget? Our [tattoo cost guide](/blog/how-much-do-tattoos-cost) covers what the price itself tends to look like, and our [tattoo cost calculator](/tattoo-cost-calculator) gives a range for your piece before you add the tip.
 
 ## Is the tip about time, or about the experience?
 

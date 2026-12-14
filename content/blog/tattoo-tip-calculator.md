@@ -125,7 +125,7 @@ Billed by the hour? Tip on what each session actually came to. Our guide to [tat
 
 ## Cash, card or app?
 
-Cash comes up most. Cornolo said cash tips are best. Shuliar said cash tips always are better. [Snow Tattoo](https://snowtattoo.com/faqs) says cash is 100% preferred, though it takes Venmo and PayPal.
+Cash comes up most. Cornolo said cash tips are best. Shuliar said cash tips always are better. [Snow Tattoo](https://snowtattoo.com/faqs) says cash is 100% preferred for paying for the tattoo itself, and adds tax and a service charge on Venmo and PayPal. That's the bill, not the tip, but it tells you which way that shop leans.
 
 Pat Sinatra put it differently: cash or card is up to the artist. So ask. Some shops take tips on card, some want cash or an app. Find out before your appointment, then hit the ATM if you need to.
 
