@@ -241,6 +241,19 @@ test('the FAQ is non-empty, has no unfilled values, and the page shows it and it
   assert.match(page, /\{item\.a\}/);
 });
 
+test('the FAQ credits red streaks to Cleveland Clinic, not the AAD (the AAD page does not list them)', () => {
+  const ooze = healingFaq().find(item => item.q === 'Is it normal for a new tattoo to ooze, itch and peel?');
+  assert.ok(ooze);
+  const aadSentences = ooze.a.split(/(?<=\.)\s+/).filter(s => /\bAAD\b/.test(s));
+  for (const s of aadSentences) assert.doesNotMatch(s, /streak/i, s);
+  assert.match(ooze.a, /Cleveland Clinic also lists red streaks/);
+  // The advice itself is unchanged: all four signs are still named.
+  for (const sign of ['Redness that spreads', 'red streaks', 'pus', 'fever']) assert.ok(ooze.a.includes(sign), sign);
+  // The warning list cites red streaks to Cleveland Clinic alone.
+  const streaks = warningLines().find(l => /red streaks/i.test(l.text));
+  assert.deepEqual(streaks.src, ['cleveland']);
+});
+
 test('the page has its title, description, canonical, breadcrumb and WebApplication schema with citations', () => {
   assert.match(page, /const TITLE = 'Tattoo Healing Timeline:/);
   assert.match(page, /const DESCRIPTION =/);
