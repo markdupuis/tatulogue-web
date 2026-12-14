@@ -163,7 +163,7 @@ Y cuando salgas del estudio, lo que pagaste depende de cómo lo cuides. Aquí va
 
 ¿Todavía no decides el diseño? En [significado de los tatuajes](/significado-de-los-tatuajes) te contamos qué quiere decir una mariposa, una rosa o un dragón según la cultura y el estilo, con la fuente de cada dato.
 
-¿Ya sabes qué te quieres hacer pero no quién? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas tus ideas en colecciones. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza.
+¿Ya sabes qué te quieres hacer pero no quién? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas en carpetas las publicaciones que te inspiran. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza.
 
 ---
 
