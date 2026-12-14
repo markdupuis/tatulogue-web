@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { srcTag, appStoreHref, tagAppStoreLinks } from '../lib/appStoreLink.js';
+import { srcTag, appStoreHref, tagAppStoreLinks, playStoreHref, tagPlayStoreLinks } from '../lib/appStoreLink.js';
 import worker from '../src/worker.js';
 
 const SAFE_TOKEN = /^[A-Za-z0-9_-]{1,48}$/;
@@ -132,4 +132,96 @@ test('no page source hands a badge an untagged App Store link', () => {
     assert.doesNotMatch(s, /APP_STORE_URL/, f);
     assert.doesNotMatch(s, /appStoreUrl\(\s*\)/, f);
   }
+});
+
+// Google Play badges: the same /app smart link with store=android.
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.tatulogue.app';
+
+test('playStoreHref is the /app smart link with src and store=android', () => {
+  assert.equal(playStoreHref('style_blackwork'), '/app?src=style_blackwork&store=android');
+  assert.equal(playStoreHref('bar_blog_what-is-tatulogue'), '/app?src=bar_blog_what-is-tatulogue&store=android');
+  assert.equal(playStoreHref('blog/what is?'), '/app?src=blog-what-is&store=android');
+  assert.equal(playStoreHref(''), '/app?src=direct&store=android');
+});
+
+for (const [device, ua] of Object.entries(UA)) {
+  test(`a Google Play badge on ${device}: counted under its page, then to Google Play`, async () => {
+    const { res, rows } = await visit(playStoreHref('store_app_block'), ua);
+    assert.equal(res.status, 302);
+    const loc = new URL(res.headers.get('location'));
+    assert.equal(`${loc.origin}${loc.pathname}?id=${loc.searchParams.get('id')}`, PLAY_STORE);
+    // Play Console still sees the page: the referrer's campaign is the src.
+    const referrer = new URLSearchParams(loc.searchParams.get('referrer'));
+    assert.equal(referrer.get('utm_source'), 'tatulogue.com');
+    assert.equal(referrer.get('utm_campaign'), 'store_app_block');
+    assert.equal(referrer.get('affiliate_code'), null);
+    const platform = device === 'iphone' ? 'ios' : device;
+    assert.deepEqual(rows, [
+      { link: 'app', code: null, src: 'store_app_block', platform, via: null, country: null, is_bot: false, store: 'android' },
+    ]);
+  });
+}
+
+test('tagPlayStoreLinks rewrites this app\'s Google Play links and nothing else', () => {
+  const html = [
+    '<a href="https://play.google.com/store/apps/details?id=com.tatulogue.app">Google Play</a>',
+    '<a href="https://play.google.com/store/apps/details?id=com.tatulogue.app&#x26;referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog">Google Play</a>',
+    '<a href="https://play.google.com/store/apps/details?id=com.tatulogue.app&amp;referrer=utm_source%3Dtatulogue.com" data-app-cta="post_inline">Android</a>',
+    '<a href="https://play.google.com/store/apps/details?hl=es&amp;id=com.tatulogue.app">x</a>',
+    '<a href="https://play.google.com/store/apps/details?id=com.tatulogue.app.other">other app</a>',
+    '<a href="https://play.google.com/store/apps/details?id=com.example">other app</a>',
+    '<a href="https://apps.apple.com/us/app/tatulogue/id6794140876">App Store</a>',
+  ].join('\n');
+  const out = tagPlayStoreLinks(html, 'blog_snake-tattoo-meaning').split('\n');
+  const tagged = 'href="/app?src=blog_snake-tattoo-meaning&amp;store=android"';
+  assert.equal(out[0], `<a ${tagged}>Google Play</a>`);
+  assert.equal(out[1], `<a ${tagged}>Google Play</a>`);
+  assert.equal(out[2], `<a ${tagged} data-app-cta="post_inline">Android</a>`);
+  assert.equal(out[3], `<a ${tagged}>x</a>`);
+  assert.equal(out[4], '<a href="https://play.google.com/store/apps/details?id=com.tatulogue.app.other">other app</a>');
+  assert.equal(out[5], '<a href="https://play.google.com/store/apps/details?id=com.example">other app</a>');
+  assert.equal(out[6], '<a href="https://apps.apple.com/us/app/tatulogue/id6794140876">App Store</a>');
+});
+
+test('every Google Play link written in a post is tagged once rendered', async () => {
+  const { remark } = await import('remark');
+  const { default: html } = await import('remark-html');
+  const { default: matter } = await import('gray-matter');
+  const { default: remarkGfm } = await import('remark-gfm');
+  let seen = 0;
+  for (const section of ['blog', 'changelog']) {
+    const dir = new URL(`../content/${section}/`, import.meta.url);
+    for (const file of readdirSync(dir)) {
+      if (!/\.mdx?$/.test(file)) continue;
+      const { content } = matter(readFileSync(new URL(file, dir), 'utf8'));
+      if (!content.includes('play.google.com')) continue;
+      const rendered = String(await remark().use(remarkGfm).use(html, { sanitize: false }).process(content));
+      const src = srcTag(section, file.replace(/\.mdx?$/, ''));
+      const out = tagPlayStoreLinks(rendered, src);
+      assert.doesNotMatch(out, /href="https?:\/\/play\.google\.com\/store\/apps\/details\?[^"]*id=com\.tatulogue\.app/, `${section}/${file}`);
+      assert.ok(out.includes(`href="/app?src=${src}&amp;store=android"`), `${section}/${file}`);
+      seen++;
+    }
+  }
+  assert.ok(seen >= 5, `expected posts with Play links, saw ${seen}`);
+});
+
+test('no page source hands a badge an uncounted Google Play link', () => {
+  // The badges build Play links only through playStoreUrl(src) with the same
+  // src as the App Store badge beside them; the plain URL is for structured data only.
+  const files = [
+    'components/site/AppCta.tsx',
+    'components/site/AppBar.tsx',
+    'app/HomeClient.tsx',
+    'app/store/StoreClient.tsx',
+  ];
+  for (const f of files) {
+    const s = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(s, /GOOGLE_PLAY_URL|play\.google\.com\/store/, f);
+    for (const [, arg] of s.matchAll(/playStoreUrl\(([^)]*)\)/g)) {
+      assert.doesNotMatch(arg.trim(), /^(tag|cardTag|MODAL_TAG)$|storeAppTag/, `${f}: playStoreUrl takes a src, not a CtaTag`);
+    }
+  }
+  const post = readFileSync(new URL('../components/site/PostPage.tsx', import.meta.url), 'utf8');
+  assert.match(post, /tagPlayStoreLinks\(/);
 });

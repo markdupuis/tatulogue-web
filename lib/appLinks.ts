@@ -3,13 +3,14 @@
 // Every call to action on the marketing site tags its link so the click can be
 // measured: utm_* and src=<page> on the web app link (the web app credits a new
 // account to that src), and the same utm_* inside Google Play's
-// `referrer` parameter (Play Console's acquisition reports read it). The
+// `referrer` parameter (Play Console's acquisition reports read it), which
+// the /app smart link adds when a Play badge sends a visitor there. The
 // Android app's install-referrer parser only looks for `affiliate_code=`
 // (MainActivity.kt), so a referrer holding utm_* alone never sets a
 // "Referred by" code. Affiliate links keep going through /get/<code> in
 // src/worker.js, which is the only path that writes attribution_events.
 
-import { APP_STORE_ID, appStoreHref, webAppSrc } from './appStoreLink';
+import { APP_STORE_ID, appStoreHref, playStoreHref, webAppSrc } from './appStoreLink';
 
 export { APP_STORE_ID, srcTag, tagAppStoreLinks, tagWebAppLinks, webAppSrc } from './appStoreLink';
 export const ANDROID_PACKAGE = 'com.tatulogue.app';
@@ -56,9 +57,15 @@ export function webAppUrl(tag: CtaTag, src?: string): string {
   return `${WEB_APP_URL}/?${new URLSearchParams(pairs).toString()}`;
 }
 
-export function playStoreUrl(tag: CtaTag): string {
-  const referrer = new URLSearchParams(utmPairs(tag)).toString();
-  return `${GOOGLE_PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+/**
+ * Google Play badge link for a page: the /app smart link with the page's src
+ * and store=android, so src/worker.js counts the visit by page, then sends it
+ * to Google Play with a utm referrer whose campaign is that src. Pass the same
+ * src as the page's App Store badge. GOOGLE_PLAY_URL stays the plain link for
+ * structured data.
+ */
+export function playStoreUrl(src: string): string {
+  return playStoreHref(src);
 }
 
 /**

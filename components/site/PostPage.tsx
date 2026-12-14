@@ -15,7 +15,7 @@ import AppCta from './AppCta';
 import { webAppUrl } from '@/lib/appLinks';
 import EventsCallout from './EventsCallout';
 import { eventsCalloutFor, splitForCallout } from '@/lib/eventsCallout';
-import { srcTag, tagAppStoreLinks, tagWebAppLinks } from '@/lib/appStoreLink';
+import { srcTag, tagAppStoreLinks, tagPlayStoreLinks, tagWebAppLinks } from '@/lib/appStoreLink';
 import InlineStyle from './InlineStyle';
 
 // Brand palette — blue identity gradient (#2B5876 → #4E4376),
@@ -128,7 +128,7 @@ export default function PostPage({ post }: { post: Post }) {
   // are counted by post, and so does every link into the web app, so a web
   // sign-up is credited to the post (lib/appStoreLink.js).
   const pageSrc = srcTag(isChangelog ? 'changelog' : 'blog', post.slug);
-  const bodyHtml = tagWebAppLinks(tagAppStoreLinks(lazyBodyImages(post.contentHtml), pageSrc), pageSrc);
+  const bodyHtml = tagWebAppLinks(tagPlayStoreLinks(tagAppStoreLinks(lazyBodyImages(post.contentHtml), pageSrc), pageSrc), pageSrc);
   const [bodyStart, bodyRest] = eventsHref ? splitForCallout(bodyHtml) : [bodyHtml, ''];
   const jsonLd = {
     '@context': 'https://schema.org',
