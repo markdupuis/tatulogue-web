@@ -162,6 +162,12 @@ export default function StylePage({ params }: { params: { style: string } }) {
             </a>
             <p className="text-sm text-white/50 max-w-xs">Free on iPhone and Android. A free account (18+) is needed to browse.</p>
           </div>
+          <p className="mt-6 text-sm text-white/55">
+            Not sure {copy.inSentence} is your style?{' '}
+            <Link href="/tattoo-style-quiz" className={`${ACCENT} font-semibold`}>
+              Take the 7-question tattoo style quiz &rarr;
+            </Link>
+          </p>
         </div>
       </section>
 

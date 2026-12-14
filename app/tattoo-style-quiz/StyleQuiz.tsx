@@ -1,0 +1,88 @@
+'use client';
+
+// The interactive part of /tattoo-style-quiz. The questions, the points and
+// the scoring live in lib/styleQuiz.js; this file only asks one question at a
+// time and, on the last answer, opens that result's own page
+// (/tattoo-style-quiz/<slug>), which is the page people share.
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { QUESTIONS, resultFor, resultPath } from '@/lib/styleQuiz';
+
+export default function StyleQuiz() {
+  const router = useRouter();
+  const [answers, setAnswers] = useState<string[]>([]);
+  const [done, setDone] = useState(false);
+  const step = Math.min(answers.length, QUESTIONS.length - 1);
+  const question = QUESTIONS[step];
+
+  function choose(optionId: string) {
+    if (done) return;
+    const next = [...answers.slice(0, step), optionId];
+    setAnswers(next);
+    if (next.length === QUESTIONS.length) {
+      setDone(true);
+      router.push(resultPath(resultFor(next)));
+    }
+  }
+
+  function back() {
+    if (done || answers.length === 0) return;
+    setAnswers(answers.slice(0, -1));
+  }
+
+  const progress = Math.round(((done ? QUESTIONS.length : answers.length) / QUESTIONS.length) * 100);
+
+  return (
+    <div className="rounded-2xl border border-white/[0.1] bg-white/[0.03] p-5 sm:p-8" data-style-quiz="">
+      <div className="flex items-center justify-between gap-4 text-xs uppercase tracking-[0.2em] text-white/45">
+        <span>
+          Question {done ? QUESTIONS.length : step + 1} of {QUESTIONS.length}
+        </span>
+        {answers.length > 0 && !done ? (
+          <button type="button" onClick={back} className="normal-case tracking-normal text-sm text-[#9db8d4] hover:text-white">
+            &larr; Back
+          </button>
+        ) : null}
+      </div>
+      <div className="mt-3 h-1.5 rounded-full bg-white/[0.08] overflow-hidden" aria-hidden>
+        <div
+          className="h-full rounded-full transition-[width] duration-300"
+          style={{ width: `${progress}%`, background: 'linear-gradient(135deg, #F12711, #F5AF19)' }}
+        />
+      </div>
+
+      {done ? (
+        <p className="mt-8 font-display text-2xl sm:text-3xl font-black tracking-tight" aria-live="polite">
+          Finding your style&hellip;
+        </p>
+      ) : (
+        <fieldset className="mt-7" key={question.id}>
+          <legend className="font-display text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-5">
+            {question.q}
+          </legend>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {question.options.map(o => {
+              const picked = answers[step] === o.id;
+              return (
+                <button
+                  key={o.id}
+                  type="button"
+                  onClick={() => choose(o.id)}
+                  aria-pressed={picked}
+                  className={`rounded-xl border px-4 py-3.5 text-left text-[15px] font-semibold transition-colors ${
+                    picked
+                      ? 'border-[#F5AF19] bg-[#F5AF19]/10 text-white'
+                      : 'border-white/[0.12] bg-[#0c0c14] text-white/85 hover:border-white/35 hover:text-white'
+                  }`}
+                >
+                  {o.label}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+    </div>
+  );
+}
