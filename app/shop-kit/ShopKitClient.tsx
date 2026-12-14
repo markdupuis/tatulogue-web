@@ -14,7 +14,7 @@ import { jpegToPdf } from '@/lib/shopKit/jpegPdf';
 type Item = 'card' | 'poster';
 type Theme = 'light' | 'dark';
 type Format = 'pdf' | 'png';
-type Fonts = { archivoBlack: string; pirataOne: string; spaceGrotesk500: string; spaceGrotesk700: string };
+type Fonts = { inter500: string; inter700: string; inter900: string };
 
 const ITEMS: Item[] = ['card', 'poster'];
 
@@ -60,14 +60,13 @@ async function toDataUrl(url: string): Promise<string> {
 }
 
 async function loadAssets(): Promise<{ fonts: Fonts; qrLogoHref: string }> {
-  const [archivoBlack, pirataOne, spaceGrotesk500, spaceGrotesk700, qrLogoHref] = await Promise.all([
-    toDataUrl('/shop-kit/fonts/ArchivoBlack.woff'),
-    toDataUrl('/shop-kit/fonts/PirataOne-Regular.ttf'),
-    toDataUrl('/shop-kit/fonts/SpaceGrotesk-500.woff'),
-    toDataUrl('/shop-kit/fonts/SpaceGrotesk-700.woff'),
+  const [inter500, inter700, inter900, qrLogoHref] = await Promise.all([
+    toDataUrl('/shop-kit/fonts/Inter-500.woff'),
+    toDataUrl('/shop-kit/fonts/Inter-700.woff'),
+    toDataUrl('/shop-kit/fonts/Inter-900.woff'),
     toDataUrl('/images/qr-logo.png'),
   ]);
-  return { fonts: { archivoBlack, pirataOne, spaceGrotesk500, spaceGrotesk700 }, qrLogoHref };
+  return { fonts: { inter500, inter700, inter900 }, qrLogoHref };
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -260,8 +259,9 @@ export default function ShopKitClient() {
               {/* Same height for both pieces, so the two columns line up. */}
               <div className="flex h-[380px] sm:h-[460px] items-center justify-center">
               <div
-                className="h-full rounded-md overflow-hidden shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 bg-[#F2EBDD]"
-                style={{ aspectRatio: `${spec.width} / ${spec.height}` }}
+                className="h-full rounded-md overflow-hidden shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10"
+                // The artwork's own paper: white for Light, the app's ink #11100E for Dark.
+                style={{ aspectRatio: `${spec.width} / ${spec.height}`, backgroundColor: theme === 'dark' ? '#11100E' : '#FFFFFF' }}
               >
                 {previews[item] ? (
                   // eslint-disable-next-line @next/next/no-img-element

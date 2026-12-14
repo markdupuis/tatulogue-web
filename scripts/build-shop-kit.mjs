@@ -26,10 +26,9 @@ async function dataUrl(file, mime) {
 }
 
 const fonts = {
-  archivoBlack: await dataUrl(pub('shop-kit/fonts/ArchivoBlack.woff'), 'font/woff'),
-  pirataOne: await dataUrl(pub('shop-kit/fonts/PirataOne-Regular.ttf'), 'font/ttf'),
-  spaceGrotesk500: await dataUrl(pub('shop-kit/fonts/SpaceGrotesk-500.woff'), 'font/woff'),
-  spaceGrotesk700: await dataUrl(pub('shop-kit/fonts/SpaceGrotesk-700.woff'), 'font/woff'),
+  inter500: await dataUrl(pub('shop-kit/fonts/Inter-500.woff'), 'font/woff'),
+  inter700: await dataUrl(pub('shop-kit/fonts/Inter-700.woff'), 'font/woff'),
+  inter900: await dataUrl(pub('shop-kit/fonts/Inter-900.woff'), 'font/woff'),
 };
 const qrLogoHref = await dataUrl(pub('images/qr-logo.png'), 'image/png');
 
