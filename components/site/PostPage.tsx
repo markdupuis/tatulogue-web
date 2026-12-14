@@ -286,8 +286,8 @@ export default function PostPage({ post }: { post: Post }) {
         )}
       </article>
 
-      <section
-        lang={post.lang}
+      {/* data-app-bar-yield: the app bar (or the blog banner) steps aside while this block's own app buttons are on screen. */}
+      <section data-app-bar-yield lang={post.lang}
         className="border-t border-b border-white/[0.08] py-14 my-8"
         style={{ backgroundColor: '#0c0c14' }}
       >
