@@ -101,7 +101,7 @@ So if someone tells you the industry is dying, or booming, ask for the source. T
 
 ## What Does This Mean If You Get Tattooed or Tattoo?
 
-If you collect, the practical effect is more choice, and you should use it carefully. A slow market doesn't make a cheap quote a good deal. See what [tattoos actually cost in 2026](/blog/how-much-do-tattoos-cost) and what [collectors are booking](/blog/tattoo-trends-2026).
+If you collect, the practical effect is more choice, and you should use it carefully. A slow market doesn't make a cheap quote a good deal. See what [tattoos actually cost in 2026](/blog/how-much-do-tattoos-cost) and what [collectors are booking](/blog/tattoo-trends-2026). To check a quote against published shop prices, our [tattoo cost calculator](/tattoo-cost-calculator) gives a range for your idea.
 
 If you tattoo, the data backs a less dramatic read. More shops and more artists competing for clients, with growth slowing. That's a different problem than a market that vanished, and it has different fixes. We won't pretend we have a magic one.
 

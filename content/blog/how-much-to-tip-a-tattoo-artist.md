@@ -58,7 +58,7 @@ If you want dollar figures, the U.S. News piece gave two examples. These are tha
 | $100 touch-up or smaller piece | $15 to $25 | 15 to 25% |
 | $500 tattoo | $75 to $125 | 15 to 25% |
 
-The "works out to" column is our arithmetic. Building a budget? Our [tattoo cost guide](/blog/how-much-do-tattoos-cost) covers what the price itself tends to look like.
+The "works out to" column is our arithmetic. Building a budget? Our [tattoo cost guide](/blog/how-much-do-tattoos-cost) covers what the price itself tends to look like, and our [tattoo cost calculator](/tattoo-cost-calculator) gives a range for your piece before you add the tip.
 
 ## Is the tip about time, or about the experience?
 

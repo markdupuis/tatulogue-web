@@ -58,7 +58,7 @@ The rule: if an artist hasn't shown you healed color work on skin like yours, as
 
 ## Cost and Session Time: Color Runs Longer
 
-Color almost always costs more than black and grey for the same design. Expect roughly 10–20% more on comparable small-to-medium pieces, scaling higher on large or densely packed work. The reason is chair time: color packing, blending, and ink swaps stretch a two-hour black and grey piece into a three-to-four-hour color session.
+Color almost always costs more than black and grey for the same design. Expect roughly 10–20% more on comparable small-to-medium pieces, scaling higher on large or densely packed work. The reason is chair time: color packing, blending, and ink swaps stretch a two-hour black and grey piece into a three-to-four-hour color session. Our [tattoo cost calculator](/tattoo-cost-calculator) lets you switch colour on and off to see the gap for your own idea.
 
 It's not really about ink price. Colored inks and extra needles add a little, but the cost driver is time. [Color requires more sessions or longer ones for saturation and healing checks](https://www.evolvetattoocollective.com/blog/black-vs-color-tattoo): switching colors, layering, packing each hue solid, letting passes heal between sessions on big work.
 

@@ -53,7 +53,7 @@ A consultation is a free sit-down where you and the artist lock in the idea: des
 
 Don't show up with a vague "I want something cool." Bring 2–3 reference images that show the *vibe* and *style*, not a design you expect copied line-for-line: most custom artists won't replicate another tattooer's piece, and you don't want them to. Let them draw it their way. That's what custom means.
 
-This is also the moment to be honest about budget and ask the dumb questions now. How long will it take? One session or multiple? Where's the pain manageable for a first-timer? [Three Kings Tattoo's etiquette guide](https://www.threekingstattoo.com/tattoo-etiquette) is a good window into how a real shop runs its booking and what they expect from you. Good artists respect a client who asks instead of one who pretends to know everything.
+This is also the moment to be honest about budget (our [tattoo cost calculator](/tattoo-cost-calculator) gives you a ballpark to bring) and ask the dumb questions now. How long will it take? One session or multiple? Where's the pain manageable for a first-timer? [Three Kings Tattoo's etiquette guide](https://www.threekingstattoo.com/tattoo-etiquette) is a good window into how a real shop runs its booking and what they expect from you. Good artists respect a client who asks instead of one who pretends to know everything.
 
 ---
 

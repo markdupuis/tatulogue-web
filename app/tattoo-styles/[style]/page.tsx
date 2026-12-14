@@ -245,7 +245,11 @@ export default function StylePage({ params }: { params: { style: string } }) {
             <Link href="/blog/how-much-do-tattoos-cost" className={ACCENT}>
               what tattoos cost
             </Link>{' '}
-            helps you go in knowing the numbers.
+            helps you go in knowing the numbers. For a range on your own idea, try our{' '}
+            <Link href="/tattoo-cost-calculator" className={ACCENT}>
+              tattoo cost calculator
+            </Link>
+            .
           </p>
         </section>
 
