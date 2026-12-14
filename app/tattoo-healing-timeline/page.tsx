@@ -146,6 +146,15 @@ export default function TattooHealingTimelinePage() {
                     {w.leadSrc.length > 0 && <SourceLinks src={w.leadSrc} />}
                   </p>
                   <SourcedList lines={w.items} marker={st.dot} className="text-sm text-white/80" />
+                  {w.more?.map(g => (
+                    <div key={g.lead} className="mt-5">
+                      <p className="text-white/70 text-sm leading-relaxed mb-4">
+                        {g.lead}
+                        {g.leadSrc.length > 0 && <SourceLinks src={g.leadSrc} />}
+                      </p>
+                      <SourcedList lines={g.items} marker={st.dot} className="text-sm text-white/80" />
+                    </div>
+                  ))}
                   {w.note && (
                     <p className="mt-4 text-sm text-white/60 leading-relaxed">
                       {w.note.text}

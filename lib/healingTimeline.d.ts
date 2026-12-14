@@ -39,15 +39,24 @@ export interface HealingStage {
 }
 export declare const STAGES: HealingStage[];
 
+export interface HealingWarningGroup {
+  lead: string;
+  leadSrc: SourceId[];
+  items: SourcedLine[];
+}
+
 export interface HealingWarning {
   level: 'now' | 'doctor' | 'check';
   title: string;
   lead: string;
   leadSrc: SourceId[];
   items: SourcedLine[];
+  /** Further groups under the same heading, each with its own source. */
+  more?: HealingWarningGroup[];
   note?: SourcedLine;
 }
 export declare const WARNINGS: HealingWarning[];
+export declare function warningLines(): SourcedLine[];
 
 export declare function daysSince(tattooDate: string, today: string): number | null;
 export declare function localToday(now?: Date): string;

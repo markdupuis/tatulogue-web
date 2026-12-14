@@ -14,6 +14,7 @@ import {
   SOURCES,
   STAGES,
   WARNINGS,
+  warningLines,
   daysSince,
   localToday,
   dateDaysBefore,
@@ -29,7 +30,7 @@ const client = read('app/tattoo-healing-timeline/HealingTimeline.tsx');
 const list = read('app/tattoo-healing-timeline/SourcedList.tsx');
 const allLines = () => [
   ...STAGES.flatMap(s => [...s.normal, ...s.todo, ...s.avoid]),
-  ...WARNINGS.flatMap(w => [...w.items, ...(w.note ? [w.note] : [])]),
+  ...warningLines(),
 ];
 
 test('READ_ON is a real date, not in the future', () => {
@@ -45,7 +46,7 @@ test('every source has a short name, name, title, kind, date and an https link t
     'aad.org',
     'fda.gov',
     'mayoclinic.org',
-    'kidshealth.org',
+    'nemours.org',
     'nhs.uk',
   ];
   for (const [id, s] of Object.entries(SOURCES)) {
@@ -173,11 +174,40 @@ test('the warning signs the page must show are there, with emergency care first'
   assert.match(WARNINGS[0].lead, /immediate medical care/);
   assert.match(WARNINGS[0].items[0].text, /trouble breathing/i);
   assert.match(doctor.lead, /right away/);
-  for (const w of WARNINGS) for (const id of w.leadSrc) assert.ok(SOURCES[id], `${w.level}: ${id}`);
+  for (const w of WARNINGS) {
+    for (const id of w.leadSrc) assert.ok(SOURCES[id], `${w.level}: ${id}`);
+    for (const g of w.more || []) for (const id of g.leadSrc) assert.ok(SOURCES[id], `${w.level} group: ${id}`);
+  }
+  // The NHS's call-999 / A&E signs for cellulitis sit under emergency care, all of them.
+  const nhsNow = (WARNINGS[0].more || []).find(g => g.leadSrc.includes('nhs'));
+  assert.ok(nhsNow, 'NHS emergency group');
+  assert.match(nhsNow.lead, /call 999 or go to A&E/);
+  assert.match(nhsNow.lead, /life threatening/);
+  assert.match(nhsNow.lead, /911/);
+  const nhsText = nhsNow.items.map(i => i.text).join(' ').toLowerCase();
+  for (const sign of [
+    'very high temperature',
+    'hot, cold or shivery',
+    'fast heartbeat or fast breathing',
+    'purple patches',
+    'dizzy or faint',
+    'confusion or disorientation',
+    'cold, clammy or pale skin',
+    'loss of consciousness',
+  ]) assert.ok(nhsText.includes(sign), sign);
+  for (const i of nhsNow.items) assert.deepEqual(i.src, ['nhs'], i.text);
+  // KidsHealth's call-your-doctor line is quoted whole.
+  const check = WARNINGS.find(w => w.level === 'check');
+  assert.ok(
+    check.items.some(i => i.text.includes('call your doctor if you have bleeding, increased pain, or any signs of infection')),
+    'KidsHealth line whole',
+  );
   // The result card shows the emergency and infection signs, with their sources.
   assert.match(client, /level === 'now'/);
   assert.match(client, /level === 'doctor'/);
   assert.match(client, /lines=\{urgent\.items\}/);
+  assert.match(client, /emergency\.more\?\.map/);
+  assert.match(page, /w\.more\?\.map/);
 });
 
 test('nothing worrying is filed under "normal"', () => {

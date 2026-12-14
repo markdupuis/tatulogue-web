@@ -210,6 +210,17 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
                   any of these: {emergency.items[0].text.replace(/^./, c => c.toLowerCase())}
                   <SourceLinks src={emergency.items[0].src} />
                 </p>
+                {emergency.more?.map(g => (
+                  <div key={g.lead} className="mb-4">
+                    <p className="text-white/80 leading-relaxed mb-2">
+                      <strong className="text-white">Call 999 or go to A&amp;E</strong>, the NHS says, if you have
+                      cellulitis, an infection of the deeper layers of the skin, with any of these. In the US, call
+                      911 or go to the emergency room:
+                      <SourceLinks src={g.leadSrc} />
+                    </p>
+                    <SourcedList lines={g.items} marker="#f12711" className="text-white/75" />
+                  </div>
+                ))}
                 <p className="text-white/80 leading-relaxed mb-2">
                   <strong className="text-white">{urgent.title}</strong> for any sign of infection:
                   <SourceLinks src={urgent.leadSrc} />
