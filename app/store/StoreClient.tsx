@@ -472,7 +472,7 @@ function StoreHero({
         aria-hidden
       />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-14 md:pb-24 grid md:grid-cols-12 gap-12 items-center min-h-[92svh] md:min-h-0">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-24 sm:pt-32 pb-12 md:pb-24 grid md:grid-cols-12 gap-12 items-center min-h-[80svh] md:min-h-0">
         <div className="md:col-span-6 self-end md:self-center">
           <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-6 text-white/70">
             THE TATULOGUE STORE
@@ -574,59 +574,73 @@ function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Pr
   // that print: its front is only a small chest logo. Other products keep
   // their garment shot.
   const backFirst = Boolean(product.detail_label && product.detail_image);
+  // Phones show two cards a row, so the card tightens there: smaller type,
+  // the two labels stacked in one corner, the price under the name, and the
+  // size chips left to the size label (it already names the range).
   return (
-    <article className="tl-card group relative tl-surface rounded-3xl overflow-hidden flex flex-col">
+    <article className="tl-card group relative tl-surface rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
       <div
-        className="relative aspect-square overflow-hidden"
+        className="relative sm:aspect-square overflow-hidden"
         style={{ background: backFirst ? '#07070d' : GARMENT_BACKDROP }}
       >
-        <img
-          src={backFirst ? product.detail_image : garmentImage(product)}
-          alt={backFirst ? `${product.detail_label} print of ${product.name}` : `${product.name}, front`}
-          loading="lazy"
-          className={`tl-card-img absolute inset-0 w-full h-full object-contain ${
-            backFirst ? 'px-8 pt-14 pb-5 sm:px-12 sm:pt-16 sm:pb-8' : 'p-6 sm:p-10'
-          }`}
-        />
-        {range && (
-          <span className="absolute top-4 left-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
-            {sizes.length > 1 ? `UNISEX ${range}` : range.toUpperCase()}
+        {/* Phones: the labels sit above the picture, so they never cover the
+            print. From sm up they float over its top corners. */}
+        <span className="relative z-10 flex flex-wrap gap-1 px-2.5 pt-2.5 sm:absolute sm:top-4 sm:left-4 sm:right-4 sm:p-0 sm:justify-between">
+          {range && (
+            <span className="rounded-full border border-white/10 sm:border-0 bg-[#07070d]/70 backdrop-blur px-2 py-1 sm:px-3 sm:py-1.5 text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.15em] text-white/80">
+              {sizes.length > 1 ? `UNISEX ${range}` : range.toUpperCase()}
+            </span>
+          )}
+          <span className="rounded-full border border-white/10 sm:border-0 bg-[#07070d]/70 backdrop-blur px-2 py-1 sm:px-3 sm:py-1.5 text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.15em] text-white/80">
+            PRINTED TO ORDER
           </span>
-        )}
-        <span className="absolute top-4 right-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
-          PRINTED TO ORDER
         </span>
+        <div className="relative aspect-square sm:absolute sm:inset-0">
+          <img
+            src={backFirst ? product.detail_image : garmentImage(product)}
+            alt={backFirst ? `${product.detail_label} print of ${product.name}` : `${product.name}, front`}
+            loading="lazy"
+            className={`tl-card-img absolute inset-0 w-full h-full object-contain ${
+              backFirst ? 'p-2.5 sm:px-12 sm:pt-16 sm:pb-8' : 'p-2 sm:p-10'
+            }`}
+          />
+        </div>
       </div>
-      <div className="p-6 sm:p-7 flex flex-col gap-5 flex-1">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-[-0.02em] group-hover:text-[#F5AF19] transition-colors">
-              {/* The button covers the whole card (after:inset-0) so the card is one target. */}
-              <button
-                type="button"
-                data-product-card
-                onClick={() => onSelect(product)}
-                className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-              >
-                {product.name}
-              </button>
-            </h3>
-            {product.tagline && <p className="mt-1.5 text-sm text-white/50">{product.tagline}</p>}
-          </div>
-          <p className="font-display font-extrabold text-xl sm:text-2xl whitespace-nowrap">
-            <span className="font-body font-normal text-xs text-white/40 mr-1">from</span>
+      <div className="p-3.5 sm:p-7 flex flex-col gap-3 sm:gap-5 flex-1">
+        <div className="min-w-0">
+          <h3 className="font-display font-extrabold text-[15px] sm:text-2xl leading-tight tracking-[-0.02em] group-hover:text-[#F5AF19] transition-colors">
+            {/* The button covers the whole card (after:inset-0) so the card is one target. */}
+            <button
+              type="button"
+              data-product-card
+              onClick={() => onSelect(product)}
+              className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+            >
+              {product.name}
+            </button>
+          </h3>
+          {product.tagline && (
+            <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm leading-snug text-white/50 line-clamp-2 sm:line-clamp-none">
+              {product.tagline}
+            </p>
+          )}
+        </div>
+        <p
+          className="hidden sm:flex flex-wrap gap-1.5"
+          aria-label={`Sizes ${sizes.join(', ')}`}
+        >
+          {sizes.map((s) => (
+            <span key={s} className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/50">
+              {s}
+            </span>
+          ))}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 sm:gap-4 pt-3 sm:pt-5 border-t border-white/[0.08]">
+          <p className="font-display font-extrabold text-lg sm:text-2xl leading-none whitespace-nowrap">
+            <span className="font-body font-normal text-[11px] sm:text-xs text-white/40 mr-1">from</span>
             {formatShortPrice(minPriceCents(product))}
           </p>
-        </div>
-        <div className="mt-auto flex items-center justify-between gap-4">
-          <p className="flex flex-wrap gap-1.5" aria-label={`Sizes ${sizes.join(', ')}`}>
-            {sizes.map((s) => (
-              <span key={s} className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/50">
-                {s}
-              </span>
-            ))}
-          </p>
-          <span className="shrink-0 text-sm font-semibold text-[#F5AF19]" aria-hidden>
+          <span className="shrink-0 text-[11px] sm:text-sm font-semibold text-[#F5AF19] whitespace-nowrap" aria-hidden>
             Choose size <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
           </span>
         </div>
@@ -644,8 +658,8 @@ const TRUST_POINTS: { icon: 'print' | 'truck' | 'lock' | 'heart'; title: string;
 
 function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p: Product) => void }) {
   return (
-    <section id="shop" className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-28 pb-20 scroll-mt-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+    <section id="shop" className="relative max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-28 pb-20 scroll-mt-16">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
         <div>
           <p className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-4">THE COLLECTION</p>
           <h2 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-6xl">Wear the T.</h2>
@@ -656,7 +670,7 @@ function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p
         </p>
       </div>
 
-      <div className={`grid gap-6 ${products.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
+      <div className={`grid grid-cols-2 gap-3 sm:gap-6 ${products.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
         {products.map((product) => (
           <ProductCard key={product.slug} product={product} onSelect={onSelect} />
         ))}
@@ -950,8 +964,9 @@ function ProductDetail({
         role="dialog"
         aria-modal="true"
         aria-label={product.name}
-        className="relative w-full sm:max-w-5xl max-h-[94svh] overflow-y-auto tl-surface bg-[#0c0c14] rounded-t-3xl sm:rounded-3xl"
+        className="relative w-full sm:max-w-5xl max-h-[94svh] overflow-y-auto overscroll-contain tl-surface bg-[#0c0c14] rounded-t-3xl sm:rounded-3xl"
       >
+        <span className="sm:hidden block mx-auto mt-2.5 -mb-1 h-1 w-10 rounded-full bg-white/20" aria-hidden />
         <button
           type="button"
           onClick={onClose}
@@ -962,7 +977,7 @@ function ProductDetail({
         </button>
 
         <div className="grid md:grid-cols-2">
-          <div className="p-3 sm:p-4 md:pr-0">
+          <div className="p-3 sm:p-4 md:pr-0 md:sticky md:top-0 md:self-start">
             <div
               className="relative aspect-[5/4] md:aspect-square rounded-2xl overflow-hidden"
               style={{ background: view === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
@@ -1026,14 +1041,14 @@ function ProductDetail({
             )}
           </div>
 
-          <div className="px-6 pt-4 pb-0 sm:p-10 flex flex-col gap-7">
+          <div className="px-5 pt-3 pb-0 sm:p-10 flex flex-col gap-6 sm:gap-7">
             <div>
               <p className="tl-text-grad-blue text-xs tracking-[0.3em] font-medium mb-3">THE COLLECTION</p>
               <h2 className="font-display font-black text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.02] pr-12">
                 {product.name}
               </h2>
               {product.tagline && <p className="mt-2 text-white/60">{product.tagline}</p>}
-              <p className="mt-5 font-display font-extrabold text-3xl">{formatPrice(variant.price_cents)}</p>
+              <p className="mt-3 sm:mt-5 font-display font-extrabold text-3xl">{formatPrice(variant.price_cents)}</p>
             </div>
 
             {colors.length > 0 && (
@@ -1063,7 +1078,7 @@ function ProductDetail({
             {sizes.length > 0 && sizes[0] !== '' && (
               <fieldset>
                 <legend className="text-xs tracking-[0.2em] text-white/40 mb-2.5">SIZE</legend>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                   {sizes.map((s) => {
                     const price = priceForSize(s);
                     const extra = price !== undefined && price > basePrice ? price - basePrice : 0;
@@ -1074,7 +1089,7 @@ function ProductDetail({
                         onClick={() => setSize(s)}
                         aria-pressed={s === size}
                         aria-label={extra ? `${s}, ${formatPrice(price as number)}` : s}
-                        className={`rounded-xl border px-3.5 py-2 text-sm transition-colors min-w-[56px] min-h-[48px] flex flex-col items-center justify-center leading-tight ${
+                        className={`rounded-xl border px-1 sm:px-3.5 py-2 text-sm transition-colors sm:min-w-[56px] min-h-[48px] flex flex-col items-center justify-center leading-tight ${
                           s === size
                             ? 'border-[#4E4376] text-white'
                             : 'border-white/15 text-white/70 hover:border-white/40'
@@ -1094,7 +1109,7 @@ function ProductDetail({
             )}
 
             {/* On phones this row sticks to the bottom of the sheet while you scroll. */}
-            <div className="sticky bottom-0 z-10 -mx-6 px-6 py-4 bg-[#0c0c14]/95 backdrop-blur border-t border-white/[0.08] flex items-center gap-3 md:static md:mx-0 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0">
+            <div className="sticky bottom-0 z-10 -mx-5 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[#0c0c14]/95 backdrop-blur border-t border-white/[0.08] flex items-center gap-3 md:static md:mx-0 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0">
               <QtyStepper qty={qty} onChange={setQty} label={`Quantity of ${product.name}`} />
               <button
                 type="button"
@@ -1180,8 +1195,10 @@ function CartLine({ item }: { item: CartItem }) {
       <img
         src={item.image}
         alt={item.name}
-        className="w-20 h-20 rounded-xl object-contain p-1 border border-white/[0.08]"
-        style={{ background: GARMENT_BACKDROP }}
+        className="w-20 h-20 shrink-0 rounded-xl object-contain p-1 border border-white/[0.08]"
+        // Site-hosted pictures are print artwork on black (the back-print tees);
+        // Printful's are garment shots, which need the lighter backdrop.
+        style={{ background: item.image.startsWith('/') ? '#07070d' : GARMENT_BACKDROP }}
       />
       <div className="flex-1 min-w-0">
         <p className="font-semibold leading-snug truncate">{item.name}</p>
@@ -1325,7 +1342,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 <CartLine key={item.sync_variant_id} item={item} />
               ))}
             </ul>
-            <div className="px-6 py-6 border-t border-white/[0.08] space-y-4">
+            <div className="px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t border-white/[0.08] bg-[#0a0a11] space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-white/50 text-sm">Subtotal</span>
                 <span className="font-display font-extrabold text-xl">{formatPrice(subtotalCents)}</span>
@@ -1370,7 +1387,11 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 type="button"
                 onClick={handleCheckout}
                 disabled={checkingOut || items.length === 0 || !isShippingValid}
-                className="tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)] disabled:opacity-60 flex items-center justify-center gap-2.5"
+                className={`tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)] flex items-center justify-center gap-2.5 ${
+                  // Waiting on state + ZIP reads as plainly not ready yet; the
+                  // redirect spinner stays bright.
+                  checkingOut ? 'disabled:opacity-80' : 'disabled:opacity-40 disabled:saturate-50 disabled:shadow-none disabled:cursor-not-allowed'
+                }`}
               >
                 {checkingOut && <span className="tl-spinner" aria-hidden />}
                 {checkingOut ? 'Redirecting…' : 'Checkout'}
