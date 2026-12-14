@@ -1,7 +1,7 @@
 ---
 title: "Butterfly Tattoo Meaning: Soul, Change and Memory, Style by Style"
 seoTitle: "Butterfly Tattoo Meaning: Soul, Change and Memory"
-description: "Butterfly tattoo meaning runs from the Greek word for soul to Aztec warriors, Japanese ghost stories and Día de Muertos monarchs. Here's what it says in each style."
+description: "Butterfly tattoo meaning runs from the Greek word for soul to Aztec warriors, Japanese folk belief and memorial monarchs. Here's what it says in each style."
 date: 2026-12-14
 dateModified: 2026-12-14
 author: Tatulogue Team
@@ -11,7 +11,7 @@ featured: false
 readTime: 9
 ---
 
-> **TL;DR:** A butterfly tattoo most often means transformation, because of the caterpillar-to-wings change, and the soul, because the ancient Greek word *psyche* meant both. The Aztecs saw butterflies as fallen warriors' souls, Japanese folk belief says a butterfly can carry a person's spirit, and in Mexico monarchs arriving for Día de Muertos are read as returning loved ones. Pick the meaning, then pick the style that says it.
+> **TL;DR:** A butterfly tattoo most often means transformation, because of the caterpillar-to-wings change, and the soul, because the ancient Greek word *psyche* meant both. The Aztecs believed fallen warriors could return as butterflies or hummingbirds, Japanese folk belief says a butterfly can carry a person's spirit, and where monarchs arrive around Día de Muertos, it has long been believed they are returning loved ones. Pick the meaning, then pick the style that says it.
 
 ---
 
@@ -41,29 +41,31 @@ So a butterfly on the chest or over the heart has a pretty direct line back to t
 
 ## Aztec and Mesoamerican butterflies: warriors' souls
 
-For the Aztecs, also called the Mexica, butterflies were the souls of warriors killed in battle. Butterflies show up across Mesoamerican art, from murals at Teotihuacan to the Codex Borgia, and the Aztec death goddess Itzpapalotl's name means obsidian or clawed butterfly. In this tradition, the butterfly is fierce.
+The Aztecs, also called the Mexica, believed that warriors killed in battle could return to earth as butterflies or hummingbirds. Butterflies show up across Mesoamerican art, from murals at Teotihuacan to the Codex Borgia, and the Aztec death goddess Itzpapalotl's name means obsidian or clawed butterfly. In this tradition, the butterfly is fierce.
 
-[Archaeology magazine](https://archaeology.org/issues/november-december-2022/features/mexico-butterfly-migration/) puts it plainly: "The Aztecs, also called the Mexica, viewed butterflies as the embodiment of the souls of warriors slain in battle." The same piece notes that at Teotihuacan, "artists depicted butterflies on both murals and ceramics."
+[Archaeology magazine](https://archaeology.org/issues/november-december-2022/features/mexico-butterfly-migration/) puts it plainly: "The Aztecs, also called the Mexica, viewed butterflies as the embodiment of the souls of warriors slain in battle." Citing the 16th-century Spanish priest Bernardino de Sahagún, it adds that dead warriors were believed to come back "as butterflies or hummingbirds." At Teotihuacan, "artists depicted butterflies on both murals and ceramics."
 
-A [University of Oregon Mesoamerican studies page](https://blogs.uoregon.edu/mesoinstitute/?p=5469) adds that fallen Aztec warriors "were believed to be able to return to earth to lead comfortable lives as butterflies," and that the goddess Xochiquetzal is shown with butterfly motifs in the Codex Borgia.
+A [University of Oregon teaching resource on Mesoamerican cultures](https://blogs.uoregon.edu/mesoinstitute/?p=5469) says the same: Aztec warriors, after death, "were believed to be able to return to earth to lead comfortable lives as butterflies or hummingbirds." It also notes that the goddess Xochiquetzal is shown with butterfly motifs in the Codex Borgia.
 
-Then there's [Itzpapalotl](https://en.wikipedia.org/wiki/%C4%AAtzp%C4%81p%C4%81l%C5%8Dtl). Her name can mean "obsidian butterfly" or "clawed butterfly," and she was "a skeletal warrior and death goddess." That's not a dainty butterfly. Done in heavy blackwork with obsidian-blade wings, it's a mean piece.
+Then there's [Itzpapalotl](https://en.wikipedia.org/wiki/%C4%AAtzp%C4%81p%C4%81l%C5%8Dtl). Her name can mean "obsidian butterfly" or "clawed butterfly," and she was "a striking skeletal warrior and death goddess." That's not a dainty butterfly. Done in heavy blackwork with obsidian-blade wings, it's a mean piece.
 
 ## Monarchs and Día de Muertos
 
-In parts of Mexico, monarch butterflies arrive to overwinter around Día de Muertos at the start of November, and there is a long-held belief that they are the returning spirits of dead relatives. That's why a monarch is one of the most common memorial butterfly tattoos.
+Monarch butterflies reach South Texas and Mexico in the fall, around Día de Muertos on November 2, and in those regions it has long been believed that they are the returning spirits of dead relatives. Monarchs as Day of the Dead imagery are newer than that: they came back into the celebrations only in the past decade or so.
 
-The [US National Park Service](https://www.nps.gov/articles/dias-de-los-monarchs.htm) writes that "it has long been believed in these regions that monarchs are the returning spirits of their deceased relatives." [Archaeology](https://archaeology.org/issues/november-december-2022/features/mexico-butterfly-migration/) adds that monarch imagery "has resurfaced in celebrations of the Day of the Dead."
+The [US National Park Service](https://www.nps.gov/articles/dias-de-los-monarchs.htm) writes that "it has long been believed in these regions that monarchs are the returning spirits of their deceased relatives."
 
-If the butterfly is for someone you lost, a monarch says it without words. Orange and black, real wing pattern, maybe a date or a name worked into the piece. Ask your artist to keep the veins readable. That pattern is what makes it a monarch and not just an orange butterfly.
+[Archaeology magazine](https://archaeology.org/issues/november-december-2022/features/mexico-butterfly-migration/), writing in 2022, puts the Day of the Dead side in context: "in the past decade, monarch butterfly imagery has resurfaced in celebrations of the Day of the Dead." The same article says the old link between butterflies and the souls of the dead faded after the Spanish conquest, and that there is no direct evidence the migration itself mattered to ancient central Mexicans. So the monarch belief is real, but it isn't an unbroken line back to the Aztecs.
+
+If the butterfly is for someone you lost, a monarch still says it without words. Orange and black, real wing pattern, maybe a date or a name worked into the piece. Ask your artist to keep the veins readable. That pattern is what makes it a monarch and not just an orange butterfly.
 
 ## Japanese and Chinese butterflies: spirits and dreams
 
 In Japanese folk belief, a butterfly can be the wandering soul of a living person or the spirit of someone who has died. In Chinese thought, the butterfly is tied to Zhuangzi's famous dream, where the philosopher dreams he's a butterfly and wakes unsure which one he really is.
 
-Lafcadio Hearn recorded the Japanese belief in his book *Kwaidan*, in the chapter ["Butterflies"](https://sacred-texts.com/shi/kwaidan/kwai19.htm): "the soul of a living person may wander about in the form of a butterfly," and "a butterfly may be the soul of a dead person as well as of a living person."
+Lafcadio Hearn recorded the belief in his book *Kwaidan*, in the "Butterflies" part of his ["Insect Studies"](https://sacred-texts.com/shi/kwaidan/kwai19.htm): "the soul of a living person may wander about in the form of a butterfly," and "in Japanese belief, a butterfly may be the soul of a dead person as well as of a living person." Hearn also says some of these beliefs may be "of Chinese derivation."
 
-Zhuangzi, who [flourished between about 350 and 300 BCE](https://plato.stanford.edu/archives/sum2006/entries/zhuangzi/) per the Stanford Encyclopedia of Philosophy, left the butterfly dream. In a translation hosted by [UC San Diego](https://pages.ucsd.edu/~dkjordan/chin/LaoJuang/ButterflyDream-e.html): "Once upon a time I, Zhuāng Zhōu, dreamt I was a butterfly." Then he wakes, "astonished to be Zhuāng Zhōu."
+Zhuangzi, who early historical sources say [flourished between about 350 and 300 BCE](https://plato.stanford.edu/archives/sum2006/entries/zhuangzi/), per the Stanford Encyclopedia of Philosophy, left the butterfly dream. In a translation hosted by [UC San Diego](https://pages.ucsd.edu/~dkjordan/chin/LaoJuang/ButterflyDream-e.html): "Once upon a time I, Zhuāng Zhōu (庄周 = Zhuāngzǐ), dreamt I was a butterfly." Then he wakes, "astonished to be Zhuāng Zhōu."
 
 That one's a great pick for someone who doesn't want the obvious "new me" reading. It's about how thin the line is between who you are and who you might be.
 
@@ -95,7 +97,7 @@ Get the antennae right. A butterfly with feathered antennae is a moth, and anyon
 
 ## The butterfly in tattoo history
 
-Butterfly tattoos aren't a 90s invention, even if that's when they went everywhere. [Business Insider's history of tattoo trends](https://ca.news.yahoo.com/tattoo-styles-trends-changed-over-151300638.html) notes that "while the butterfly tattoo would become iconic in the 1990s, they were already being done in England in the 1930s."
+Butterfly tattoos aren't a 90s invention, even if that's when they went everywhere. [Business Insider's history of tattoo trends](https://ca.news.yahoo.com/tattoo-styles-trends-changed-over-151300638.html), as republished on Yahoo, notes that "while the butterfly tattoo would become iconic in the 1990s, they were already being done in England in the 1930s."
 
 The same piece ties the 90s to a bigger shift: "For the first time, women were getting tattoos as much as men." Then came the early 2000s, "when lower back tattoos became more prevalent."
 
@@ -133,7 +135,7 @@ In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pi
 
 ## The bottom line
 
-The butterfly carries a lot. The soul, from the Greek *psyche*. Warriors' spirits, for the Aztecs. Returning loved ones, with the monarchs in November. Resurrection. Lupus awareness. And plain old "I'm not who I was."
+The butterfly carries a lot. The soul, from the Greek *psyche*. Fallen warriors coming back as butterflies or hummingbirds, for the Aztecs. Returning loved ones, in the monarch belief around Día de Muertos. Resurrection. Lupus awareness. And plain old "I'm not who I was."
 
 Pick which one is yours. Then pick the style that says it: trad if you want it to hit hard, fine line if you want it quiet, realism if it's for someone. Give the wings enough room to hold.
 
@@ -149,7 +151,7 @@ Most often transformation and the soul. Transformation comes from the butterfly'
 
 ### What does a monarch butterfly tattoo mean?
 
-Often remembrance. Monarchs arrive in Mexico around Día de Muertos, and the US National Park Service notes a long-held belief that they are the returning spirits of dead relatives. That's why the monarch is a common memorial tattoo.
+Often remembrance. Monarchs reach Mexico around Día de Muertos, and the US National Park Service says it has long been believed in those regions that they are the returning spirits of dead relatives. Monarch imagery in Day of the Dead celebrations is more recent: Archaeology magazine says it resurfaced in the past decade. Either way, a monarch makes a natural memorial tattoo.
 
 ### Is the butterfly a symbol of lupus?
 
@@ -181,7 +183,7 @@ Simple small butterflies, like an outline or a bold trad one, hold up well. Deta
       "name": "What does a monarch butterfly tattoo mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Often remembrance. Monarchs arrive in Mexico around Día de Muertos, and the US National Park Service notes a long-held belief that they are the returning spirits of dead relatives. That's why the monarch is a common memorial tattoo."
+        "text": "Often remembrance. Monarchs reach Mexico around Día de Muertos, and the US National Park Service says it has long been believed in those regions that they are the returning spirits of dead relatives. Monarch imagery in Day of the Dead celebrations is more recent: Archaeology magazine says it resurfaced in the past decade. Either way, a monarch makes a natural memorial tattoo."
       }
     },
     {

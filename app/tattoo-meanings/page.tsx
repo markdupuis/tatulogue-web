@@ -16,9 +16,10 @@ const posts = new Map(getAllPostMeta('blog').map(p => [p.slug, p]));
 // Only list guides whose post exists, so a half-added entry never links to a 404.
 const guides = MEANINGS.filter(m => posts.has(m.slug));
 
-const DESCRIPTION = `Tattoo meanings, symbol by symbol: what a ${guides
-  .map(g => g.symbol.toLowerCase())
-  .join(', ')} tattoo means across cultures and tattoo styles, with sources for every claim.`;
+const symbols = guides.map(g => g.symbol.toLowerCase());
+const symbolList =
+  symbols.length > 1 ? `${symbols.slice(0, -1).join(', ')} or ${symbols[symbols.length - 1]}` : symbols.join('');
+const DESCRIPTION = `Tattoo meanings, symbol by symbol: what a ${symbolList} tattoo means across cultures and tattoo styles, with sources for every claim.`;
 
 export const metadata: Metadata = {
   title: 'Tattoo Meanings: What Your Tattoo Symbol Says | Tatulogue',
@@ -146,8 +147,8 @@ export default function TattooMeaningsPage() {
         </section>
 
         <p className="text-xs text-white/40 max-w-3xl leading-relaxed">
-          How we write these: every claim about history, myth or religion links to the museum,
-          encyclopedia, government or publication it comes from. Where we couldn&apos;t find a solid source for a popular
+          How we write these: every claim about history, myth or religion links to the source it comes from,
+          and we lean on museums, encyclopedias, government pages and published books wherever we can. Where we couldn&apos;t find a solid source for a popular
           &ldquo;meaning&rdquo;, we say so. More symbols are on the way.
         </p>
       </div>
