@@ -83,7 +83,7 @@ function pageSchema() {
 export default function TattooCostCalculatorPage() {
   const faq = costFaq();
   const appHref = smartLinkUrl(SRC);
-  const web = webAppUrl({ medium: 'cost_tool', campaign: SRC });
+  const web = webAppUrl({ medium: 'cost_tool', campaign: SRC }, SRC);
   const usedSources = Array.from(new Set(SIZES.flatMap(s => s.quotes.map(q => q.source))));
   const shopSources = Array.from(
     new Set([...SHOP_RATES.map(r => r.source), ...MINIMUMS.quotes.map(q => q.source)]),

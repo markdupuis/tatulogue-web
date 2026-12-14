@@ -86,7 +86,7 @@ function printedScore(id: string): string {
 export default function TattooPainChartPage() {
   const faq = painFaq();
   const appHref = smartLinkUrl(SRC);
-  const web = webAppUrl({ medium: 'pain_tool', campaign: SRC });
+  const web = webAppUrl({ medium: 'pain_tool', campaign: SRC }, SRC);
   const ranked = rankedSpots();
 
   return (

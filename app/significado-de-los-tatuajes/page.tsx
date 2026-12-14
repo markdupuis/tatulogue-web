@@ -84,7 +84,7 @@ const CTA_LABELS = {
 };
 
 export default function SignificadoDeLosTatuajesPage() {
-  const web = webAppUrl({ medium: 'meanings_page_es', campaign: SRC, content: 'index' });
+  const web = webAppUrl({ medium: 'meanings_page_es', campaign: SRC, content: 'index' }, SRC);
 
   return (
     <main className="min-h-screen bg-[#07070d] text-white antialiased font-body overflow-x-hidden">

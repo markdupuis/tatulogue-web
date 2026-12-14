@@ -87,7 +87,7 @@ test('/get/:code on desktop: QR code that reopens the same referral link on a ph
   assert.match(html, /referral code <strong>inkmaster<\/strong>/);
   assert.match(html, /href="https:\/\/apps\.apple\.com\/us\/app\/tatulogue\/id6794140876"/);
   assert.match(html, /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.tatulogue\.app"/);
-  assert.match(html, /href="https:\/\/app\.tatulogue\.com\/\?utm_source=tatulogue\.com&amp;utm_medium=qr_page&amp;utm_campaign=referral_desktop"/);
+  assert.match(html, /href="https:\/\/app\.tatulogue\.com\/\?utm_source=tatulogue\.com&amp;utm_medium=qr_page&amp;utm_campaign=referral_desktop&amp;src=referral_desktop"/);
   assert.doesNotMatch(html, /apple-itunes-app/);
   assert.equal(clicks()[0].platform, 'web');
 });
@@ -259,6 +259,8 @@ test('/app on desktop: QR page that encodes the same smart link, marked as a sca
   const html = await res.text();
   assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=hoodie&via=qr', 'QR code: scan with your phone to get the Tatulogue app')));
   assert.match(html, /utm_campaign=smart_link_hoodie/);
+  // The web app credits a sign-up from this page's web link to this src.
+  assert.match(html, /href="https:\/\/app\.tatulogue\.com\/\?[^"]*&amp;src=smart_link_hoodie"/);
   assert.doesNotMatch(html, /referral code/);
   assert.equal(clicks().length, 0);
   assert.equal(visits()[0].platform, 'desktop');

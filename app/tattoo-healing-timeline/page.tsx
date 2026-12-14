@@ -86,7 +86,7 @@ const WARNING_STYLE: Record<string, { border: string; bg: string; dot: string }>
 export default function TattooHealingTimelinePage() {
   const faq = healingFaq();
   const appHref = smartLinkUrl(SRC);
-  const web = webAppUrl({ medium: 'heal_tool', campaign: SRC });
+  const web = webAppUrl({ medium: 'heal_tool', campaign: SRC }, SRC);
 
   return (
     <main className="min-h-screen bg-[#07070d] text-white antialiased font-body overflow-x-hidden">

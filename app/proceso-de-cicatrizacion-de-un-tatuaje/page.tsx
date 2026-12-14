@@ -111,7 +111,7 @@ const CTA_LABELS = {
 
 export default function ProcesoDeCicatrizacionPage() {
   const faq = healingFaq();
-  const web = webAppUrl({ medium: 'heal_tool_es', campaign: SRC });
+  const web = webAppUrl({ medium: 'heal_tool_es', campaign: SRC }, SRC);
   // Sources read from a stored copy, not live on READ_ON: the page says which.
   const copies = storedCopySources();
 

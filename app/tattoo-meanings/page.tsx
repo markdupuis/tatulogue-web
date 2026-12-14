@@ -61,7 +61,7 @@ const itemList = {
 };
 
 export default function TattooMeaningsPage() {
-  const web = webAppUrl({ medium: 'meanings_page', campaign: SRC, content: 'index' });
+  const web = webAppUrl({ medium: 'meanings_page', campaign: SRC, content: 'index' }, SRC);
 
   return (
     <main className="min-h-screen bg-[#07070d] text-white antialiased font-body overflow-x-hidden">

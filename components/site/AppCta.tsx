@@ -74,7 +74,7 @@ export default function AppCta({
   appStoreCountry?: string;
   labels?: AppCtaLabels;
 }) {
-  const web = webHref ?? webAppUrl(tag);
+  const web = webHref ?? webAppUrl(tag, src);
   // Kept short so the code stays coarse and easy to scan; per-page detail is in the click events.
   const qr = qrSvg(smartLinkUrl(qrSrc ?? tag.medium));
   const storeBtn =

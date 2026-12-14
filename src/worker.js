@@ -56,6 +56,7 @@
 // Falls through to static asset serving (env.ASSETS) for every other path.
 
 import { qrSvg } from './qr-svg.js';
+import { srcTag } from '../lib/appStoreLink.js';
 
 const SUPABASE_URL = 'https://wvndcypeecniuzrnwnmx.supabase.co';
 const SUPABASE_ANON_KEY =
@@ -196,8 +197,16 @@ function iosInterstitial(code) {
 const escapeHtml = (v) =>
   String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// The page for computers' "Join free on the web" link. Its src (the campaign,
+// e.g. smart_link_hoodie or referral_desktop) lets the web app credit a new
+// account to it (lib/appStoreLink.js).
 function webAppLink(campaign) {
-  const q = new URLSearchParams({ utm_source: 'tatulogue.com', utm_medium: 'qr_page', utm_campaign: campaign });
+  const q = new URLSearchParams({
+    utm_source: 'tatulogue.com',
+    utm_medium: 'qr_page',
+    utm_campaign: campaign,
+    src: srcTag(campaign),
+  });
   return `${WEB_APP_URL}/?${q.toString()}`;
 }
 
