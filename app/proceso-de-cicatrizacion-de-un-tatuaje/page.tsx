@@ -307,7 +307,11 @@ export default function ProcesoDeCicatrizacionPage() {
                 <Link href="/tattoo-cost-calculator?region=mx" className={ACCENT}>
                   calculadora de precio en modo México
                 </Link>{' '}
-                (por ahora en inglés, con precios en pesos).
+                (por ahora en inglés, con precios en pesos). ¿Todavía no decides dónde? Nuestro{' '}
+                <Link href="/donde-duele-mas-tatuarse" className={ACCENT}>
+                  mapa del dolor
+                </Link>{' '}
+                te dice dónde duele más tatuarse, zona por zona.
               </p>
               <p>
                 <a href={APP_HREF} data-app-cta="es_cicatrizacion_buscar" className={`${ACCENT} font-semibold`}>

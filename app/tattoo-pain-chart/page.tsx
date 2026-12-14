@@ -39,7 +39,11 @@ function readOnLong(): string {
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: PAIN_URL },
+  // The Spanish (Mexico) version is /donde-duele-mas-tatuarse.
+  alternates: {
+    canonical: PAIN_URL,
+    languages: { 'en-US': PAIN_URL, 'es-MX': `${SITE_URL}/donde-duele-mas-tatuarse`, 'x-default': PAIN_URL },
+  },
   openGraph: {
     title: 'Tattoo pain chart: tap a spot, see how much it hurts',
     description: DESCRIPTION,
@@ -278,6 +282,10 @@ export default function TattooPainChartPage() {
               and the{' '}
               <Link href="/blog/tattoo-placement-guide" className={ACCENT}>
                 placement guide
+              </Link>
+              . En español:{' '}
+              <Link href="/donde-duele-mas-tatuarse" className={ACCENT} hrefLang="es">
+                ¿dónde duele más tatuarse?
               </Link>
               .
             </p>
