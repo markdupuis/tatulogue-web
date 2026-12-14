@@ -124,7 +124,7 @@ If they have no healed work at all, that isn't automatic disqualification for a 
 
 ## Session Time, Cost and Pain
 
-Monolith Studio says a fine line tattoo [typically takes between 30 minutes and several hours](https://monolithstudio.com/tattoo-styles/fine-line-tattoo), depending on size, detail and shading, and that prices vary with location, artist experience and design complexity. We couldn't find a sourced price range we trust for fine line alone, so we're not giving one. Get a quote from the artist. For a general ballpark, our [tattoo cost calculator](/tattoo-cost-calculator) works from published shop prices.
+Monolith Studio says a fine line tattoo [typically takes between 30 minutes and several hours](https://monolithstudio.com/tattoo-styles/fine-line-tattoo), depending on size, detail and shading, and that prices vary with location, artist experience and design complexity. We couldn't find a sourced price range we trust for fine line alone, so we're not giving one. Get a quote from the artist. For a general ballpark, our [tattoo cost calculator](/tattoo-cost-calculator) works from published price guides and shop prices.
 
 On pain, Stories & Ink says fine line might hurt slightly less than a bold, thick-lined tattoo because the tattooer usually uses smaller needles. "Might" is the right word. Placement matters too, so don't assume: our [tattoo pain chart](/tattoo-pain-chart) shows how each spot tends to rate.
 
