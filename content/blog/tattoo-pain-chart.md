@@ -43,7 +43,7 @@ Hold those three in your head and the rest of this chart makes sense.
 
 ## Most Painful: Ribs, Spine, Sternum, Ankles, Hands, Feet
 
-**The brutal tier is every spot where thin skin sits over bone with nerve endings and zero padding.** Ribs, spine, sternum, ankles, hands, fingers, and feet top almost every tattoo pain chart out there. If it's bony and you can't pinch much skin there, expect it to hurt.
+**The brutal tier is every spot where thin skin sits over bone with nerve endings and zero padding.** Ribs, spine, ankles, hands, fingers, and feet top almost every tattoo pain chart out there. If it's bony and you can't pinch much skin there, expect it to hurt.
 
 **Ribs** are the famous one. The skin is thin, stretched tight over the rib cage, and there's basically no fat between needle and bone. Worse, you can't stop breathing: every inhale moves the exact surface being tattooed, so the sensation never settles. People describe it as a hot, scraping burn that gets sharper the longer the session runs. A full rib panel is a sit, not a quickie.
 
@@ -148,7 +148,7 @@ If you want more straight talk on placement, healing, and how work actually hold
       "name": "What is the most painful place to get a tattoo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The most painful placements are spots with thin skin stretched over bone, dense nerve endings, and little to no fat padding. Ribs, spine, sternum, ankles, hands, fingers, and feet consistently top tattoo pain charts. The armpit is so rough that many artists advise against it entirely."
+        "text": "The most painful placements are spots with thin skin stretched over bone, dense nerve endings, and little to no fat padding. Ribs, spine, ankles, hands, fingers, and feet consistently top tattoo pain charts, and the two charts that score the sternum rate it 7 to 8 out of 10. The armpit is so rough that many artists advise against it entirely."
       }
     },
     {
