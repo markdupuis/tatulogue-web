@@ -1,6 +1,7 @@
 ---
 title: "How Much Should You Tip a Tattoo Artist?"
-description: "How much to tip a tattoo artist: what working artists and shop owners say about percentages, cash, deposits, multi-session pieces and unhappy clients."
+seoTitle: "How Much to Tip a Tattoo Artist? Most Say 15 to 25%"
+description: "How much to tip a tattoo artist: most artists and shop owners we read say 15 to 25%, or $75 to $125 on a $500 tattoo. Cash or card, flash, multi-session."
 date: 2026-10-13
 author: Charlie Padilla
 category: education

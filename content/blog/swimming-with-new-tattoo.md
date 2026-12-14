@@ -1,7 +1,7 @@
 ---
 title: "Swimming With a New Tattoo: When It's Safe and When It Destroys the Work"
-seoTitle: "Swimming With a New Tattoo: When It's Safe"
-description: "Chlorine kills color. Ocean water brings bacteria. Here's the actual timeline for when you can swim, and what happens to the piece if you go too early."
+seoTitle: "How Long After a Tattoo Can You Swim? 4 to 6 Weeks"
+description: "How long to wait to swim after a tattoo: at least 4 to 6 weeks for pools, the ocean, lakes and hot tubs, and why weeks 2 to 4 fool people. Showers are fine."
 date: 2026-05-28
 dateModified: 2026-10-05
 author: Eric Marshall
