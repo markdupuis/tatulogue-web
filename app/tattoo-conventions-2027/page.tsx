@@ -20,7 +20,6 @@ import { eventsCalloutFor } from '@/lib/eventsCallout';
 const PAGE_URL = 'https://tatulogue.com/tattoo-conventions-2027';
 // The Events call-out (lib/eventsCallout.js), null while its switch is off.
 const EVENTS_HREF = eventsCalloutFor('tattoo-conventions-2027');
-const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #000000)';
 
 const conventions = getConventions();
 const usCount = conventions.filter(c => c.country === 'US').length;
@@ -127,7 +126,7 @@ export default function TattooConventionsPage() {
           </p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             Every tattoo convention in {CONVENTION_YEAR},{' '}
-            <span className="bg-clip-text text-transparent" style={{ backgroundImage: BLUE_GRADIENT }}>
+            <span className="tl-text-warm">
               month by month.
             </span>
           </h1>

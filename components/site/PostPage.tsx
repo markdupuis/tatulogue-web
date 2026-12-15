@@ -27,10 +27,10 @@ import InlineStyle from './InlineStyle';
 
 const CAT_COLORS: Record<string, string> = {
   education: 'bg-[#2B5876]/30 text-white border-white/15',
-  spotlight: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
+  spotlight: 'tl-text-warm border-white/15',
   trends: 'bg-[#2B5876]/30 text-white border-white/15',
   updates: 'bg-zinc-800/50 text-zinc-300 border-zinc-700/50',
-  about: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
+  about: 'tl-text-warm border-white/15',
 };
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -77,7 +77,7 @@ const PROSE = `prose prose-invert prose-lg max-w-none
               prose-a:text-white prose-a:underline prose-a:decoration-white/30 prose-a:underline-offset-4 hover:prose-a:decoration-white
               prose-strong:text-white prose-strong:font-semibold
               prose-blockquote:border-l-white/40 prose-blockquote:bg-[#2B5876]/15 prose-blockquote:rounded-r-lg prose-blockquote:py-1
-              prose-code:text-amber-400 prose-code:bg-zinc-900 prose-code:rounded prose-code:px-1.5 prose-code:text-sm
+              prose-code:text-white prose-code:bg-zinc-900 prose-code:rounded prose-code:px-1.5 prose-code:text-sm
               prose-hr:border-white/10
               prose-li:text-zinc-300
               prose-table:text-sm [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto prose-th:text-zinc-300 prose-td:text-zinc-400 prose-thead:border-white/20 prose-tbody:border-white/10

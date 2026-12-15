@@ -49,6 +49,130 @@ test('no amber, violet or light-blue colour, and no flat red text, in the site c
   assert.deepEqual(hits, []);
 });
 
+// Tailwind's own colour names (text-amber-400, border-violet-500/20 ...) carry
+// no hex code, so the list above can't see them. The owner's palette is black,
+// white and the two gradients, given as hex values, so no Tailwind hue belongs
+// in the site code (greys such as zinc, neutral and white/black opacity are fine).
+const TAILWIND_HUE = /(?:^|[\s'"`:])(?:text|bg|border(?:-[trblxy])?|from|via|to|ring|ring-offset|outline|decoration|fill|stroke|shadow|accent|caret|divide|placeholder)-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/;
+
+test('no Tailwind colour names (amber, yellow, violet and the rest) in the site code', () => {
+  const hits = [];
+  for (const f of files) {
+    if (CHART_PALETTE_FILES.has(f)) continue;
+    const lines = readFileSync(f, 'utf8').split('\n');
+    lines.forEach((line, i) => {
+      if (/^\s*(\/\/|\*)/.test(line)) return;
+      const m = line.match(TAILWIND_HUE);
+      if (m) hits.push(`${f}:${i + 1} Tailwind ${m[1]}: ${line.trim().slice(0, 100)}`);
+    });
+  }
+  assert.deepEqual(hits, []);
+});
+
+// Gradient text (background-clip: text) is read against the page, so each
+// colour stop must itself pass WCAG AA (4.5:1) on the site's dark grounds:
+// #07070D (most pages), #000000 (app/globals.css body) and #11100E (the app's
+// backgroundDark, a touch lighter, close to the cards' white/3% tint). The cool
+// gradient's black end (1:1) and its blue start (about 2.7:1) fail, so
+// blue-to-black can be a button or block behind white text, never the text.
+const GROUNDS = ['#07070D', '#000000', '#11100E'];
+const hexToRgb = (h) => {
+  let x = h.slice(1);
+  if (x.length === 3) x = [...x].map((c) => c + c).join('');
+  return [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255);
+};
+const luminance = (h) => {
+  const [r, g, b] = hexToRgb(h).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const hexesIn = (s) => s.match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi) ?? [];
+
+// Each place text is clipped to a background: [file, where, the colour stops].
+function gradientTexts(f, s) {
+  const out = [];
+  // CSS rules: globals.css, inline <style> blocks, the worker's pages.
+  for (const m of s.matchAll(/background-clip:\s*text/g)) {
+    const open = s.lastIndexOf('{', m.index);
+    const close = s.indexOf('}', m.index);
+    const block = s.slice(open, close);
+    out.push([f, s.slice(s.lastIndexOf('\n', open) + 1, open).trim() || 'css rule', hexesIn(block)]);
+  }
+  // JSX: className bg-clip-text, or style={{ backgroundClip: 'text' }}.
+  for (const m of s.matchAll(/\bbg-clip-text\b|(?<![-\w])backgroundClip:\s*['"]text['"]/g)) {
+    const start = s.lastIndexOf('<', m.index);
+    let depth = 0;
+    let end = m.index;
+    for (; end < s.length; end++) {
+      const c = s[end];
+      if (c === '{') depth++;
+      else if (c === '}') depth--;
+      else if (c === '>' && depth === 0 && s[end - 1] !== '=') break;
+    }
+    const tag = s.slice(start, end + 1);
+    let stops = hexesIn(tag.replace(/\b(?:text|border|shadow)-\[#[0-9a-f]+\]/gi, ''));
+    for (const r of tag.matchAll(/background(?:Image)?:\s*([A-Za-z_]\w*)/g)) {
+      const def = s.match(new RegExp(`const ${r[1]}\\s*=\\s*(['"\`])(.*?)\\1`));
+      if (def) stops = stops.concat(hexesIn(def[2]));
+    }
+    const line = s.slice(0, m.index).split('\n').length;
+    out.push([f, `line ${line}`, stops]);
+  }
+  return out;
+}
+
+test('gradient text keeps WCAG AA contrast on the black page at every colour stop', () => {
+  const hits = [];
+  let seen = 0;
+  for (const f of files) {
+    for (const [file, where, stops] of gradientTexts(f, readFileSync(f, 'utf8'))) {
+      seen++;
+      if (stops.length === 0) {
+        hits.push(`${file} ${where}: gradient text whose colours this test can't read; use .tl-text-warm or white`);
+        continue;
+      }
+      for (const stop of stops) {
+        for (const ground of GROUNDS) {
+          const ratio = contrast(stop, ground);
+          if (ratio < 4.5) hits.push(`${file} ${where}: ${stop} on ${ground} is ${ratio.toFixed(2)}:1`);
+        }
+      }
+    }
+  }
+  assert.ok(seen > 0, 'expected at least the .tl-text-warm rule');
+  assert.deepEqual(hits, []);
+});
+
+test('the cool gradient fails as text, the warm one passes (the check itself)', () => {
+  const s = `<span className="bg-clip-text text-transparent" style={{ backgroundImage: COOL }}>x</span>
+const COOL = 'linear-gradient(135deg, #2B5876, #000000)';
+<span style={{ background: 'linear-gradient(135deg, #F48D17, #F12711)', backgroundClip: 'text' }}>y</span>`;
+  const [cool, warm] = gradientTexts('fixture', s);
+  assert.deepEqual(cool[2], ['#2B5876', '#000000']);
+  assert.ok(cool[2].some((h) => GROUNDS.some((g) => contrast(h, g) < 4.5)));
+  assert.deepEqual(warm[2], ['#F48D17', '#F12711']);
+  assert.ok(warm[2].every((h) => GROUNDS.every((g) => contrast(h, g) >= 4.5)));
+});
+
+test('a label that reads TATULOGUE is plain white, never gradient text', () => {
+  const hits = [];
+  for (const f of files.filter((x) => x.endsWith('.tsx'))) {
+    const s = readFileSync(f, 'utf8');
+    const whiteClass = /\.tl-text-grad-blue \{ color: #fff; \}/.test(s);
+    for (const m of s.matchAll(/<(\w+)((?:[^<>]|=>)*)>\s*TATULOGUE\s*</g)) {
+      const attrs = m[2];
+      const white = /\btext-white\b(?!\/)/.test(attrs) || (whiteClass && /\btl-text-grad-blue\b/.test(attrs));
+      if (!white || /tl-text-warm|bg-clip-text|backgroundClip|style=/.test(attrs)) {
+        hits.push(`${f}:${s.slice(0, m.index).split('\n').length} ${m[0].replace(/\s+/g, ' ').slice(0, 100)}`);
+      }
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
 test('warm buttons are orange to red with black text', () => {
   const hits = [];
   for (const f of files) {

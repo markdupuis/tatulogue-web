@@ -55,7 +55,7 @@ export default function ContactPage() {
           <Section title="Email Us">
             <p>
               For general questions, support, and account help, email us at{' '}
-              <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">
+              <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
                 charlie@tatulogue.com
               </a>
               . This is the best address for anything related to your account, investing, or
@@ -67,19 +67,19 @@ export default function ContactPage() {
             <ul className="list-disc pl-5 space-y-1">
               <li>
                 <strong className="text-white/80">Support &amp; Accounts:</strong>{' '}
-                <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">
+                <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
                   charlie@tatulogue.com
                 </a>
               </li>
               <li>
                 <strong className="text-white/80">Legal &amp; Privacy:</strong>{' '}
-                <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">
+                <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
                   legal@tatulogue.com
                 </a>
               </li>
               <li>
                 <strong className="text-white/80">Copyright / DMCA:</strong>{' '}
-                <a href="mailto:DMCA@tatulogue.com" className="text-violet-400 hover:text-violet-300">
+                <a href="mailto:DMCA@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
                   DMCA@tatulogue.com
                 </a>
               </li>
@@ -97,7 +97,7 @@ export default function ContactPage() {
           <Section title="Investing">
             <p>
               Interested in investing in Tatulogue? Fill out the{' '}
-              <Link href="/#invest" className="text-violet-400 hover:text-violet-300">
+              <Link href="/#invest" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
                 form on our home page
               </Link>
               {' '}and we&apos;ll be in touch.

@@ -43,7 +43,7 @@ export default function TermsPage() {
         <h1 className="text-4xl font-black mb-2">Terms of Service</h1>
         <p className="text-white/40 text-sm mb-1">TATULOGUE, LLC | State of Utah</p>
         <p className="text-white/30 text-xs mb-4">Last updated: April 16, 2026</p>
-        <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 mb-12 text-sm text-yellow-200/70">
+        <div className="rounded-xl border border-white/20 bg-white/[0.04] p-4 mb-12 text-sm text-white/75">
           PLEASE READ THESE TERMS CAREFULLY. By accessing or using the Tatulogue platform, you agree to be legally bound by these Terms.
         </div>
 
@@ -60,7 +60,7 @@ export default function TermsPage() {
               <p>The Platform is intended exclusively for users 18 years of age or older. We comply fully with COPPA and do not knowingly collect information from minors.</p>
             </SubSection>
             <SubSection title="1.2 Account Registration">
-              <p>You agree to provide accurate information, maintain your account credentials confidentially, and accept responsibility for all activity under your account. Notify us immediately at <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a> of any unauthorized use.</p>
+              <p>You agree to provide accurate information, maintain your account credentials confidentially, and accept responsibility for all activity under your account. Notify us immediately at <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a> of any unauthorized use.</p>
             </SubSection>
             <SubSection title="1.3 Artist Verification">
               <p>Verification is voluntary and does not constitute an endorsement. Users engage with artists at their own risk and are responsible for confirming licensing and bloodborne pathogen certifications.</p>
@@ -75,7 +75,7 @@ export default function TermsPage() {
               <p>By posting User Content, you grant Tatulogue a limited, non-exclusive, royalty-free, worldwide license to display, distribute, and transmit your content solely within the Platform. This license terminates when you delete the content or close your account. We will not use your content in advertising without your express prior written consent.</p>
             </SubSection>
             <SubSection title="2.3 DMCA Policy">
-              <p>Send copyright infringement notices to <a href="mailto:DMCA@tatulogue.com" className="text-violet-400 hover:text-violet-300">DMCA@tatulogue.com</a> with: (a) identification of the copyrighted work; (b) location of the infringing material; (c) your contact information; (d) a good faith belief statement; (e) a statement under penalty of perjury; and (f) your signature.</p>
+              <p>Send copyright infringement notices to <a href="mailto:DMCA@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">DMCA@tatulogue.com</a> with: (a) identification of the copyrighted work; (b) location of the infringing material; (c) your contact information; (d) a good faith belief statement; (e) a statement under penalty of perjury; and (f) your signature.</p>
             </SubSection>
           </Section>
 
@@ -106,7 +106,7 @@ export default function TermsPage() {
           </Section>
 
           <Section title="6. Privacy">
-            <p>Our <Link href="/privacy" className="text-violet-400 hover:text-violet-300">Privacy Policy</Link> is incorporated into these Terms by reference. By using the Platform, you consent to the collection and use of your information as described therein.</p>
+            <p>Our <Link href="/privacy" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</Link> is incorporated into these Terms by reference. By using the Platform, you consent to the collection and use of your information as described therein.</p>
           </Section>
 
           <Section title="7. Disclaimers of Warranties">
@@ -128,10 +128,10 @@ export default function TermsPage() {
 
           <Section title="10. Dispute Resolution; Binding Arbitration">
             <SubSection title="10.1 Informal Resolution">
-              <p>Contact us at <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a> first. We will attempt to resolve disputes informally for 30 days before formal proceedings.</p>
+              <p>Contact us at <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a> first. We will attempt to resolve disputes informally for 30 days before formal proceedings.</p>
             </SubSection>
             <SubSection title="10.2 Binding Arbitration">
-              <div className="rounded-lg border border-yellow-500/20 bg-yellow-500/5 p-3 text-xs text-yellow-200/60">
+              <div className="rounded-lg border border-white/20 bg-white/[0.04] p-3 text-xs text-white/70">
                 All disputes shall be resolved through final, binding arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules (www.adr.org). Arbitration shall be conducted in Utah or via telephonic/video conference.
               </div>
             </SubSection>
@@ -141,7 +141,7 @@ export default function TermsPage() {
               </div>
             </SubSection>
             <SubSection title="10.4 Opt-Out Right">
-              <p>You may opt out of binding arbitration within 30 days of first agreeing to these Terms by sending written notice to <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a> with your full name and account email.</p>
+              <p>You may opt out of binding arbitration within 30 days of first agreeing to these Terms by sending written notice to <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a> with your full name and account email.</p>
             </SubSection>
           </Section>
 
@@ -150,7 +150,7 @@ export default function TermsPage() {
           </Section>
 
           <Section title="12. Termination">
-            <p>You may delete your account at any time via Platform settings or by contacting <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>. Tatulogue may suspend or terminate your account at any time for violations of these Terms or for any business reason.</p>
+            <p>You may delete your account at any time via Platform settings or by contacting <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a>. Tatulogue may suspend or terminate your account at any time for violations of these Terms or for any business reason.</p>
           </Section>
 
           <Section title="13. Modifications to Terms">
@@ -161,9 +161,9 @@ export default function TermsPage() {
             <address className="not-italic space-y-1">
               <p className="font-semibold text-white/80">TATULOGUE, LLC</p>
               <p>1233 Nayon Dr, Layton, Utah 84040</p>
-              <p>Legal: <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a></p>
-              <p>DMCA: <a href="mailto:DMCA@tatulogue.com" className="text-violet-400 hover:text-violet-300">DMCA@tatulogue.com</a></p>
-              <p>Website: <a href="https://tatulogue.com" className="text-violet-400 hover:text-violet-300">www.tatulogue.com</a></p>
+              <p>Legal: <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a></p>
+              <p>DMCA: <a href="mailto:DMCA@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">DMCA@tatulogue.com</a></p>
+              <p>Website: <a href="https://tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">www.tatulogue.com</a></p>
             </address>
           </Section>
 

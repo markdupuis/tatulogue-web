@@ -55,7 +55,7 @@ export default function DeleteAccountPage() {
 
           <Section title="Request deletion without the app">
             <p>
-              Email <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a> from
+              Email <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a> from
               the email address on your account with the subject line &ldquo;Delete my account.&rdquo; We'll verify the request and
               delete your account within 30 days.
             </p>
@@ -66,7 +66,7 @@ export default function DeleteAccountPage() {
               <li><strong className="text-white/80">Deleted immediately:</strong> profile information, posts, photos and videos, messages, and search history.</li>
               <li><strong className="text-white/80">Retained:</strong> records we're required to keep for legal, security, or fraud-prevention purposes (e.g. transaction records), for as long as the law requires.</li>
             </ul>
-            <p>See our <Link href="/privacy" className="text-violet-400 hover:text-violet-300">Privacy Policy</Link> for full detail on how we handle your data.</p>
+            <p>See our <Link href="/privacy" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</Link> for full detail on how we handle your data.</p>
           </Section>
         </div>
       </div>

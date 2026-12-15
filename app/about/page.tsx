@@ -10,7 +10,6 @@ export const metadata: Metadata = {
     'Tatulogue is a social platform that connects clients and enthusiasts with their local tattoo artists — find a tattooer by style and location, in one touch.',
 };
 
-const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #000000)';
 const FIRE_GRADIENT = 'linear-gradient(135deg, #F48D17, #F12711)';
 
 const FEATURES = [
@@ -86,15 +85,12 @@ export default function AboutPage() {
       </header>
 
       <div className="max-w-3xl mx-auto px-6 pt-28 pb-10">
-        <p
-          className="text-xs font-bold tracking-[0.2em] uppercase mb-4 bg-clip-text text-transparent"
-          style={{ backgroundImage: BLUE_GRADIENT }}
-        >
+        <p className="text-xs font-bold tracking-[0.2em] uppercase mb-4 tl-text-warm">
           A catalog for tattoos
         </p>
         <h1 className="text-4xl sm:text-5xl font-black leading-[1.05] mb-5">
           There&apos;s an app for every industry. Somehow not one for{' '}
-          <span className="bg-clip-text text-transparent" style={{ backgroundImage: BLUE_GRADIENT }}>
+          <span className="tl-text-warm">
             finding a tattoo artist.
           </span>
         </h1>
@@ -141,10 +137,7 @@ export default function AboutPage() {
         <div className="grid gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature) => (
             <div key={feature.name} className="bg-[#07070d] p-6">
-              <h3
-                className="text-sm font-black uppercase tracking-wider mb-2 bg-clip-text text-transparent"
-                style={{ backgroundImage: BLUE_GRADIENT }}
-              >
+              <h3 className="text-sm font-black uppercase tracking-wider mb-2 text-white">
                 {feature.name}
               </h3>
               <p className="text-white/50 text-sm leading-relaxed">{feature.detail}</p>
@@ -168,10 +161,7 @@ export default function AboutPage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-6 py-8">
-        <p
-          className="text-xs font-bold tracking-[0.2em] uppercase mb-3 bg-clip-text text-transparent"
-          style={{ backgroundImage: BLUE_GRADIENT }}
-        >
+        <p className="text-xs font-bold tracking-[0.2em] uppercase mb-3 tl-text-warm">
           Who&apos;s building it
         </p>
         <h2 className="text-3xl sm:text-4xl font-black mb-10">The Team</h2>
@@ -190,10 +180,7 @@ export default function AboutPage() {
                 className="w-full aspect-square rounded-xl object-cover grayscale mb-5"
               />
               <h3 className="text-lg font-black text-white">{member.name}</h3>
-              <p
-                className="text-xs font-bold uppercase tracking-wider mt-1 mb-3 bg-clip-text text-transparent inline-block"
-                style={{ backgroundImage: BLUE_GRADIENT }}
-              >
+              <p className="text-xs font-bold uppercase tracking-wider mt-1 mb-3 text-white inline-block">
                 {member.role}
               </p>
               <p className="text-white/60 text-sm font-medium leading-snug mb-3">{member.focus}</p>

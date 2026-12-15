@@ -12,14 +12,12 @@ const CATEGORY_LABELS: Record<string, string> = {
   about: 'About Tatulogue',
 };
 
-const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #000000)';
-
 const CAT_COLORS: Record<string, string> = {
   education: 'bg-[#2B5876]/20 text-white border-white/15',
-  spotlight: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
-  trends: 'bg-amber-950/30 text-amber-300 border-amber-700/40',
+  spotlight: 'tl-text-warm border-white/15',
+  trends: 'bg-[#2B5876]/20 text-white border-white/15',
   updates: 'bg-zinc-800/50 text-zinc-300 border-zinc-700/50',
-  about: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
+  about: 'tl-text-warm border-white/15',
 };
 
 const CATEGORIES = [
@@ -72,14 +70,7 @@ function PostCard({ post }: { post: PostMeta }) {
               {dateStr} · {post.readTime} min
             </span>
             <span
-              className="text-xs font-semibold inline-block transition-transform group-hover:translate-x-0.5"
-              style={{
-                background: BLUE_GRADIENT,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                color: 'transparent',
-              }}
+              className="text-xs font-semibold inline-block transition-transform group-hover:translate-x-0.5 tl-text-warm"
             >
               Read →
             </span>

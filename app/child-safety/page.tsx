@@ -43,7 +43,7 @@ export default function ChildSafetyPage() {
         <h1 className="text-4xl font-black mb-2">Child Safety Standards</h1>
         <p className="text-white/40 text-sm mb-1">TATULOGUE, LLC | State of Utah</p>
         <p className="text-white/30 text-xs mb-4">Last updated: August 25, 2026</p>
-        <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 mb-12 text-sm text-yellow-200/70">
+        <div className="rounded-xl border border-white/20 bg-white/[0.04] p-4 mb-12 text-sm text-white/75">
           Tatulogue is an 18+ platform. We have zero tolerance for child sexual abuse and exploitation (CSAE) in any form.
         </div>
 
@@ -67,19 +67,19 @@ export default function ChildSafetyPage() {
           </Section>
 
           <Section title="4. Reporting">
-            <p>If you encounter content or behavior on Tatulogue that violates these standards, report it immediately to <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>. We review all reports promptly.</p>
+            <p>If you encounter content or behavior on Tatulogue that violates these standards, report it immediately to <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a>. We review all reports promptly.</p>
           </Section>
 
           <Section title="5. Related Policies">
-            <p>This page supplements our <Link href="/terms" className="text-violet-400 hover:text-violet-300">Terms of Service</Link> and <Link href="/privacy" className="text-violet-400 hover:text-violet-300">Privacy Policy</Link>, which are incorporated by reference.</p>
+            <p>This page supplements our <Link href="/terms" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms of Service</Link> and <Link href="/privacy" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</Link>, which are incorporated by reference.</p>
           </Section>
 
           <Section title="6. Contact Information">
             <address className="not-italic space-y-1">
               <p className="font-semibold text-white/80">TATULOGUE, LLC</p>
               <p>1233 Nayon Dr, Layton, Utah 84040</p>
-              <p>Safety &amp; Reports: <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a></p>
-              <p>Website: <a href="https://tatulogue.com" className="text-violet-400 hover:text-violet-300">www.tatulogue.com</a></p>
+              <p>Safety &amp; Reports: <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a></p>
+              <p>Website: <a href="https://tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">www.tatulogue.com</a></p>
             </address>
           </Section>
 

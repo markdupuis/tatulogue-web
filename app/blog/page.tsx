@@ -19,14 +19,12 @@ export const metadata: Metadata = {
   },
 };
 
-const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #000000)';
-
 const CAT_COLORS: Record<string, string> = {
   education: 'bg-[#2B5876]/20 text-white border-white/15',
-  spotlight: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
-  trends: 'bg-amber-950/30 text-amber-300 border-amber-700/40',
+  spotlight: 'tl-text-warm border-white/15',
+  trends: 'bg-[#2B5876]/20 text-white border-white/15',
   updates: 'bg-zinc-800/50 text-zinc-300 border-zinc-700/50',
-  about: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
+  about: 'tl-text-warm border-white/15',
 };
 
 function FeaturedCard({ post }: { post: PostMeta }) {
@@ -69,14 +67,7 @@ function FeaturedCard({ post }: { post: PostMeta }) {
           <div className="flex items-center justify-between">
             <span className="text-white/40 text-sm">{dateStr}</span>
             <span
-              className="text-sm font-semibold inline-block transition-transform group-hover:translate-x-1"
-              style={{
-                background: BLUE_GRADIENT,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                color: 'transparent',
-              }}
+              className="text-sm font-semibold inline-block transition-transform group-hover:translate-x-1 tl-text-warm"
             >
               Read →
             </span>
@@ -134,30 +125,13 @@ export default function BlogIndex() {
           aria-hidden
         />
         <div className="relative max-w-6xl mx-auto px-6">
-          <p
-            className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-6"
-            style={{
-              background: BLUE_GRADIENT,
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              color: 'transparent',
-            }}
-          >
+          <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-6 text-white">
             TATULOGUE
           </p>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[0.95] mb-5 max-w-4xl">
             Alternative social media for
             <br />
-            <span
-              style={{
-                background: BLUE_GRADIENT,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                color: 'transparent',
-              }}
-            >
+            <span className="tl-text-warm">
               People Over Profit.
             </span>
           </h1>
@@ -214,16 +188,7 @@ export default function BlogIndex() {
         {/* Featured */}
         {featured && (
           <section>
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.3em] mb-5"
-              style={{
-                background: BLUE_GRADIENT,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                color: 'transparent',
-              }}
-            >
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] mb-5 tl-text-warm">
               Featured
             </p>
             <FeaturedCard post={featured} />
