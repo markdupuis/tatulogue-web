@@ -125,6 +125,20 @@ test('the four back-print tees show their back print, labelled Back', () => {
   }
 });
 
+test('the four back-print tees also show their front, so Front and Back buttons appear', () => {
+  for (const slug of BACK_PRINT_TEES) {
+    const p = products.find((x) => x.slug === slug);
+    const back = copy[slug].detail_image;
+    for (const v of p.variants) {
+      // A variant picture that differs from the back is what turns on the
+      // product view's Front and Back buttons.
+      assert.equal(v.image, '/images/store/tee-front.webp', `${slug} ${v.size}: front picture`);
+      assert.notEqual(v.image, back, `${slug} ${v.size}: front is not the back`);
+    }
+    assert.ok(existsSync(publicFile('/images/store/tee-front.webp')), 'missing tee-front.webp');
+  }
+});
+
 test('the four back-print tees have their store text', () => {
   for (const slug of BACK_PRINT_TEES) {
     const entry = copy[slug];
