@@ -55,7 +55,7 @@ Don't book off Instagram alone because a feed is a curated highlight reel, not a
 
 The platform problem is bigger than any one artist. Feeds compress everything into the same square, strip the context, placement, scale, how long it's been healed, and reward color grading over craft. We dug into why [Instagram is quietly failing tattoo artists](/blog/instagram-failing-tattoo-artists) and the collectors trying to vet them.
 
-This is half of why Tatulogue exists. Artists catalogue work with the context a feed throws away: style, placement, healed timeline. You're vetting on information, not a thumbnail. More on the why behind it in [what is Tatulogue](/blog/what-is-tatulogue).
+This is half of why Tatulogue exists. Artists tag their posts by style and keep their work together on their profile's Portfolio tab, so you're scrolling a body of work, not one thumbnail. The app doesn't record placement or how long a piece has healed, so ask the artist about the shots you like. More on the why behind it in [what is Tatulogue](/blog/what-is-tatulogue).
 
 If you're weighing where to actually find and book artists, [Tatulogue vs Booksy vs StyleSeat](/blog/tatulogue-vs-booksy-vs-styleseat) breaks down what each platform is built for.
 
@@ -111,7 +111,7 @@ A good tattoo starts with good vetting, and good vetting is unglamorous. Look at
 
 Do this and you skip the cover-up consultation three years from now. Rush it and you become someone else's red-flag story.
 
-We track this stuff in the open: real healed work, honest artist takes, no content-farm filler. The [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where collectors stay sharp on who's worth booking and what to watch for.
+Want a head start on the healed-work part? In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick your style in the advanced filters. Go through each artist's Portfolio tab for consistency and healed shots, then message the ones who pass with your consult questions. <a href="https://tatulogue.com/app?src=blog_how-to-vet-a-tattoo-artist" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

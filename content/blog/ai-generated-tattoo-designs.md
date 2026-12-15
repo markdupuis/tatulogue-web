@@ -82,7 +82,7 @@ If you're set on something highly specific, sketch it yourself even if you can't
 
 Here's the actual takeaway: an AI generated tattoo design is a mockup of a mockup, built by a system that has never seen a tattoo heal. It can spark an idea. It cannot replace the years an artist spent learning how ink actually behaves in skin. Bring the feeling, bring the references, let the person holding the machine do what they've trained to do.
 
-If you want more breakdowns like this dropped straight to you, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers exactly this kind of stuff: what's actually happening in tattoo culture, not just what shows up in your feed. And if you're new here, check out the [Tatulogue Kickstarter](https://tatulogue.com) to see what we're building for collectors and artists alike.
+So who do you bring the feeling to? In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters. Go through each artist's Portfolio tab until you find the hand that fits your idea, then message them with your references and let them draw it. <a href="https://tatulogue.com/app?src=blog_ai-generated-tattoo-designs" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

@@ -117,7 +117,7 @@ For a nostalgia piece, that means don't just copy the sticker. Ask yourself whet
 
 Nostalgia tattoos aren't a problem. The 70s through early-2000s look is a fair thing to want on your body, and artists say plenty of people do. The trouble starts when the design is too small, too thin or too borrowed. Pick bold, leave space, check healed work, and ask where tribal work comes from.
 
-If you want honest, practical reads on what's moving in tattooing without the noise, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers it.
+Ready to find someone who'll draw it bold? In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters, then check each artist's Portfolio tab for healed work. <a href="https://tatulogue.com/app?src=blog_nostalgia-tattoos" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

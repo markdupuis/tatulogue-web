@@ -135,7 +135,7 @@ Japanese tattoo history is the foundation for everything you see in the work. Wh
 
 That changes the conversation with your artist. It changes what you ask for and how you evaluate the work. The tradition is rigorous. The best practitioners take it seriously. Go in prepared.
 
-If you want to stay current on Japanese tattooing, artist spotlights, and style breakdowns, subscribe to the Tatulogue newsletter at tatulogue.com. And if you're supporting independent tattoo culture content, check out the Tatulogue Kickstarter.
+Know what you want to wear? Then find the hand that respects the tradition. In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick Irezumi (Japanese) in the advanced filters. Go through each artist's Portfolio tab for sleeves and backpieces with real flow, not just a lone koi. <a href="https://tatulogue.com/app?src=blog_japanese-tattoo-history-iconography" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

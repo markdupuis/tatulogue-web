@@ -107,7 +107,7 @@ It does not make scams impossible. Someone can still clone an artist's Instagram
 
 Tattoo scams work because they copy something real, so the defense is checking against something they can't copy: the shop's own website, phone number and booking page. Don't pay off a DM. Confirm the artist is listed with the shop. Be suspicious of rush, and of a handle that's a character off. And if you find a fake account, tell the artist it's copying.
 
-If you want more honest, practical guides on booking and protecting yourself, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers it. And if verified artist profiles matter to you, check out the [Tatulogue Kickstarter](https://tatulogue.com), where we're building exactly that.
+If verified profiles matter to you, that's what the free Tatulogue app is for: open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters, and look for the Verified badge on an artist's profile before you message them. A badge means we checked their papers, not that you skip the shop check: still confirm with the shop before you pay a deposit. <a href="https://tatulogue.com/app?src=blog_tattoo-scams-fake-artist-accounts" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

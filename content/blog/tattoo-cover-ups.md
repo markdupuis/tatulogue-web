@@ -92,7 +92,7 @@ Vet a cover-up artist on healed cover-up work specifically, not fresh cover-ups,
 
 Cover-ups are a specialty. Plenty of solid tattooers don't do them well because they require reading what's already in the skin and designing backwards from it. An artist who hasn't done many will pick the wrong density or the wrong placement, and you'll end up with that classic garden tattoo with a name showing through it.
 
-Ask direct questions at the consultation. Will this cover fully, or will I need laser first? How big does it have to go? Can I see healed cover-ups you've done over ink like mine? A real specialist answers straight and shows receipts. This is exactly the gap that fresh-only Instagram feeds create: we got into why [Instagram is failing tattoo artists and collectors](/blog/instagram-failing-tattoo-artists) when everyone posts fresh and nobody posts healed. [Tatulogue](https://app.tatulogue.com) exists to fix that: artists catalogue cover-ups with context: what was there before, how long it's healed, how it held, so you're vetting on reality, not a touched-up booking photo.
+Ask direct questions at the consultation. Will this cover fully, or will I need laser first? How big does it have to go? Can I see healed cover-ups you've done over ink like mine? A real specialist answers straight and shows receipts. This is exactly the gap that fresh-only Instagram feeds create: we got into why [Instagram is failing tattoo artists and collectors](/blog/instagram-failing-tattoo-artists) when everyone posts fresh and nobody posts healed. [Tatulogue](https://app.tatulogue.com) exists to fix that: artists keep their work together on their profile's Portfolio tab, and cover-up specialists can list Cover-ups as a style, so you can see a body of work instead of one touched-up booking photo. Ask them which shots are healed, and how long.
 
 ---
 
@@ -102,7 +102,7 @@ Cover-ups are possible far more often than people think, and impossible more oft
 
 Pick a specialist with healed cover-up proof. Accept the size. Fade first when the old ink demands it. That's the path to a cover-up you're not covering up again in five years.
 
-If you're working through a regret piece and want to stay sharp on what actually holds, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) tracks this stuff: real healed cover-ups, blastover breakdowns, and no content-farm filler. We're also building the catalogue collectors have needed for years through our [Tatulogue Kickstarter](https://tatulogue.com): healed work with context, so you're never booking blind again.
+To find that specialist, use the free Tatulogue app: open Search, tap Artists Near Me, set a radius and pick Cover-ups in the advanced filters to see artists who list cover-ups as a specialty. Look for healed cover-ups on their Portfolio tab before you message anyone. <a href="https://tatulogue.com/app?src=blog_tattoo-cover-ups" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

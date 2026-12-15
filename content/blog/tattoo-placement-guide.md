@@ -114,7 +114,7 @@ This matters for planning more than people admit. A full rib panel in one sittin
 
 Placement is the decision most collectors underthink and later regret. The art gets all the attention at the consultation, but the spot you put it on controls how it flows, how it holds detail, how much it stretches, and how it ages. Stable skin holds. High-flex zones blur. Wrap the limb, don't fight it. And if you're building toward something bigger, plan the canvas before the first piece, not after.
 
-Get those calls right and the work looks intentional for decades. Get them wrong and even a banger ends up muddy in the wrong real estate. If you're building a collection and want to keep your placement instincts sharp, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we break down body flow, healed work, and honest takes with zero content-farm filler.
+Get those calls right and the work looks intentional for decades. Get them wrong and even a banger ends up muddy in the wrong real estate. Before you book, look at how an artist places work, not just what they draw. In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters, then go through each artist's Portfolio tab for pieces that sit with the body instead of fighting it. <a href="https://tatulogue.com/app?src=blog_tattoo-placement-guide" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

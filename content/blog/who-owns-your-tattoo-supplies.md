@@ -46,7 +46,7 @@ Buying independent doesn't mean boycotting every brand that's part of a bigger g
 
 ---
 
-Want more of this kind of digging into how the tattoo industry actually works, not just style guides and placement advice? The [Tatulogue newsletter](https://tatulogue.com) covers both.
+Want to back the artists in your own town? In the free Tatulogue app, open Search, tap Artists Near Me and set a radius to see who's tattooing near you, then follow the ones whose work you'd wear. <a href="https://tatulogue.com/app?src=blog_who-owns-your-tattoo-supplies" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ```json
 {
