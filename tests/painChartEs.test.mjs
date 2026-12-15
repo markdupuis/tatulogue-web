@@ -281,6 +281,9 @@ test('bleeding is not listed among the study\'s clear pain factors, and its bord
   for (const [name, text, borderline] of texts) {
     assert.match(text, borderline, name);
     assert.doesNotMatch(text, /tiempo, el sangrado|time, bleeding/, name);
+    // Section 3.1 and Table 2 (p = 0.008): education is one of the clear factors too.
+    assert.match(text, /a higher level of education, time,|un mayor nivel de estudios, el tiempo,/, name);
+    assert.doesNotMatch(text, /cuentan también el sangrado/, name);
   }
 });
 

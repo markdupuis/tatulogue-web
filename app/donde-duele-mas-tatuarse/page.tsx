@@ -239,10 +239,10 @@ export default function DondeDueleMasTatuarsePage() {
                 <a href={SOURCES.witkos.href} hrefLang="en" target="_blank" rel="noopener" className={ACCENT}>
                   estudio de 2020 con 1,092 adultos tatuados
                 </a>
-                , lo que aumentó el dolor durante el tatuaje fue el tiempo, el nivel de estrés y haber tomado analgésicos
-                antes de la sesión. Los autores cuentan también el sangrado, aunque ese resultado quedó en el límite (p =
-                0.052). Mujeres y hombres reportaron el mismo dolor durante el tatuaje; las
-                mujeres reportaron más después.
+                , lo que aumentó el dolor durante el tatuaje fue un mayor nivel de estudios, el tiempo, el nivel de estrés
+                y haber tomado analgésicos antes de la sesión. Los autores también incluyen
+                el sangrado, aunque ese resultado quedó en el límite (p = 0.052). Mujeres y hombres reportaron el mismo
+                dolor durante el tatuaje; las mujeres reportaron más después.
               </p>
               <p>
                 Healthline agrega tu propia tolerancia al dolor, y que quienes ya tienen tatuajes pueden tener un umbral

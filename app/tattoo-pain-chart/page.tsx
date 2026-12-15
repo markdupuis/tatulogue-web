@@ -223,8 +223,8 @@ export default function TattooPainChartPage() {
               <a href={SOURCES.witkos.href} target="_blank" rel="noopener" className={ACCENT}>
                 2020 study of 1,092 tattooed adults
               </a>
-              , the factors that increased pain during tattooing were time, the level of stress and pain medication taken
-              before the session. The authors count bleeding too, though that result was borderline (p = 0.052). Women and men
+              , the factors that increased pain during tattooing were a higher level of education, time, the level of
+              stress and pain medication taken before the session. The authors count bleeding too, though that result was borderline (p = 0.052). Women and men
               reported the same pain during tattooing; women reported more after it.
             </p>
             <p>
