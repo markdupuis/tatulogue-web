@@ -12,7 +12,7 @@
 
 import { APP_STORE_ID, appStoreHref, playStoreHref, webAppSrc } from './appStoreLink';
 
-export { APP_STORE_ID, srcTag, tagAppStoreLinks, tagWebAppLinks, webAppSrc } from './appStoreLink';
+export { APP_STORE_ID, IPHONE_WEB_FIRST, srcTag, tagAppStoreLinks, tagWebAppLinks, webAppSrc } from './appStoreLink';
 export const ANDROID_PACKAGE = 'com.tatulogue.app';
 
 export const APP_STORE_URL = `https://apps.apple.com/us/app/tatulogue/id${APP_STORE_ID}`;

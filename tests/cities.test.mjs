@@ -87,7 +87,7 @@ for (const c of data.cities) {
             'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
         },
       }),
-      { ASSETS: { fetch: async () => new Response('asset') } },
+      { ASSETS: { fetch: async () => new Response('asset') }, IPHONE_WEB_FIRST: false /* store routing with the iPhone switch off; tests/worker.test.mjs checks it on */ },
     );
     assert.equal(res.status, 302);
     const visit = logged.find((l) => l.url.endsWith('/rest/v1/app_link_visits'));

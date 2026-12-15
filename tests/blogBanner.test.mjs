@@ -110,7 +110,7 @@ test('every Spanish post in content/blog marks its article lang as Spanish', () 
 });
 
 let logged;
-const env = { ASSETS: { fetch: async () => new Response('asset') } };
+const env = { ASSETS: { fetch: async () => new Response('asset') }, IPHONE_WEB_FIRST: false /* store routing with the iPhone switch off; tests/worker.test.mjs checks it on */ };
 beforeEach(() => {
   logged = [];
   globalThis.fetch = async (url, init) => {

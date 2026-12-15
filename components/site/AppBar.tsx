@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { appStoreUrl, playStoreUrl, srcTag, webAppUrl, type AppPlatform, type CtaTag } from '@/lib/appLinks';
+import { IPHONE_WEB_FIRST, appStoreUrl, playStoreUrl, srcTag, webAppUrl, type AppPlatform, type CtaTag } from '@/lib/appLinks';
 import {
   appCardCampaign,
   appCardLayout,
@@ -78,8 +78,10 @@ function clientPlatform(): AppPlatform {
 // Mobile Safari shows Apple's own Smart App Banner (the apple-itunes-app meta
 // tag in app/layout.tsx), so the bar stays out of its way there. In-app
 // browsers (Instagram, Facebook, TikTok...) and other iOS browsers don't show
-// Apple's banner, so they get the bar.
+// Apple's banner, so they get the bar. While IPHONE_WEB_FIRST is on, the
+// banner is left out (app/layout.tsx), so every iPhone gets the bar.
 function showsAppleBanner(): boolean {
+  if (IPHONE_WEB_FIRST) return false;
   const ua = navigator.userAgent || '';
   if (!/iPhone|iPod/i.test(ua)) return false;
   if (!/Safari\//.test(ua)) return false;
@@ -382,6 +384,52 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
               onClick={dismiss}
               aria-label={words.dismiss}
               className="flex-shrink-0 px-1.5 text-lg leading-none text-white/40 hover:text-white transition-colors"
+            >
+              &times;
+            </button>
+          </div>
+        </aside>
+      </>
+    );
+  }
+
+  // While IPHONE_WEB_FIRST is on, an iPhone's bar leads with the web app,
+  // credited to "bar_<page>" like the store badge, and keeps the App Store as
+  // a small link beside it.
+  if (platform === 'ios' && IPHONE_WEB_FIRST) {
+    const barSrc = srcTag('bar', page);
+    return (
+      <>
+        <div aria-hidden className="h-24" style={{ backgroundColor: '#07070d' }} />
+        <aside
+          aria-label="Join Tatulogue free"
+          style={{ ...font, paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+          className={`fixed inset-x-0 bottom-0 z-40 px-3 transition-all duration-500 ease-out ${slide}`}
+        >
+          <div className="flex items-center gap-3 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/95 p-2.5 pl-3 text-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+            <img src="/images/qr-logo.png" alt="" width={40} height={40} className="h-10 w-10 flex-shrink-0 rounded-[10px]" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold leading-tight">Tatulogue is free</p>
+              <p className="truncate text-xs text-white/55">
+                On the web &middot;{' '}
+                <a href={appStoreUrl(barSrc)} data-app-cta="app_bar" className="underline underline-offset-2">
+                  or App Store
+                </a>
+              </p>
+            </div>
+            <a
+              href={webAppUrl(tag, barSrc)}
+              data-app-cta="app_bar"
+              className="flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white"
+              style={{ background: 'linear-gradient(135deg, #F48D17, #F12711)' }}
+            >
+              Join free
+            </a>
+            <button
+              type="button"
+              onClick={dismiss}
+              aria-label="Dismiss"
+              className="flex-shrink-0 px-1 text-xl leading-none text-white/40 hover:text-white transition-colors"
             >
               &times;
             </button>
