@@ -6,6 +6,7 @@ import InlineStyle from '@/components/site/InlineStyle';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import { smartLinkUrl, webAppUrl } from '@/lib/appLinks';
 import { faqSchema, jsonLd, styleWords } from '@/lib/cities';
+import { artistPath, listName, styleDirectoryArtists } from '@/lib/artistPages';
 import {
   STYLES_PATH,
   STYLE_TOTALS,
@@ -109,6 +110,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
   const cities = styleInCities(s);
   const guide = styleBlogGuide(s);
   const others = getStyles().filter(o => o.slug !== s.slug);
+  const listed = styleDirectoryArtists(s.name);
 
   return (
     <main className="min-h-screen bg-[#07070d] text-white antialiased font-body overflow-x-hidden">
@@ -303,6 +305,32 @@ export default function StylePage({ params }: { params: { style: string } }) {
             )}
           </div>
         </section>
+
+        {/* Every verified artist who tags it, with a page on this site */}
+        {listed.length > 0 && (
+          <section aria-labelledby="artists">
+            <h2 id="artists" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
+              Verified {copy.inSentence} tattoo artists
+            </h2>
+            <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
+              Every verified artist who tags {copy.inSentence}, with their town. Each page shows their styles and shop,
+              and opens their work in the app. Busiest first, by posts in the app.
+            </p>
+            <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+              {listed.map(a => (
+                <li key={a.slug} className="text-white/70">
+                  <Link href={artistPath(a)} className={ACCENT}>
+                    {listName(a)}
+                  </Link>
+                  <span className="text-white/45">
+                    {' '}
+                    · {a.city}, {a.state}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* How to find one */}
         <section aria-labelledby="find" className="max-w-3xl">

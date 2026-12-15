@@ -4,14 +4,57 @@ import { ARTISTS, buildCtaUrl, getSocialIcon } from '../../../lib/artists';
 import AppCta from '@/components/site/AppCta';
 import { HeaderJoinButton } from '@/components/site/SiteChrome';
 import InlineStyle from '@/components/site/InlineStyle';
+import DirectoryArtistPage from '@/components/site/DirectoryArtistPage';
+import {
+  SHARE_CARD,
+  artistDescription,
+  artistTitle,
+  artistUrl,
+  getDirectoryArtist,
+  getDirectoryArtists,
+  isIndexable,
+} from '@/lib/artistPages';
+
+// Two kinds of page share this address: the hand-made pages in lib/artists.ts,
+// and one page for every other verified artist, built from the public profile
+// snapshot in content/artists/directory.json (components/site/DirectoryArtistPage).
+// A hand-made page wins its slug; tests/artistDirectory.test.mjs checks that no
+// slug is claimed twice.
+const isCurated = (slug: string) => Object.prototype.hasOwnProperty.call(ARTISTS, slug);
 
 export function generateStaticParams() {
-  return Object.values(ARTISTS)
+  const curated = Object.values(ARTISTS)
     .filter((a) => a.enabled !== false)
     .map((a) => ({ slug: a.slug }));
+  const directory = getDirectoryArtists()
+    .filter((a) => !isCurated(a.slug))
+    .map((a) => ({ slug: a.slug }));
+  return [...curated, ...directory];
+}
+
+function directoryMetadata(slug: string): Metadata {
+  const a = getDirectoryArtist(slug);
+  if (!a) return {};
+  const title = artistTitle(a);
+  const description = artistDescription(a);
+  const url = artistUrl(a);
+  const image = a.avatar
+    ? { url: a.avatar, alt: title }
+    : { url: `https://tatulogue.com${SHARE_CARD}`, width: 1200, height: 630, alt: 'Tatulogue' };
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    // A page with no bio and no posts stays live and linked, but out of search
+    // until the artist adds one (isIndexable in lib/artistDirectory.js).
+    ...(isIndexable(a) ? {} : { robots: { index: false, follow: true } }),
+    openGraph: { title, description, url, siteName: 'Tatulogue', type: 'profile', images: [image] },
+    twitter: { card: a.avatar ? 'summary' : 'summary_large_image', title, description, images: [image.url] },
+  };
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  if (!isCurated(params.slug)) return directoryMetadata(params.slug);
   const artist = ARTISTS[params.slug];
   if (!artist || artist.enabled === false) return {};
   const title = `${artist.name} at ${artist.shopName} | Tatulogue`;
@@ -33,6 +76,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 export default function ArtistPage({ params }: { params: { slug: string } }) {
+  if (!isCurated(params.slug)) {
+    const listed = getDirectoryArtist(params.slug);
+    if (!listed) notFound();
+    return <DirectoryArtistPage artist={listed} />;
+  }
   const artist = ARTISTS[params.slug];
   if (!artist || artist.enabled === false) notFound();
   const ctaUrl = buildCtaUrl(artist);

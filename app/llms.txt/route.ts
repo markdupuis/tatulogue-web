@@ -27,6 +27,7 @@ export function GET() {
     `- Tattoo artists by city: ${SITE_URL}/tattoo-artists`,
     ...getCities().map(c => `- Tattoo artists in ${c.city}, ${c.stateName}: ${SITE_URL}/tattoo-artists/${c.slug}`),
     `- Tattoo artists by style: ${SITE_URL}/tattoo-styles`,
+    `- Verified tattoo artists, one page each, by state: ${SITE_URL}/artists`,
     ...getStyles().map(s => `- ${styleCopy(s).display} tattoos: ${SITE_URL}/tattoo-styles/${s.slug}`),
     `- Tattoo meanings (what tattoo symbols mean, by culture and style, with sources): ${SITE_URL}/tattoo-meanings`,
     `- Significado de los tatuajes (the tattoo meanings in Spanish, for Mexico, with sources): ${SITE_URL}/significado-de-los-tatuajes`,
