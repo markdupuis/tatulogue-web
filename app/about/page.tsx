@@ -29,7 +29,7 @@ const FEATURES = [
   {
     name: 'Articles',
     detail:
-      'A community forum organized by Topic — Best Practices, Tutorials, Guest Spots — with exclusive Topics for verified artists.',
+      'A community forum organized by Topic — Best Practices, Tutorials, Guest Spots.',
   },
   {
     name: 'Search',
