@@ -95,7 +95,7 @@ export default function EditPostModal({ slug, title, onClose }: EditPostModalPro
           {loading ? (
             <p className="text-white/40">Loading post…</p>
           ) : loadError ? (
-            <p className="text-red-400">{loadError}</p>
+            <p className="text-[#F48D17]">{loadError}</p>
           ) : (
             <textarea
               value={content}
@@ -104,7 +104,7 @@ export default function EditPostModal({ slug, title, onClose }: EditPostModalPro
                 if (saveState !== 'idle') setSaveState('idle');
               }}
               spellCheck={false}
-              className="h-[55vh] w-full resize-none rounded-xl border border-white/8 bg-white/[0.02] p-4 font-mono text-sm leading-relaxed text-white/90 focus:border-violet-500 focus:outline-none"
+              className="h-[55vh] w-full resize-none rounded-xl border border-white/8 bg-white/[0.02] p-4 font-mono text-sm leading-relaxed text-white/90 focus:border-[#F48D17] focus:outline-none"
             />
           )}
         </div>
@@ -114,7 +114,7 @@ export default function EditPostModal({ slug, title, onClose }: EditPostModalPro
             {saveState === 'saved' && (
               <span className="text-green-400">Saved. Live in a few minutes once the site rebuilds.</span>
             )}
-            {saveState === 'error' && <span className="text-red-400">{saveError}</span>}
+            {saveState === 'error' && <span className="text-[#F48D17]">{saveError}</span>}
           </div>
           <div className="flex gap-2">
             <button
@@ -128,7 +128,7 @@ export default function EditPostModal({ slug, title, onClose }: EditPostModalPro
               type="button"
               onClick={handleSave}
               disabled={loading || !!loadError || saveState === 'saving'}
-              className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+              className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {saveState === 'saving' ? 'Saving…' : 'Save'}
             </button>

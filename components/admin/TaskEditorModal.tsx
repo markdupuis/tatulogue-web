@@ -327,7 +327,7 @@ export default function TaskEditorModal({
                       onClick={() => toggleAssignee(member.user_id)}
                       className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
                         selected
-                          ? 'border-transparent bg-[linear-gradient(135deg,#2B5876,#4E4376)] text-white'
+                          ? 'border-transparent bg-[linear-gradient(135deg,#2B5876,#000000)] text-white'
                           : 'border-white/8 text-white/50 hover:border-white/20 hover:text-white'
                       }`}
                     >
@@ -340,7 +340,7 @@ export default function TaskEditorModal({
             )}
           </div>
 
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-[#F48D17]">{error}</p>}
 
           <div className="flex items-center justify-between border-t border-white/8 pt-4">
             {isEdit ? (
@@ -348,7 +348,7 @@ export default function TaskEditorModal({
                 type="button"
                 onClick={handleDelete}
                 disabled={submitting}
-                className="text-sm text-white/40 hover:text-red-400 disabled:opacity-50"
+                className="text-sm text-white/40 hover:text-[#F48D17] disabled:opacity-50"
               >
                 Delete
               </button>
@@ -367,7 +367,7 @@ export default function TaskEditorModal({
               <button
                 type="submit"
                 disabled={submitting || !form.title.trim()}
-                className="rounded-xl bg-[linear-gradient(135deg,#2B5876,#4E4376)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="rounded-xl bg-[linear-gradient(135deg,#2B5876,#000000)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {submitting ? 'Saving…' : isEdit ? 'Save changes' : 'Create task'}
               </button>

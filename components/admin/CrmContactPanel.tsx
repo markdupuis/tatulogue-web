@@ -51,8 +51,8 @@ interface CrmContactPanelProps {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-violet-400 focus:outline-none';
-const BUTTON_CLASS = 'rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50';
+  'w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#F48D17] focus:outline-none';
+const BUTTON_CLASS = 'rounded-lg bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50';
 const GHOST_BUTTON_CLASS = 'rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:text-white hover:bg-white/[0.04]';
 const QUICK_ACTION_ACTIVITY: Record<string, ActivityType> = {
   call: 'call',
@@ -222,13 +222,13 @@ function ActivityLog({ contact, owners, onContactRefresh }: { contact: CrmContac
                   {` · ${owners.find((o) => o.id === a.performed_by)?.name ?? 'System'}`}
                   {a.duration_minutes ? ` · ${a.duration_minutes} min` : ''}
                 </div>
-                <button type="button" onClick={() => handleDelete(a.id)} className="text-xs text-white/30 hover:text-red-400">
+                <button type="button" onClick={() => handleDelete(a.id)} className="text-xs text-white/30 hover:text-[#F48D17]">
                   Delete
                 </button>
               </div>
               <p className="mt-1 whitespace-pre-wrap text-sm text-white/80">{a.summary}</p>
               <div className="mt-1 flex flex-wrap gap-2 text-xs">
-                {a.outcome && <span className="rounded-full bg-violet-600/15 px-2 py-0.5 text-violet-300">{labelFor(a.outcome)}</span>}
+                {a.outcome && <span className="rounded-full bg-[#F48D17]/15 px-2 py-0.5 text-[#F48D17]">{labelFor(a.outcome)}</span>}
                 {a.referral_asked && <span className="rounded-full bg-white/8 px-2 py-0.5 text-white/60">Referral asked</span>}
                 {a.signups_on_site > 0 && <span className="rounded-full bg-white/8 px-2 py-0.5 text-white/60">{a.signups_on_site} signups</span>}
                 {a.next_follow_up_at && <span className="rounded-full bg-white/8 px-2 py-0.5 text-white/60">Follow up {formatDate(a.next_follow_up_at)}</span>}
@@ -328,7 +328,7 @@ function Commitments({ contactId }: { contactId: string }) {
                   {labelFor(c.commitment_type)} · {labelFor(c.status)}
                   {c.amount_usd != null && ` · $${c.amount_usd}`}
                 </div>
-                <button type="button" onClick={() => handleDelete(c.id)} className="text-xs text-white/30 hover:text-red-400">
+                <button type="button" onClick={() => handleDelete(c.id)} className="text-xs text-white/30 hover:text-[#F48D17]">
                   Delete
                 </button>
               </div>
@@ -526,7 +526,7 @@ export default function CrmContactPanel({ contact, owners, onClose, onChanged, o
               {labelFor(contact.contact_type)}
               {contact.shop_name && ' · '}
               {contact.shop_name && contact.shop_contact_id ? (
-                <button type="button" onClick={() => onOpenContact(contact.shop_contact_id as string)} className="text-violet-300 hover:underline">
+                <button type="button" onClick={() => onOpenContact(contact.shop_contact_id as string)} className="text-[#F48D17] hover:underline">
                   {contact.shop_name}
                 </button>
               ) : (
@@ -615,7 +615,7 @@ export default function CrmContactPanel({ contact, owners, onClose, onChanged, o
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`px-3 py-2 text-sm ${tab === t ? 'border-b-2 border-violet-400 text-white' : 'text-white/40 hover:text-white'}`}
+              className={`px-3 py-2 text-sm ${tab === t ? 'border-b-2 border-[#F48D17] text-white' : 'text-white/40 hover:text-white'}`}
             >
               {labelFor(t)}
             </button>
@@ -639,7 +639,7 @@ export default function CrmContactPanel({ contact, owners, onClose, onChanged, o
         </div>
 
         <div className="mt-8 border-t border-white/8 pt-4">
-          <button type="button" onClick={handleDelete} className="text-xs text-white/30 hover:text-red-400">
+          <button type="button" onClick={handleDelete} className="text-xs text-white/30 hover:text-[#F48D17]">
             Delete contact
           </button>
         </div>

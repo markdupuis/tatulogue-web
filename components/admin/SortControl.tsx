@@ -17,7 +17,7 @@ export default function SortControl<T>({ columns, sort, onSort }: SortControlPro
         id="sort-by"
         value={sort?.key ?? NO_SORT}
         onChange={(e) => e.target.value && onSort(e.target.value)}
-        className="rounded-xl border border-white/8 bg-[#0c0c14] px-3 py-2 text-sm text-white focus:border-violet-400 focus:outline-none"
+        className="rounded-xl border border-white/8 bg-[#0c0c14] px-3 py-2 text-sm text-white focus:border-[#F48D17] focus:outline-none"
       >
         {!sort && <option value={NO_SORT}>Default</option>}
         {columns.map((c) => (

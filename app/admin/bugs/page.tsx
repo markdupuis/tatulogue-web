@@ -32,14 +32,14 @@ const STATUS_LABELS: Record<ReportStatus, string> = {
 };
 
 const STATUS_BADGE: Record<ReportStatus, string> = {
-  open: 'text-red-400 bg-red-400/10 border-red-400/20',
-  in_progress: 'text-[#9fb6dd] bg-[#2B5876]/15 border-[#4E4376]/30',
+  open: 'text-[#F48D17] bg-[#F48D17]/10 border-[#F48D17]/20',
+  in_progress: 'text-[#9fb6dd] bg-[#2B5876]/15 border-[#2B5876]/30',
   resolved: 'text-white/40 bg-white/5 border-white/10',
   closed: 'text-white/40 bg-white/5 border-white/10',
 };
 
 const PRIORITY_COLOR: Record<Priority, string> = {
-  critical: 'text-red-300',
+  critical: 'font-semibold text-[#F48D17]',
   high: 'text-orange-300',
   medium: 'text-yellow-300',
   low: 'text-white/40',
@@ -70,7 +70,7 @@ const REPORT_COLUMNS: TableColumn<BugReport>[] = [
 ];
 
 const inputClass =
-  'w-full rounded-lg border border-white/15 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-violet-400 focus:outline-none';
+  'w-full rounded-lg border border-white/15 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#F48D17] focus:outline-none';
 
 const EMPTY_NEW_REPORT: NewReport = {
   title: '',
@@ -82,7 +82,7 @@ const EMPTY_NEW_REPORT: NewReport = {
   actual_behavior: null,
 };
 
-const ACTIVE_TAB_GRADIENT = 'linear-gradient(135deg,#2B5876,#4E4376)';
+const ACTIVE_TAB_GRADIENT = 'linear-gradient(135deg,#2B5876,#000000)';
 
 const TYPE_TAB_LABELS: Record<ReportType | 'all', string> = {
   bug: 'Bugs',
@@ -93,7 +93,7 @@ const TYPE_TAB_LABELS: Record<ReportType | 'all', string> = {
 function pill(activeState: boolean): string {
   return `px-4 py-1.5 rounded-full text-sm border transition-colors ${
     activeState
-      ? 'bg-violet-600 border-violet-600 text-white'
+      ? 'bg-[linear-gradient(135deg,#F48D17,#F12711)] border-transparent text-black'
       : 'border-white/15 text-white/50 hover:border-white/30'
   }`;
 }
@@ -221,16 +221,16 @@ export default function BugsPage() {
   const filtered = table.rows;
 
   const stats = [
-    { label: 'Open', value: reports.filter((r) => r.status === 'open').length, color: 'text-red-400' },
+    { label: 'Open', value: reports.filter((r) => r.status === 'open').length, color: 'text-[#F48D17]' },
     { label: 'In Progress', value: reports.filter((r) => r.status === 'in_progress').length, color: 'text-[#9fb6dd]' },
     { label: 'Closed', value: reports.filter((r) => r.status === 'closed' || r.status === 'resolved').length, color: 'text-white/40' },
     {
       label: 'Critical',
       value: reports.filter((r) => r.priority === 'critical' && r.status === 'open').length,
-      color: 'text-red-300',
+      color: 'text-[#F48D17]',
     },
     { label: 'Bugs', value: reports.filter((r) => r.report_type === 'bug').length, color: 'text-orange-300' },
-    { label: 'Features', value: reports.filter((r) => r.report_type === 'feature_request').length, color: 'text-violet-400' },
+    { label: 'Features', value: reports.filter((r) => r.report_type === 'feature_request').length, color: 'text-white' },
   ];
 
   return (
@@ -263,7 +263,7 @@ export default function BugsPage() {
             <button
               type="button"
               onClick={() => setShowNewForm((v) => !v)}
-              className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500"
+              className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90"
             >
               {showNewForm ? 'Cancel' : '+ New report'}
             </button>
@@ -349,13 +349,13 @@ export default function BugsPage() {
                   </div>
                 </>
               )}
-              {createError && <p className="text-sm text-red-400">{createError}</p>}
+              {createError && <p className="text-sm text-[#F48D17]">{createError}</p>}
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   disabled={creating || !newReport.title.trim() || !newReport.description.trim()}
                   onClick={handleCreateReport}
-                  className="rounded-xl bg-violet-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+                  className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-1.5 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
                   {creating ? 'Saving…' : 'Save report'}
                 </button>
@@ -442,7 +442,7 @@ export default function BugsPage() {
                               className={`rounded-full border px-2 py-0.5 text-xs ${
                                 r.report_type === 'bug'
                                   ? 'border-orange-300/20 bg-orange-300/10 text-orange-300'
-                                  : 'border-violet-400/20 bg-violet-400/10 text-violet-400'
+                                  : 'border-[#2B5876]/50 bg-[#2B5876]/30 text-white'
                               }`}
                             >
                               {r.report_type === 'bug' ? 'Bug' : 'Feature'}
@@ -536,7 +536,7 @@ export default function BugsPage() {
                                 type="button"
                                 disabled={savingEdit || !editForm.title.trim()}
                                 onClick={() => handleSaveEdit(r.id)}
-                                className="rounded-xl bg-violet-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+                                className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-1.5 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
                               >
                                 {savingEdit ? 'Saving…' : 'Save changes'}
                               </button>
@@ -592,7 +592,7 @@ export default function BugsPage() {
                                 type="button"
                                 disabled={convertingId === r.id || isConverted}
                                 onClick={() => handleConvert(r)}
-                                className="rounded-xl bg-violet-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+                                className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-1.5 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
                               >
                                 {convertingId === r.id ? 'Converting…' : 'Convert to roadmap item'}
                               </button>
