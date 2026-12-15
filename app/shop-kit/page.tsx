@@ -108,7 +108,7 @@ export default function ShopKitPage() {
           style={{ background: 'rgba(43,88,118,0.3)' }}
         />
         <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-12 sm:pt-40 sm:pb-16">
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">FREE SHOP KIT · FOR ARTISTS</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-white/70">FREE SHOP KIT · FOR ARTISTS</p>
           <h1 className="font-display font-black leading-[0.95] tracking-[-0.035em] text-5xl sm:text-7xl max-w-4xl">
             Put Tatulogue on your counter.
           </h1>
@@ -150,11 +150,11 @@ export default function ShopKitPage() {
       {/* ── Why ── */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid gap-12 lg:grid-cols-2">
         <div>
-          <p className="text-xs tracking-[0.3em] font-medium mb-4 text-[#F5AF19]">WHAT YOUR CLIENTS GET</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-4 text-white/70">WHAT YOUR CLIENTS GET</p>
           <h2 className="font-display font-extrabold text-3xl tracking-[-0.03em] mb-6">A better way to find their next artist</h2>
           <ul className="space-y-5">
             {FOR_CLIENTS.map((f) => (
-              <li key={f.name} className="border-l-2 border-[#F12711] pl-4">
+              <li key={f.name} className="border-l-2 pl-4 [border-image:linear-gradient(180deg,#F48D17,#F12711)_1]">
                 <h3 className="font-semibold">{f.name}</h3>
                 <p className="mt-1 text-sm text-white/60 leading-relaxed">{f.detail}</p>
               </li>
@@ -162,11 +162,11 @@ export default function ShopKitPage() {
           </ul>
         </div>
         <div>
-          <p className="text-xs tracking-[0.3em] font-medium mb-4 text-[#8ea4cf]">WHAT&apos;S IN IT FOR YOU</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-4 text-white/70">WHAT&apos;S IN IT FOR YOU</p>
           <h2 className="font-display font-extrabold text-3xl tracking-[-0.03em] mb-6">Your clients, one scan from your work</h2>
           <ul className="space-y-5">
             {FOR_ARTISTS.map((f) => (
-              <li key={f.name} className="border-l-2 border-[#4E4376] pl-4">
+              <li key={f.name} className="border-l-2 pl-4 [border-image:linear-gradient(180deg,#2B5876,#000000)_1]">
                 <h3 className="font-semibold">{f.name}</h3>
                 <p className="mt-1 text-sm text-white/60 leading-relaxed">{f.detail}</p>
               </li>
@@ -185,7 +185,7 @@ export default function ShopKitPage() {
               <dd className="mt-2 text-sm text-white/60 leading-relaxed">
                 {f.a}{' '}
                 {f.link && (
-                  <Link href={f.link.href} className="text-[#F5AF19] hover:text-white transition-colors">
+                  <Link href={f.link.href} className="text-white underline decoration-white/40 hover:decoration-white transition-colors">
                     {f.link.label}
                   </Link>
                 )}

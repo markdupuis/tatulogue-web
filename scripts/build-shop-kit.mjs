@@ -30,7 +30,6 @@ const fonts = {
   inter700: await dataUrl(pub('shop-kit/fonts/Inter-700.woff'), 'font/woff'),
   inter900: await dataUrl(pub('shop-kit/fonts/Inter-900.woff'), 'font/woff'),
 };
-const qrLogoHref = await dataUrl(pub('images/qr-logo.png'), 'image/png');
 
 const browser = await chromium.launch();
 try {
@@ -45,13 +44,13 @@ try {
       `<!doctype html><html><head><style>@page{margin:0}html,body{margin:0;padding:0}svg{display:block}</style></head><body>${svg}</body></html>`;
 
     // PNG: 100 units per inch x 3 = 300 dpi.
-    await page.setContent(html(kitSvg({ item, fonts, qrLogoHref })));
+    await page.setContent(html(kitSvg({ item, fonts })));
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(200);
     await page.screenshot({ path: pub('shop-kit', `${spec.file}.png`), clip: { x: 0, y: 0, width: spec.width, height: spec.height } });
 
     // PDF at the exact paper size.
-    await page.setContent(html(kitSvg({ item, fonts, qrLogoHref, physicalSize: true })));
+    await page.setContent(html(kitSvg({ item, fonts, physicalSize: true })));
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(200);
     const pdf = await page.pdf({

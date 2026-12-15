@@ -59,14 +59,13 @@ async function toDataUrl(url: string): Promise<string> {
   });
 }
 
-async function loadAssets(): Promise<{ fonts: Fonts; qrLogoHref: string }> {
-  const [inter500, inter700, inter900, qrLogoHref] = await Promise.all([
+async function loadAssets(): Promise<{ fonts: Fonts }> {
+  const [inter500, inter700, inter900] = await Promise.all([
     toDataUrl('/shop-kit/fonts/Inter-500.woff'),
     toDataUrl('/shop-kit/fonts/Inter-700.woff'),
     toDataUrl('/shop-kit/fonts/Inter-900.woff'),
-    toDataUrl('/images/qr-logo.png'),
   ]);
-  return { fonts: { inter500, inter700, inter900 }, qrLogoHref };
+  return { fonts: { inter500, inter700, inter900 } };
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -131,7 +130,7 @@ async function makeFile(svg: string, item: Item, format: Format): Promise<Blob> 
 export default function ShopKitClient() {
   const [shopName, setShopName] = useState('');
   const [theme, setTheme] = useState<Theme>('light');
-  const [assets, setAssets] = useState<{ fonts: Fonts; qrLogoHref: string } | null>(null);
+  const [assets, setAssets] = useState<{ fonts: Fonts } | null>(null);
   const [assetError, setAssetError] = useState(false);
   const [previews, setPreviews] = useState<Partial<Record<Item, string>>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -212,7 +211,7 @@ export default function ShopKitClient() {
             maxLength={40}
             placeholder="e.g. Your Shop Tattoo Co."
             autoComplete="organization"
-            className="w-full rounded-xl border border-white/15 bg-[#07070d] px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-[#F5AF19] focus:outline-none"
+            className="w-full rounded-xl border border-white/15 bg-[#07070d] px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-white focus:outline-none"
           />
           <span className="block mt-2 text-xs text-white/45 leading-relaxed">
             Prints &ldquo;From the counter at&nbsp;&hellip;&rdquo; on the bottom line and gives your code its own tag.
@@ -240,12 +239,12 @@ export default function ShopKitClient() {
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 text-sm text-[#F5AF19]">
+        <p role="alert" className="mt-4 text-sm text-white">
           {error}
         </p>
       )}
       {assetError && !readyMade && (
-        <p role="alert" className="mt-4 text-sm text-[#F5AF19]">
+        <p role="alert" className="mt-4 text-sm text-white">
           The designer could not load. The ready-made files below still work: clear the shop name and pick Light.
         </p>
       )}
