@@ -54,7 +54,7 @@ If you're a tattoer on Tatulogue and you want to be part of the series, get your
 
 What we're looking for: a genuine body of work, healed portfolio examples, and a story that's specific to you. Not everyone has a linear path into tattooing. The more specific and honest the story, the better the feature.
 
-The series runs monthly. If you're not on Tatulogue yet, [set up your artist profile](https://app.tatulogue.com) and get your portfolio live. That's the starting point.
+The series runs monthly. If you're not on Tatulogue yet, [set up your artist profile](https://app.tatulogue.com) and get your portfolio live. That's the starting point. Our [page for tattoo artists](/for-tattoo-artists) walks through it in five steps.
 
 ## For Collectors: How to Use the Series
 

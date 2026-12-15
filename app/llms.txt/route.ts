@@ -21,6 +21,8 @@ export function GET() {
     '## Key pages',
     `- What is Tatulogue: ${SITE_URL}/blog/what-is-tatulogue`,
     `- Blog: ${SITE_URL}/blog`,
+    `- For tattoo artists (free portfolio app: upload work, tag styles, get found by style and location; no AI content): ${SITE_URL}/for-tattoo-artists`,
+    `- App para tatuadores (the artists page in Spanish, for Mexico): ${SITE_URL}/app-para-tatuadores`,
     `- Tattoo conventions 2027 (US, Canada, Mexico): ${SITE_URL}/tattoo-conventions-2027`,
     `- Tattoo artists by city: ${SITE_URL}/tattoo-artists`,
     ...getCities().map(c => `- Tattoo artists in ${c.city}, ${c.stateName}: ${SITE_URL}/tattoo-artists/${c.slug}`),

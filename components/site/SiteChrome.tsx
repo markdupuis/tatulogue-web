@@ -33,6 +33,7 @@ export function SiteHeader({
         <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
           <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
+            <Link href="/for-tattoo-artists" className="hover:text-white transition-colors">For artists</Link>
             <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
             <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
             <Link href="/store" className="hover:text-white transition-colors">Store</Link>
@@ -80,6 +81,7 @@ export function SiteFooter() {
           <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
             <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
+            <Link href="/for-tattoo-artists" className="hover:text-white transition-colors">For tattoo artists</Link>
             <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
             <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
             <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>

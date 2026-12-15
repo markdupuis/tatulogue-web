@@ -95,7 +95,7 @@ We also run an [artist spotlight series](/blog/artist-spotlight-series), if you'
 
 ## How to Get Set Up on Tatulogue
 
-Getting your portfolio on Tatulogue doesn't require rebuilding everything. Here's how it works:
+Getting your portfolio on Tatulogue doesn't require rebuilding everything. Here's how it works (our [page for tattoo artists](/for-tattoo-artists) has the short version):
 
 **1. Claim your artist profile at [app.tatulogue.com](https://app.tatulogue.com)**
 Set your location, your styles, your booking status. This is the information collectors are searching for: it needs to be accurate.
