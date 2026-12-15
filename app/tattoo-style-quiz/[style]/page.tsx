@@ -21,7 +21,7 @@ import ShareResult from '../ShareResult';
 
 // One page per quiz result, at /tattoo-style-quiz/<slug>: the quiz opens it
 // on the last answer, and it is the link people share. Its title, description
-// and share card (public/images/share/quiz/<slug>.png) name the style, so a
+// and share card (public/images/share/quiz/<slug>.jpg) name the style, so a
 // shared result shows what the sharer got. Only styles with a style page get
 // one. Kept out of search (noindex, follow): the style pages are the pages to
 // rank, and these are for sharing.
