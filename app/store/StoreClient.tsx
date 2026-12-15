@@ -148,6 +148,11 @@ function garmentImage(product: Product): string {
   return product.variants[0]?.image || product.thumbnail;
 }
 
+function cartImage(product: Product, variant: ProductVariant | undefined): string {
+  if (product.detail_label && product.detail_image) return product.detail_image;
+  return variant?.image || product.thumbnail;
+}
+
 // ── Analytics (GA4 via the gtag snippet in app/layout.tsx) ──────────────
 // Never let tracking break the page: gtag may be blocked or missing.
 
@@ -917,7 +922,9 @@ function ProductDetail({
         name: product.name,
         variant_name: variant.name,
         price_cents: variant.price_cents,
-        image: variant.image || product.thumbnail,
+        // A back-print tee is told apart by its back: all four share the same
+        // front (a small chest logo), so the cart line shows the back print.
+        image: cartImage(product, variant),
       },
       qty
     );
