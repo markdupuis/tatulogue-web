@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   },
 };
 
-const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
+const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #000000)';
 
 const CAT_COLORS: Record<string, string> = {
-  education: 'bg-[#2B5876]/20 text-[#9db8d4] border-[#4E4376]/40',
+  education: 'bg-[#2B5876]/20 text-white border-white/15',
   spotlight: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
   trends: 'bg-amber-950/30 text-amber-300 border-amber-700/40',
   updates: 'bg-zinc-800/50 text-zinc-300 border-zinc-700/50',
@@ -41,7 +41,7 @@ function FeaturedCard({ post }: { post: PostMeta }) {
 
   return (
     <Link href={`/blog/${post.slug}`} className="group block">
-      <div className="rounded-2xl border border-white/8 bg-white/[0.03] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-[#4E4376]/55 hover:shadow-2xl hover:shadow-[#2B5876]/20 md:flex">
+      <div className="rounded-2xl border border-white/8 bg-white/[0.03] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-white/30 hover:shadow-2xl hover:shadow-[#2B5876]/20 md:flex">
         <div className="md:w-[55%] bg-gradient-to-br from-zinc-800 to-zinc-900 aspect-video md:aspect-auto flex items-center justify-center text-7xl font-black text-white/10 flex-shrink-0 overflow-hidden">
           {post.coverImage ? (
             <img
@@ -62,7 +62,7 @@ function FeaturedCard({ post }: { post: PostMeta }) {
             </span>
             <span className="text-white/40 text-sm">{post.readTime} min read</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight mb-3 transition-colors group-hover:text-[#F5AF19]">
+          <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight mb-3 transition-colors tl-group-warm">
             {post.title}
           </h2>
           <p className="text-white/50 leading-relaxed mb-6 line-clamp-3">{post.description}</p>
@@ -100,7 +100,7 @@ export default function BlogIndex() {
       <InlineStyle css={`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
       `} />
 
@@ -108,7 +108,7 @@ export default function BlogIndex() {
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</Link>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <Link href="/blog" className="text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
@@ -130,7 +130,7 @@ export default function BlogIndex() {
         />
         <div
           className="absolute -top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.16), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.16), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-6xl mx-auto px-6">
@@ -240,7 +240,7 @@ export default function BlogIndex() {
               className="absolute -top-24 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full blur-[120px]"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(43,88,118,0.32), rgba(241,39,17,0.12) 55%, transparent 75%)',
+                  'radial-gradient(circle, rgba(43,88,118,0.32), rgba(244,141,23,0.12) 55%, transparent 75%)',
               }}
             />
           </div>
@@ -259,7 +259,7 @@ export default function BlogIndex() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>

@@ -101,7 +101,7 @@ export default function ShopKitPage() {
       <section className="relative overflow-hidden">
         <div
           className="absolute -top-24 right-[-10rem] w-[36rem] h-[36rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'rgba(241,39,17,0.22)' }}
+          style={{ background: 'rgba(244,141,23,0.22)' }}
         />
         <div
           className="absolute bottom-[-12rem] left-[-10rem] w-[32rem] h-[32rem] rounded-full blur-[150px] pointer-events-none"
@@ -118,7 +118,7 @@ export default function ShopKitPage() {
           </p>
           <a
             href="#kit"
-            className="mt-8 inline-block tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
+            className="mt-8 inline-block tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-black shadow-[0_0_40px_-10px_rgba(244,141,23,0.8)]"
           >
             Get the files &darr;
           </a>

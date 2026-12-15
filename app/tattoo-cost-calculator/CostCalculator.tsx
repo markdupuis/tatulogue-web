@@ -21,7 +21,7 @@ import {
   regionFromQuery,
 } from '@/lib/costEstimator';
 
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 function Choice({
   active,
@@ -41,7 +41,7 @@ function Choice({
       aria-pressed={active}
       className={`rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
         active
-          ? 'border-[#F5AF19] bg-[#F5AF19]/10 text-white'
+          ? 'border-white bg-white/10 text-white'
           : 'border-white/10 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white'
       }`}
     >
@@ -220,7 +220,7 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
         <ol className="mt-5 space-y-2.5 text-sm">
           {result.steps.map((s, i) => (
             <li key={s.id} className="flex gap-3">
-              <span className="text-[#F5AF19] tabular-nums">{i + 1}.</span>
+              <span className="tl-text-warm tabular-nums">{i + 1}.</span>
               <span className="text-white/65 leading-snug">
                 {stepText[s.id]}:{' '}
                 <span className="text-white whitespace-nowrap tabular-nums">{rangeText(s.range.low, s.range.high, cur)}</span>
@@ -228,7 +228,7 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
             </li>
           ))}
           <li className="flex gap-3">
-            <span className="text-[#F5AF19] tabular-nums">{result.steps.length + 1}.</span>
+            <span className="tl-text-warm tabular-nums">{result.steps.length + 1}.</span>
             <span className="text-white/65 leading-snug">Rounded to the nearest {cur === 'MXN' ? 'MX$50' : '$10'}.</span>
           </li>
         </ol>
@@ -262,7 +262,7 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
         <a
           href={appHref}
           data-app-cta="tool_cost_result"
-          className="tl-btn-energy mt-6 inline-flex w-full justify-center rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]"
+          className="tl-btn-energy mt-6 inline-flex w-full justify-center rounded-full px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]"
         >
           Find a {styleLabel === 'Something else' ? '' : `${styleLabel.toLowerCase()} `}artist and ask for a quote &rarr;
         </a>

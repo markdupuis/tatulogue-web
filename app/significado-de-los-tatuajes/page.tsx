@@ -22,7 +22,7 @@ import {
 // as on the Spanish blog posts; lang="es-MX" on the header sends its phone
 // button to the Mexican App Store.
 
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 const SRC = MEANINGS_ES_SRC;
 // Every app link on this page goes through the /app smart link under SRC;
 // cc=mx opens the Mexican App Store on iPhones.
@@ -101,7 +101,7 @@ export default function SignificadoDeLosTatuajesPage() {
         <section className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
           <div
             className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
             aria-hidden
           />
           <div className="relative max-w-5xl mx-auto px-6">
@@ -110,7 +110,7 @@ export default function SignificadoDeLosTatuajesPage() {
               <span className="mx-2">/</span>
               <span className="text-white/70">Significado de los tatuajes</span>
             </nav>
-            <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">SIGNIFICADO DE LOS TATUAJES</p>
+            <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">SIGNIFICADO DE LOS TATUAJES</p>
             <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
               ¿Qué significa tu tatuaje?
             </h1>
@@ -133,7 +133,7 @@ export default function SignificadoDeLosTatuajesPage() {
                     className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 transition-colors hover:border-white/25"
                   >
                     <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-2">{g.meanings.join(' · ')}</p>
-                    <h2 className="font-display text-2xl font-black tracking-tight mb-3 group-hover:text-[#F5AF19] transition-colors">
+                    <h2 className="font-display text-2xl font-black tracking-tight mb-3 tl-group-warm transition-colors">
                       Tatuaje de {g.symbol.toLowerCase()}: significado
                     </h2>
                     <p className="text-white/60 text-sm leading-relaxed mb-4">{post.description}</p>
@@ -172,7 +172,7 @@ export default function SignificadoDeLosTatuajesPage() {
                 .
               </p>
               <p>
-                <a href={APP_HREF} data-app-cta={`${SRC}_text`} className="font-semibold text-[#F5AF19] hover:text-white">
+                <a href={APP_HREF} data-app-cta={`${SRC}_text`} className="font-semibold tl-text-warm hover:opacity-75">
                   Descarga la app gratis y busca tatuador por estilo &rarr;
                 </a>
               </p>

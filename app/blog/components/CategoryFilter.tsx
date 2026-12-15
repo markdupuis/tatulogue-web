@@ -12,10 +12,10 @@ const CATEGORY_LABELS: Record<string, string> = {
   about: 'About Tatulogue',
 };
 
-const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
+const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #000000)';
 
 const CAT_COLORS: Record<string, string> = {
-  education: 'bg-[#2B5876]/20 text-[#9db8d4] border-[#4E4376]/40',
+  education: 'bg-[#2B5876]/20 text-white border-white/15',
   spotlight: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
   trends: 'bg-amber-950/30 text-amber-300 border-amber-700/40',
   updates: 'bg-zinc-800/50 text-zinc-300 border-zinc-700/50',
@@ -43,7 +43,7 @@ function PostCard({ post }: { post: PostMeta }) {
 
   return (
     <Link href={`/blog/${post.slug}`} className="group block">
-      <div className="h-full rounded-xl border border-white/8 bg-white/[0.03] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-[#4E4376]/55 hover:shadow-xl hover:shadow-[#2B5876]/20 flex flex-col">
+      <div className="h-full rounded-xl border border-white/8 bg-white/[0.03] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-white/30 hover:shadow-xl hover:shadow-[#2B5876]/20 flex flex-col">
         <div className="aspect-video bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center text-5xl font-black text-white/10 overflow-hidden flex-shrink-0">
           {post.coverImage ? (
             <img
@@ -61,7 +61,7 @@ function PostCard({ post }: { post: PostMeta }) {
               {catLabel}
             </span>
           </div>
-          <h2 className="text-lg font-bold leading-snug mb-2 line-clamp-2 transition-colors group-hover:text-[#F5AF19]">
+          <h2 className="text-lg font-bold leading-snug mb-2 line-clamp-2 transition-colors tl-group-warm">
             {post.title}
           </h2>
           <p className="text-white/50 text-sm leading-relaxed line-clamp-3 flex-1 mb-4">
@@ -114,8 +114,8 @@ export default function CategoryFilter({ posts, featuredSlug }: CategoryFilterPr
             onClick={() => setActiveCategory(cat.key)}
             className={`px-5 py-2.5 rounded-full text-sm font-medium border transition-all ${
               activeCategory === cat.key
-                ? 'border-[#4E4376]/70 text-white bg-gradient-to-br from-[#2B5876]/50 to-[#4E4376]/50'
-                : 'bg-white/5 border-white/10 text-white/60 hover:border-[#F12711]/60 hover:text-[#F5AF19]'
+                ? 'border-white/40 text-white bg-gradient-to-br from-[#2B5876]/60 to-black/60'
+                : 'bg-white/5 border-white/10 text-white/60 hover:border-white/50 hover:text-white'
             }`}
           >
             {cat.label}

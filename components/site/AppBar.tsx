@@ -308,7 +308,7 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
               data-app-cta={cardSrc}
               target="_blank"
               rel="noopener"
-              className="mt-1.5 inline-block text-xs font-semibold text-[#F5AF19] hover:text-white transition-colors"
+              className="mt-1.5 inline-block text-xs font-semibold tl-text-warm hover:opacity-75 transition-colors"
             >
               {words.shortWeb} &rarr;
             </a>
@@ -338,7 +338,7 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
               data-app-cta={cardSrc}
               target="_blank"
               rel="noopener"
-              className="mt-2 inline-block text-sm font-semibold text-[#F5AF19] hover:text-white transition-colors"
+              className="mt-2 inline-block text-sm font-semibold tl-text-warm hover:opacity-75 transition-colors"
             >
               {words.web} &rarr;
             </a>
@@ -374,8 +374,8 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
             <a
               href={blogBannerHref(postLang)}
               data-app-cta={bannerSrc}
-              className="flex-shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white"
-              style={{ background: 'linear-gradient(135deg, #F12711, #F5AF19)' }}
+              className="flex-shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-black"
+              style={{ background: 'linear-gradient(135deg, #F48D17, #F12711)' }}
             >
               {words.button}
             </a>
@@ -420,7 +420,7 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
             <a
               href={webAppUrl(tag, barSrc)}
               data-app-cta="app_bar"
-              className="flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white"
+              className="flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-black"
               style={{ background: 'linear-gradient(135deg, #F48D17, #F12711)' }}
             >
               Join free
@@ -461,8 +461,8 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
           <a
             href={storeHref}
             data-app-cta="app_bar"
-            className="flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white"
-            style={{ background: 'linear-gradient(135deg, #F12711, #F5AF19)' }}
+            className="flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-black"
+            style={{ background: 'linear-gradient(135deg, #F48D17, #F12711)' }}
           >
             Get the app
           </a>
