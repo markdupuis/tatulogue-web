@@ -12,6 +12,7 @@ import {
   artistUrl,
   getDirectoryArtist,
   getDirectoryArtists,
+  isIndexable,
 } from '@/lib/artistPages';
 
 // Two kinds of page share this address: the hand-made pages in lib/artists.ts,
@@ -44,6 +45,9 @@ function directoryMetadata(slug: string): Metadata {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
+    // A page with no bio and no posts stays live and linked, but out of search
+    // until the artist adds one (isIndexable in lib/artistDirectory.js).
+    ...(isIndexable(a) ? {} : { robots: { index: false, follow: true } }),
     openGraph: { title, description, url, siteName: 'Tatulogue', type: 'profile', images: [image] },
     twitter: { card: a.avatar ? 'summary' : 'summary_large_image', title, description, images: [image.url] },
   };

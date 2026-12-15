@@ -13,6 +13,7 @@ import {
   cityFor,
   displayName,
   findArtist,
+  indexableArtists,
   nearbyArtists,
   pageArtists,
   stylePagesFor,
@@ -32,6 +33,11 @@ export function getDirectory(): Directory {
 /** Every artist with a page of their own at /artists/<slug>. */
 export function getDirectoryArtists(): DirectoryArtist[] {
   return pageArtists(directory);
+}
+
+/** The artists whose page goes in the sitemap (see isIndexable). */
+export function getIndexableDirectoryArtists(): DirectoryArtist[] {
+  return indexableArtists(directory);
 }
 
 export function getDirectoryArtist(slug: string): DirectoryArtist | undefined {

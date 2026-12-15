@@ -26,6 +26,8 @@ import {
   byRegion,
   cityFor,
   displayName,
+  indexableArtists,
+  isIndexable,
   lineIsPrivate,
   normalizeArtist,
   pageArtists,
@@ -198,7 +200,7 @@ test('the index groups every artist once, and the sitemap and artists page link 
   assert.equal(new Set(grouped).size, grouped.length);
   assert.ok(existsSync(new URL('../app/artists/page.tsx', import.meta.url)));
   const sitemap = read('app/sitemap.ts');
-  assert.match(sitemap, /getDirectoryArtists\(\)/);
+  assert.match(sitemap, /getIndexableDirectoryArtists\(\)/);
   assert.match(sitemap, /\$\{BASE_URL\}\/artists`/);
   const route = read('app/artists/[slug]/page.tsx');
   assert.match(route, /getDirectoryArtists\(\)\s*\.filter\(\(a\) => !isCurated\(a\.slug\)\)/);
@@ -248,4 +250,93 @@ test('display names drop emoji and taglines but keep the name', () => {
   assert.equal(displayName({ ...base, name: 'Izzy Bump//Denver Tattoo Artist' }), 'Izzy Bump');
   // Names that are also object keys don't pass for hand-made pages.
   assert.equal(normalizeArtist({ username: 'constructor', city: 'Ogden', state: 'Utah' }).curatedSlug, undefined);
+});
+
+// Hand-made pages that are switched off (enabled: false in lib/artists.ts).
+const disabledCurated = new Set(
+  artistsTs
+    .split(/\n(?=\s{2}'[^']+': \{)/)
+    .filter((block) => /^\s{4}enabled: false/m.test(block))
+    .map((block) => block.match(/^\s{4}slug: '([^']+)'/m)?.[1])
+    .filter(Boolean),
+);
+
+test('an artist with a hand-made page gets no second page, and their handle sends visitors to it', () => {
+  // dgtattoos is Daniel Greene of Black Bumble Tattoo, Clearfield (same shop and styles).
+  assert.equal(CURATED_PAGES.dgtattoos, 'daniel-greene');
+  const dg = directory.artists.find((a) => a.username === 'dgtattoos');
+  assert.ok(dg, 'dgtattoos is in the snapshot');
+  assert.equal(dg.curatedSlug, 'daniel-greene');
+  assert.equal(artistPath(dg), '/artists/daniel-greene');
+  assert.ok(!pageArtists(directory).some((a) => a.slug === 'dgtattoos'), 'no page of its own');
+  assert.equal(normalizeArtist({ username: 'dgtattoos', city: 'Clearfield', state: 'Utah' }).curatedSlug, 'daniel-greene');
+
+  // Every handle in CURATED_PAGES is in step with the snapshot, and points at a
+  // hand-made page that is switched on (a switched-off one would be a 404).
+  assert.ok(disabledCurated.has('dane-smith'), 'reads enabled: false from lib/artists.ts');
+  for (const [handle, slug] of Object.entries(CURATED_PAGES)) {
+    assert.ok(curatedSlugs.has(slug), slug);
+    assert.ok(!disabledCurated.has(slug), `${handle} -> ${slug}, which is switched off`);
+    const a = directory.artists.find((x) => x.username === handle);
+    if (a) assert.equal(a.curatedSlug, slug, handle);
+  }
+  for (const a of directory.artists) {
+    if (a.curatedSlug) assert.equal(CURATED_PAGES[a.username], a.curatedSlug, a.username);
+  }
+
+  // /artists/<handle> is a permanent redirect to the hand-made page.
+  const redirects = read('public/_redirects')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+    .map((l) => l.split(/\s+/));
+  for (const [handle, slug] of Object.entries(CURATED_PAGES)) {
+    const from = `/artists/${slugForUsername(handle)}`;
+    const hit = redirects.filter(([src]) => src === from);
+    assert.equal(hit.length, 1, `one redirect from ${from}`);
+    assert.deepEqual(hit[0], [from, `/artists/${slug}`, '301']);
+  }
+  // No redirect hides a page that is built.
+  const built = new Set([...pageArtists(directory).map((a) => `/artists/${a.slug}`), ...[...curatedSlugs].map((s) => `/artists/${s}`)]);
+  for (const [src] of redirects) assert.ok(!built.has(src), `${src} is a page, not a redirect`);
+});
+
+test('pages with no bio and no posts stay live but out of search, by the snapshot alone', () => {
+  const base = { username: 'someone', city: 'Ogden', state: 'UT', styles: [] };
+  assert.equal(isIndexable({ ...base, bio: '', posts: 0 }), false);
+  assert.equal(isIndexable({ ...base, bio: '   ', posts: 0 }), false);
+  assert.equal(isIndexable({ ...base, bio: 'Black and grey all day', posts: 0 }), true);
+  assert.equal(isIndexable({ ...base, bio: '', posts: 3 }), true);
+
+  const pages = pageArtists(directory);
+  const thin = pages.filter((a) => !a.bio && a.posts === 0);
+  assert.ok(thin.length > 0);
+  assert.deepEqual(
+    indexableArtists(directory).map((a) => a.slug),
+    pages.filter((a) => a.bio || a.posts > 0).map((a) => a.slug),
+  );
+  for (const a of thin) assert.equal(isIndexable(a), false, a.slug);
+
+  // The route tells search engines to skip them (and still follow their links),
+  // and the sitemap lists only the indexable ones; the pages themselves are
+  // still built and linked from the index, city and style pages.
+  const route = read('app/artists/[slug]/page.tsx');
+  assert.match(route, /isIndexable\(a\) \? \{\} : \{ robots: \{ index: false, follow: true \} \}/);
+  const sitemap = read('app/sitemap.ts');
+  assert.doesNotMatch(sitemap, /getDirectoryArtists\(\)/);
+  assert.match(sitemap, /getIndexableDirectoryArtists\(\)/);
+});
+
+test('artist pages use the owner\u2019s colours: blue to black, with black and white; no violet, light blue or amber', () => {
+  for (const file of ['components/site/DirectoryArtistPage.tsx', 'app/artists/page.tsx']) {
+    const code = read(file).replace(/^\s*\/\/.*$/gm, '');
+    for (const banned of [/#4E4376/i, /78,\s*67,\s*118/, /#9db8d4/i, /157,\s*184,\s*212/, /#F5AF19/i, /#6B4FFF/i, /#8E2DE2/i]) {
+      assert.doesNotMatch(code, banned, `${file}: ${banned}`);
+    }
+  }
+  const page = read('components/site/DirectoryArtistPage.tsx');
+  assert.match(page, /const ARTIST_BLUE = '#2B5876';/);
+  assert.match(page, /const ARTIST_BLACK = '#000000';/);
+  assert.match(page, /const ARTIST_GRADIENT = `linear-gradient\(135deg, \$\{ARTIST_BLUE\}, \$\{ARTIST_BLACK\}\)`;/);
+  assert.match(page, /const HERO_GLOW = 'rgba\(43,88,118,0\.35\)';/);
 });

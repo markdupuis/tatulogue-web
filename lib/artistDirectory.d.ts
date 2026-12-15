@@ -70,6 +70,8 @@ export declare function plainName(value: string): string;
 export declare function normalizeArtist(row: unknown, options?: { showWork?: boolean }): DirectoryArtist | null;
 export declare function buildDirectory(rows: unknown[], options?: { countedOn?: string; showWork?: boolean }): Directory;
 export declare function pageArtists(directory: Directory): DirectoryArtist[];
+export declare function isIndexable(a: DirectoryArtist): boolean;
+export declare function indexableArtists(directory: Directory): DirectoryArtist[];
 export declare function findArtist(directory: Directory, slug: string): DirectoryArtist | undefined;
 export declare function displayName(a: DirectoryArtist): string;
 export declare function placeLine(a: DirectoryArtist): string;

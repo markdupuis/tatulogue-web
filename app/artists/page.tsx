@@ -20,7 +20,11 @@ import {
 // Every verified artist with a page on the site, by state and province, so
 // each page is one click from a page search engines already know.
 
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+// Links and small accent text are white: the owner's colours are gradients,
+// orange to red and blue with black, with black and white; rule 5 of the
+// project's brand/colors.md makes small accent text white (no light blue).
+// The same as the artist pages (components/site/DirectoryArtistPage.tsx).
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 const SRC = 'artist_index';
 
 const count = getDirectory().artists.length;
@@ -63,7 +67,7 @@ export default function ArtistsIndexPage() {
 
       <section className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
         <div className="relative max-w-5xl mx-auto px-6">
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#9db8d4]">VERIFIED TATTOO ARTISTS</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-white/70">VERIFIED TATTOO ARTISTS</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             Tattoo artists on Tatulogue, by state
           </h1>

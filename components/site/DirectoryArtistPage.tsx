@@ -28,13 +28,32 @@ import {
 // land here from search; the buttons send them into the app under the
 // artist's own src (artist_<handle>), so app_link_visits counts the page.
 
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
-const ARTIST_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
+// Colours. The owner's rule comes first: logo and name white only; colours are
+// gradients, orange to red for fans and blue with black (and white) for
+// artists; no violet, no amber (the owner, 15 Dec 2026, written up with hex
+// values in the project's brand/colors.md). Where each value comes from:
+// - ARTIST_BLUE #2B5876: the app's artistGradientStart (Tat-logue
+//   lib/theme.dart line 19), the blue the owner's "blue with black" starts on.
+// - ARTIST_BLACK #000000: the app's pureBlack (lib/theme.dart line 7), where
+//   the artist gradient now ends (it ended in violet #4E4376 before; the
+//   owner's rule overrules that).
+// - HERO_GLOW: ARTIST_BLUE at 35% opacity, so the glow is the same blue.
+// - Links and small accent text: white (rule 5 of brand/colors.md: small
+//   accent text in artist pieces is white; no light blue, no violet).
+// - Page ground #07070d and panel #0c0c14: the site's own near-black (app/
+//   HomeClient.tsx and the city, style and tool pages), unchanged.
+// - The orange app button (tl-btn-energy) comes from SiteChrome, shared by the
+//   whole site; recolouring it is a site-wide change, not this page's.
+const ARTIST_BLUE = '#2B5876';
+const ARTIST_BLACK = '#000000';
+const ARTIST_GRADIENT = `linear-gradient(135deg, ${ARTIST_BLUE}, ${ARTIST_BLACK})`;
+const HERO_GLOW = 'rgba(43,88,118,0.35)';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 const PAGE_STYLES = `
   .tl-avatar-ring { background: ${ARTIST_GRADIENT}; }
   .tl-chip { border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); }
-  .tl-chip-link:hover { border-color: rgba(157,184,212,0.6); }
+  .tl-chip-link:hover { border-color: rgba(255,255,255,0.6); }
 `;
 
 function initials(name: string): string {
@@ -78,7 +97,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
       <section className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(78,67,118,0.35), transparent 70%)' }}
+          style={{ background: `radial-gradient(circle, ${HERO_GLOW}, transparent 70%)` }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -114,7 +133,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
               )}
             </div>
             <div>
-              <p className="text-xs tracking-[0.3em] font-medium mb-3 text-[#9db8d4]">
+              <p className="text-xs tracking-[0.3em] font-medium mb-3 text-white/70">
                 VERIFIED TATTOO ARTIST · {a.city.toUpperCase()}, {a.state}
               </p>
               <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-3">{name}</h1>

@@ -6,7 +6,7 @@ import { AUTHORS } from '@/lib/authors';
 import { getCities } from '@/lib/cities';
 import { getStyles } from '@/lib/styles';
 import { ARTISTS } from '@/lib/artists';
-import { artistUrl, directoryCountedOn, getDirectoryArtists } from '@/lib/artistPages';
+import { artistUrl, directoryCountedOn, getIndexableDirectoryArtists } from '@/lib/artistPages';
 
 const BASE_URL = 'https://tatulogue.com';
 
@@ -203,7 +203,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Artist pages: the hand-made ones in lib/artists.ts, then one per verified
   // artist from the directory snapshot (content/artists/directory.json), dated
-  // by the day that snapshot was read.
+  // by the day that snapshot was read. Pages with no bio and no posts stay out
+  // (isIndexable in lib/artistDirectory.js) until the artist adds one.
   const directoryDate = new Date(`${directoryCountedOn()}T00:00:00Z`);
   const artistIndex: MetadataRoute.Sitemap = [
     {
@@ -221,7 +222,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.6,
     }));
-  const directoryArtistRoutes: MetadataRoute.Sitemap = getDirectoryArtists()
+  const directoryArtistRoutes: MetadataRoute.Sitemap = getIndexableDirectoryArtists()
     .filter(a => !Object.prototype.hasOwnProperty.call(ARTISTS, a.slug))
     .map(a => ({
       url: artistUrl(a),
