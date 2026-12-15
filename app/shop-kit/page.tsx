@@ -54,7 +54,7 @@ const FOR_ARTISTS = [
   },
   {
     name: 'Get verified',
-    detail: 'Upload your ID and your bloodborne pathogens or business document. Once our team checks them, your profile gets the Verified Artist badge and opens topics just for verified artists.',
+    detail: 'Upload your ID and your bloodborne pathogens or business document. Once our team checks them, your profile gets the Verified Artist badge.',
   },
   {
     name: 'Free, and built for tattooers',
