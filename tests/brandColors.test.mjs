@@ -175,6 +175,11 @@ test('warm buttons are orange to red with black text', () => {
     for (const m of s.matchAll(/(['"`])([^'"`\n]*\btl-btn-energy\b[^'"`\n]*)\1/g)) {
       if (/\btext-white\b/.test(m[2])) hits.push(`${f}: white text on a warm button: ${m[2]}`);
     }
+    // A className written as a template over several lines (the store's
+    // checkout button) slips past the one-line match above.
+    for (const m of s.matchAll(/className=\{`([^`]*\btl-btn-energy\b[^`]*)`\}/g)) {
+      if (m[1].includes('\n') && /\btext-white\b/.test(m[1])) hits.push(`${f}: white text on a warm button: ${m[1].trim().slice(0, 80)}`);
+    }
   }
   assert.deepEqual(hits, []);
 });
@@ -299,5 +304,104 @@ test('the charts draw their levels with the paint helpers, so the gradient shows
     const s = readFileSync(f, 'utf8');
     assert.match(s, /<WarmDefs id=\{`\$\{SVG_WARM_ID\}-\$\{view\}`\} \/>/, f);
     assert.match(s, /fill=\{svgFill\(level\.paint, `\$\{SVG_WARM_ID\}-\$\{view\}`\)\}/, f);
+  }
+});
+
+// Pictures and posts the site serves as files (public/: SVGs, the web app
+// manifest; content/: the blog posts) carry colours too, and the code checks
+// above don't read them. The pain chart post's body diagram kept the old flat
+// red, green and yellow scale until 15 Dec 2026. Every colour written in these
+// files must be a brand colour, one of the chart's blue tints (the brand blue
+// mixed with white, lib/chartColours.js), or a grey (red, green and blue
+// within 16 of 255 of each other, black and white included); red may appear
+// only as a gradient stop.
+const ASSET_FILES = execSync('git ls-files public content', { encoding: 'utf8' })
+  .trim()
+  .split('\n')
+  .filter((f) => /\.(svg|webmanifest|md|mdx|json|css|html)$/.test(f));
+const ASSET_OK = new Set(['#F48D17', '#F12711', '#2B5876', ...Object.values(chart.BLUE_TINTS)]);
+const assetHexRgb = (h) => hexToRgb(h).map((c) => Math.round(c * 255));
+const isGreyHex = (h) => {
+  const rgb = assetHexRgb(h);
+  return Math.max(...rgb) - Math.min(...rgb) <= 16;
+};
+function offBrandInAsset(line) {
+  const out = [];
+  for (const h of hexesIn(line)) {
+    const up = h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('').toUpperCase() : h.toUpperCase();
+    if (!ASSET_OK.has(up) && !isGreyHex(up)) out.push(`off-brand ${h}`);
+  }
+  // Red as a plain fill, stroke or colour, not a gradient stop.
+  if (/(?:fill|stroke|color)\s*[=:]\s*["']?#F12711/i.test(line) && !/stop-color\s*=\s*["']#F12711/i.test(line)) out.push('flat red #F12711');
+  return out;
+}
+
+test('pictures and posts the site serves: only brand colours, the chart tints and greys', () => {
+  assert.ok(ASSET_FILES.includes('public/images/blog/tattoo-pain-chart-body-diagram.svg'));
+  const hits = [];
+  for (const f of ASSET_FILES) {
+    readFileSync(f, 'utf8')
+      .split('\n')
+      .forEach((line, i) => {
+        if (/^\s*<!--/.test(line)) return; // a note in an SVG may name the old values
+        for (const what of offBrandInAsset(line)) hits.push(`${f}:${i + 1} ${what}`);
+      });
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('the asset check catches the pain diagram\'s old scale and labels', () => {
+  const before = [
+    '<polygon points="1,1 2,2" fill="#D1281C" stroke="#07070d"><title>Ribs: Severe</title></polygon>',
+    '<ellipse cx="1" cy="1" rx="1" ry="1" fill="#E8602C"><title>Groin: High</title></ellipse>',
+    '<rect fill="#F39C34"/>',
+    '<rect fill="#F5C542"/>',
+    '<rect fill="#9ACD5A"/>',
+    '<rect fill="#3FB68B"/>',
+    '<text fill="#9fb6dd">FRONT</text>',
+    '<text fill="#8a8aa0">Grey areas</text>',
+    '<rect fill="#F12711"/>',
+    '<rect fill="#F5AF19"/>',
+    '<rect fill="#6B4FFF"/>',
+  ];
+  for (const line of before) assert.ok(offBrandInAsset(line).length > 0, `not caught: ${line}`);
+  for (const line of [
+    '<stop offset="1" stop-color="#F12711"/>',
+    '<rect fill="#5E8097"/>',
+    '<rect fill="#11100E"/>',
+    '<text fill="#8E8E8E">small print</text>',
+  ]) {
+    assert.deepEqual(offBrandInAsset(line), [], line);
+  }
+});
+
+// The pain chart diagram's scale is the interactive chart's, with one more
+// step: low to moderate-high take PAIN_PAINTS' blue tints and white; high and
+// severe both take the warm gradient, high with black stripes over it, so the
+// two stay apart without a third warm colour. Its words keep WCAG AA contrast.
+test('pain chart diagram: each level has its brand paint, and its text reads', () => {
+  const svg = readFileSync('public/images/blog/tattoo-pain-chart-body-diagram.svg', 'utf8');
+  const WANT = {
+    Low: chart.PAIN_PAINTS.low,
+    'Low-moderate': chart.PAIN_PAINTS['low-moderate'],
+    Moderate: chart.PAIN_PAINTS.moderate,
+    'Moderate-high': chart.PAIN_PAINTS['moderate-high'],
+    High: 'url(#tl-pain-warm)',
+    Severe: 'url(#tl-pain-warm)',
+  };
+  const regions = [...svg.matchAll(/fill="([^"]+)"[^>]*><title>[^<:]*: ([A-Za-z-]+)<\/title>/g)];
+  assert.ok(regions.length >= 40, `found ${regions.length} placements`);
+  for (const [, fill, level] of regions) assert.equal(fill, WANT[level], `${level} placement painted ${fill}`);
+  // The warm gradient runs orange to red, as the site's buttons do.
+  assert.match(svg, /<linearGradient id="tl-pain-warm"[^>]*><stop offset="0" stop-color="#F48D17"\/><stop offset="1" stop-color="#F12711"\/><\/linearGradient>/);
+  // Every High placement has the stripes drawn over it; no other level does.
+  const high = regions.filter((r) => r[2] === 'High').length;
+  const stripes = (svg.match(/fill="url\(#tl-pain-stripes\)"/g) ?? []).length;
+  assert.equal(stripes, high + 1, 'one stripe layer per High placement, plus the key');
+  // Text: every <text> fill against the picture's ground.
+  const ground = svg.match(/<rect width="960" height="800"[^>]*fill="(#[0-9A-Fa-f]{6})"/)[1];
+  for (const [, fill] of svg.matchAll(/<text[^>]*fill="(#[0-9A-Fa-f]{6})"/g)) {
+    const ratio = contrast(fill, ground);
+    assert.ok(ratio >= 4.5, `text ${fill} on ${ground} is ${ratio.toFixed(2)}:1`);
   }
 });
