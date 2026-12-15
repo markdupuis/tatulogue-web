@@ -18,7 +18,7 @@ export function SourceLinks({ src }: { src: SourcedLineEs['src'] }) {
           title={SOURCES[id].lang === 'en' ? 'Página en inglés' : undefined}
           target="_blank"
           rel="noopener"
-          className="text-[#9db8d4]/80 underline decoration-white/15 underline-offset-2 hover:text-white"
+          className="text-white/80 underline decoration-white/15 underline-offset-2 hover:text-white"
         >
           {SOURCES[id].short}
           {SOURCES[id].lang === 'en' && (

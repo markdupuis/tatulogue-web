@@ -22,7 +22,7 @@ const QUICK: { label: string; days: number }[] = [
 const MAX_DAYS = 3650;
 
 const FIELD =
-  'w-full rounded-xl border border-white/15 bg-[#07070d] px-4 py-3 text-base text-white focus:border-[#F5AF19] focus:outline-none disabled:opacity-50 [color-scheme:dark]';
+  'w-full rounded-xl border border-white/15 bg-[#07070d] px-4 py-3 text-base text-white focus:border-white focus:outline-none disabled:opacity-50 [color-scheme:dark]';
 
 export default function HealingTimeline({ appHref }: { appHref: string }) {
   // The visitor's own today, known only in the browser; null while the page
@@ -125,7 +125,7 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
               aria-pressed={day === q.days}
               className={`rounded-full border px-3 py-1.5 text-xs transition-colors disabled:opacity-40 ${
                 day === q.days
-                  ? 'border-[#F5AF19] bg-[#F5AF19]/10 text-white'
+                  ? 'border-white bg-white/10 text-white'
                   : 'border-white/10 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white'
               }`}
             >
@@ -227,7 +227,7 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
                 </p>
                 <SourcedList lines={urgent.items} marker="#f5641a" className="text-white/75" />
                 <p className="mt-4">
-                  <a href="#warnings" className="text-[#9db8d4] hover:text-white underline underline-offset-2">
+                  <a href="#warnings" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white underline underline-offset-2">
                     All the warning signs, and when to call your artist
                   </a>
                 </p>

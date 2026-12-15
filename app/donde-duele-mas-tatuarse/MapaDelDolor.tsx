@@ -23,7 +23,7 @@ import {
 import type { BodyView } from '@/lib/painChart';
 import { BACK, FRONT, OUTLINE, SKIN, ShapeEl } from '../tattoo-pain-chart/PainChart';
 
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 function MapaCuerpo({
   view,
@@ -74,7 +74,7 @@ function MapaCuerpo({
               aria-label={`${spot.label}: ${level.label}`}
               onClick={pick}
               onKeyDown={onKey}
-              className="cursor-pointer outline-none [&:focus-visible>*]:stroke-[#F5AF19] [&:focus-visible>*]:[stroke-width:4]"
+              className="cursor-pointer outline-none [&:focus-visible>*]:stroke-white [&:focus-visible>*]:[stroke-width:4]"
             >
               <title>{`${spot.label}: ${level.label}`}</title>
               {shapes
@@ -240,7 +240,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
                         aria-pressed={on}
                         className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${
                           on
-                            ? 'border-[#F5AF19] bg-[#F5AF19]/10 text-white'
+                            ? 'border-white bg-white/10 text-white'
                             : 'border-white/10 bg-white/[0.03] text-white/75 hover:border-white/30 hover:text-white'
                         }`}
                       >

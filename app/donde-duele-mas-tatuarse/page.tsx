@@ -35,7 +35,7 @@ const EN_URL = `${SITE_URL}/tattoo-pain-chart`;
 // logs it in app_link_visits); cc=mx opens the Mexican App Store on iPhones.
 const SRC = 'es_dolor_tatuaje_mx';
 const APP_HREF = `/app?src=${SRC}&cc=mx`;
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 const TITLE = '¿Dónde duele más tatuarse? Mapa del dolor del tatuaje por zona | Tatulogue';
 const DESCRIPTION =
@@ -121,7 +121,7 @@ export default function DondeDueleMasTatuarsePage() {
         <section className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
           <div
             className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
             aria-hidden
           />
           <div className="relative max-w-5xl mx-auto px-6">
@@ -130,7 +130,7 @@ export default function DondeDueleMasTatuarsePage() {
               <span className="mx-2">/</span>
               <span className="text-white/70">Dónde duele más tatuarse</span>
             </nav>
-            <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">HERRAMIENTA GRATIS · SIN IA</p>
+            <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">HERRAMIENTA GRATIS · SIN IA</p>
             <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
               ¿Dónde duele más tatuarse? Mapa del dolor por zona
             </h1>
@@ -205,7 +205,7 @@ export default function DondeDueleMasTatuarsePage() {
                 piel más delgada, y las zonas huesudas suelen doler mucho. Las que duelen menos tienen algo de grasa,
                 pocas terminaciones nerviosas y no están cerca del hueso.
               </p>
-              <ul className="space-y-2 list-disc pl-5 marker:text-[#F5AF19]">
+              <ul className="space-y-2 list-disc pl-5 marker:text-white">
                 <li>
                   <strong className="text-white">Hueso justo debajo de la piel.</strong> Costillas, columna, codos,
                   espinillas, tobillos, manos y pies: hay poco entre la aguja y el hueso.
@@ -277,7 +277,7 @@ export default function DondeDueleMasTatuarsePage() {
                 en inglés, y anotamos cómo califica cada una cada zona, tal como lo imprime. Dos dan un número sobre 10;
                 tres solo ordenan las zonas en grupos. Luego cada calificación se vuelve un voto:
               </p>
-              <ol className="space-y-2 list-decimal pl-5 marker:text-[#F5AF19]">
+              <ol className="space-y-2 list-decimal pl-5 marker:text-white">
                 <li>
                   <strong className="text-white">Números.</strong> Menos de {VOTE_RULE.middleFrom} sobre 10 es un voto
                   bajo, de {VOTE_RULE.middleFrom} a 7 un voto medio, y {VOTE_RULE.higherFrom} o más un voto alto. Un rango

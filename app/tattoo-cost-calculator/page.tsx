@@ -27,7 +27,7 @@ const COST_URL = `${SITE_URL}${COST_PATH}`;
 // The /app smart link's src for every app link on this page (src/worker.js
 // logs it in app_link_visits).
 const SRC = 'tool_cost';
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 
 const TITLE = 'Tattoo Cost Calculator: Estimate Your Tattoo Price (2026) | Tatulogue';
@@ -103,7 +103,7 @@ export default function TattooCostCalculatorPage() {
       <section data-app-bar-avoid className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -112,7 +112,7 @@ export default function TattooCostCalculatorPage() {
             <span className="mx-2">/</span>
             <span className="text-white/70">Tattoo cost calculator</span>
           </nav>
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">FREE TOOL · NO AI</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">FREE TOOL · NO AI</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             Tattoo cost calculator
           </h1>
@@ -181,7 +181,7 @@ export default function TattooCostCalculatorPage() {
               No AI, no survey of our own and no invented averages. We read every page below on {readOnLong()} and
               wrote down the ranges as printed. Then the calculator does five plain steps:
             </p>
-            <ol className="space-y-2 list-decimal pl-5 marker:text-[#F5AF19]">
+            <ol className="space-y-2 list-decimal pl-5 marker:text-white">
               <li>
                 <strong className="text-white">Size.</strong> For your size, take the middle of what the guides print:
                 the median of their low ends to the median of their high ends. One guide&apos;s odd number can&apos;t

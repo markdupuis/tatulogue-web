@@ -42,8 +42,8 @@ import {
 //   accent text in artist pieces is white; no light blue, no violet).
 // - Page ground #07070d and panel #0c0c14: the site's own near-black (app/
 //   HomeClient.tsx and the city, style and tool pages), unchanged.
-// - The orange app button (tl-btn-energy) comes from SiteChrome, shared by the
-//   whole site; recolouring it is a site-wide change, not this page's.
+// - The orange-to-red app button (tl-btn-energy, black text) comes from
+//   SiteChrome, shared by the whole site.
 const ARTIST_BLUE = '#2B5876';
 const ARTIST_BLACK = '#000000';
 const ARTIST_GRADIENT = `linear-gradient(135deg, ${ARTIST_BLUE}, ${ARTIST_BLACK})`;
@@ -176,7 +176,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
             <a
               href={appHref}
               data-app-cta={`${src}_hero`}
-              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]"
+              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]"
             >
               See {name.startsWith('@') ? 'their' : `${name}’s`} work in the app &rarr;
             </a>
@@ -232,7 +232,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
               <a
                 href={appHref}
                 data-app-cta={`${src}_work`}
-                className="tl-btn-energy mt-5 inline-flex rounded-full px-5 py-3 text-sm font-semibold text-white"
+                className="tl-btn-energy mt-5 inline-flex rounded-full px-5 py-3 text-sm font-semibold text-black"
               >
                 {a.posts > 0 ? 'Open the portfolio in the app' : 'Follow them in the app'} &rarr;
               </a>

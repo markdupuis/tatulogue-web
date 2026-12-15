@@ -33,7 +33,7 @@ const EN_URL = `${SITE_URL}/tattoo-healing-timeline`;
 // logs it in app_link_visits); cc=mx opens the Mexican App Store on iPhones.
 const SRC = 'es_cicatrizacion_tatuaje_mx';
 const APP_HREF = `/app?src=${SRC}&cc=mx`;
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 const TITLE = 'Proceso de cicatrización de un tatuaje día por día | Tatulogue';
 const DESCRIPTION =
@@ -131,7 +131,7 @@ export default function ProcesoDeCicatrizacionPage() {
         <section className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
           <div
             className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
             aria-hidden
           />
           <div className="relative max-w-5xl mx-auto px-6">
@@ -140,7 +140,7 @@ export default function ProcesoDeCicatrizacionPage() {
               <span className="mx-2">/</span>
               <span className="text-white/70">Proceso de cicatrización de un tatuaje</span>
             </nav>
-            <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">HERRAMIENTA GRATIS · SIN IA</p>
+            <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">HERRAMIENTA GRATIS · SIN IA</p>
             <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
               Proceso de cicatrización de un tatuaje, día por día
             </h1>
