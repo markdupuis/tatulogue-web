@@ -279,7 +279,7 @@ export default function TaskEditorModal({
                 step={5}
                 value={form.progress}
                 onChange={(e) => setForm({ ...form, progress: Number(e.target.value) })}
-                className="mt-2 w-full accent-[#F5AF19]"
+                className="mt-2 w-full accent-[#F48D17]"
               />
             </div>
 

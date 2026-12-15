@@ -33,15 +33,15 @@ const STATUS_LABELS: Record<ReportStatus, string> = {
 
 const STATUS_BADGE: Record<ReportStatus, string> = {
   open: 'text-[#F48D17] bg-[#F48D17]/10 border-[#F48D17]/20',
-  in_progress: 'text-[#9fb6dd] bg-[#2B5876]/15 border-[#2B5876]/30',
+  in_progress: 'text-white bg-[#2B5876]/40 border-[#2B5876]/70',
   resolved: 'text-white/40 bg-white/5 border-white/10',
   closed: 'text-white/40 bg-white/5 border-white/10',
 };
 
 const PRIORITY_COLOR: Record<Priority, string> = {
   critical: 'font-semibold text-[#F48D17]',
-  high: 'text-orange-300',
-  medium: 'text-yellow-300',
+  high: 'text-[#F48D17]',
+  medium: 'text-white/80',
   low: 'text-white/40',
 };
 
@@ -222,14 +222,14 @@ export default function BugsPage() {
 
   const stats = [
     { label: 'Open', value: reports.filter((r) => r.status === 'open').length, color: 'text-[#F48D17]' },
-    { label: 'In Progress', value: reports.filter((r) => r.status === 'in_progress').length, color: 'text-[#9fb6dd]' },
+    { label: 'In Progress', value: reports.filter((r) => r.status === 'in_progress').length, color: 'text-white' },
     { label: 'Closed', value: reports.filter((r) => r.status === 'closed' || r.status === 'resolved').length, color: 'text-white/40' },
     {
       label: 'Critical',
       value: reports.filter((r) => r.priority === 'critical' && r.status === 'open').length,
       color: 'text-[#F48D17]',
     },
-    { label: 'Bugs', value: reports.filter((r) => r.report_type === 'bug').length, color: 'text-orange-300' },
+    { label: 'Bugs', value: reports.filter((r) => r.report_type === 'bug').length, color: 'text-[#F48D17]' },
     { label: 'Features', value: reports.filter((r) => r.report_type === 'feature_request').length, color: 'text-white' },
   ];
 
@@ -441,7 +441,7 @@ export default function BugsPage() {
                             <span
                               className={`rounded-full border px-2 py-0.5 text-xs ${
                                 r.report_type === 'bug'
-                                  ? 'border-orange-300/20 bg-orange-300/10 text-orange-300'
+                                  ? 'border-[#F48D17]/30 bg-[#F48D17]/10 text-[#F48D17]'
                                   : 'border-[#2B5876]/50 bg-[#2B5876]/30 text-white'
                               }`}
                             >
@@ -597,7 +597,7 @@ export default function BugsPage() {
                                 {convertingId === r.id ? 'Converting…' : 'Convert to roadmap item'}
                               </button>
                               {isConverted && (
-                                <span className="text-sm text-green-400">✓ Added to roadmap</span>
+                                <span className="text-sm font-medium text-white">✓ Added to roadmap</span>
                               )}
                             </div>
                           </>

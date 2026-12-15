@@ -26,15 +26,15 @@ const COLUMN_ORDER: RoadmapStatus[] = ['backlog', 'planned', 'in_progress', 'com
 const COLUMN_TINT: Record<RoadmapStatus, string> = {
   backlog: 'bg-white/[0.01]',
   planned: 'bg-[#2B5876]/8',
-  in_progress: 'bg-[#F12711]/6',
-  completed: 'bg-green-400/5',
+  in_progress: 'bg-[linear-gradient(135deg,rgba(244,141,23,0.06),rgba(241,39,17,0.06))]',
+  completed: 'bg-white/[0.03]',
 };
 
 const STATUS_DOT: Record<RoadmapStatus, string> = {
   backlog: 'bg-white/40',
   planned: 'bg-[#2B5876]',
-  in_progress: 'bg-[#F5AF19]',
-  completed: 'bg-green-400',
+  in_progress: 'bg-[linear-gradient(135deg,#F48D17,#F12711)]',
+  completed: 'bg-white',
 };
 
 const AVATAR_GRADIENTS = [
@@ -131,7 +131,7 @@ function BoardCard({ item, team, onEdit, onDelete }: BoardCardProps) {
       {item.progress > 0 && (
         <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/[0.06]">
           <div
-            className="h-full rounded-full bg-[linear-gradient(135deg,#F12711,#F5AF19)]"
+            className="h-full rounded-full bg-[linear-gradient(90deg,#F48D17,#F12711)]"
             style={{ width: `${Math.min(100, item.progress)}%` }}
           />
         </div>

@@ -16,9 +16,6 @@ const config: Config = {
           900: '#0a0a0f',
           950: '#050508',
         },
-        violet: {
-          brand: '#6B4FFF',
-        },
       },
     },
   },

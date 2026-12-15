@@ -152,7 +152,7 @@ export default function AffiliatesPage() {
               title={AFFILIATE_UNVERIFIED_HINT}
               className="rounded-xl border border-white/8 bg-white/[0.03] p-4 text-center"
             >
-              <p className="text-2xl font-black text-amber-300">{totals.unverified}</p>
+              <p className="text-2xl font-black text-white/60">{totals.unverified}</p>
               <p className="mt-1 text-xs text-white/40">{AFFILIATE_UNVERIFIED_LABEL}</p>
             </div>
             <div
@@ -165,10 +165,10 @@ export default function AffiliatesPage() {
           </div>
           <div className="mb-8 space-y-1 text-xs text-white/40">
             <p>
-              <span className="text-amber-300">{AFFILIATE_UNVERIFIED_LABEL}:</span> {AFFILIATE_UNVERIFIED_HINT}
+              <span className="text-white/60">{AFFILIATE_UNVERIFIED_LABEL}:</span> {AFFILIATE_UNVERIFIED_HINT}
             </p>
             <p>
-              <span className="text-emerald-400">{AFFILIATE_CONFIRMED_LABEL}:</span> {AFFILIATE_CONFIRMED_HINT}
+              <span className="font-medium text-white">{AFFILIATE_CONFIRMED_LABEL}:</span> {AFFILIATE_CONFIRMED_HINT}
             </p>
             <p>
               <span className="text-[#F48D17]">{AFFILIATE_MANUAL_LABEL}:</span> {AFFILIATE_MANUAL_HINT}
@@ -306,13 +306,13 @@ export default function AffiliatesPage() {
                       <td className="px-4 py-3 text-right">{s.clicks}</td>
                       <td className="px-4 py-3 text-right">{s.installs}</td>
                       <td className="px-4 py-3 text-right">{s.signups}</td>
-                      <td className="px-4 py-3 text-right text-emerald-400">{s.confirmedSignups}</td>
-                      <td className="px-4 py-3 text-right text-amber-300">
+                      <td className="px-4 py-3 text-right font-medium text-white">{s.confirmedSignups}</td>
+                      <td className="px-4 py-3 text-right text-white/60">
                         {s.unverifiedSignups > 0 ? (
                           <Link
                             href={getUnverifiedUsersHref(s.code)}
                             title={`Show users whose code ${s.code} was not verified`}
-                            className="underline decoration-amber-300/30 hover:text-amber-200"
+                            className="underline decoration-white/30 hover:text-white"
                           >
                             {s.unverifiedSignups}
                           </Link>

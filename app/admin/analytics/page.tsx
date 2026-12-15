@@ -33,7 +33,7 @@ const BANGERS_LIMIT = 10;
 
 const AUTHOR_CHIP_COLORS: Record<string, string> = {
   admin: 'text-white',
-  artist: 'text-orange-300',
+  artist: 'text-[#F48D17]',
 };
 
 const DEFAULT_AUTHOR_COLOR = 'text-white/40';
