@@ -80,7 +80,8 @@ const allText = (copy) =>
 // lib/forArtists.js). If the app gains one, change the copy and this list.
 const OVERCLAIMS = [
   [/in front of/i, 'the For You feed has no working location boost (posts carry no location)'],
-  [/forums?\b|foros?\b/i, 'no artists-only topics exist yet; the page says artists can make one'],
+  [/forums?\b|foros?\b/i, 'nobody can post in an artists-only topic today'],
+  [/artists? only|solo (para )?artistas/i, 'the app editor leaves Artists Only topics out, so nobody can post in one'],
   [/travel mode[^.]*search|search[^.]*travel mode|modo viaje[^.]*b[uú]squeda/i, 'trips show on the profile only'],
   [/notif/i, 'trip notifications reach only past booking clients'],
   [/\bscan|detect|escane|detecta/i, 'the automatic AI check is not running live'],

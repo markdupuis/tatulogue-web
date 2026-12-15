@@ -145,7 +145,7 @@ export default function ForArtists({
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {copy.get.map((g) => (
-              <div key={g.title} className="tl-surface rounded-2xl p-6">
+              <div key={g.title} className="tl-surface rounded-2xl p-6 sm:[&:last-child:nth-child(odd)]:col-span-2">
                 <h3 className="font-display text-xl font-extrabold tracking-tight mb-2">{g.title}</h3>
                 <p className="text-white/65 leading-relaxed">{g.body}</p>
               </div>
