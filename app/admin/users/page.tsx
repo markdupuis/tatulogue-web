@@ -403,6 +403,7 @@ export default function UsersPage() {
                                 : `${AFFILIATE_UNVERIFIED_LABEL}: ${AFFILIATE_UNVERIFIED_HINT}`
                             }
                           >
+                            {user.affiliate_source !== 'manual' && user.affiliate_confirmed && '✓ '}
                             {user.affiliate_code}
                             {user.affiliate_source === 'manual' && ` (${AFFILIATE_MANUAL_LABEL.toLowerCase()})`}
                           </span>

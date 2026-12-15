@@ -68,21 +68,32 @@ const hexRgb = (h) => {
   if (x.length === 3) x = [...x].map((c) => c + c).join('');
   return [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16));
 };
+// A whole linear-gradient(...), rgba() stops and all.
+const GRADIENT = /linear-gradient\((?:[^()]|\([^()]*\))*\)/gi;
+const RED = /#F12711|241[\s,]+39[\s,]+17\b/i;
+const ORANGE = /#F48D17|244[\s,]+141[\s,]+23\b/i;
 function offBrandColours(line) {
   const out = [];
-  for (const h of line.match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi) ?? []) {
-    if (!BRAND_HEX.has(h.toUpperCase()) && !isGrey(hexRgb(h)) && !/^#(?:fff|000)$/i.test(h)) out.push(h);
+  // Hex colours of 3, 4, 6 or 8 digits (the last two carry an alpha).
+  for (const h of line.match(/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})\b/gi) ?? []) {
+    const rgbHex = h.length > 5 ? h.slice(0, 7) : '#' + [...h.slice(1, 4)].map((c) => c + c).join('');
+    if (!BRAND_HEX.has(rgbHex.toUpperCase()) && !isGrey(hexRgb(rgbHex))) out.push(h);
   }
-  for (const m of line.matchAll(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/gi)) {
+  // rgb()/rgba(), with commas or spaces.
+  for (const m of line.matchAll(/rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/gi)) {
     const rgb = [m[1], m[2], m[3]].map(Number);
     const hex = '#' + rgb.map((c) => c.toString(16).padStart(2, '0')).join('').toUpperCase();
     if (!BRAND_HEX.has(hex) && !isGrey(rgb)) out.push(m[0] + ')');
   }
-  // Red only as the end of the orange-to-red gradient: never a flat utility
-  // colour, and no gradient that runs to red from anything but the brand orange.
-  if (/(?:^|[\s'"`:])(?:[a-z-]+:)*[a-z-]+-\[(?:#F12711|rgba?\(\s*241\s*,\s*39\s*,\s*17)/i.test(line)) out.push('flat red #F12711');
-  for (const g of line.match(/linear-gradient\([^)]*(?:\([^)]*\)[^)]*)*\)/gi) ?? []) {
-    if (/#F12711|241\s*,\s*39\s*,\s*17/i.test(g) && !/#F48D17|244\s*,\s*141\s*,\s*23/i.test(g)) out.push(`gradient to red not from orange: ${g}`);
+  // hsl() isn't used on these pages; any hue in it would be off-brand.
+  if (/hsla?\(/i.test(line)) out.push('hsl colour');
+  // Red only as the end of the orange-to-red gradient: once every gradient is
+  // taken out of the line, no red may be left (a text, fill, tint, border,
+  // shadow or style colour), and a gradient with red in it must start orange.
+  const gradients = line.match(GRADIENT) ?? [];
+  if (RED.test(line.replace(GRADIENT, ''))) out.push('flat red #F12711');
+  for (const g of gradients) {
+    if (RED.test(g) && !ORANGE.test(g)) out.push(`gradient to red not from orange: ${g}`);
   }
   return out;
 }
@@ -118,6 +129,12 @@ test('the admin colour check catches the old amber, green, flat red and light bl
     "  in_progress: 'text-[#9fb6dd] bg-[#2B5876]/15 border-[#2B5876]/30',",
     "  error: 'border-[#F12711]/40 text-white',",
     "  open: 'text-[#D1281C]',",
+    '  style={{ color: \'#F12711\' }}',
+    '  <circle fill="#F12711" />',
+    "  'shadow-[0_0_20px_#F12711]',",
+    "  'bg-[linear-gradient(90deg,rgba(43,88,118,1),rgba(241,39,17,1))]',",
+    "  'text-[#F5AF19CC]',",
+    "  'bg-[rgb(245_175_25)]', color: 'rgb(245 175 25)',",
   ]) {
     assert.ok(caught(old), `not caught: ${old}`);
   }
@@ -128,6 +145,8 @@ test('the admin colour check catches the old amber, green, flat red and light bl
     "  committed: 'bg-[linear-gradient(135deg,#2B5876,#000000)] text-white',",
     '  className="rounded-2xl border border-white/8 bg-[#0c0c14] shadow-2xl"',
     "  open: 'text-[#F48D17] bg-[#F48D17]/10 border-[#F48D17]/20',",
+    "  'bg-[linear-gradient(90deg,#F48D17,#F12711)]',",
+    "  'border-white/8 bg-[#0c0c14cc]',",
   ]) {
     assert.ok(!caught(ok), `wrongly caught: ${ok}`);
   }

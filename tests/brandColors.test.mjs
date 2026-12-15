@@ -178,7 +178,7 @@ test('warm buttons are orange to red with black text', () => {
     // A className written as a template over several lines (the store's
     // checkout button) slips past the one-line match above.
     for (const m of s.matchAll(/className=\{`([^`]*\btl-btn-energy\b[^`]*)`\}/g)) {
-      if (m[1].includes('\n') && /\btext-white\b/.test(m[1])) hits.push(`${f}: white text on a warm button: ${m[1].trim().slice(0, 80)}`);
+      if (/\btext-white\b/.test(m[1])) hits.push(`${f}: white text on a warm button: ${m[1].trim().slice(0, 80)}`);
     }
   }
   assert.deepEqual(hits, []);
@@ -327,12 +327,16 @@ const isGreyHex = (h) => {
 };
 function offBrandInAsset(line) {
   const out = [];
-  for (const h of hexesIn(line)) {
-    const up = h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('').toUpperCase() : h.toUpperCase();
+  for (const h of line.match(/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})\b/gi) ?? []) {
+    const up = (h.length > 5 ? h.slice(0, 7) : '#' + [...h.slice(1, 4)].map((c) => c + c).join('')).toUpperCase();
     if (!ASSET_OK.has(up) && !isGreyHex(up)) out.push(`off-brand ${h}`);
   }
-  // Red as a plain fill, stroke or colour, not a gradient stop.
-  if (/(?:fill|stroke|color)\s*[=:]\s*["']?#F12711/i.test(line) && !/stop-color\s*=\s*["']#F12711/i.test(line)) out.push('flat red #F12711');
+  // Red only as a gradient stop: take out every stop-color and CSS gradient,
+  // and no red may be left on the line (a fill, stroke, colour or background).
+  const rest = line
+    .replace(/stop-color\s*[=:]\s*["']?[^"';\s>]*["']?/gi, '')
+    .replace(/linear-gradient\((?:[^()]|\([^()]*\))*\)/gi, '');
+  if (/#F12711|241[\s,]+39[\s,]+17\b/i.test(rest)) out.push('flat red #F12711');
   return out;
 }
 
@@ -363,6 +367,9 @@ test('the asset check catches the pain diagram\'s old scale and labels', () => {
     '<rect fill="#F12711"/>',
     '<rect fill="#F5AF19"/>',
     '<rect fill="#6B4FFF"/>',
+    '<rect fill="#F5AF19CC"/>',
+    '<linearGradient id="g"><stop stop-color="#F48D17"/><stop stop-color="#F12711"/></linearGradient><rect fill="#F12711"/>',
+    '.x { background:#F12711 }',
   ];
   for (const line of before) assert.ok(offBrandInAsset(line).length > 0, `not caught: ${line}`);
   for (const line of [

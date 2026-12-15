@@ -40,8 +40,8 @@ const STATUS_BADGE: Record<ReportStatus, string> = {
 
 const PRIORITY_COLOR: Record<Priority, string> = {
   critical: 'font-semibold text-[#F48D17]',
-  high: 'text-[#F48D17]',
-  medium: 'text-white/80',
+  high: 'text-white',
+  medium: 'text-white/70',
   low: 'text-white/40',
 };
 
@@ -441,7 +441,7 @@ export default function BugsPage() {
                             <span
                               className={`rounded-full border px-2 py-0.5 text-xs ${
                                 r.report_type === 'bug'
-                                  ? 'border-[#F48D17]/30 bg-[#F48D17]/10 text-[#F48D17]'
+                                  ? 'border-white/30 bg-white/10 text-white'
                                   : 'border-[#2B5876]/50 bg-[#2B5876]/30 text-white'
                               }`}
                             >

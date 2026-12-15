@@ -25,7 +25,7 @@ const COLUMN_ORDER: RoadmapStatus[] = ['backlog', 'planned', 'in_progress', 'com
 
 const COLUMN_TINT: Record<RoadmapStatus, string> = {
   backlog: 'bg-white/[0.01]',
-  planned: 'bg-[#2B5876]/8',
+  planned: 'bg-[#2B5876]/[0.08]',
   in_progress: 'bg-[linear-gradient(135deg,rgba(244,141,23,0.06),rgba(241,39,17,0.06))]',
   completed: 'bg-white/[0.03]',
 };

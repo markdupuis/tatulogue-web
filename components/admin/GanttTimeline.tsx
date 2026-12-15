@@ -18,14 +18,14 @@ const STATUS_BAR: Record<RoadmapStatus, string> = {
   planned: 'bg-[linear-gradient(135deg,#2B5876,#000000)] border-white/10 text-white',
   // Black text on the warm gradient: white is 2.4:1 at its orange end.
   in_progress: 'bg-[linear-gradient(135deg,#F48D17,#F12711)] border-white/10 text-black',
-  completed: 'bg-white/10 border-white/40 text-white',
+  completed: 'bg-white/20 border-white/50 text-white',
 };
 
 const STATUS_FILL: Record<RoadmapStatus, string> = {
   backlog: 'bg-white/20',
   planned: 'bg-white/30',
   in_progress: 'bg-white/30',
-  completed: 'bg-white/20',
+  completed: 'bg-white/15',
 };
 
 const MONTH_NAMES = [
@@ -467,6 +467,7 @@ export default function GanttTimeline({
                           </span>
                         )}
                         <span className="relative z-[5] truncate px-2.5 font-medium">
+                          {item.status === 'completed' && '✓ '}
                           {item.title}
                         </span>
                         {/* Resize handle: end (hidden when the real end is clipped off-window) */}
