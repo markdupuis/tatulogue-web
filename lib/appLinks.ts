@@ -1,14 +1,18 @@
 // One place for every link that sends a visitor into the app.
 //
 // Every call to action on the marketing site tags its link so the click can be
-// measured: utm_* on the web app link, and the same utm_* inside Google Play's
-// `referrer` parameter (Play Console's acquisition reports read it). The
+// measured: utm_* and src=<page> on the web app link (the web app credits a new
+// account to that src), and the same utm_* inside Google Play's
+// `referrer` parameter (Play Console's acquisition reports read it), which
+// the /app smart link adds when a Play badge sends a visitor there. The
 // Android app's install-referrer parser only looks for `affiliate_code=`
 // (MainActivity.kt), so a referrer holding utm_* alone never sets a
 // "Referred by" code. Affiliate links keep going through /get/<code> in
 // src/worker.js, which is the only path that writes attribution_events.
 
-export const APP_STORE_ID = '6794140876';
+import { APP_STORE_ID, appStoreHref, playStoreHref, webAppSrc } from './appStoreLink';
+
+export { APP_STORE_ID, srcTag, tagAppStoreLinks, tagWebAppLinks, webAppSrc } from './appStoreLink';
 export const ANDROID_PACKAGE = 'com.tatulogue.app';
 
 export const APP_STORE_URL = `https://apps.apple.com/us/app/tatulogue/id${APP_STORE_ID}`;
@@ -41,22 +45,38 @@ function utmPairs(tag: CtaTag): [string, string][] {
   return pairs;
 }
 
-export function webAppUrl(tag: CtaTag): string {
-  return `${WEB_APP_URL}/?${new URLSearchParams(utmPairs(tag)).toString()}`;
-}
-
-export function playStoreUrl(tag: CtaTag): string {
-  const referrer = new URLSearchParams(utmPairs(tag)).toString();
-  return `${GOOGLE_PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+/**
+ * The web app link for a call to action: its utm_* tags, and src=<page> so a
+ * sign-up that starts here is credited to this page (lib/appStoreLink.js).
+ * Pass the page's own src (the one its App Store badge and /app links use)
+ * when it has one; without it the src is built from the tag.
+ */
+export function webAppUrl(tag: CtaTag, src?: string): string {
+  const pairs = utmPairs(tag);
+  pairs.push(['src', webAppSrc(tag, src)]);
+  return `${WEB_APP_URL}/?${new URLSearchParams(pairs).toString()}`;
 }
 
 /**
- * App Store link. Apple only counts campaign links that carry the provider
- * token from App Store Connect (pt=), which this site does not have yet, so the
- * link stays plain; clicks are still counted on the site (see trackAppCta).
+ * Google Play badge link for a page: the /app smart link with the page's src
+ * and store=android, so src/worker.js counts the visit by page, then sends it
+ * to Google Play with a utm referrer whose campaign is that src. Pass the same
+ * src as the page's App Store badge. GOOGLE_PLAY_URL stays the plain link for
+ * structured data.
  */
-export function appStoreUrl(_tag?: CtaTag): string {
-  return APP_STORE_URL;
+export function playStoreUrl(src: string): string {
+  return playStoreHref(src);
+}
+
+/**
+ * App Store badge link for a page: the /app smart link with the page's src and
+ * store=ios, so src/worker.js counts the visit by page and then sends it
+ * straight to the App Store. Apple reports campaign links only with a provider
+ * token from App Store Connect, which the site does not have; see
+ * lib/appStoreLink.js. APP_STORE_URL stays the plain link for structured data.
+ */
+export function appStoreUrl(src: string, country?: string): string {
+  return appStoreHref(src, country);
 }
 
 /** The smart link, tagged with where it was printed or shown. */

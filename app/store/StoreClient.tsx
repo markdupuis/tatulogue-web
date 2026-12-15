@@ -2,11 +2,12 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { CartProvider, MAX_ITEM_QTY, useCart, type CartItem } from '@/lib/store/cart';
+import { CartProvider, MAX_ITEM_QTY, useCart, type CartItem, type SyncVariantRef } from '@/lib/store/cart';
 import { startCheckout } from '@/lib/store/checkout';
+import { appStoreUrl, playStoreUrl, webAppUrl, type CtaTag } from '@/lib/appLinks';
 
 export interface ProductVariant {
-  sync_variant_id: number;
+  sync_variant_id: SyncVariantRef;
   name: string;
   size: string;
   color: string;
@@ -26,14 +27,15 @@ export interface Product {
   tagline?: string;
   details?: string[];
   detail_image?: string;
+  // Names the detail_image view, e.g. "Back" for a back print. When set, the
+  // view buttons get visible captions; when unset the image is the chest
+  // mark and the buttons look as they always have.
+  detail_label?: string;
 }
 
 const GRAD_BLUE = 'linear-gradient(135deg, #2B5876, #4E4376)';
 // Lighter studio backdrop so black garments read clearly on the dark page.
 const GARMENT_BACKDROP = 'radial-gradient(circle at 50% 38%, #4a4a57 0%, #2a2a34 48%, #17171f 100%)';
-const APP_STORE_URL = 'https://apps.apple.com/us/app/tatulogue/id6794140876';
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.tatulogue.app';
-const WEB_APP_URL = 'https://app.tatulogue.com';
 const ZIP_PATTERN = /^\d{5}(-\d{4})?$/;
 const SHIPPING_STORAGE_KEY = 'tatu_ship_v1';
 
@@ -121,6 +123,12 @@ function minPriceCents(product: Product): number {
   return Math.min(...product.variants.map((v) => v.price_cents));
 }
 
+// The cheapest variant across the whole store, from the synced Printful
+// prices, so "From $X" in the hero can't drift from what's for sale.
+function storeMinPriceCents(products: Product[]): number {
+  return Math.min(...products.filter((p) => p.variants.length > 0).map(minPriceCents));
+}
+
 function uniqueInOrder(values: string[]): string[] {
   return values.filter((v, i) => v && values.indexOf(v) === i);
 }
@@ -140,6 +148,11 @@ function garmentImage(product: Product): string {
   return product.variants[0]?.image || product.thumbnail;
 }
 
+function cartImage(product: Product, variant: ProductVariant | undefined): string {
+  if (product.detail_label && product.detail_image) return product.detail_image;
+  return variant?.image || product.thumbnail;
+}
+
 // ── Analytics (GA4 via the gtag snippet in app/layout.tsx) ──────────────
 // Never let tracking break the page: gtag may be blocked or missing.
 
@@ -157,7 +170,20 @@ function track(event: string, params: Record<string, unknown>) {
   }
 }
 
-function trackAppClick(platform: 'ios' | 'android' | 'web', placement: string) {
+// App links come from lib/appLinks.ts, like every other "get the app" button on
+// the site: the same App Store, Google Play and web app addresses, with utm tags
+// (medium "store") so Google Play and the web app can tell an install started
+// here. Each link also carries data-app-cta, so AppBar reports the click as the
+// site-wide event app_cta_click. The store's own get_app_click event stays too:
+// it carries the platform and sits beside view_item, add_to_cart and
+// begin_checkout in the store's own reports.
+type StoreAppPlacement = 'store_app_block' | 'coming_soon';
+
+function storeAppTag(placement: StoreAppPlacement): CtaTag {
+  return { medium: 'store', campaign: placement, content: 'store' };
+}
+
+function trackAppClick(platform: 'ios' | 'android' | 'web', placement: StoreAppPlacement) {
   track('get_app_click', { platform, placement, page: 'store' });
 }
 
@@ -360,7 +386,7 @@ function StoreFooter() {
 
 function ComingSoonHero() {
   return (
-    <section className="relative min-h-[70svh] flex items-center overflow-hidden tl-grain">
+    <section data-app-bar-yield className="relative min-h-[70svh] flex items-center overflow-hidden tl-grain">
       <div
         className="absolute -bottom-20 -left-20 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.45), transparent 70%)' }}
@@ -382,7 +408,8 @@ function ComingSoonHero() {
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <a
-            href={APP_STORE_URL}
+            href={appStoreUrl('store_coming_soon')}
+            data-app-cta="store_coming_soon"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackAppClick('ios', 'coming_soon')}
@@ -391,7 +418,8 @@ function ComingSoonHero() {
             App Store
           </a>
           <a
-            href={GOOGLE_PLAY_URL}
+            href={playStoreUrl('store_coming_soon')}
+            data-app-cta="store_coming_soon"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackAppClick('android', 'coming_soon')}
@@ -413,8 +441,20 @@ function ComingSoonHero() {
 
 // ── Hero ───────────────────────────────────────────────────────────────
 
-function StoreHero({ featured, onSelect }: { featured: Product; onSelect: (p: Product) => void }) {
+function StoreHero({
+  featured,
+  products,
+  onSelect,
+}: {
+  featured: Product;
+  products: Product[];
+  onSelect: (p: Product) => void;
+}) {
+  // The featured card shows its own price; the line under the buttons speaks
+  // for the whole store, so it uses the store's lowest price.
   const lowest = formatShortPrice(minPriceCents(featured));
+  const storeLowestCents = storeMinPriceCents(products);
+  const storeLowest = Number.isFinite(storeLowestCents) ? formatShortPrice(storeLowestCents) : lowest;
   return (
     <section className="relative overflow-hidden tl-grain">
       {/* Phone: the photo sits behind the headline. */}
@@ -437,7 +477,7 @@ function StoreHero({ featured, onSelect }: { featured: Product; onSelect: (p: Pr
         aria-hidden
       />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-14 md:pb-24 grid md:grid-cols-12 gap-12 items-center min-h-[92svh] md:min-h-0">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-24 sm:pt-32 pb-12 md:pb-24 grid md:grid-cols-12 gap-12 items-center min-h-[80svh] md:min-h-0">
         <div className="md:col-span-6 self-end md:self-center">
           <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-6 text-white/70">
             THE TATULOGUE STORE
@@ -467,7 +507,7 @@ function StoreHero({ featured, onSelect }: { featured: Product; onSelect: (p: Pr
             </a>
           </div>
           <p className="mt-8 text-xs tracking-[0.2em] text-white/45">
-            FROM {lowest} · UNISEX {sizeRange(featured) || 'SIZES'} · SECURE CHECKOUT
+            FROM {storeLowest} · UNISEX {sizeRange(featured) || 'SIZES'} · SECURE CHECKOUT
           </p>
         </div>
 
@@ -535,54 +575,77 @@ function ValuesTicker() {
 function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Product) => void }) {
   const sizes = productSizes(product);
   const range = sizeRange(product);
+  // A tee whose design is on the back (a labelled detail view) leads with
+  // that print: its front is only a small chest logo. Other products keep
+  // their garment shot.
+  const backFirst = Boolean(product.detail_label && product.detail_image);
+  // Phones show two cards a row, so the card tightens there: smaller type,
+  // the two labels stacked in one corner, the price under the name, and the
+  // size chips left to the size label (it already names the range).
   return (
-    <article className="tl-card group relative tl-surface rounded-3xl overflow-hidden flex flex-col">
-      <div className="relative aspect-square overflow-hidden" style={{ background: GARMENT_BACKDROP }}>
-        <img
-          src={garmentImage(product)}
-          alt={`${product.name}, front`}
-          loading="lazy"
-          className="tl-card-img absolute inset-0 w-full h-full object-contain p-6 sm:p-10"
-        />
-        {range && (
-          <span className="absolute top-4 left-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
-            {sizes.length > 1 ? `UNISEX ${range}` : range.toUpperCase()}
+    <article className="tl-card group relative tl-surface rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
+      <div
+        className="relative sm:aspect-square overflow-hidden"
+        style={{ background: backFirst ? '#07070d' : GARMENT_BACKDROP }}
+      >
+        {/* Phones: the labels sit above the picture, so they never cover the
+            print. From sm up they float over its top corners. */}
+        <span className="relative z-10 flex flex-wrap gap-1 px-2.5 pt-2.5 sm:absolute sm:top-4 sm:left-4 sm:right-4 sm:p-0 sm:justify-between">
+          {range && (
+            <span className="rounded-full border border-white/10 sm:border-0 bg-[#07070d]/70 backdrop-blur px-2 py-1 sm:px-3 sm:py-1.5 text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.15em] text-white/80">
+              {sizes.length > 1 ? `UNISEX ${range}` : range.toUpperCase()}
+            </span>
+          )}
+          <span className="rounded-full border border-white/10 sm:border-0 bg-[#07070d]/70 backdrop-blur px-2 py-1 sm:px-3 sm:py-1.5 text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.15em] text-white/80">
+            PRINTED TO ORDER
           </span>
-        )}
-        <span className="absolute top-4 right-4 rounded-full bg-[#07070d]/70 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.15em] text-white/80">
-          PRINTED TO ORDER
         </span>
+        <div className="relative aspect-square sm:absolute sm:inset-0">
+          <img
+            src={backFirst ? product.detail_image : garmentImage(product)}
+            alt={backFirst ? `${product.detail_label} print of ${product.name}` : `${product.name}, front`}
+            loading="lazy"
+            className={`tl-card-img absolute inset-0 w-full h-full object-contain ${
+              backFirst ? 'p-2.5 sm:px-12 sm:pt-16 sm:pb-8' : 'p-2 sm:p-10'
+            }`}
+          />
+        </div>
       </div>
-      <div className="p-6 sm:p-7 flex flex-col gap-5 flex-1">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-[-0.02em] group-hover:text-[#F5AF19] transition-colors">
-              {/* The button covers the whole card (after:inset-0) so the card is one target. */}
-              <button
-                type="button"
-                data-product-card
-                onClick={() => onSelect(product)}
-                className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-              >
-                {product.name}
-              </button>
-            </h3>
-            {product.tagline && <p className="mt-1.5 text-sm text-white/50">{product.tagline}</p>}
-          </div>
-          <p className="font-display font-extrabold text-xl sm:text-2xl whitespace-nowrap">
-            <span className="font-body font-normal text-xs text-white/40 mr-1">from</span>
+      <div className="p-3.5 sm:p-7 flex flex-col gap-3 sm:gap-5 flex-1">
+        <div className="min-w-0">
+          <h3 className="font-display font-extrabold text-[15px] sm:text-2xl leading-tight tracking-[-0.02em] group-hover:text-[#F5AF19] transition-colors">
+            {/* The button covers the whole card (after:inset-0) so the card is one target. */}
+            <button
+              type="button"
+              data-product-card
+              onClick={() => onSelect(product)}
+              className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+            >
+              {product.name}
+            </button>
+          </h3>
+          {product.tagline && (
+            <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm leading-snug text-white/50 line-clamp-2 sm:line-clamp-none">
+              {product.tagline}
+            </p>
+          )}
+        </div>
+        <p
+          className="hidden sm:flex flex-wrap gap-1.5"
+          aria-label={`Sizes ${sizes.join(', ')}`}
+        >
+          {sizes.map((s) => (
+            <span key={s} className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/50">
+              {s}
+            </span>
+          ))}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 sm:gap-4 pt-3 sm:pt-5 border-t border-white/[0.08]">
+          <p className="font-display font-extrabold text-lg sm:text-2xl leading-none whitespace-nowrap">
+            <span className="font-body font-normal text-[11px] sm:text-xs text-white/40 mr-1">from</span>
             {formatShortPrice(minPriceCents(product))}
           </p>
-        </div>
-        <div className="mt-auto flex items-center justify-between gap-4">
-          <p className="flex flex-wrap gap-1.5" aria-label={`Sizes ${sizes.join(', ')}`}>
-            {sizes.map((s) => (
-              <span key={s} className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-white/50">
-                {s}
-              </span>
-            ))}
-          </p>
-          <span className="shrink-0 text-sm font-semibold text-[#F5AF19]" aria-hidden>
+          <span className="shrink-0 text-[11px] sm:text-sm font-semibold text-[#F5AF19] whitespace-nowrap" aria-hidden>
             Choose size <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
           </span>
         </div>
@@ -600,8 +663,8 @@ const TRUST_POINTS: { icon: 'print' | 'truck' | 'lock' | 'heart'; title: string;
 
 function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p: Product) => void }) {
   return (
-    <section id="shop" className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-28 pb-20 scroll-mt-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+    <section id="shop" className="relative max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-28 pb-20 scroll-mt-16">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
         <div>
           <p className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-4">THE COLLECTION</p>
           <h2 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-6xl">Wear the T.</h2>
@@ -612,7 +675,7 @@ function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p
         </p>
       </div>
 
-      <div className={`grid gap-6 ${products.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
+      <div className={`grid grid-cols-2 gap-3 sm:gap-6 ${products.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
         {products.map((product) => (
           <ProductCard key={product.slug} product={product} onSelect={onSelect} />
         ))}
@@ -687,7 +750,7 @@ function BrandStory() {
 
 function GetTheApp() {
   return (
-    <section id="get-the-app" className="max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32 scroll-mt-20">
+    <section id="get-the-app" data-app-bar-yield className="max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32 scroll-mt-20">
       <div className="relative tl-surface rounded-3xl overflow-hidden tl-grain grid md:grid-cols-12 items-stretch">
         <div
           className="absolute -top-32 -left-24 w-[36rem] h-[36rem] blur-[120px] rounded-full pointer-events-none"
@@ -705,7 +768,8 @@ function GetTheApp() {
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
             <a
-              href={APP_STORE_URL}
+              href={appStoreUrl('store_app_block')}
+              data-app-cta="store_app_block"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackAppClick('ios', 'store_app_block')}
@@ -715,7 +779,8 @@ function GetTheApp() {
               Download on the App Store
             </a>
             <a
-              href={GOOGLE_PLAY_URL}
+              href={playStoreUrl('store_app_block')}
+              data-app-cta="store_app_block"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackAppClick('android', 'store_app_block')}
@@ -728,7 +793,8 @@ function GetTheApp() {
           <p className="mt-6 text-sm text-white/45">
             Free on iPhone and Android. On a computer?{' '}
             <a
-              href={WEB_APP_URL}
+              href={webAppUrl(storeAppTag('store_app_block'), 'store_app_block')}
+              data-app-cta="store_app_block"
               onClick={() => trackAppClick('web', 'store_app_block')}
               className="text-white/80 underline underline-offset-4 hover:text-[#F5AF19]"
             >
@@ -813,7 +879,11 @@ function ProductDetail({
   const [size, setSize] = useState(sizes[0] ?? '');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [view, setView] = useState<'garment' | 'detail'>('garment');
+  // Open on the view the product card showed: the back print for a tee
+  // whose design is on the back, the garment otherwise.
+  const [view, setView] = useState<'garment' | 'detail'>(
+    product.detail_label && product.detail_image ? 'detail' : 'garment'
+  );
 
   useEffect(() => {
     if (!sizes.includes(size)) setSize(sizes[0] ?? '');
@@ -852,7 +922,9 @@ function ProductDetail({
         name: product.name,
         variant_name: variant.name,
         price_cents: variant.price_cents,
-        image: variant.image || product.thumbnail,
+        // A back-print tee is told apart by its back: all four share the same
+        // front (a small chest logo), so the cart line shows the back print.
+        image: cartImage(product, variant),
       },
       qty
     );
@@ -874,12 +946,23 @@ function ProductDetail({
     onAdded();
   }
 
-  const views: { key: 'garment' | 'detail'; label: string }[] = product.detail_image
+  // A labelled detail view (a back print) is a whole design, so it gets
+  // visible captions and less padding than the small chest mark.
+  const labelledDetail = Boolean(product.detail_label);
+  // A product with no front picture of its own (its garment image is the
+  // detail image itself) shows that one view alone, never a "Front" button
+  // that would show the back.
+  const garmentSrc = variant?.image || product.thumbnail;
+  const hasOwnFront = Boolean(garmentSrc) && garmentSrc !== product.detail_image;
+  const views: { key: 'garment' | 'detail'; label: string }[] = product.detail_image && hasOwnFront
     ? [
         { key: 'garment', label: 'Front' },
-        { key: 'detail', label: 'The mark' },
+        { key: 'detail', label: product.detail_label || 'The mark' },
       ]
     : [];
+  const detailAlt = labelledDetail
+    ? `${product.detail_label} print of ${product.name}`
+    : `The blackletter T printed on the ${product.name}`;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-6">
@@ -888,8 +971,9 @@ function ProductDetail({
         role="dialog"
         aria-modal="true"
         aria-label={product.name}
-        className="relative w-full sm:max-w-5xl max-h-[94svh] overflow-y-auto tl-surface bg-[#0c0c14] rounded-t-3xl sm:rounded-3xl"
+        className="relative w-full sm:max-w-5xl max-h-[94svh] overflow-y-auto overscroll-contain tl-surface bg-[#0c0c14] rounded-t-3xl sm:rounded-3xl"
       >
+        <span className="sm:hidden block mx-auto mt-2.5 -mb-1 h-1 w-10 rounded-full bg-white/20" aria-hidden />
         <button
           type="button"
           onClick={onClose}
@@ -900,16 +984,18 @@ function ProductDetail({
         </button>
 
         <div className="grid md:grid-cols-2">
-          <div className="p-3 sm:p-4 md:pr-0">
+          <div className="p-3 sm:p-4 md:pr-0 md:sticky md:top-0 md:self-start">
             <div
               className="relative aspect-[5/4] md:aspect-square rounded-2xl overflow-hidden"
               style={{ background: view === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
             >
-              {view === 'detail' && product.detail_image ? (
+              {(view === 'detail' || !hasOwnFront) && product.detail_image ? (
                 <img
                   src={product.detail_image}
-                  alt={`The blackletter T printed on the ${product.name}`}
-                  className="absolute inset-0 w-full h-full object-contain p-12 sm:p-16"
+                  alt={detailAlt}
+                  className={`absolute inset-0 w-full h-full object-contain ${
+                    labelledDetail ? 'p-4 sm:p-6' : 'p-12 sm:p-16'
+                  }`}
                 />
               ) : (
                 <img
@@ -921,37 +1007,55 @@ function ProductDetail({
             </div>
             {views.length > 0 && (
               <div className="mt-3 flex gap-3" role="group" aria-label="Product images">
-                {views.map((v) => (
-                  <button
-                    key={v.key}
-                    type="button"
-                    onClick={() => setView(v.key)}
-                    aria-pressed={view === v.key}
-                    className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-colors ${
-                      view === v.key ? 'border-[#F5AF19]' : 'border-white/10 hover:border-white/40'
-                    }`}
-                    style={{ background: v.key === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
-                  >
-                    <img
-                      src={v.key === 'detail' ? product.detail_image : variant.image || product.thumbnail}
-                      alt=""
-                      className={`w-full h-full object-contain ${v.key === 'detail' ? 'p-4' : 'p-1.5'}`}
-                    />
-                    <span className="sr-only">{v.label}</span>
-                  </button>
-                ))}
+                {views.map((v) => {
+                  const thumb = (
+                    <button
+                      key={v.key}
+                      type="button"
+                      onClick={() => setView(v.key)}
+                      aria-pressed={view === v.key}
+                      className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-colors ${
+                        view === v.key ? 'border-[#F5AF19]' : 'border-white/10 hover:border-white/40'
+                      }`}
+                      style={{ background: v.key === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
+                    >
+                      <img
+                        src={v.key === 'detail' ? product.detail_image : variant.image || product.thumbnail}
+                        alt=""
+                        className={`w-full h-full object-contain ${
+                          v.key === 'detail' ? (labelledDetail ? 'p-1' : 'p-4') : 'p-1.5'
+                        }`}
+                      />
+                      <span className="sr-only">{v.label}</span>
+                    </button>
+                  );
+                  if (!labelledDetail) return thumb;
+                  return (
+                    <div key={v.key} className="flex flex-col items-center gap-1.5">
+                      {thumb}
+                      <span
+                        aria-hidden="true"
+                        className={`text-[11px] tracking-[0.2em] uppercase ${
+                          view === v.key ? 'text-[#F5AF19]' : 'text-white/50'
+                        }`}
+                      >
+                        {v.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          <div className="px-6 pt-4 pb-0 sm:p-10 flex flex-col gap-7">
+          <div className="px-5 pt-3 pb-0 sm:p-10 flex flex-col gap-6 sm:gap-7">
             <div>
               <p className="tl-text-grad-blue text-xs tracking-[0.3em] font-medium mb-3">THE COLLECTION</p>
               <h2 className="font-display font-black text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.02] pr-12">
                 {product.name}
               </h2>
               {product.tagline && <p className="mt-2 text-white/60">{product.tagline}</p>}
-              <p className="mt-5 font-display font-extrabold text-3xl">{formatPrice(variant.price_cents)}</p>
+              <p className="mt-3 sm:mt-5 font-display font-extrabold text-3xl">{formatPrice(variant.price_cents)}</p>
             </div>
 
             {colors.length > 0 && (
@@ -981,7 +1085,7 @@ function ProductDetail({
             {sizes.length > 0 && sizes[0] !== '' && (
               <fieldset>
                 <legend className="text-xs tracking-[0.2em] text-white/40 mb-2.5">SIZE</legend>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-6 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                   {sizes.map((s) => {
                     const price = priceForSize(s);
                     const extra = price !== undefined && price > basePrice ? price - basePrice : 0;
@@ -992,7 +1096,7 @@ function ProductDetail({
                         onClick={() => setSize(s)}
                         aria-pressed={s === size}
                         aria-label={extra ? `${s}, ${formatPrice(price as number)}` : s}
-                        className={`rounded-xl border px-3.5 py-2 text-sm transition-colors min-w-[56px] min-h-[48px] flex flex-col items-center justify-center leading-tight ${
+                        className={`rounded-xl border px-1 sm:px-3.5 py-2 text-sm transition-colors sm:min-w-[56px] min-h-[48px] flex flex-col items-center justify-center leading-tight ${
                           s === size
                             ? 'border-[#4E4376] text-white'
                             : 'border-white/15 text-white/70 hover:border-white/40'
@@ -1012,7 +1116,7 @@ function ProductDetail({
             )}
 
             {/* On phones this row sticks to the bottom of the sheet while you scroll. */}
-            <div className="sticky bottom-0 z-10 -mx-6 px-6 py-4 bg-[#0c0c14]/95 backdrop-blur border-t border-white/[0.08] flex items-center gap-3 md:static md:mx-0 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0">
+            <div className="sticky bottom-0 z-10 -mx-5 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[#0c0c14]/95 backdrop-blur border-t border-white/[0.08] flex items-center gap-3 md:static md:mx-0 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0">
               <QtyStepper qty={qty} onChange={setQty} label={`Quantity of ${product.name}`} />
               <button
                 type="button"
@@ -1098,8 +1202,10 @@ function CartLine({ item }: { item: CartItem }) {
       <img
         src={item.image}
         alt={item.name}
-        className="w-20 h-20 rounded-xl object-contain p-1 border border-white/[0.08]"
-        style={{ background: GARMENT_BACKDROP }}
+        className="w-20 h-20 shrink-0 rounded-xl object-contain p-1 border border-white/[0.08]"
+        // Site-hosted pictures are print artwork on black (the back-print tees);
+        // Printful's are garment shots, which need the lighter backdrop.
+        style={{ background: item.image.startsWith('/') ? '#07070d' : GARMENT_BACKDROP }}
       />
       <div className="flex-1 min-w-0">
         <p className="font-semibold leading-snug truncate">{item.name}</p>
@@ -1243,7 +1349,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 <CartLine key={item.sync_variant_id} item={item} />
               ))}
             </ul>
-            <div className="px-6 py-6 border-t border-white/[0.08] space-y-4">
+            <div className="px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t border-white/[0.08] bg-[#0a0a11] space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-white/50 text-sm">Subtotal</span>
                 <span className="font-display font-extrabold text-xl">{formatPrice(subtotalCents)}</span>
@@ -1288,7 +1394,11 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 type="button"
                 onClick={handleCheckout}
                 disabled={checkingOut || items.length === 0 || !isShippingValid}
-                className="tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)] disabled:opacity-60 flex items-center justify-center gap-2.5"
+                className={`tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)] flex items-center justify-center gap-2.5 ${
+                  // Waiting on state + ZIP reads as plainly not ready yet; the
+                  // redirect spinner stays bright.
+                  checkingOut ? 'disabled:opacity-80' : 'disabled:opacity-40 disabled:saturate-50 disabled:shadow-none disabled:cursor-not-allowed'
+                }`}
               >
                 {checkingOut && <span className="tl-spinner" aria-hidden />}
                 {checkingOut ? 'Redirecting…' : 'Checkout'}
@@ -1330,8 +1440,10 @@ function StoreUI({ products }: { products: Product[] }) {
   // Feature the hoodie in the hero when it exists; otherwise the first product.
   const featured = products.find((p) => p.slug === 'tatulogue-hoodie') ?? products[0];
 
+  // data-app-bar-avoid: the desktop app card (AppBar) keeps clear of the store's
+  // columns, so it never sits on a product card's name.
   return (
-    <main className="min-h-screen bg-[#07070d] text-white overflow-x-hidden antialiased font-body">
+    <main data-app-bar-avoid className="min-h-screen bg-[#07070d] text-white overflow-x-hidden antialiased font-body">
       <BrandStyles />
       <StoreNav onOpenCart={() => setCartOpen(true)} />
 
@@ -1339,7 +1451,7 @@ function StoreUI({ products }: { products: Product[] }) {
         <ComingSoonHero />
       ) : (
         <>
-          <StoreHero featured={featured} onSelect={handleSelect} />
+          <StoreHero featured={featured} products={products} onSelect={handleSelect} />
           <ValuesTicker />
           <ProductGrid products={products} onSelect={handleSelect} />
           <BrandStory />

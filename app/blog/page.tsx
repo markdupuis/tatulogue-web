@@ -4,6 +4,7 @@ import { getAllPostMeta, CATEGORY_LABELS, type PostMeta } from '@/lib/blog';
 import CategoryFilter from './components/CategoryFilter';
 import AppCta from '@/components/site/AppCta';
 import { HeaderJoinButton } from '@/components/site/SiteChrome';
+import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/blog' },
@@ -96,12 +97,12 @@ export default function BlogIndex() {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <style>{`
+      <InlineStyle css={`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-      `}</style>
+      `} />
 
       {/* Nav */}
       <header className="fixed top-0 inset-x-0 z-50">
@@ -164,6 +165,42 @@ export default function BlogIndex() {
             Made for tattooers and tattoo culture. In-depth guides, artist spotlights, and a clear
             read on the craft — with a rule of no AI content.
           </p>
+          <Link
+            href="/tattoo-conventions-2027"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Planning 2027? Every tattoo convention, month by month &rarr;
+          </Link>
+          <Link
+            href="/tattoo-artists"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Tattoo artists by city &rarr;
+          </Link>
+          <Link
+            href="/tattoo-healing-timeline"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Is my tattoo healing normally? &rarr;
+          </Link>
+          <Link
+            href="/tattoo-cost-calculator"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            What will my tattoo cost? &rarr;
+          </Link>
+          <Link
+            href="/tattoo-pain-chart"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            Tattoo pain chart &rarr;
+          </Link>
+          <Link
+            href="/tattoo-meanings"
+            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
+          >
+            What does my tattoo mean? &rarr;
+          </Link>
         </div>
       </section>
 
@@ -204,6 +241,7 @@ export default function BlogIndex() {
           <div className="relative max-w-3xl mx-auto text-left">
             <AppCta
               tag={{ medium: 'blog', campaign: 'blog_index_cta', content: 'blog' }}
+              src="blog_index"
               placement="blog_index"
               heading="The articles are just the start."
               body="Find artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android."
@@ -218,6 +256,13 @@ export default function BlogIndex() {
             <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
+              <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
+              <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
+              <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>
+              <Link href="/tattoo-healing-timeline" className="hover:text-white transition-colors">Tattoo healing timeline</Link>
+              <Link href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</Link>
+              <Link href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</Link>
+              <Link href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
               <Link href="/store" className="hover:text-white transition-colors">Store</Link>
               <Link href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</Link>

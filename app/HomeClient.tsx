@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { appStoreUrl, playStoreUrl, webAppUrl, type CtaTag } from '@/lib/appLinks';
+import InlineStyle from '@/components/site/InlineStyle';
 
 // ── Image assets — all self-hosted in /public/images ──────────────────
 const HERO_BG       = '/images/hero-poster.jpg';
@@ -173,7 +174,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <style>{`
+      <InlineStyle css={`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
@@ -208,7 +209,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         @media (prefers-reduced-motion: reduce) {
           .tl-marquee { animation: none; }
         }
-      `}</style>
+      `} />
 
       {/* ── NAV ── */}
       <header className="fixed top-0 inset-x-0 z-50">
@@ -289,7 +290,8 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         </div>
 
         {/* Desktop: scan to get the app on a phone, no store search needed. */}
-        <div className="absolute bottom-24 right-8 hidden lg:flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/80 p-3 pr-5 backdrop-blur-xl">
+        {/* data-app-qr: the corner app card (AppBar) stays down while this card is on screen. */}
+        <div data-app-qr="" className="absolute bottom-24 right-8 hidden lg:flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/80 p-3 pr-5 backdrop-blur-xl">
           <div
             className="h-[104px] w-[104px] overflow-hidden rounded-xl bg-white p-0.5"
             dangerouslySetInnerHTML={{ __html: qrSvg }}
@@ -375,6 +377,21 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             </a>
           ))}
         </div>
+
+        <p data-animate="" className="mt-10 text-sm text-white/45">
+          Free tools:{' '}
+          <a href="/tattoo-cost-calculator" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
+            tattoo cost calculator
+          </a>
+          {' · '}
+          <a href="/tattoo-pain-chart" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
+            tattoo pain chart
+          </a>
+          {' · '}
+          <a href="/tattoo-healing-timeline" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
+            tattoo healing timeline
+          </a>
+        </p>
       </section>
 
       {/* ── BROWSE BY TOPIC ── */}
@@ -533,6 +550,13 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
+              <a href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</a>
+              <a href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</a>
+              <a href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</a>
+              <a href="/tattoo-healing-timeline" className="hover:text-white transition-colors">Tattoo healing timeline</a>
+              <a href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</a>
+              <a href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</a>
+              <a href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
               <a href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</a>
@@ -583,7 +607,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
 
             <div className="mt-8 space-y-4">
               <a
-                href={appStoreUrl(MODAL_TAG)}
+                href={appStoreUrl('home_modal')}
                 data-app-cta="home_modal"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -597,7 +621,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               </a>
 
               <a
-                href={playStoreUrl(MODAL_TAG)}
+                href={playStoreUrl('home_modal')}
                 data-app-cta="home_modal"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -1,7 +1,7 @@
 ---
 title: "Is the Tattoo Industry in a Recession? What the Data Actually Says"
-seoTitle: "Is the Tattoo Industry in a Recession? What Data Shows"
-description: "Artists say business is slow. We pulled federal payroll data and industry estimates to see if the tattoo industry is shrinking in 2026. Here's what holds up."
+seoTitle: "Is the Tattoo Industry Dying? What 2026 Data Shows"
+description: "Is the tattoo industry dying or just slowing down? Federal payroll data shows more shops and jobs into 2026, growing slower. What holds up and what's unknown."
 date: 2026-10-05
 author: Charlie Padilla
 category: culture
@@ -12,7 +12,7 @@ coverAlt: "Tattoo industry 2026: is it a recession? What the numbers show and wh
 readTime: 8
 ---
 
-> **TL;DR:** The data we could find doesn't show a tattoo recession. Federal payroll numbers show more shops and jobs through early 2026, just growing much slower than before. One industry estimate has US revenue flat in 2025, and artists in Montreal report real slowdowns. What's missing is a clean count of tattoo-only shops and bookings, so nobody can honestly say "recession" or "boom."
+> **TL;DR:** Is the tattoo industry dying? Not on the data we could find, and it doesn't show a tattoo recession either. Federal payroll numbers show more shops and jobs through early 2026, just growing much slower than before. One industry estimate has US revenue flat in 2025, and artists in Montreal report real slowdowns. What's missing is a clean count of tattoo-only shops and bookings, so nobody can honestly say "recession" or "boom."
 
 ---
 
@@ -101,7 +101,7 @@ So if someone tells you the industry is dying, or booming, ask for the source. T
 
 ## What Does This Mean If You Get Tattooed or Tattoo?
 
-If you collect, the practical effect is more choice, and you should use it carefully. A slow market doesn't make a cheap quote a good deal. See what [tattoos actually cost in 2026](/blog/how-much-do-tattoos-cost) and what [collectors are booking](/blog/tattoo-trends-2026).
+If you collect, the practical effect is more choice, and you should use it carefully. A slow market doesn't make a cheap quote a good deal. See what [tattoos actually cost in 2026](/blog/how-much-do-tattoos-cost) and what [collectors are booking](/blog/tattoo-trends-2026). To check a quote against published price guides and shop prices, our [tattoo cost calculator](/tattoo-cost-calculator) gives a range for your idea.
 
 If you tattoo, the data backs a less dramatic read. More shops and more artists competing for clients, with growth slowing. That's a different problem than a market that vanished, and it has different fixes. We won't pretend we have a magic one.
 

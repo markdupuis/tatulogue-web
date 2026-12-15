@@ -2,6 +2,7 @@ import { supabase } from '../supabase';
 import type {
   AdminUser,
   AffiliateOption,
+  AppLinkVisitStat,
   AffiliateStat,
   ArtistDocPaths,
   ArtistRow,
@@ -19,6 +20,7 @@ import type {
   TeamMember,
   VerificationStatus,
   WaitlistEntry,
+  WebSignupSourceStat,
 } from './types';
 
 const ANALYTICS_ROW_CAP = 10000;
@@ -742,6 +744,54 @@ export async function fetchEventCounts(): Promise<EventCountStat[]> {
   return [...counts.entries()]
     .map(([event, count]): EventCountStat => ({ event, count }))
     .sort((a, b) => b.count - a.count);
+}
+
+/** Weekly app link visits (tatulogue.com/app and /get/<code>), newest first,
+ * from people only: bots and crawler sweeps are left out (see
+ * supabase/migrations/20261214000001_app_link_visit_sweeps.sql). Falls back to
+ * app_link_visit_counts, which still counts sweeps, if that view is missing.
+ * Empty until the app_link_visits migration is applied. */
+export async function fetchAppLinkVisits(): Promise<AppLinkVisitStat[]> {
+  // With how many were sent to each store (20261214210000_app_link_visit_store.sql),
+  // else without, until that migration is applied.
+  const withStore = await supabase
+    .from('app_link_visit_people_counts')
+    .select('week, link, code, src, platform, visits, qr_page_scans, sweep_visits, to_app_store, to_google_play')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (!withStore.error && withStore.data) return withStore.data as AppLinkVisitStat[];
+
+  const people = await supabase
+    .from('app_link_visit_people_counts')
+    .select('week, link, code, src, platform, visits, qr_page_scans, sweep_visits')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (!people.error && people.data) return people.data as AppLinkVisitStat[];
+
+  const { data, error } = await supabase
+    .from('app_link_visit_counts')
+    .select('week, link, code, src, platform, visits, qr_page_scans')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (error || !data) return [];
+  return data as AppLinkVisitStat[];
+}
+
+/** Weekly sign-ups credited to the tatulogue.com page whose link brought them
+ * (the web app records the link's src on each new account). Empty until the
+ * signup_sources migration is applied and the web app update is live. */
+export async function fetchWebSignupSources(): Promise<WebSignupSourceStat[]> {
+  const { data, error } = await supabase
+    .from('signup_source_counts')
+    .select('week, src, platform, signups')
+    .order('week', { ascending: false })
+    .limit(ANALYTICS_ROW_CAP);
+
+  if (error || !data) return [];
+  return data as WebSignupSourceStat[];
 }
 
 export async function fetchScreenVisits(): Promise<ScreenVisitStat[]> {

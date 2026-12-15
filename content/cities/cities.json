@@ -1,0 +1,152 @@
+{
+  "counted_on": "2026-12-13",
+  "threshold": 4,
+  "rule": "A city gets a page when at least 4 artists who passed Tatulogue's verification list a shop in it or in the towns next to it (same metro, about 20 miles or less, Crystal Lake aside), and at least 3 of them have work posted in the app. Counts are verified artist profiles only: pending and rejected sign-ups are left out.",
+  "totals": {
+    "verified_artists": 119,
+    "us_states": 32,
+    "canadian_provinces": 4
+  },
+  "cities": [
+    {
+      "slug": "salt-lake-city",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "stateName": "Utah",
+      "towns": [
+        { "name": "Salt Lake City", "artists": 11 },
+        { "name": "Murray", "artists": 2 },
+        { "name": "Midvale", "artists": 1 },
+        { "name": "Millcreek", "artists": 1 }
+      ],
+      "artists": 15,
+      "artistsWithWork": 12,
+      "posts": 196,
+      "walkIns": 3,
+      "styles": [
+        { "name": "Black & Grey", "artists": 12 },
+        { "name": "Realism", "artists": 6 },
+        { "name": "Blackwork", "artists": 5 },
+        { "name": "Neo-traditional", "artists": 5 },
+        { "name": "Fine Line", "artists": 4 },
+        { "name": "Illustrative", "artists": 4 },
+        { "name": "Ornamental", "artists": 4 },
+        { "name": "Calligraphy", "artists": 3 },
+        { "name": "Portrait", "artists": 3 },
+        { "name": "Traditional (Old School)", "artists": 3 },
+        { "name": "Abstract", "artists": 2 },
+        { "name": "Lettering", "artists": 2 },
+        { "name": "Anime", "artists": 1 },
+        { "name": "Cover-ups", "artists": 1 },
+        { "name": "Dotwork", "artists": 1 },
+        { "name": "Geometric", "artists": 1 },
+        { "name": "Ignorant", "artists": 1 },
+        { "name": "Irezumi (Japanese)", "artists": 1 },
+        { "name": "Minimalist", "artists": 1 },
+        { "name": "Sketch", "artists": 1 },
+        { "name": "Watercolor", "artists": 1 }
+      ],
+      "artistPages": ["david-mariscal"],
+      "conventions": ["Salt Lake City Tattoo Expo"]
+    },
+    {
+      "slug": "ogden",
+      "city": "Ogden",
+      "state": "UT",
+      "stateName": "Utah",
+      "towns": [
+        { "name": "Ogden", "artists": 4 },
+        { "name": "Clearfield", "artists": 3 },
+        { "name": "South Ogden", "artists": 2 },
+        { "name": "Layton", "artists": 1 },
+        { "name": "Riverdale", "artists": 1 },
+        { "name": "Sunset", "artists": 1 }
+      ],
+      "artists": 12,
+      "artistsWithWork": 8,
+      "posts": 73,
+      "walkIns": 4,
+      "styles": [
+        { "name": "Black & Grey", "artists": 8 },
+        { "name": "Illustrative", "artists": 8 },
+        { "name": "Traditional (Old School)", "artists": 6 },
+        { "name": "Realism", "artists": 5 },
+        { "name": "Irezumi (Japanese)", "artists": 4 },
+        { "name": "Neo-traditional", "artists": 4 },
+        { "name": "Blackwork", "artists": 3 },
+        { "name": "Surrealism", "artists": 3 },
+        { "name": "Dotwork", "artists": 2 },
+        { "name": "Fine Line", "artists": 2 },
+        { "name": "Portrait", "artists": 2 },
+        { "name": "Watercolor", "artists": 2 },
+        { "name": "Anime", "artists": 1 },
+        { "name": "Geometric", "artists": 1 },
+        { "name": "Lettering", "artists": 1 },
+        { "name": "New School", "artists": 1 },
+        { "name": "Ornamental", "artists": 1 }
+      ],
+      "artistPages": ["daniel-greene"],
+      "conventions": ["Salt Lake City Tattoo Expo"]
+    },
+    {
+      "slug": "chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "stateName": "Illinois",
+      "towns": [
+        { "name": "Chicago", "artists": 4 },
+        { "name": "Lombard", "artists": 2 },
+        { "name": "Crystal Lake", "artists": 1 }
+      ],
+      "artists": 7,
+      "artistsWithWork": 5,
+      "posts": 27,
+      "walkIns": 0,
+      "styles": [
+        { "name": "Anime", "artists": 4 },
+        { "name": "Illustrative", "artists": 4 },
+        { "name": "Black & Grey", "artists": 3 },
+        { "name": "Realism", "artists": 3 },
+        { "name": "Surrealism", "artists": 3 },
+        { "name": "Abstract", "artists": 2 },
+        { "name": "Micro-realism", "artists": 2 },
+        { "name": "Portrait", "artists": 2 },
+        { "name": "Bio-organic", "artists": 1 },
+        { "name": "Fine Line", "artists": 1 },
+        { "name": "Neo-traditional", "artists": 1 },
+        { "name": "Trash Polka", "artists": 1 },
+        { "name": "Watercolor", "artists": 1 }
+      ],
+      "artistPages": ["pony-lawson"],
+      "conventions": ["Villain Arts Chicago", "Milwaukee Tattoo Festival"]
+    },
+    {
+      "slug": "idaho-falls",
+      "city": "Idaho Falls",
+      "state": "ID",
+      "stateName": "Idaho",
+      "towns": [
+        { "name": "Idaho Falls", "artists": 4 }
+      ],
+      "artists": 4,
+      "artistsWithWork": 3,
+      "posts": 36,
+      "walkIns": 1,
+      "styles": [
+        { "name": "Black & Grey", "artists": 3 },
+        { "name": "Illustrative", "artists": 3 },
+        { "name": "Neo-traditional", "artists": 2 },
+        { "name": "Realism", "artists": 2 },
+        { "name": "Traditional (Old School)", "artists": 2 },
+        { "name": "Abstract", "artists": 1 },
+        { "name": "Anime", "artists": 1 },
+        { "name": "Blackwork", "artists": 1 },
+        { "name": "Fine Line", "artists": 1 },
+        { "name": "Sketch", "artists": 1 },
+        { "name": "Surrealism", "artists": 1 }
+      ],
+      "artistPages": [],
+      "conventions": []
+    }
+  ]
+}

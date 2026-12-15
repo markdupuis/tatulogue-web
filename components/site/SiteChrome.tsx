@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { webAppUrl } from '@/lib/appLinks';
+import { headerAppHref, headerStoreCountry } from '@/lib/headerLink';
+import HtmlLang from './HtmlLang';
 
 export const FONT_LINK =
   'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap';
@@ -11,9 +13,22 @@ export const SITE_STYLES = `
   .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
 `;
 
-export function SiteHeader() {
+/**
+ * lang is the page's language: a Spanish one ("es", "es-MX") gives the phone
+ * button the Mexican App Store (cc=mx) unless appCc says otherwise, and any
+ * language but English keeps <html lang> on it during in-site navigation
+ * (HtmlLang).
+ */
+export function SiteHeader({
+  source,
+  webHref,
+  appCc,
+  lang,
+}: { source?: string; webHref?: string; appCc?: string; lang?: string } = {}) {
+  const cc = appCc ?? headerStoreCountry(lang);
   return (
     <header className="fixed top-0 inset-x-0 z-50">
+      {lang && !/^en(-|$)/i.test(lang) && <HtmlLang lang={lang} />}
       <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
         <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
@@ -24,7 +39,7 @@ export function SiteHeader() {
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
-          <HeaderJoinButton />
+          <HeaderJoinButton source={source} webHref={webHref} appCc={cc} />
         </nav>
       </div>
     </header>
@@ -38,13 +53,16 @@ const HEADER_BTN =
  * The header's call to action. Phones get "Get the app", which goes through the
  * /app smart link (src/worker.js) to the right store; wider screens get "Join
  * free", which opens the web app. Pure markup, so it works on every page,
- * server-rendered or not.
+ * server-rendered or not. appCc picks the App Store country for iPhones
+ * (SiteHeader passes "mx" on Spanish pages, like their own app links); without
+ * it the link is as before (lib/headerLink.js).
  */
-export function HeaderJoinButton({ webHref, source = 'header' }: { webHref?: string; source?: string }) {
+export function HeaderJoinButton({ webHref, source = 'header', appCc }: { webHref?: string; source?: string; appCc?: string }) {
   const web = webHref ?? webAppUrl({ medium: 'header', campaign: 'header_join' });
+  const appHref = headerAppHref(source, appCc);
   return (
     <>
-      <a href={`/app?src=${source}`} data-app-cta="header" className={`md:hidden ${HEADER_BTN}`}>
+      <a href={appHref} data-app-cta="header" className={`md:hidden ${HEADER_BTN}`}>
         Get the app
       </a>
       <a href={web} data-app-cta="header" className={`hidden md:inline-block ${HEADER_BTN}`}>
@@ -62,6 +80,13 @@ export function SiteFooter() {
           <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
             <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
+            <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
+            <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
+            <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>
+            <Link href="/tattoo-healing-timeline" className="hover:text-white transition-colors">Tattoo healing timeline</Link>
+            <Link href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</Link>
+            <Link href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</Link>
+            <Link href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</Link>
             <Link href="/changelog" className="hover:text-white transition-colors">Changelog</Link>
             <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
             <Link href="/store" className="hover:text-white transition-colors">Store</Link>

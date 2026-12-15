@@ -4,18 +4,24 @@ import { useEffect, useState } from 'react';
 import AdminShell from '../../../components/admin/AdminShell';
 import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
+import AppLinkVisits from '../../../components/admin/AppLinkVisits';
+import WebSignupSources from '../../../components/admin/WebSignupSources';
 import {
+  fetchAppLinkVisits,
   fetchBangers,
   fetchEventCounts,
   fetchPostStats,
   fetchScreenVisits,
   fetchSearchQueries,
+  fetchWebSignupSources,
 } from '../../../lib/admin/queries';
 import type {
+  AppLinkVisitStat,
   EventCountStat,
   PostStat,
   ScreenVisitStat,
   SearchQueryStat,
+  WebSignupSourceStat,
 } from '../../../lib/admin/types';
 import type { TableColumn } from '../../../lib/admin/table-controls';
 import { useTableControls } from '../../../lib/admin/useTableControls';
@@ -82,6 +88,8 @@ export default function AnalyticsPage() {
   const [screens, setScreens] = useState<ScreenVisitStat[]>([]);
   const [posts, setPosts] = useState<PostStat[]>([]);
   const [bangers, setBangers] = useState<PostStat[]>([]);
+  const [appLinks, setAppLinks] = useState<AppLinkVisitStat[]>([]);
+  const [webSignups, setWebSignups] = useState<WebSignupSourceStat[]>([]);
   const postTable = useTableControls(posts, POST_COLUMNS);
 
   useEffect(() => {
@@ -92,13 +100,17 @@ export default function AnalyticsPage() {
       fetchScreenVisits(),
       fetchPostStats(POSTS_LIMIT),
       fetchBangers(BANGERS_LIMIT),
-    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows]) => {
+      fetchAppLinkVisits(),
+      fetchWebSignupSources(),
+    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows, appLinkRows, webSignupRows]) => {
       if (!active) return;
       setSearches(searchRows);
       setEvents(eventRows);
       setScreens(screenRows);
       setPosts(postRows);
       setBangers(bangerRows);
+      setAppLinks(appLinkRows);
+      setWebSignups(webSignupRows);
       setLoading(false);
     });
     return () => {
@@ -120,6 +132,18 @@ export default function AnalyticsPage() {
 
   return (
     <AdminShell active="analytics" title="Analytics">
+      {/* App link visits: which QR code, merch item or page sends people to the stores */}
+      <Section>
+        <h2 className={SECTION_HEADER}>App link visits</h2>
+        <AppLinkVisits rows={appLinks} />
+      </Section>
+
+      {/* Web sign-ups by page: which tatulogue.com page brought each new web app account */}
+      <Section>
+        <h2 className={SECTION_HEADER}>Web sign-ups by page</h2>
+        <WebSignupSources rows={webSignups} />
+      </Section>
+
       {/* 1. What people search */}
       <Section>
         <h2 className={SECTION_HEADER}>What people search</h2>

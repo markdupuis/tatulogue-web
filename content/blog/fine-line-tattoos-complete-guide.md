@@ -33,7 +33,7 @@ It's also why it's fragile. There's no heavy outline holding the piece together,
 
 ### Single Needle vs Small Groupings
 
-Single needle is the narrow end of fine line, and shops don't all draw the line in the same place. The UK shop No Regrets [says fine line can use up to three needles](https://noregrets.tattoo/uk/styles/single-needle/), while single needle strictly uses one. Monolith calls single needle the purest form of fine line work, compared with the grouped configurations used in traditional tattooing. Stories & Ink lumps both under one definition.
+Single needle is the narrow end of fine line. Monolith puts it simply: [not every fine line tattoo is a single needle tattoo, but every single needle tattoo is fine line](https://monolithstudio.com/tattoo-styles/fine-line-tattoo). It calls single needle the purest form of fine line work, compared with the grouped configurations used in traditional tattooing. Stories & Ink lumps both under one definition: multiple very small needles or one single needle.
 
 A tattoo supplier's guide from Painful Pleasures [describes single needle as a 1RL](https://painfulpleasures.com/blogs/community/how-to-do-single-needle-tattoos), meaning one round liner. It says the setup allows the finest lines, but it's slower and more intricate. The same guide says hand control has never mattered more, and that pressure has to be managed to avoid blowouts or damage.
 
@@ -45,7 +45,7 @@ So when an artist says "fine line," ask what they actually run. A single needle 
 
 ## Who Fine Line Suits
 
-Monolith says the style [appeals to people who want subtle body art](https://monolithstudio.com/tattoo-styles/fine-line-tattoo) and works for first-timers and seasoned collectors alike. No Regrets lists illustrative birds and insects, geometric designs and realism among the subjects single needle suits, but also says the delicacy means [it's recommended for small ideas only](https://noregrets.tattoo/uk/styles/single-needle/).
+Monolith says the style [appeals to people who want subtle body art](https://monolithstudio.com/tattoo-styles/fine-line-tattoo) and works for first-timers and seasoned collectors alike. Its examples run from small script and minimalist geometric shapes to botanicals, butterflies and hummingbirds, and it says floral pieces [work beautifully on the forearm, collarbone and ribcage](https://monolithstudio.com/tattoo-styles/fine-line-tattoo).
 
 What works is simple. Whitney Parnell at Oddity Tattoo in Sarasota says minimalist designs like a tiny heart, star, dot or basic shape [work beautifully at a small size](https://odditytattoo.com/how-small-can-a-tattoo-realistically-be/). Orlando tattooer Leo Palomino of Atomic Tattoos told Bustle in 2018 that [bold lines and simple designs](https://www.bustle.com/p/9-types-of-tattoos-that-can-change-as-you-get-older-according-to-tattoo-artists-12264023) don't show as much distortion from skin regeneration.
 
@@ -59,7 +59,7 @@ If what you want is a photographic portrait shrunk to coin size, that's a differ
 
 ## How Fine Line Ages: What We Could and Couldn't Confirm
 
-Start with what the sources agree on. Alice Snape writes in Stories & Ink that [most tattooists agree fine line fades more quickly](https://www.storiesandink.com/blogs/journal/fine-line-tattoos) than regular tattoos, though longevity in any style depends on location, how you care for your skin and the quality of the tattooer's work. No Regrets and Monolith say the same thing: delicate lines tend to blur or fade sooner than traditional work.
+Start with what the sources agree on. Alice Snape writes in Stories & Ink that [most tattooists agree fine line fades more quickly](https://www.storiesandink.com/blogs/journal/fine-line-tattoos) than regular tattoos, though longevity in any style depends on location, how you care for your skin and the quality of the tattooer's work. Monolith says the same thing: fine line tattoos [tend to fade quicker than traditional tattoos](https://monolithstudio.com/tattoo-styles/fine-line-tattoo) because of their delicate nature, and are more prone to fading or blurring if they aren't cared for.
 
 Now the why. Parnell says [pigment spreads slightly in skin](https://odditytattoo.com/how-small-can-a-tattoo-realistically-be/) as part of normal aging. Dermatologist Dr. Nicolas Kluger of Helsinki University Hospital, in a 2021 Stories & Ink Q&A, said migration of pigment via macrophages [may explain why lines turn blurry](https://www.storiesandink.com/en-us/blogs/journal/tattoo-aging-with-the-tattooed-derm). That "may" matters. It's a clinician's hypothesis, not a settled result.
 
@@ -124,9 +124,9 @@ If they have no healed work at all, that isn't automatic disqualification for a 
 
 ## Session Time, Cost and Pain
 
-Monolith Studio says a fine line tattoo [typically takes between 30 minutes and several hours](https://monolithstudio.com/tattoo-styles/fine-line-tattoo), depending on size, detail and shading, and that prices vary with location, artist experience and design complexity. We couldn't find a sourced price range we trust, so we're not giving one. Get a quote from the artist.
+Monolith Studio says a fine line tattoo [typically takes between 30 minutes and several hours](https://monolithstudio.com/tattoo-styles/fine-line-tattoo), depending on size, detail and shading, and that prices vary with location, artist experience and design complexity. We couldn't find a sourced price range we trust for fine line alone, so we're not giving one. Get a quote from the artist. For a general ballpark, our [tattoo cost calculator](/tattoo-cost-calculator) works from published price guides and shop prices.
 
-On pain, Stories & Ink says fine line might hurt slightly less than a bold, thick-lined tattoo because the tattooer usually uses smaller needles. "Might" is the right word. Placement matters too, so don't assume.
+On pain, Stories & Ink says fine line might hurt slightly less than a bold, thick-lined tattoo because the tattooer usually uses smaller needles. "Might" is the right word. Placement matters too, so don't assume: our [tattoo pain chart](/tattoo-pain-chart) shows how each spot tends to rate.
 
 Touch-ups are part of the conversation. Solana says many tiny tattoos may need touch-ups to keep their detail and clarity. Monolith says its artists always offer a free touch-up on fine line, so ask your artist what their policy is before you book.
 
@@ -168,13 +168,13 @@ Fine line is a legitimate craft, and the artists who are good at it have the hea
 We couldn't find a verified number of years, and we found no long-term study of fine line specifically. Stories & Ink reports that most tattooists agree it fades more quickly than regular tattoos, and that longevity depends on placement, skin care and the artist's quality of work.
 
 **Do fine line tattoos fade faster than other tattoos?**
-According to the sources we read, yes, generally. Stories & Ink, Monolith Studio and No Regrets all say fine line tends to fade or blur sooner than traditional work. Dr. Nicolas Kluger names unprotected sun exposure as the main risk for accelerated fading.
+According to the sources we read, yes, generally. Stories & Ink and Monolith Studio both say fine line tends to fade sooner than traditional work. Dr. Nicolas Kluger names unprotected sun exposure as the main risk for accelerated fading.
 
 **Do fine line tattoos hurt less?**
 Possibly slightly. Stories & Ink says fine line might hurt slightly less than a bold, thick-lined tattoo because tattooers usually use smaller needles. Placement also affects pain.
 
 **What is the difference between fine line and single needle?**
-Single needle uses one needle, while fine line is the broader style. No Regrets says fine line can use up to three needles, while single needle strictly uses one. Other sources, like Stories & Ink, use a looser definition, so ask your artist what they run.
+Single needle uses one needle, while fine line is the broader style. Monolith says every single needle tattoo is fine line, but not every fine line tattoo is single needle, since fine line can also be done with a small grouping of very fine needles. Ask your artist what they run.
 
 **Do fine line tattoos need touch-ups?**
 Often. Solana Tattoo Company says many tiny tattoos may need touch-ups to keep their detail, and Certified Tattoo Studios says fine line usually needs one every few years. Ask your artist about their touch-up policy before you book.
@@ -200,7 +200,7 @@ Pick skin that moves, stretches and rubs less. Solana Tattoo Company names the f
       "name": "Do fine line tattoos fade faster than other tattoos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "According to the sources we read, yes, generally. Stories & Ink, Monolith Studio and No Regrets all say fine line tends to fade or blur sooner than traditional work. Dr. Nicolas Kluger names unprotected sun exposure as the main risk for accelerated fading."
+        "text": "According to the sources we read, yes, generally. Stories & Ink and Monolith Studio both say fine line tends to fade sooner than traditional work. Dr. Nicolas Kluger names unprotected sun exposure as the main risk for accelerated fading."
       }
     },
     {
@@ -216,7 +216,7 @@ Pick skin that moves, stretches and rubs less. Solana Tattoo Company names the f
       "name": "What is the difference between fine line and single needle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Single needle uses one needle, while fine line is the broader style. No Regrets says fine line can use up to three needles, while single needle strictly uses one. Other sources, like Stories & Ink, use a looser definition, so ask your artist what they run."
+        "text": "Single needle uses one needle, while fine line is the broader style. Monolith says every single needle tattoo is fine line, but not every fine line tattoo is single needle, since fine line can also be done with a small grouping of very fine needles. Ask your artist what they run."
       }
     },
     {

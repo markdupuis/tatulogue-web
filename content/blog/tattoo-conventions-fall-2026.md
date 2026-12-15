@@ -131,7 +131,7 @@ Treat it like any other tattoo: research the artist, bring a clear idea, and don
 
 Start before you go. Browse the artist list on the convention's site, find two or three whose healed work you like, and message them. Our guide on [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) covers what to check, and it applies on a convention floor just as much as in a shop.
 
-Know what you can handle. Convention days are long. If you're picking a spot, check the [tattoo pain chart](/blog/tattoo-pain-chart) first, and if it's your first piece, read our [first tattoo guide](/blog/first-tattoo-guide).
+Know what you can handle. Convention days are long. If you're picking a spot, check it on our [interactive pain chart](/tattoo-pain-chart) or the [full pain guide](/blog/tattoo-pain-chart) first, and if it's your first piece, read our [first tattoo guide](/blog/first-tattoo-guide).
 
 And plan the aftercare. If you're traveling, work out how you'll look after a fresh piece on the road, and read the [tattoo aftercare guide](/blog/tattoo-aftercare-guide) before you go.
 

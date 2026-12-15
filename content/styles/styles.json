@@ -1,0 +1,197 @@
+{
+  "counted_on": "2026-12-13",
+  "threshold": 20,
+  "rule": "A style gets its own page when at least 20 artists who passed Tatulogue's verification tag it on their profile. Counts are verified artist profiles only: pending and rejected sign-ups are left out. Artists pick their own style tags, and most pick several, so one artist can count under more than one style.",
+  "totals": {
+    "verified_artists": 119,
+    "style_tags_in_app": 31
+  },
+  "all_styles": [
+    { "name": "Black & Grey", "artists": 72 },
+    { "name": "Illustrative", "artists": 59 },
+    { "name": "Neo-traditional", "artists": 43 },
+    { "name": "Traditional (Old School)", "artists": 43 },
+    { "name": "Realism", "artists": 39 },
+    { "name": "Blackwork", "artists": 30 },
+    { "name": "Fine Line", "artists": 29 },
+    { "name": "Portrait", "artists": 22 },
+    { "name": "Anime", "artists": 19 },
+    { "name": "Surrealism", "artists": 17 },
+    { "name": "Ornamental", "artists": 15 },
+    { "name": "Lettering", "artists": 12 },
+    { "name": "Dotwork", "artists": 11 },
+    { "name": "Irezumi (Japanese)", "artists": 10 },
+    { "name": "New School", "artists": 10 },
+    { "name": "Abstract", "artists": 8 },
+    { "name": "Watercolor", "artists": 8 },
+    { "name": "Micro-realism", "artists": 6 },
+    { "name": "Calligraphy", "artists": 5 },
+    { "name": "Cover-ups", "artists": 5 },
+    { "name": "Geometric", "artists": 5 },
+    { "name": "Bio-organic", "artists": 4 },
+    { "name": "Sketch", "artists": 4 },
+    { "name": "Bio-mechanical", "artists": 3 },
+    { "name": "Trash Polka", "artists": 3 },
+    { "name": "Cyber Sigilism", "artists": 2 },
+    { "name": "Ignorant", "artists": 2 },
+    { "name": "Minimalist", "artists": 1 },
+    { "name": "Tribal", "artists": 1 }
+  ],
+  "styles": [
+    {
+      "slug": "black-and-grey",
+      "name": "Black & Grey",
+      "artists": 72,
+      "artistsWithWork": 51,
+      "posts": 574,
+      "walkIns": 16,
+      "regions": 31,
+      "topRegions": [
+        { "name": "Utah", "artists": 20 },
+        { "name": "Illinois", "artists": 6 },
+        { "name": "Idaho", "artists": 5 },
+        { "name": "California", "artists": 4 }
+      ],
+      "alsoTag": [
+        { "name": "Realism", "artists": 32 },
+        { "name": "Illustrative", "artists": 32 },
+        { "name": "Neo-traditional", "artists": 21 }
+      ]
+    },
+    {
+      "slug": "illustrative",
+      "name": "Illustrative",
+      "artists": 59,
+      "artistsWithWork": 42,
+      "posts": 330,
+      "walkIns": 11,
+      "regions": 21,
+      "topRegions": [
+        { "name": "Utah", "artists": 12 },
+        { "name": "Texas", "artists": 6 },
+        { "name": "Illinois", "artists": 4 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 32 },
+        { "name": "Neo-traditional", "artists": 28 },
+        { "name": "Traditional (Old School)", "artists": 21 }
+      ]
+    },
+    {
+      "slug": "neo-traditional",
+      "name": "Neo-traditional",
+      "artists": 43,
+      "artistsWithWork": 35,
+      "posts": 316,
+      "walkIns": 14,
+      "regions": 24,
+      "topRegions": [
+        { "name": "Utah", "artists": 9 },
+        { "name": "Georgia", "artists": 3 },
+        { "name": "Massachusetts", "artists": 3 },
+        { "name": "Texas", "artists": 3 }
+      ],
+      "alsoTag": [
+        { "name": "Illustrative", "artists": 28 },
+        { "name": "Traditional (Old School)", "artists": 22 },
+        { "name": "Black & Grey", "artists": 21 }
+      ]
+    },
+    {
+      "slug": "traditional",
+      "name": "Traditional (Old School)",
+      "artists": 43,
+      "artistsWithWork": 31,
+      "posts": 294,
+      "walkIns": 20,
+      "regions": 22,
+      "topRegions": [
+        { "name": "Utah", "artists": 9 },
+        { "name": "Ohio", "artists": 4 },
+        { "name": "Idaho", "artists": 3 },
+        { "name": "Ontario", "artists": 3 },
+        { "name": "Texas", "artists": 3 }
+      ],
+      "alsoTag": [
+        { "name": "Neo-traditional", "artists": 22 },
+        { "name": "Illustrative", "artists": 21 },
+        { "name": "Black & Grey", "artists": 20 }
+      ]
+    },
+    {
+      "slug": "realism",
+      "name": "Realism",
+      "artists": 39,
+      "artistsWithWork": 28,
+      "posts": 313,
+      "walkIns": 5,
+      "regions": 16,
+      "topRegions": [
+        { "name": "Utah", "artists": 12 },
+        { "name": "Illinois", "artists": 6 },
+        { "name": "Colorado", "artists": 3 },
+        { "name": "Idaho", "artists": 3 },
+        { "name": "Washington", "artists": 3 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 32 },
+        { "name": "Portrait", "artists": 14 },
+        { "name": "Illustrative", "artists": 13 }
+      ]
+    },
+    {
+      "slug": "blackwork",
+      "name": "Blackwork",
+      "artists": 30,
+      "artistsWithWork": 21,
+      "posts": 148,
+      "walkIns": 8,
+      "regions": 18,
+      "topRegions": [
+        { "name": "Utah", "artists": 8 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 18 },
+        { "name": "Illustrative", "artists": 16 },
+        { "name": "Traditional (Old School)", "artists": 13 }
+      ]
+    },
+    {
+      "slug": "fine-line",
+      "name": "Fine Line",
+      "artists": 29,
+      "artistsWithWork": 18,
+      "posts": 280,
+      "walkIns": 5,
+      "regions": 18,
+      "topRegions": [
+        { "name": "Utah", "artists": 6 },
+        { "name": "Texas", "artists": 3 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 20 },
+        { "name": "Illustrative", "artists": 16 },
+        { "name": "Neo-traditional", "artists": 9 }
+      ]
+    },
+    {
+      "slug": "portrait",
+      "name": "Portrait",
+      "artists": 22,
+      "artistsWithWork": 17,
+      "posts": 243,
+      "walkIns": 5,
+      "regions": 13,
+      "topRegions": [
+        { "name": "Utah", "artists": 5 },
+        { "name": "California", "artists": 3 },
+        { "name": "Illinois", "artists": 3 }
+      ],
+      "alsoTag": [
+        { "name": "Black & Grey", "artists": 17 },
+        { "name": "Realism", "artists": 14 },
+        { "name": "Neo-traditional", "artists": 8 }
+      ]
+    }
+  ]
+}

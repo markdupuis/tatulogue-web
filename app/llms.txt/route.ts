@@ -1,4 +1,6 @@
 import { getAllPostMeta, isNewsRoundup, shouldNoindex } from '@/lib/blog';
+import { getCities } from '@/lib/cities';
+import { getStyles, styleCopy } from '@/lib/styles';
 
 export const dynamic = 'force-static';
 
@@ -19,6 +21,18 @@ export function GET() {
     '## Key pages',
     `- What is Tatulogue: ${SITE_URL}/blog/what-is-tatulogue`,
     `- Blog: ${SITE_URL}/blog`,
+    `- Tattoo conventions 2027 (US, Canada, Mexico): ${SITE_URL}/tattoo-conventions-2027`,
+    `- Tattoo artists by city: ${SITE_URL}/tattoo-artists`,
+    ...getCities().map(c => `- Tattoo artists in ${c.city}, ${c.stateName}: ${SITE_URL}/tattoo-artists/${c.slug}`),
+    `- Tattoo artists by style: ${SITE_URL}/tattoo-styles`,
+    ...getStyles().map(s => `- ${styleCopy(s).display} tattoos: ${SITE_URL}/tattoo-styles/${s.slug}`),
+    `- Tattoo meanings (what tattoo symbols mean, by culture and style, with sources): ${SITE_URL}/tattoo-meanings`,
+    `- Significado de los tatuajes (the tattoo meanings in Spanish, for Mexico, with sources): ${SITE_URL}/significado-de-los-tatuajes`,
+    `- Tattoo cost calculator (price ranges from linked shop pages and guides): ${SITE_URL}/tattoo-cost-calculator`,
+    `- Tattoo pain chart (pain by body part from five linked pain charts): ${SITE_URL}/tattoo-pain-chart`,
+    `- Dónde duele más tatuarse (the tattoo pain chart in Spanish, for Mexico, same levels and sources): ${SITE_URL}/donde-duele-mas-tatuarse`,
+    `- Tattoo healing timeline (what is normal on each day of healing, and when to see a doctor, from linked health sources): ${SITE_URL}/tattoo-healing-timeline`,
+    `- Proceso de cicatrización de un tatuaje (the healing timeline in Spanish, for Mexico, with Mexico's emergency number 911): ${SITE_URL}/proceso-de-cicatrizacion-de-un-tatuaje`,
     `- Changelog: ${SITE_URL}/changelog`,
     '',
     '## Guides',

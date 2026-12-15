@@ -12,7 +12,7 @@ coverAlt: "Close-up of a tattoo photographed on a smartphone with ring light"
 readTime: 9
 ---
 
-> **TL;DR:** Booksy and StyleSeat are solid scheduling tools built for service businesses: hair salons, nail techs, barbers. They'll manage your calendar. What they won't do is help a collector find an artist by style, filter for healed work, or understand that a sleeve consultation isn't the same as a blowout appointment. Tatulogue is built specifically for how tattooing works: discovery first, booking second, community underneath all of it.
+> **TL;DR:** Booksy and StyleSeat are solid scheduling tools built for service businesses: hair salons, nail techs, barbers. They'll manage your calendar. What they won't do is help a collector find an artist by style, or understand that a sleeve consultation isn't the same as a blowout appointment. Tatulogue is built specifically for how tattooing works: discovery first, a direct line to the artist second, community underneath all of it.
 
 ---
 
@@ -36,6 +36,8 @@ Booksy has a marketplace component too: clients can search for service providers
 
 The commission model is also worth knowing. Booksy charges a subscription fee to artists, which is straightforward. But the platform takes a percentage on new clients booked through their marketplace: it varies by plan. For a haircut, that math is easy. For a multi-session sleeve where the first appointment is a consultation, the pricing structure gets complicated fast.
 
+Weighing Booksy against software built only for tattoo shops? Our [Tattoo Studio Pro vs Booksy](/blog/tattoo-studio-pro-vs-booksy) comparison covers per-artist pricing, deposits and consent forms.
+
 ---
 
 ## What StyleSeat Does (and Does Well)
@@ -54,9 +56,9 @@ Like Booksy, StyleSeat is fundamentally a **service scheduling platform** that t
 
 This isn't a knock on either product. They're built for what they're built for. The issue is structural.
 
-**No style-based filtering.** A collector looking specifically for a healed neo trad piece can't filter for that on Booksy or StyleSeat. They can search by location and maybe by service type ("tattooing"), but there's no way to browse by style, technique, or specialty. Trad, fine line, realism, blackwork: to these platforms, it's all the same service.
+**No style-based filtering.** A collector looking specifically for a neo trad artist can't filter for that on Booksy or StyleSeat. They can search by location and maybe by service type ("tattooing"), but there's no way to browse by style, technique, or specialty. Trad, fine line, realism, blackwork: to these platforms, it's all the same service.
 
-**No healed work emphasis.** Fresh photos look great. Healed work is what tells you whether an artist's linework holds and whether their black packs solid. Tatulogue [covers this in detail in the artist spotlight framework](/blog/artist-spotlight-series): healed portfolios are a different category of information than fresh-off-the-machine shots. Neither Booksy nor StyleSeat creates any structure around this.
+**No healed work emphasis.** Fresh photos look great. Healed work is what tells you whether an artist's linework holds and whether their black packs solid. Tatulogue [covers this in detail in the artist spotlight framework](/blog/artist-spotlight-series): healed work is a different kind of information than fresh-off-the-machine shots. A booking app's photo grid is there to sell the appointment, not to show how the work holds up.
 
 **Commission structures built for fixed-price services.** A haircut is $45. A manicure is $60. You can attach a price and Booksy or StyleSeat can take a cut of that. Tattooing at the custom end doesn't work that way. Day rates, hourly rates, project quotes after a consultation: these pricing structures don't map cleanly onto platforms built for fixed, repeatable service pricing.
 
@@ -72,11 +74,11 @@ As we've written about before, [Instagram has the same fundamental gap](/blog/in
 
 The starting point isn't your calendar. It's your portfolio. Artists on Tatulogue build profiles organized around their actual work: style, technique, the kind of pieces they want to be booked for. Collectors can search and filter by what they're actually hunting. Someone looking for traditional Japanese isn't browsing the same pool as someone looking for fine line botanicals.
 
-Healed work gets its own emphasis. Tatulogue's portfolio structure treats fresh and healed photos as separate categories of information, because they are. An artist can show a piece right off the machine AND show the same piece years later. That context is the difference between a portfolio and a highlight reel.
+Healed work has a home. An artist's Tatulogue portfolio is theirs to fill, so they can post a piece right off the machine AND post the same piece healed, years later. That context is the difference between a portfolio and a highlight reel.
 
 The community layer is baked in, not bolted on. Artists follow artists. Collectors follow artists. People talk about work, not just book it. The culture of a shop, the conversations, the references, the knowledge, has somewhere to live online that isn't an Instagram comments section.
 
-Booking is direct. There's no commission on bookings made through Tatulogue's system. Artists aren't paying a cut of a $900 session to a platform that doesn't understand why that session took three consultations to get to. [App.tatulogue.com](https://app.tatulogue.com) connects collectors directly to artists without standing in between with a hand out.
+Contact is direct. Tatulogue doesn't run bookings or take payments, so it takes no cut of your sessions. Each artist's profile shows how they take work: DM to Book, Email to Book, or Books Closed, and an artist who uses a booking site can put it in their profile's Links. Artists aren't paying a cut of a $900 session to a platform that doesn't understand why that session took three consultations to get to. [App.tatulogue.com](https://app.tatulogue.com) connects collectors directly to artists without standing in between with a hand out.
 
 ---
 
@@ -84,15 +86,14 @@ Booking is direct. There's no commission on bookings made through Tatulogue's sy
 
 | Feature | Booksy | StyleSeat | Tatulogue |
 |---|---|---|---|
-| Online booking & scheduling | Yes | Yes | Yes |
-| Client reminders & deposits | Yes | Yes | Yes |
+| Online booking & scheduling | Yes | Yes | No (profiles show how to book: DM, email or a booking link) |
+| Client reminders & deposits | Yes | Yes | No |
 | Marketplace discovery | Yes (generic) | Yes (generic) | Yes (tattoo-specific) |
 | Style-based filtering | No | No | Yes |
-| Healed portfolio category | No | No | Yes |
 | Community / follow artists | No | No | Yes |
-| Commission on bookings | Yes (varies) | Yes (varies) | No |
+| Commission on bookings | Yes (varies) | Yes (varies) | No (bookings and payments don't run through Tatulogue) |
 | Tattoo-specific search | No | No | Yes |
-| Built for custom pricing | Limited | Limited | Yes |
+| Built for custom pricing | Limited | Limited | Yes (you quote each piece in messages) |
 | Artist-collector relationship tools | No | No | Yes |
 
 ---
@@ -101,11 +102,11 @@ Booking is direct. There's no commission on bookings made through Tatulogue's sy
 
 **If you're a high-volume artist doing walk-in flash:** Booksy or StyleSeat will handle the calendar efficiently. You're running a service model with predictable pricing. The generic scheduling tools work fine for this.
 
-**If you're a custom artist with a waitlist:** You don't need a marketplace. You need a place to put your healed work, a way for serious collectors to find you by style, and a booking flow that doesn't take 10% of your project rate. Tatulogue is built for this.
+**If you're a custom artist with a waitlist:** You don't need a marketplace. You need a place to put your healed work, a way for serious collectors to find you by style, and no platform taking 10% of your project rate. Collectors message you, and you book them your way. Tatulogue is built for this.
 
 **If you're a newer artist building a following:** Discovery matters more than scheduling right now. Being in a tattoo-specific platform where collectors actually browse by style gets you in front of the right people. Getting lumped into a generic beauty services marketplace with a hundred other listings doesn't.
 
-**If you're a collector vetting an artist:** Style filters, healed portfolios, and a community where artists are active: that's what you actually need to make a good decision. None of that exists in Booksy or StyleSeat.
+**If you're a collector vetting an artist:** Style filters, portfolios built around the work (healed pieces included), and a community where artists are active: that's what you actually need to make a good decision. None of that exists in Booksy or StyleSeat.
 
 Different problems, different tools. The question is which problem you're actually trying to solve.
 
@@ -132,13 +133,13 @@ Booksy offers a free plan with limited features and paid plans starting at a mon
 StyleSeat's model includes a percentage-based fee on bookings made through their platform, though the exact rate has shifted across different plan versions. For high-ticket services like custom tattoo sessions, the per-booking cut can add up. Review their current terms before committing.
 
 **Can I use a tattoo booking app if I don't have a fixed price for my work?**
-Most generic scheduling platforms are optimized for fixed-price services. If you quote by the piece or charge a day rate, you'll run into friction: the booking flow typically wants a set price attached to each service. Tatulogue is designed around how custom tattoo pricing actually works, including consultation-first booking flows.
+Most generic scheduling platforms are optimized for fixed-price services. If you quote by the piece or charge a day rate, you'll run into friction: the booking flow typically wants a set price attached to each service. Tatulogue doesn't attach prices or run bookings: collectors find you by style and message you, and you quote the piece yourself.
 
 **What makes a tattoo booking platform different from a general scheduling app?**
-Style-based search, healed portfolio support, and understanding of custom pricing are the main structural differences. A general scheduling app sees every tattoo as the same service. A tattoo booking platform understands that a trad sleeve and a fine line botanical are completely different products from completely different artists. Discovery has to work differently, not just the calendar.
+Style-based search, artist portfolios built around the work, and understanding of custom pricing are the main structural differences. A general scheduling app sees every tattoo as the same service. A tattoo booking platform understands that a trad sleeve and a fine line botanical are completely different products from completely different artists. Discovery has to work differently, not just the calendar.
 
 **Do I need to leave Booksy or StyleSeat to use Tatulogue?**
-Not necessarily. Some artists run discovery and community on Tatulogue while using a separate tool for calendar management. That said, Tatulogue's direct booking removes the need for a commission-taking middleware platform, as more booking features roll out, the gap closes.
+Not necessarily. Some artists run discovery and community on Tatulogue while using a separate tool for calendar management. Tatulogue doesn't run bookings or calendars, so if you need online scheduling, keep that tool and add its link to your profile's Links, where collectors will see it.
 
 ---
 
@@ -168,7 +169,7 @@ Not necessarily. Some artists run discovery and community on Tatulogue while usi
       "name": "Can I use a tattoo booking app if I don't have a fixed price for my work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most generic scheduling platforms are optimized for fixed-price services. If you quote by the piece or charge a day rate, you'll run into friction: the booking flow typically wants a set price attached to each service. Tatulogue is designed around how custom tattoo pricing actually works, including consultation-first booking flows."
+        "text": "Most generic scheduling platforms are optimized for fixed-price services. If you quote by the piece or charge a day rate, you'll run into friction: the booking flow typically wants a set price attached to each service. Tatulogue doesn't attach prices or run bookings: collectors find you by style and message you, and you quote the piece yourself."
       }
     },
     {
@@ -176,7 +177,7 @@ Not necessarily. Some artists run discovery and community on Tatulogue while usi
       "name": "What makes a tattoo booking platform different from a general scheduling app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Style-based search, healed portfolio support, and understanding of custom pricing are the main structural differences. A general scheduling app sees every tattoo as the same service. A tattoo booking platform understands that a trad sleeve and a fine line botanical are completely different products from completely different artists. Discovery has to work differently, not just the calendar."
+        "text": "Style-based search, artist portfolios built around the work, and understanding of custom pricing are the main structural differences. A general scheduling app sees every tattoo as the same service. A tattoo booking platform understands that a trad sleeve and a fine line botanical are completely different products from completely different artists. Discovery has to work differently, not just the calendar."
       }
     },
     {
@@ -184,7 +185,7 @@ Not necessarily. Some artists run discovery and community on Tatulogue while usi
       "name": "Do I need to leave Booksy or StyleSeat to use Tatulogue?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not necessarily. Some artists run discovery and community on Tatulogue while using a separate tool for calendar management. That said, Tatulogue's direct booking removes the need for a commission-taking middleware platform, as more booking features roll out, the gap closes."
+        "text": "Not necessarily. Some artists run discovery and community on Tatulogue while using a separate tool for calendar management. Tatulogue doesn't run bookings or calendars, so if you need online scheduling, keep that tool and add its link to your profile's Links, where collectors will see it."
       }
     }
   ]
