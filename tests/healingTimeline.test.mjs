@@ -294,7 +294,7 @@ test('the tool_heal link is counted by the worker and sent on to a store', async
           'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
       },
     }),
-    { ASSETS: { fetch: async () => new Response('asset') } },
+    { ASSETS: { fetch: async () => new Response('asset') }, IPHONE_WEB_FIRST: false /* store routing with the iPhone switch off; tests/worker.test.mjs checks it on */ },
   );
   assert.equal(res.status, 302);
   assert.match(res.headers.get('location') || '', /apps\.apple\.com/);

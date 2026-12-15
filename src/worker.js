@@ -62,10 +62,22 @@
 // is applied, a write that names it is refused and logVisit writes the row
 // again without it, so the Worker may ship before or after that migration.
 //
+// iPhones, web app first (IPHONE_WEB_FIRST in lib/appStoreLink.js): while
+// the switch is on, an iPhone or iPad that would have been sent to the App
+// Store (the /app smart link, an App Store badge, a shared link) gets a page
+// instead: "Join free on the web" first, the App Store as a smaller link
+// (/app?...&pick=ios, counted with store 'ios', then on to the App Store). The
+// page reads in Spanish when the link asks for the Mexican store (cc=mx), as
+// the Spanish pages' links do. Its visit is logged with store null, like any
+// page. iPhone invite pages lead with the web app too (with the code as ref),
+// and keep the App Store button, with its clipboard token, as the second
+// choice. Android phones, computers and crawlers get exactly what they got
+// before. Set the switch to false and all of this goes away.
+//
 // Falls through to static asset serving (env.ASSETS) for every other path.
 
 import { qrSvg } from './qr-svg.js';
-import { srcTag } from '../lib/appStoreLink.js';
+import { IPHONE_WEB_FIRST, srcTag } from '../lib/appStoreLink.js';
 
 const SUPABASE_URL = 'https://wvndcypeecniuzrnwnmx.supabase.co';
 const SUPABASE_ANON_KEY =
@@ -202,10 +214,10 @@ const escapeHtml = (v) =>
 // The page for computers' "Join free on the web" link. Its src (the campaign,
 // e.g. smart_link_hoodie or referral_desktop) lets the web app credit a new
 // account to it (lib/appStoreLink.js).
-function webAppLink(campaign) {
+function webAppLink(campaign, medium = 'qr_page') {
   const q = new URLSearchParams({
     utm_source: 'tatulogue.com',
-    utm_medium: 'qr_page',
+    utm_medium: medium,
     utm_campaign: campaign,
     src: srcTag(campaign),
   });
@@ -296,6 +308,94 @@ function redirect(location) {
 function appStoreUrlFor(url) {
   const cc = (url.searchParams.get('cc') || '').toLowerCase();
   return /^[a-z]{2}$/.test(cc) ? APP_STORE_URL.replace('/us/', `/${cc}/`) : APP_STORE_URL;
+}
+
+// --- iPhones, web app first (IPHONE_WEB_FIRST) ------------------------------
+
+// True when this visit gets the iPhone page (web app first) in place of the
+// App Store: the switch is on, the device is an iPhone or iPad, the visitor
+// hasn't already picked the App Store on that page (pick=ios), the link isn't
+// a Google Play badge, and it isn't a crawler reading a shared link's preview.
+export function iphoneWebFirst(url, userAgent, shared = null, on = IPHONE_WEB_FIRST) {
+  if (!on || url.searchParams.get('pick') === 'ios') return false;
+  if (detectPlatform(userAgent) !== 'ios') return false;
+  if (shared && isBot(userAgent)) return false;
+  return url.searchParams.get('store') !== 'android';
+}
+
+// Spanish when the link asks for a Spanish-speaking App Store, as every link
+// on the Spanish pages does (cc=mx).
+const spanishLink = (url) => ['mx', 'es'].includes((url.searchParams.get('cc') || '').toLowerCase());
+
+const IPHONE_TEXT = {
+  en: {
+    lang: 'en',
+    title: 'Join Tatulogue free',
+    intro: 'Made for tattooers and tattoo culture. Sign up on the web in a minute, right in your browser.',
+    shared: 'It\u2019s on Tatulogue, made for tattooers and tattoo culture. Sign up free on the web in a minute, right in your browser.',
+    web: 'Join free on the web',
+    store: 'Or get the iPhone app on the App Store',
+  },
+  es: {
+    lang: 'es-MX',
+    title: '\u00danete gratis a Tatulogue',
+    intro: 'Hecha para tatuadores y amantes del tatuaje. Reg\u00edstrate en la web en un minuto, desde tu navegador.',
+    shared: 'Est\u00e1 en Tatulogue, hecha para tatuadores y amantes del tatuaje. Reg\u00edstrate gratis en la web en un minuto, desde tu navegador.',
+    web: '\u00danete gratis en la web',
+    store: 'O descarga la app para iPhone en el App Store',
+  },
+};
+
+// The App Store link on the iPhone page: back through /app, so the tap is
+// counted under the same src (with store 'ios'), keeping the country and a QR
+// scan's mark.
+function pickAppStoreHref(url, src) {
+  const q = new URLSearchParams({ src, pick: 'ios' });
+  const cc = (url.searchParams.get('cc') || '').toLowerCase();
+  if (/^[a-z]{2}$/.test(cc)) q.set('cc', cc);
+  if (url.searchParams.get('via') === 'qr') q.set('via', 'qr');
+  return `/app?${q.toString()}`;
+}
+
+// The iPhone page: brand dark theme, one big "join on the web" button in the
+// warm gradient (orange to red), the App Store as a small link under it.
+function iphonePage({ url, src, title }) {
+  const t = spanishLink(url) ? IPHONE_TEXT.es : IPHONE_TEXT.en;
+  const webHref = webAppLink(`smart_link_${src}`, 'iphone_page');
+  return `<!doctype html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${escapeHtml(title || t.title)}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(40rem 30rem at 85% -10%, rgba(244,141,23,.14), transparent 60%),
+      radial-gradient(40rem 30rem at -10% 110%, rgba(43,88,118,.35), transparent 60%), #07070d;
+    color:#fff; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; }
+  .card { width:min(94vw, 460px); padding:32px 24px; text-align:center; border-radius:28px;
+    background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.09); }
+  .brand { font-weight:900; letter-spacing:.08em; font-size:15px; margin:0 0 22px; color:#fff; }
+  h1 { margin:0; font-size:30px; line-height:1.08; letter-spacing:-.03em; font-weight:900; }
+  p { color:rgba(255,255,255,.64); line-height:1.55; margin:12px 0 0; font-size:16px; }
+  .web { display:block; margin-top:26px; padding:16px 28px; border-radius:999px; color:#fff; font-weight:700; font-size:18px;
+    text-decoration:none; background:linear-gradient(135deg,#F48D17,#F12711); box-shadow:0 0 40px -10px rgba(244,141,23,.7); }
+  .store { display:inline-block; margin-top:18px; color:rgba(255,255,255,.6); font-size:14px; text-decoration:underline;
+    text-underline-offset:3px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="brand">TATULOGUE</p>
+    <h1>${escapeHtml(title || t.title)}</h1>
+    <p>${escapeHtml(title ? t.shared : t.intro)}</p>
+    <a class="web" id="web" href="${escapeHtml(webHref)}">${escapeHtml(t.web)} &rarr;</a>
+    <a class="store" id="store" href="${escapeHtml(pickAppStoreHref(url, src))}">${escapeHtml(t.store)}</a>
+  </main>
+</body>
+</html>`;
 }
 
 // /app?src=<where the link was shown>, e.g. home_header, blog, app_bar, hoodie.
@@ -484,7 +584,11 @@ async function sharePreview(shared, url) {
 // Where smartLink sends a visitor: 'ios' (the App Store), 'android' (Google
 // Play), or null for a page (the QR page, or a shared link's page). The visit
 // log records the same answer, so the two can't drift apart.
-export function smartLinkStore(url, userAgent, shared = null) {
+export function smartLinkStore(url, userAgent, shared = null, webFirst = IPHONE_WEB_FIRST) {
+  // The App Store link on the iPhone page (pick=ios) goes to the App Store.
+  if (url.searchParams.get('pick') === 'ios') return 'ios';
+  // While IPHONE_WEB_FIRST is on, an iPhone gets a page, not the App Store.
+  if (iphoneWebFirst(url, userAgent, shared, webFirst)) return null;
   const asked = url.searchParams.get('store');
   if (asked === 'ios' || asked === 'android') return asked;
   // A link preview crawler gets the page with its tags, whatever device its
@@ -494,8 +598,8 @@ export function smartLinkStore(url, userAgent, shared = null) {
   return platform === 'web' ? null : platform;
 }
 
-async function smartLink(url, userAgent, src, page = APP_PAGE, shared = null) {
-  const store = smartLinkStore(url, userAgent, shared);
+async function smartLink(url, userAgent, src, page = APP_PAGE, shared = null, webFirst = IPHONE_WEB_FIRST) {
+  const store = smartLinkStore(url, userAgent, shared, webFirst);
 
   if (store === 'ios') return redirect(appStoreUrlFor(url));
   if (store === 'android') {
@@ -503,6 +607,10 @@ async function smartLink(url, userAgent, src, page = APP_PAGE, shared = null) {
       `utm_source=tatulogue.com&utm_medium=smart_link&utm_campaign=${src}`,
     );
     return redirect(`${PLAY_STORE_URL}&referrer=${referrer}`);
+  }
+
+  if (iphoneWebFirst(url, userAgent, shared, webFirst)) {
+    return htmlResponse(iphonePage({ url, src, title: shared ? page.title : null }));
   }
 
   if (shared) return sharePage(url, src, page, await sharePreview(shared, url));
@@ -615,11 +723,11 @@ const storeTapHref = (code, store, via) =>
 // (SignupSourceService in the app); ref carries the code itself, for the web
 // app to fill in "Referred by" once it reads it (not yet: see
 // growth/invite-funnel.md in the project's files).
-export function inviteWebAppLink(code) {
+export function inviteWebAppLink(code, campaign = 'referral_desktop') {
   const q = new URLSearchParams({
     utm_source: 'tatulogue.com',
     utm_medium: 'invite_page',
-    utm_campaign: 'referral_desktop',
+    utm_campaign: campaign,
     src: srcTag('referral', code),
     ref: code,
   });
@@ -630,8 +738,11 @@ export function inviteWebAppLink(code) {
 const scriptValue = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 
 // platform: 'ios', 'android' or 'web' (a computer, or a link preview crawler).
-export function invitePage({ invite, platform, url, via }) {
+// webFirst (IPHONE_WEB_FIRST): on an iPhone, "Join free on the web" leads and
+// the App Store button (still writing the clipboard token) comes second.
+export function invitePage({ invite, platform, url, via, webFirst = IPHONE_WEB_FIRST }) {
   const phone = platform === 'ios' || platform === 'android';
+  const iphoneWeb = platform === 'ios' && webFirst;
   const showCode = invite.known !== false;
   const code = escapeHtml(invite.code);
   const title = escapeHtml(inviteTitle(invite));
@@ -642,9 +753,9 @@ export function invitePage({ invite, platform, url, via }) {
         <p class="code" id="code">${code}</p>
         <button type="button" class="copy" id="copy" data-code="${code}">Copy code</button>
         <p class="where">${
-          platform === 'ios'
+          platform === 'ios' && !iphoneWeb
             ? `If the app asks to paste, tap <strong>Allow Paste</strong>: that fills in your code. Then sign up with email (not Google or Apple), and if &ldquo;Referred by&rdquo; is empty, type <strong>${code}</strong>.`
-            : platform === 'android'
+            : phone
               ? `Sign up with email (not Google or Apple). If &ldquo;Referred by&rdquo; is empty, type <strong>${code}</strong>.`
               : `Sign up with email (not Google or Apple) in the app or on the web, and put this code under &ldquo;Referred by&rdquo;.`
         }</p>
@@ -652,7 +763,9 @@ export function invitePage({ invite, platform, url, via }) {
     : '';
 
   let actions;
-  if (platform === 'ios') {
+  if (iphoneWeb) {
+    actions = `<a class="go web" href="${escapeHtml(inviteWebAppLink(invite.code, 'referral_iphone'))}">Join free on the web &rarr;</a>`;
+  } else if (platform === 'ios') {
     actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'ios', via))}">Continue to the App Store</a>`;
   } else if (platform === 'android') {
     actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'android', via))}">Continue to Google Play</a>`;
@@ -759,6 +872,9 @@ ${previewTags(invitePreview(invite), url)}
     text-decoration:none; background:linear-gradient(135deg,#F12711,#F5AF19); box-shadow:0 0 40px -8px rgba(241,39,17,.8); }
   .phone .go { display:block; }
   .phone .go + .codebox { margin-top:24px; }
+  .go.web { background:linear-gradient(135deg,#F48D17,#F12711); box-shadow:0 0 40px -10px rgba(244,141,23,.7); }
+  .web-first .codebox { background:linear-gradient(#121118,#121118) padding-box, linear-gradient(135deg,#F48D17,#F12711) border-box; }
+  .later { display:inline-block; margin-top:18px; color:rgba(241,241,249,.6); font-size:14px; text-decoration:underline; text-underline-offset:3px; }
   .stores { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
   .stores a { display:inline-block; padding:12px 18px; border-radius:12px; color:#fff; text-decoration:none; font-weight:600;
     font-size:15px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); }
@@ -775,12 +891,12 @@ ${previewTags(invitePreview(invite), url)}
 </style>
 </head>
 <body>
-  <main class="card${phone ? ' phone' : ''}">
+  <main class="card${phone ? ' phone' : ''}${iphoneWeb ? ' web-first' : ''}">
     <div>
       <p class="brand">TATULOGUE</p>
       <h1>${title}</h1>
-      <p>${phone ? 'Get the free app made for tattooers and tattoo culture.' : 'Scan the QR code with your phone to get the free app, made for tattooers and tattoo culture.'}</p>
-      ${platform === 'ios' ? `${actions}\n      ${codeBox}` : `${codeBox}\n      ${actions}`}
+      <p>${iphoneWeb ? 'Join free on the web, made for tattooers and tattoo culture. It takes a minute, right in your browser.' : phone ? 'Get the free app made for tattooers and tattoo culture.' : 'Scan the QR code with your phone to get the free app, made for tattooers and tattoo culture.'}</p>
+      ${platform === 'ios' ? `${actions}\n      ${codeBox}` : `${codeBox}\n      ${actions}`}${iphoneWeb ? `\n      <a class="later" id="go" href="${escapeHtml(storeTapHref(invite.code, 'ios', via))}">Or get the iPhone app on the App Store</a>` : ''}
     </div>
     ${qr}
   </main>
@@ -794,6 +910,10 @@ export default {
     const url = new URL(request.url);
     const via = url.searchParams.get('via') === 'qr' ? 'qr' : undefined;
     const country = request.cf?.country;
+    // The switch is IPHONE_WEB_FIRST in lib/appStoreLink.js. Only a true or
+    // false set in code can stand in for it (the tests check both states); a
+    // Cloudflare dashboard variable is a string, so it never does.
+    const webFirst = typeof env?.IPHONE_WEB_FIRST === 'boolean' ? env.IPHONE_WEB_FIRST : IPHONE_WEB_FIRST;
 
     if (url.pathname === '/app' || url.pathname === '/app/') {
       const userAgent = request.headers.get('user-agent') || '';
@@ -808,11 +928,11 @@ export default {
             via,
             country,
             bot: isBot(userAgent),
-            store: smartLinkStore(url, userAgent),
+            store: smartLinkStore(url, userAgent, null, webFirst),
           }),
         );
       }
-      return smartLink(url, userAgent, src);
+      return smartLink(url, userAgent, src, APP_PAGE, null, webFirst);
     }
 
     const shared = SHARED_LINKS.find((l) => l.path.test(url.pathname));
@@ -828,11 +948,11 @@ export default {
             via,
             country,
             bot: isBot(userAgent),
-            store: smartLinkStore(url, userAgent, shared),
+            store: smartLinkStore(url, userAgent, shared, webFirst),
           }),
         );
       }
-      return smartLink(url, userAgent, shared.src, shared.page, shared);
+      return smartLink(url, userAgent, shared.src, shared.page, shared, webFirst);
     }
 
     const storeTap = url.pathname.match(/^\/get\/([A-Za-z0-9_-]+)\/store\/?$/);
@@ -879,7 +999,7 @@ export default {
       // Every version of the page carries the link preview tags, so a
       // crawler gets them whatever device its user agent names, and a phone
       // whose browser looks like a bot still gets its own page and token.
-      return htmlResponse(invitePage({ invite, platform, url, via }));
+      return htmlResponse(invitePage({ invite, platform, url, via, webFirst }));
     }
 
     return env.ASSETS.fetch(request);

@@ -5,7 +5,8 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import worker from '../src/worker.js';
+import worker, { invitePage, smartLinkStore } from '../src/worker.js';
+import { IPHONE_WEB_FIRST } from '../lib/appStoreLink.js';
 import { qrSvg } from '../src/qr-svg.js';
 
 const UA = {
@@ -23,7 +24,11 @@ let assetsHit;
 // and what the fake Supabase answers them. By default: no such profile.
 let lookups;
 let answerLookup;
-const env = { ASSETS: { fetch: async (req) => { assetsHit.push(new URL(req.url).pathname); return new Response('asset'); } } };
+// The tests above the "iPhones, web app first" section check the links as
+// they are with the iPhone switch (IPHONE_WEB_FIRST) off; that section checks
+// it on.
+const assets = { fetch: async (req) => { assetsHit.push(new URL(req.url).pathname); return new Response('asset'); } };
+const env = { ASSETS: assets, IPHONE_WEB_FIRST: false };
 
 const isLookup = (url) => /\/rest\/v1\/(?!app_link_visits|attribution_events)/.test(url);
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -882,4 +887,193 @@ test('once the column exists, one write carries the store', async () => {
   await get('/app?src=blog&store=ios', UA.desktop);
   assert.equal(attempts.length, 1);
   assert.equal(visits()[0].store, 'ios');
+});
+
+// --- iPhones, web app first (IPHONE_WEB_FIRST on) -----------------------------
+//
+// While the iPhone app can't open on iOS 27, every app link leads iPhones to
+// the web app, with the App Store as a smaller second choice. Android phones
+// and computers get exactly what they get with the switch off.
+
+const envOn = { ASSETS: assets, IPHONE_WEB_FIRST: true };
+const getOn = (path, ua) =>
+  worker.fetch(new Request(`https://tatulogue.com${path}`, { headers: { 'user-agent': ua } }), envOn);
+const IPAD = 'Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
+const IOS27 = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1';
+const INSTAGRAM_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22C152 Instagram 360.0.0.0.0 (iPhone15,3; iOS 18_2; en_US)';
+
+const hrefOf = (html, id) => {
+  const m = html.match(new RegExp(`id="${id}" href="([^"]+)"`)) || html.match(new RegExp(`href="([^"]+)"[^>]*id="${id}"`));
+  return m && m[1].replace(/&amp;/g, '&');
+};
+
+test('the worker follows the switch in lib/appStoreLink.js when nothing stands in for it', async () => {
+  const res = await worker.fetch(
+    new Request('https://tatulogue.com/app?src=home_header', { headers: { 'user-agent': UA.iphone } }),
+    { ASSETS: assets },
+  );
+  assert.equal(res.status, IPHONE_WEB_FIRST ? 200 : 302);
+  // A dashboard variable is a string, and never turns the switch.
+  const str = await worker.fetch(
+    new Request('https://tatulogue.com/app?src=home_header', { headers: { 'user-agent': UA.iphone } }),
+    { ASSETS: assets, IPHONE_WEB_FIRST: String(!IPHONE_WEB_FIRST) },
+  );
+  assert.equal(str.status, IPHONE_WEB_FIRST ? 200 : 302);
+});
+
+test('switch on: /app on any iPhone or iPad leads with the web app, the App Store second', async () => {
+  for (const ua of [UA.iphone, IOS27, IPAD, INSTAGRAM_IPHONE]) {
+    logged = [];
+    const res = await getOn('/app?src=home_header', ua);
+    assert.equal(res.status, 200, ua);
+    assert.equal(res.headers.get('cache-control'), 'private, no-store');
+    const html = await res.text();
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<h1>Join Tatulogue free<\/h1>/);
+    assert.match(html, />Join free on the web &rarr;<\/a>/);
+    assert.match(html, />Or get the iPhone app on the App Store<\/a>/);
+    assert.ok(html.indexOf('id="web"') < html.indexOf('id="store"'), 'the web app comes first');
+    const web = new URL(hrefOf(html, 'web'));
+    assert.equal(web.origin, 'https://app.tatulogue.com');
+    assert.equal(web.searchParams.get('src'), 'smart_link_home_header');
+    assert.equal(web.searchParams.get('utm_medium'), 'iphone_page');
+    assert.equal(hrefOf(html, 'store'), '/app?src=home_header&pick=ios');
+    // Nothing on the page says why.
+    assert.doesNotMatch(html, /crash|close|broken|iOS 27|apple-itunes-app/i);
+    // Brand: the button is the orange-to-red gradient, never amber.
+    assert.match(html, /linear-gradient\(135deg,#F48D17,#F12711\)/);
+    assert.doesNotMatch(html, /#F5AF19/i);
+    // A page, so the visit's store is null.
+    assert.deepEqual(visits().map((v) => [v.src, v.platform, v.store]), [['home_header', 'ios', null]]);
+  }
+});
+
+test('switch on: the App Store link on the iPhone page is counted, then goes to the App Store', async () => {
+  const tap = await getOn('/app?src=home_header&pick=ios', IOS27);
+  assert.equal(tap.status, 302);
+  assert.equal(tap.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
+  assert.deepEqual(visits().map((v) => [v.src, v.platform, v.store]), [['home_header', 'ios', 'ios']]);
+});
+
+test('switch on: an App Store badge on a Spanish page gives the page in Spanish, and keeps the Mexican store', async () => {
+  const res = await getOn('/app?src=blog_banner_es&cc=mx', UA.iphone);
+  const html = await res.text();
+  assert.match(html, /<html lang="es-MX">/);
+  assert.match(html, /<h1>Únete gratis a Tatulogue<\/h1>/);
+  assert.match(html, />Únete gratis en la web &rarr;<\/a>/);
+  assert.match(html, />O descarga la app para iPhone en el App Store<\/a>/);
+  assert.equal(new URL(hrefOf(html, 'web')).searchParams.get('src'), 'smart_link_blog_banner_es');
+  assert.equal(hrefOf(html, 'store'), '/app?src=blog_banner_es&pick=ios&cc=mx');
+  const tap = await getOn(hrefOf(html, 'store'), UA.iphone);
+  assert.match(tap.headers.get('location'), /^https:\/\/apps\.apple\.com\/mx\//);
+
+  const badge = await getOn('/app?src=blog_x&store=ios', UA.iphone);
+  assert.equal(badge.status, 200);
+  assert.equal(hrefOf(await badge.text(), 'store'), '/app?src=blog_x&pick=ios');
+});
+
+test('switch on: a scan of a QR page keeps its mark on the App Store link', async () => {
+  const html = await (await getOn('/app?src=hoodie&via=qr', UA.iphone)).text();
+  assert.equal(hrefOf(html, 'store'), '/app?src=hoodie&pick=ios&via=qr');
+  logged = [];
+  await getOn(hrefOf(html, 'store'), UA.iphone);
+  assert.deepEqual(visits().map((v) => [v.src, v.via, v.store]), [['hoodie', 'qr', 'ios']]);
+});
+
+test('switch on: Android phones and computers get exactly what they got with it off', async () => {
+  const paths = ['/app?src=home_header', '/app?src=x&store=ios', '/app?src=x&store=android', '/app?src=x&cc=mx', POST, '/@ink.by_sam'];
+  for (const ua of [UA.android, UA.desktop, CRAWLER.imessage, CRAWLER.googlePhone]) {
+    for (const path of paths) {
+      logged = [];
+      const off = await get(path, ua);
+      const offVisits = visits();
+      logged = [];
+      const on = await getOn(path, ua);
+      assert.equal(on.status, off.status, `${path} ${ua}`);
+      assert.equal(on.headers.get('location'), off.headers.get('location'), `${path} ${ua}`);
+      assert.equal(await on.text(), await off.text(), `${path} ${ua}`);
+      assert.deepEqual(visits(), offVisits, `${path} ${ua}`);
+    }
+  }
+  // A Google Play badge tapped on an iPhone still goes to Google Play.
+  const play = await getOn('/app?src=x&store=android', UA.iphone);
+  assert.equal(play.status, 302);
+  assert.match(play.headers.get('location'), /^https:\/\/play\.google\.com\//);
+});
+
+test('switch on: shared links on iPhone lead with the web app; crawlers still get the preview', async () => {
+  answerLookup = () => assert.fail('no lookup for a phone');
+  const res = await getOn(POST, UA.iphone);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /<h1>Someone shared a post with you<\/h1>/);
+  assert.equal(new URL(hrefOf(html, 'web')).searchParams.get('src'), 'smart_link_share_post');
+  assert.equal(hrefOf(html, 'store'), '/app?src=share_post&pick=ios');
+  const profile = await (await getOn('/@ink.by_sam', UA.iphone)).text();
+  assert.match(profile, /<h1>Someone shared a profile with you<\/h1>/);
+  assert.equal(lookups.length, 0);
+  assert.deepEqual(visits().map((v) => [v.src, v.store]), [['share_post', null], ['share_profile', null]]);
+
+  answerLookup = DEFAULT_LOOKUP;
+  const crawler = await getOn(POST, 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) facebookexternalhit/1.1');
+  assert.match(await crawler.text(), /property="og:image"/);
+});
+
+test('switch on: an iPhone invite page leads with the web app, carrying the code; the App Store button keeps its token', async () => {
+  const res = await getOn('/get/inkmaster', IOS27);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /<p class="code" id="code">inkmaster<\/p>/);
+  const webHref = html.match(/<a class="go web" href="([^"]+)">Join free on the web &rarr;<\/a>/);
+  assert.ok(webHref, 'web app button');
+  const web = new URL(webHref[1].replace(/&amp;/g, '&'));
+  assert.equal(web.origin, 'https://app.tatulogue.com');
+  assert.equal(web.searchParams.get('ref'), 'inkmaster');
+  assert.equal(web.searchParams.get('src'), 'referral_inkmaster');
+  assert.equal(web.searchParams.get('utm_campaign'), 'referral_iphone');
+  assert.match(html, /Sign up with email \(not Google or Apple\)\. If &ldquo;Referred by&rdquo; is empty, type <strong>inkmaster<\/strong>\./);
+  assert.doesNotMatch(html, /Continue to the App Store|Allow Paste/);
+  // Web app, then the code, then the App Store as a small link.
+  assert.ok(html.indexOf('class="go web"') < html.indexOf('class="codebox"'));
+  assert.ok(html.indexOf('class="codebox"') < html.indexOf('class="later" id="go"'));
+  assert.match(html, /<a class="later" id="go" href="\/get\/inkmaster\/store\?to=ios">Or get the iPhone app on the App Store<\/a>/);
+  // The App Store link still writes the clipboard token first.
+  assert.match(html, /var ios = "inkmaster";/);
+  assert.match(html, /linear-gradient\(135deg,#F48D17,#F12711\)/);
+
+  logged = [];
+  const tap = await getOn('/get/inkmaster/store?to=ios', IOS27);
+  assert.equal(tap.headers.get('location'), 'https://apps.apple.com/us/app/tatulogue/id6794140876');
+  assert.deepEqual(visits().map((v) => [v.src, v.store]), [['store_button', 'ios']]);
+
+  const qr = await (await getOn('/get/inkmaster?via=qr', UA.iphone)).text();
+  assert.match(qr, /href="\/get\/inkmaster\/store\?to=ios&amp;via=qr">Or get the iPhone app/);
+});
+
+test('switch on: invite pages on Android, computers and crawlers are unchanged', () => {
+  const url = new URL('https://tatulogue.com/get/inkmaster');
+  const invite = { code: 'inkmaster', known: true, inviter: null };
+  for (const platform of ['android', 'web']) {
+    for (const via of [undefined, 'qr']) {
+      assert.equal(invitePage({ invite, platform, url, via, webFirst: true }), invitePage({ invite, platform, url, via, webFirst: false }));
+    }
+  }
+});
+
+test('switch on: the logged store matches where each iPhone link went', async () => {
+  const cases = [
+    ['/app?src=a', null],
+    ['/app?src=a&store=ios', null],
+    ['/app?src=a&pick=ios', 'ios'],
+    ['/app?src=a&store=android', 'android'],
+    [POST, null],
+  ];
+  for (const [path, store] of cases) {
+    const url = new URL(`https://tatulogue.com${path}`);
+    assert.equal(smartLinkStore(url, UA.iphone, null, true), store, path);
+    logged = [];
+    const res = await getOn(path, UA.iphone);
+    assert.equal(res.status, store ? 302 : 200, path);
+    assert.equal(visits()[0].store, store, path);
+  }
 });

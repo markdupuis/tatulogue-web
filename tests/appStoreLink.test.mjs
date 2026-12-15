@@ -75,7 +75,7 @@ async function visit(path, ua) {
   try {
     const res = await worker.fetch(
       new Request(`https://tatulogue.com${path}`, { headers: { 'user-agent': ua } }),
-      { ASSETS: { fetch: async () => new Response('asset') } },
+      { ASSETS: { fetch: async () => new Response('asset') }, IPHONE_WEB_FIRST: false /* store routing with the iPhone switch off; tests/worker.test.mjs checks it on */ },
     );
     return { res, rows };
   } finally {

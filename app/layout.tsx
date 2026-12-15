@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import AppBar from '@/components/site/AppBar';
-import { APP_STORE_ID, SMART_LINK_URL } from '@/lib/appLinks';
+import { APP_STORE_ID, IPHONE_WEB_FIRST, SMART_LINK_URL } from '@/lib/appLinks';
 import { APP_CARD_TEXT, appCardQrLink } from '@/lib/blogBanner';
 import { qrSvg } from '@/lib/qrSvg';
 
@@ -23,7 +23,9 @@ export const metadata: Metadata = {
     description: 'Discover tattoo artists. Share your vision. The right place. The right artist.',
   },
   // iPhone Safari: Apple's Smart App Banner ("Tatulogue - Get / Open") at the top of every page.
-  itunes: { appId: APP_STORE_ID },
+  // Left out while IPHONE_WEB_FIRST (lib/appStoreLink.js) sends iPhones to the web app first;
+  // the site's own app bar takes its place.
+  ...(IPHONE_WEB_FIRST ? {} : { itunes: { appId: APP_STORE_ID } }),
   // Android Chrome: the manifest names the Google Play app as the related app.
   manifest: '/manifest.webmanifest',
 };
