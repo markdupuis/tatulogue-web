@@ -44,6 +44,7 @@ test('no English page passes a lang or store country to its header', () => {
     'app/significado-de-los-tatuajes/page.tsx',
     'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
     'app/donde-duele-mas-tatuarse/page.tsx',
+    'app/app-para-tatuadores/page.tsx',
   ]);
   const walk = (dir) =>
     readdirSync(new URL(`../${dir}`, import.meta.url)).flatMap((f) => {

@@ -10,7 +10,7 @@
     "build": "next build && node scripts/set-html-lang.mjs",
     "lint": "next lint",
     "sync:store": "node scripts/sync-printful.mjs",
-    "test": "node --test tests/worker.test.mjs tests/appStoreLink.test.mjs tests/webAppLink.test.mjs tests/eventsCallout.test.mjs tests/cities.test.mjs tests/conventions.test.mjs tests/styles.test.mjs tests/costEstimator.test.mjs tests/painChart.test.mjs tests/painChartEs.test.mjs tests/appLinkSweeps.test.mjs tests/blogBanner.test.mjs tests/tattooMeanings.test.mjs tests/healingTimeline.test.mjs tests/healingTimelineEs.test.mjs tests/tattooMeaningsEs.test.mjs tests/spanishPosts.test.mjs tests/store.test.mjs tests/headerLink.test.mjs tests/htmlLang.test.mjs tests/appCardRoom.test.mjs tests/statsViewGrants.test.mjs"
+    "test": "node --test tests/worker.test.mjs tests/appStoreLink.test.mjs tests/webAppLink.test.mjs tests/eventsCallout.test.mjs tests/cities.test.mjs tests/conventions.test.mjs tests/styles.test.mjs tests/costEstimator.test.mjs tests/painChart.test.mjs tests/painChartEs.test.mjs tests/appLinkSweeps.test.mjs tests/blogBanner.test.mjs tests/tattooMeanings.test.mjs tests/healingTimeline.test.mjs tests/healingTimelineEs.test.mjs tests/tattooMeaningsEs.test.mjs tests/spanishPosts.test.mjs tests/store.test.mjs tests/headerLink.test.mjs tests/htmlLang.test.mjs tests/forArtists.test.mjs tests/statsViewGrants.test.mjs tests/appCardRoom.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.1",
