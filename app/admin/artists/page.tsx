@@ -6,8 +6,17 @@ import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
 import { appProfileUrl } from '../../../lib/admin/app-links';
 import {
+  CERTIFICATE_STATE_LABELS,
+  canApproveCertificateOf,
+  certificateExpiryLabel,
+  certificateState,
+  needsCertificateReview,
+} from '../../../lib/admin/certReview';
+import type { CertificateState } from '../../../lib/admin/certReview';
+import {
   fetchArtistDocPaths,
   fetchArtists,
+  fetchCurrentUserId,
   getArtistDocSignedUrl,
   setArtistVerificationStatus,
 } from '../../../lib/admin/queries';
@@ -15,15 +24,25 @@ import type { ArtistDocPaths, ArtistRow, VerificationStatus } from '../../../lib
 import type { TableColumn } from '../../../lib/admin/table-controls';
 import { useTableControls } from '../../../lib/admin/useTableControls';
 
-type StatusFilter = 'all' | VerificationStatus;
+// 'certificate': verified artists who added or renewed a certificate since
+// their approval. Approving them again shows them as certified in the app.
+type StatusFilter = 'all' | VerificationStatus | 'certificate';
 
-const STATUS_FILTERS: StatusFilter[] = ['all', 'pending', 'verified', 'rejected'];
+const STATUS_FILTERS: StatusFilter[] = ['all', 'pending', 'verified', 'rejected', 'certificate'];
 
 const STATUS_LABELS: Record<StatusFilter, string> = {
   all: 'All',
   pending: 'Pending',
   verified: 'Verified',
   rejected: 'Rejected',
+  certificate: 'Certificate review',
+};
+
+const CERTIFICATE_STATE_CLASS: Record<CertificateState, string> = {
+  certified: 'text-white/70',
+  review: 'font-semibold text-white',
+  expired: 'text-white/40',
+  none: 'text-white/30',
 };
 
 const STATUS_BADGE: Record<VerificationStatus, string> = {
@@ -167,9 +186,11 @@ export default function ArtistApprovalsPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [viewerDoc, setViewerDoc] = useState<DocViewerState | null>(null);
   const [docError, setDocError] = useState<string | null>(null);
+  const [adminId, setAdminId] = useState<string | null>(null);
 
   useEffect(() => {
     load();
+    fetchCurrentUserId().then(setAdminId);
   }, []);
 
   async function load() {
@@ -184,7 +205,9 @@ export default function ArtistApprovalsPage() {
   const quickFiltered = useMemo(() => {
     const query = search.trim().toLowerCase();
     return artists.filter((a) => {
-      const matchStatus = statusFilter === 'all' || a.verification_status === statusFilter;
+      const matchStatus =
+        statusFilter === 'all' ||
+        (statusFilter === 'certificate' ? needsCertificateReview(a) : a.verification_status === statusFilter);
       if (!matchStatus) return false;
       if (!query) return true;
       const haystack = [displayName(a), a.username ?? '', a.business_address ?? '']
@@ -202,6 +225,7 @@ export default function ArtistApprovalsPage() {
       pending: artists.filter((a) => a.verification_status === 'pending').length,
       verified: artists.filter((a) => a.verification_status === 'verified').length,
       rejected: artists.filter((a) => a.verification_status === 'rejected').length,
+      certificate: artists.filter((a) => needsCertificateReview(a)).length,
     };
   }, [artists]);
 
@@ -229,8 +253,22 @@ export default function ArtistApprovalsPage() {
     setBusyId(artist.id);
     const ok = await setArtistVerificationStatus(artist.id, status);
     if (ok) {
+      // The database marks the certificate on an approval when one is on file
+      // and hasn't expired, and clears the mark otherwise; show the same here.
       setArtists((prev) =>
-        prev.map((a) => (a.id === artist.id ? { ...a, verification_status: status } : a))
+        prev.map((a) =>
+          a.id === artist.id
+            ? {
+                ...a,
+                verification_status: status,
+                // ...but never on the admin's own row: another admin approves it.
+                has_bloodborne_pathogen_cert:
+                  status === 'verified' &&
+                  canApproveCertificateOf(a, adminId) &&
+                  needsCertificateReview({ ...a, verification_status: 'verified', has_bloodborne_pathogen_cert: false }),
+              }
+            : a
+        )
       );
     }
     setBusyId(null);
@@ -252,6 +290,17 @@ export default function ArtistApprovalsPage() {
           {docError && (
             <p role="alert" className="mb-4 rounded-lg border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-2 text-sm text-[#F48D17]">
               {docError}
+            </p>
+          )}
+          {counts.certificate > 0 && statusFilter !== 'certificate' && (
+            <p className="mb-4 rounded-lg border border-white/20 bg-white/[0.04] px-4 py-2 text-sm text-white/80">
+              {counts.certificate === 1
+                ? '1 verified artist has a new or updated Bloodborne Pathogen Certificate to review.'
+                : `${counts.certificate} verified artists have a new or updated Bloodborne Pathogen Certificate to review.`}{' '}
+              Check it under Documents, then press Approve certificate to show them as certified in the app.{' '}
+              <button type="button" onClick={() => setStatusFilter('certificate')} className="underline">
+                Show them
+              </button>
             </p>
           )}
           <div className="mb-6 flex flex-wrap items-center gap-3">
@@ -348,6 +397,19 @@ export default function ArtistApprovalsPage() {
                             >
                               {a.verification_status}
                             </span>
+                            {(() => {
+                              const cert = certificateState(a);
+                              // The date the artist typed, to check against the file.
+                              const expiry = cert && cert !== 'none' ? certificateExpiryLabel(a) : null;
+                              return cert ? (
+                                <>
+                                  <p className={`mt-1 text-xs ${CERTIFICATE_STATE_CLASS[cert]}`}>
+                                    {CERTIFICATE_STATE_LABELS[cert]}
+                                  </p>
+                                  {expiry && <p className="text-xs text-white/50">{expiry}</p>}
+                                </>
+                              ) : null;
+                            })()}
                           </td>
                           <td className="px-4 py-3 text-white/40">
                             {a.created_at ? new Date(a.created_at).toLocaleDateString() : '—'}
@@ -372,6 +434,20 @@ export default function ArtistApprovalsPage() {
                                   className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-colors hover:border-white/30 hover:text-white disabled:opacity-50"
                                 >
                                   Reject
+                                </button>
+                              )}
+                              {needsCertificateReview(a) && !canApproveCertificateOf(a, adminId) && (
+                                <span className="text-xs text-white/60">Your own certificate: another admin approves it</span>
+                              )}
+                              {needsCertificateReview(a) && canApproveCertificateOf(a, adminId) && (
+                                <button
+                                  type="button"
+                                  disabled={busyId === a.id}
+                                  onClick={() => decide(a, 'verified')}
+                                  title="Approve this artist again: their profile then shows them as Bloodborne pathogen certified"
+                                  className="rounded-lg border border-white/20 bg-[linear-gradient(135deg,#2B5876,#000000)] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                                >
+                                  Approve certificate
                                 </button>
                               )}
                               {a.verification_status === 'verified' && (
@@ -425,6 +501,9 @@ export default function ArtistApprovalsPage() {
                                       </button>
                                     );
                                   })
+                                )}
+                                {certificateExpiryLabel(a) && (
+                                  <span className="text-xs text-white/50">BBP Cert: {certificateExpiryLabel(a)}</span>
                                 )}
                               </div>
                             </td>

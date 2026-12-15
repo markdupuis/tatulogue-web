@@ -362,12 +362,19 @@ export async function sendPasswordReset(email: string, userId: string): Promise<
   return { ok: true };
 }
 
+// The signed-in admin's user id, or null. The Artists page hides Approve
+// certificate on the admin's own artist row: another admin approves it.
+export async function fetchCurrentUserId(): Promise<string | null> {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user?.id ?? null;
+}
+
 export async function fetchArtists(): Promise<ArtistRow[]> {
   // artist_profiles has no timestamp column -- "joined" date comes from users.
   const { data, error } = await supabase
     .from('artist_profiles')
     .select(
-      'id, professional_name, shop_name, business_address, city, state, zip, country, phone, instagram_handle, specializations, verification_status'
+      'id, professional_name, shop_name, business_address, city, state, zip, country, phone, instagram_handle, specializations, verification_status, certificate_doc, cert_expires_at, has_bloodborne_pathogen_cert'
     );
 
   if (error || !data) {
@@ -432,6 +439,9 @@ export async function fetchArtists(): Promise<ArtistRow[]> {
         specializations: (row.specializations as string[] | null) ?? [],
         verification_status: row.verification_status as VerificationStatus,
         created_at: user?.created_at ?? null,
+        certificate_doc: (row.certificate_doc as string | null) ?? null,
+        cert_expires_at: (row.cert_expires_at as string | null) ?? null,
+        has_bloodborne_pathogen_cert: row.has_bloodborne_pathogen_cert === true,
       };
     })
     .sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''));
