@@ -231,6 +231,7 @@ export default function AboutPage() {
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
               <Link href="/store" className="hover:text-white transition-colors">Store</Link>
+              <Link href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</Link>
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>

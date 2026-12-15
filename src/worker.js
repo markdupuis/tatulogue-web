@@ -1,19 +1,23 @@
 // Affiliate attribution landing route: /get/:code
 //
-// Android: log a click, then a real 302 redirect to Play Store with the
-// referrer param embedded -- Google's Install Referrer API guarantees that
-// string survives through install, so the app can read it back on first
-// launch with no further work here.
+// Every device gets the invite page (invitePage, below): the invite code, big,
+// with a copy button and a line on where it goes at sign-up, then a button on
+// to the store (phones) or a QR code, store links and the web app (computers).
+// The automatic paths into the app run behind those buttons:
+//
+// Android: the button goes to Google Play with the referrer param embedded --
+// Google's Install Referrer API guarantees that string survives through
+// install, so the app can read it back on first launch.
 //
 // iOS: there is no install-referrer equivalent, so the fallback is a
 // clipboard token the app reads on first launch. Clipboard writes require
-// a user gesture in Safari, so this can't be a silent redirect -- it must
-// render an interstitial with a real button tap.
+// a user gesture in Safari, so the button's tap writes it, then goes on to
+// the App Store.
 //
-// Everything else (desktop, unknown UA): a page with a QR code to scan with
-// a phone, both store links and the web app. The QR code opens this same
-// /get/:code link with ?via=qr, so the scan runs the phone flow above and the
-// referral survives; the click it logs carries via: "qr" in raw_payload.
+// Computers (and link preview crawlers): the page adds a QR code to scan with
+// a phone. The QR code opens this same /get/:code link with ?via=qr, so the
+// scan runs the phone flow above and the referral survives; the click it logs
+// carries via: "qr" in raw_payload.
 //
 // /app is the site's own smart link (header buttons on phones, QR codes on the
 // site, merch, stickers): iPhone -> App Store, Android -> Google Play with a
@@ -165,7 +169,7 @@ async function inBackground(ctx, promise) {
   else await promise;
 }
 
-async function logClick(code, platform, userAgent, via) {
+async function logClick(code, platform, userAgent, via, bot = false) {
   try {
     await fetch(`${SUPABASE_URL}/rest/v1/attribution_events`, {
       method: 'POST',
@@ -178,7 +182,9 @@ async function logClick(code, platform, userAgent, via) {
         affiliate_code: code,
         event_type: 'click',
         platform,
-        raw_payload: via ? { user_agent: userAgent, via } : { user_agent: userAgent },
+        // bot: true marks a link preview or crawler (isBot), so counts of
+        // people can leave them out; about half of all clicks are previews.
+        raw_payload: { user_agent: userAgent, ...(via ? { via } : {}), ...(bot ? { bot: true } : {}) },
       }),
     });
   } catch (e) {
@@ -188,42 +194,6 @@ async function logClick(code, platform, userAgent, via) {
     // which is fine: we just won't have a click row for it.
     console.error('attribution click log failed', e);
   }
-}
-
-function iosInterstitial(code) {
-  const token = `TATU_REF:${code}:${Math.floor(Date.now() / 1000)}`;
-  return `<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Continue to Tatulogue</title>
-<style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-    background:#07070d; color:#fff; font-family:-apple-system,system-ui,sans-serif; }
-  .card { text-align:center; padding:32px; }
-  button { margin-top:20px; padding:14px 28px; font-size:17px; font-weight:600; color:#fff;
-    background:linear-gradient(135deg,#F12711,#F5AF19); border:none; border-radius:999px; }
-</style>
-</head>
-<body>
-  <div class="card">
-    <h1>Tatulogue</h1>
-    <p>Tap below to continue to the App Store.</p>
-    <button id="go">Continue to App Store</button>
-  </div>
-  <script>
-    document.getElementById('go').addEventListener('click', async function () {
-      try {
-        await navigator.clipboard.writeText(${JSON.stringify(token)});
-      } catch (e) {
-        console.error('clipboard write failed', e);
-      }
-      window.location.href = ${JSON.stringify(APP_STORE_URL)};
-    });
-  </script>
-</body>
-</html>`;
 }
 
 const escapeHtml = (v) =>
@@ -245,10 +215,7 @@ function webAppLink(campaign) {
 // Desktop page for /get/:code and /app: scan the QR code with a phone, or use
 // a store link, or join on the web. Brand dark theme, no external scripts,
 // no web fonts: it has to load fast for someone who just clicked a link.
-function desktopPage({ title, intro, qrLink, webHref, referralCode, docTitle = title, head = '' }) {
-  const referral = referralCode
-    ? `<p class="ref">Signing up on the web? Enter referral code <strong>${escapeHtml(referralCode)}</strong> under &ldquo;Referred by&rdquo;.</p>`
-    : '';
+function desktopPage({ title, intro, qrLink, webHref, docTitle = title, head = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -273,8 +240,6 @@ function desktopPage({ title, intro, qrLink, webHref, referralCode, docTitle = t
   .stores a:hover { border-color:rgba(255,255,255,.4); }
   .web { display:inline-block; margin-top:22px; padding:14px 26px; border-radius:999px; color:#fff; font-weight:700;
     text-decoration:none; background:linear-gradient(135deg,#F12711,#F5AF19); box-shadow:0 0 40px -8px rgba(241,39,17,.8); }
-  .ref { font-size:14px; margin-top:16px; }
-  .ref strong { color:#F5AF19; }
   .qr { text-align:center; }
   .qr .code { width:220px; height:220px; padding:6px; background:#fff; border-radius:20px; overflow:hidden;
     box-shadow:0 0 60px -14px rgba(245,175,25,.5); }
@@ -297,7 +262,6 @@ function desktopPage({ title, intro, qrLink, webHref, referralCode, docTitle = t
         <a href="${PLAY_STORE_URL}">Google Play</a>
       </div>
       <a class="web" href="${escapeHtml(webHref)}">Join free on the web &rarr;</a>
-      ${referral}
     </div>
     <div class="qr">
       <div class="code">${qrSvg(qrLink, 'QR code: scan with your phone to get the Tatulogue app')}</div>
@@ -389,21 +353,34 @@ const LOOKUP_TIMEOUT_MS = 1500;
 
 async function supabaseRead(path, init = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), LOOKUP_TIMEOUT_MS);
+  let timer;
+  // The abort ends the request; the race also ends the wait if a fetch
+  // ignores the abort.
+  const timeout = new Promise((resolve) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      resolve(null);
+    }, LOOKUP_TIMEOUT_MS);
+  });
+  const read = (async () => {
+    try {
+      const res = await fetch(`${SUPABASE_URL}${path}`, {
+        ...init,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        signal: controller.signal,
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  })();
   try {
-    const res = await fetch(`${SUPABASE_URL}${path}`, {
-      ...init,
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
+    return await Promise.race([read, timeout]);
   } finally {
     clearTimeout(timer);
   }
@@ -555,6 +532,263 @@ function sharePage(url, src, page, preview) {
   );
 }
 
+// --- Invite links: /get/<code> ---------------------------------------------
+//
+// Every invite link answers with a page that shows the invite code, big, with
+// a copy button and one line on where it goes at sign-up ("Referred by", on
+// the email sign-up form), before the visitor goes on to a store or the web
+// app. Before this, Android went straight to Google Play and iPhone got a bare
+// "Continue to App Store" page that never showed the code, so anyone whose
+// code was not filled in for them had no way to know it.
+//
+// The two automatic paths still run, unchanged for the app:
+// - Android: the store button goes (through /get/<code>/store) to Google Play
+//   with the referrer affiliate_code=<code>&ts=..., which the app reads with
+//   the Play Install Referrer API on first launch (MainActivity.kt).
+// - iPhone: the store button writes TATU_REF:<code>:<unix seconds> to the
+//   clipboard, then goes on to the App Store; the app reads it on first launch
+//   if it is under an hour old (AppDelegate.swift). The token is made on the
+//   phone at the tap, with the phone's own clock, which the app checks it
+//   against. The copy button copies the plain code instead, for typing or
+//   pasting by hand.
+//
+// The code shown, and sent on, is the code as affiliates stores it (codes are
+// stored in lower case; a link typed as /get/Eric shows "eric"), read with the
+// public key, which may read affiliates. A code that is not in affiliates gets
+// the invite page without a code: there is nothing to type that would count.
+// If the lookup fails or is slow (1.5 seconds), the code from the link is
+// shown in lower case.
+//
+// Who invited them: affiliates.name is an admin's label, not the person or
+// shop the visitor knows (several shop codes carry a team member's first
+// name, others say "Team outreach" or "Merch"), so it is never shown. If a
+// display_name column is ever added to affiliates, the page shows it as
+// "<display_name> invited you to Tatulogue"; until then the code itself is
+// what tells the visitor whose invite it is.
+//
+// The store buttons go through /get/<code>/store?to=ios|android, which counts
+// the tap in app_link_visits (link 'get', src 'store_button', store 'ios' or
+// 'android') and then redirects. So the visits counts show, per code and
+// phone type, how many opened the invite and how many went on to a store.
+// It writes no attribution_events row: the click was logged on the page.
+
+const INVITE_LINE = APP_LINE;
+
+const DISPLAY_NAME_MAX = 40;
+
+// The invite behind a code: { code, known, inviter }. known is true when the
+// code is in affiliates, false when it is not, null when the lookup failed.
+export async function inviteFor(rawCode) {
+  const lower = rawCode.toLowerCase();
+  const query = new URLSearchParams({ select: '*', limit: '2' });
+  query.set('or', `(code.eq.${rawCode},code.eq.${lower})`);
+  const rows = await supabaseRead(`/rest/v1/affiliates?${query}`);
+  if (!Array.isArray(rows)) return { code: lower, known: null, inviter: null };
+  const row = rows.find((r) => r?.code === rawCode) || rows.find((r) => r?.code === lower);
+  if (!row || typeof row.code !== 'string' || !SAFE_TOKEN.test(row.code)) {
+    return { code: lower, known: false, inviter: null };
+  }
+  const inviter = oneLine(row.display_name, DISPLAY_NAME_MAX) || null;
+  return { code: row.code, known: true, inviter };
+}
+
+const inviteTitle = (invite) =>
+  invite.inviter ? `${invite.inviter} invited you to Tatulogue` : 'You’re invited to Tatulogue';
+
+function invitePreview(invite) {
+  return {
+    title: inviteTitle(invite),
+    description:
+      invite.known === false
+        ? `Join Tatulogue, ${INVITE_LINE}. Get the app free, or join on the web.`
+        : `Join Tatulogue, ${INVITE_LINE}, with invite code ${invite.code}. Get the app free, or join on the web.`,
+  };
+}
+
+// The store button's link: counted, then on to the store.
+// A visit that came from scanning a QR page (via=qr) keeps that mark on its tap.
+const storeTapHref = (code, store, via) =>
+  `/get/${encodeURIComponent(code)}/store?to=${store}${via === 'qr' ? '&via=qr' : ''}`;
+
+// The web app link from an invite page. src names the code, so a web sign-up
+// is credited to it in signup_sources once the web app records sources
+// (SignupSourceService in the app); ref carries the code itself, for the web
+// app to fill in "Referred by" once it reads it (not yet: see
+// growth/invite-funnel.md in the project's files).
+export function inviteWebAppLink(code) {
+  const q = new URLSearchParams({
+    utm_source: 'tatulogue.com',
+    utm_medium: 'invite_page',
+    utm_campaign: 'referral_desktop',
+    src: srcTag('referral', code),
+    ref: code,
+  });
+  return `${WEB_APP_URL}/?${q.toString()}`;
+}
+
+// Safe inside a <script>: JSON, with < escaped so no "</script>" can close it.
+const scriptValue = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+
+// platform: 'ios', 'android' or 'web' (a computer, or a link preview crawler).
+export function invitePage({ invite, platform, url, via }) {
+  const phone = platform === 'ios' || platform === 'android';
+  const showCode = invite.known !== false;
+  const code = escapeHtml(invite.code);
+  const title = escapeHtml(inviteTitle(invite));
+
+  const codeBox = showCode
+    ? `<div class="codebox">
+        <p class="label">Your invite code</p>
+        <p class="code" id="code">${code}</p>
+        <button type="button" class="copy" id="copy" data-code="${code}">Copy code</button>
+        <p class="where">${
+          platform === 'ios'
+            ? `If the app asks to paste, tap <strong>Allow Paste</strong>: that fills in your code. Then sign up with email (not Google or Apple), and if &ldquo;Referred by&rdquo; is empty, type <strong>${code}</strong>.`
+            : platform === 'android'
+              ? `Sign up with email (not Google or Apple). If &ldquo;Referred by&rdquo; is empty, type <strong>${code}</strong>.`
+              : `Sign up with email (not Google or Apple) in the app or on the web, and put this code under &ldquo;Referred by&rdquo;.`
+        }</p>
+      </div>`
+    : '';
+
+  let actions;
+  if (platform === 'ios') {
+    actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'ios', via))}">Continue to the App Store</a>`;
+  } else if (platform === 'android') {
+    actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'android', via))}">Continue to Google Play</a>`;
+  } else {
+    actions = `<div class="stores">
+        <a href="${escapeHtml(storeTapHref(invite.code, 'ios', via))}">App Store</a>
+        <a href="${escapeHtml(storeTapHref(invite.code, 'android', via))}">Google Play</a>
+      </div>
+      <a class="go" href="${escapeHtml(inviteWebAppLink(invite.code))}">Join free on the web &rarr;</a>`;
+  }
+
+  const qr = phone
+    ? ''
+    : `<div class="qr">
+      <div class="qrcode">${qrSvg(`${url.origin}/get/${invite.code}?via=qr`, 'QR code: scan with your phone to get the Tatulogue app')}</div>
+      <p>Point your phone&rsquo;s camera here</p>
+    </div>`;
+
+  // Copy: a hidden textarea and execCommand('copy'), which in-app browsers
+  // (Instagram, Facebook) still allow during a tap, and the Clipboard API
+  // where the browser has it. If both fail, the code is selected so a long
+  // press copies it.
+  // iPhone's store button writes the app's clipboard token first.
+  const script = `<script>
+(function () {
+  function legacyCopy(text) {
+    var a, ok = false;
+    try {
+      a = document.createElement('textarea');
+      a.value = text; a.setAttribute('readonly', '');
+      a.style.position = 'fixed'; a.style.top = '0'; a.style.opacity = '0'; a.style.fontSize = '16px';
+      document.body.appendChild(a); a.select(); a.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    } finally {
+      if (a && a.parentNode) a.parentNode.removeChild(a);
+    }
+    return ok;
+  }
+  // Both run inside the tap: execCommand at once, writeText called at once
+  // (only its answer comes later). Either one is enough.
+  function copyText(text) {
+    var legacy = legacyCopy(text);
+    if (navigator.clipboard && window.isSecureContext) {
+      var api;
+      try { api = navigator.clipboard.writeText(text); } catch (e) { api = Promise.reject(e); }
+      return Promise.resolve(api).then(function () { return true; }, function () { return legacy; });
+    }
+    return Promise.resolve(legacy);
+  }
+  var copy = document.getElementById('copy');
+  if (copy) copy.addEventListener('click', function () {
+    copyText(copy.getAttribute('data-code')).then(function (ok) {
+      if (ok) { copy.textContent = 'Copied \\u2713'; copy.className = 'copy done'; return; }
+      var code = document.getElementById('code'), r = document.createRange();
+      r.selectNodeContents(code); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copy.textContent = 'Press and hold the code to copy it';
+    });
+  });
+  var ios = ${scriptValue(platform === 'ios' ? invite.code : null)};
+  var go = document.getElementById('go');
+  if (ios && go) go.addEventListener('click', function (e) {
+    e.preventDefault();
+    var href = go.getAttribute('href');
+    copyText('TATU_REF:' + ios + ':' + Math.floor(Date.now() / 1000)).then(function () { window.location.href = href; }, function () { window.location.href = href; });
+  });
+})();
+</script>`;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${title}</title>
+${previewTags(invitePreview(invite), url)}
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(60rem 40rem at 85% -10%, rgba(241,39,17,.16), transparent 60%),
+      radial-gradient(50rem 40rem at -10% 110%, rgba(43,88,118,.35), transparent 60%), #07070d;
+    color:#f1f1f9; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; }
+  .card { width:min(92vw, 860px); display:grid; grid-template-columns: 1fr auto; gap:40px; align-items:center;
+    padding:44px; border-radius:28px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.09); }
+  .card.phone { grid-template-columns:1fr; width:min(94vw, 460px); padding:32px 24px; gap:0; text-align:center; }
+  .brand { font-weight:900; letter-spacing:.08em; font-size:15px; margin:0 0 22px; color:#fff; }
+  h1 { margin:0; color:#fff; font-size:38px; line-height:1.08; letter-spacing:-.03em; font-weight:900; }
+  .phone h1 { font-size:30px; }
+  p { color:rgba(241,241,249,.64); line-height:1.55; margin:12px 0 0; font-size:16px; }
+  .codebox { margin-top:26px; padding:22px 22px 20px; border-radius:20px; position:relative;
+    background:linear-gradient(#121118,#121118) padding-box, linear-gradient(135deg,#F12711,#F5AF19) border-box;
+    border:2px solid transparent; }
+  .codebox .label { margin:0; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(241,241,249,.6); }
+  .codebox .code { margin:6px 0 0; font-size:clamp(28px, 10vw, 46px); line-height:1.1; font-weight:900; letter-spacing:.02em; color:#fff;
+    user-select:all; -webkit-user-select:all; overflow-wrap:anywhere; }
+  .copy { margin-top:14px; padding:11px 22px; font-size:15px; font-weight:700; color:#fff; cursor:pointer;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.22); border-radius:999px; font-family:inherit; }
+  .copy.done { border-color:#F5AF19; }
+  .where { font-size:14px; margin-top:14px; }
+  .where strong { color:#fff; }
+  .go { display:inline-block; margin-top:24px; padding:15px 28px; border-radius:999px; color:#fff; font-weight:700; font-size:17px;
+    text-decoration:none; background:linear-gradient(135deg,#F12711,#F5AF19); box-shadow:0 0 40px -8px rgba(241,39,17,.8); }
+  .phone .go { display:block; }
+  .phone .go + .codebox { margin-top:24px; }
+  .stores { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .stores a { display:inline-block; padding:12px 18px; border-radius:12px; color:#fff; text-decoration:none; font-weight:600;
+    font-size:15px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); }
+  .stores a:hover { border-color:rgba(255,255,255,.4); }
+  .qr { text-align:center; }
+  .qr .qrcode { width:220px; height:220px; padding:6px; background:#fff; border-radius:20px; overflow:hidden;
+    box-shadow:0 0 60px -14px rgba(245,175,25,.5); }
+  .qr p { font-size:13px; margin-top:12px; }
+  @media (max-width: 720px) {
+    .card { grid-template-columns:1fr; padding:28px; gap:28px; }
+    h1 { font-size:30px; }
+    .qr { order:-1; }
+  }
+</style>
+</head>
+<body>
+  <main class="card${phone ? ' phone' : ''}">
+    <div>
+      <p class="brand">TATULOGUE</p>
+      <h1>${title}</h1>
+      <p>${phone ? 'Get the free app made for tattooers and tattoo culture.' : 'Scan the QR code with your phone to get the free app, made for tattooers and tattoo culture.'}</p>
+      ${platform === 'ios' ? `${actions}\n      ${codeBox}` : `${codeBox}\n      ${actions}`}
+    </div>
+    ${qr}
+  </main>
+${script}
+</body>
+</html>`;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -601,46 +835,51 @@ export default {
       return smartLink(url, userAgent, shared.src, shared.page, shared);
     }
 
+    const storeTap = url.pathname.match(/^\/get\/([A-Za-z0-9_-]+)\/store\/?$/);
+
+    if (storeTap) {
+      // An invite page's store button: count the tap, then on to the store.
+      const code = storeTap[1];
+      const userAgent = request.headers.get('user-agent') || '';
+      const platform = detectPlatform(userAgent);
+      const asked = url.searchParams.get('to');
+      const store = asked === 'ios' || asked === 'android' ? asked : platform === 'web' ? null : platform;
+      if (!store) return redirect(`${url.origin}/get/${code}`);
+      if (request.method === 'GET') {
+        await inBackground(
+          ctx,
+          logVisit({ link: 'get', code, src: 'store_button', platform, via, country, bot: isBot(userAgent), store }),
+        );
+      }
+      if (store === 'ios') return redirect(appStoreUrlFor(url));
+      const ts = Math.floor(Date.now() / 1000);
+      const referrer = encodeURIComponent(`affiliate_code=${code}&ts=${ts}`);
+      return redirect(`${PLAY_STORE_URL}&referrer=${referrer}`);
+    }
+
     const match = url.pathname.match(/^\/get\/([A-Za-z0-9_-]+)\/?$/);
 
     if (match) {
       const code = match[1];
       const userAgent = request.headers.get('user-agent') || '';
       const platform = detectPlatform(userAgent);
+      const bot = isBot(userAgent);
 
       // attribution_events only takes codes that exist in affiliates (a
-      // foreign key), so a code like "wear" that isn't one yet is lost there;
-      // app_link_visits counts every code.
-      const logs = [logClick(code, platform, userAgent, via)];
+      // foreign key), so a code that isn't one is lost there;
+      // app_link_visits counts every code. Every device now gets a page (the
+      // invite page), so the visit's store is null; a tap on its store button
+      // is counted by /get/<code>/store.
+      const logs = [logClick(code, platform, userAgent, via, bot)];
       if (request.method === 'GET') {
-        // Android goes straight to Google Play; iPhone gets the invite page
-        // (its button opens the App Store) and computers the QR page: no store.
-        const store = platform === 'android' ? 'android' : null;
-        logs.push(logVisit({ link: 'get', code, src: srcParam(url), platform, via, country, bot: isBot(userAgent), store }));
+        logs.push(logVisit({ link: 'get', code, src: srcParam(url), platform, via, country, bot, store: null }));
       }
-      await inBackground(ctx, Promise.all(logs));
+      const [invite] = await Promise.all([inviteFor(code), inBackground(ctx, Promise.all(logs))]);
 
-      if (platform === 'android') {
-        const ts = Math.floor(Date.now() / 1000);
-        const referrer = encodeURIComponent(`affiliate_code=${code}&ts=${ts}`);
-        return Response.redirect(`${PLAY_STORE_URL}&referrer=${referrer}`, 302);
-      }
-
-      if (platform === 'ios') {
-        return new Response(iosInterstitial(code), {
-          headers: { 'content-type': 'text/html; charset=utf-8' },
-        });
-      }
-
-      return htmlResponse(
-        desktopPage({
-          title: 'You’re invited to Tatulogue',
-          intro: 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Your invite comes with you.',
-          qrLink: `${url.origin}/get/${code}?via=qr`,
-          webHref: webAppLink('referral_desktop'),
-          referralCode: code,
-        }),
-      );
+      // Every version of the page carries the link preview tags, so a
+      // crawler gets them whatever device its user agent names, and a phone
+      // whose browser looks like a bot still gets its own page and token.
+      return htmlResponse(invitePage({ invite, platform, url, via }));
     }
 
     return env.ASSETS.fetch(request);

@@ -117,7 +117,20 @@ const STATIC_ROUTES: StaticRoute[] = [
     changeFrequency: 'monthly',
     priority: 0.8,
   },
+  {
+    path: '/for-tattoo-artists',
+    sources: ['app/for-tattoo-artists/page.tsx', 'components/site/ForArtists.tsx', 'lib/forArtists.js'],
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  },
+  {
+    path: '/app-para-tatuadores',
+    sources: ['app/app-para-tatuadores/page.tsx', 'components/site/ForArtists.tsx', 'lib/forArtists.js'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
   { path: '/contact', sources: ['app/contact/page.tsx'], changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/shop-kit', sources: ['app/shop-kit/page.tsx', 'lib/shopKit/art.js'], changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', sources: ['app/privacy/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', sources: ['app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
 ];

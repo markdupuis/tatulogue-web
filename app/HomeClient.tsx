@@ -217,6 +217,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
             <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</a>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
+              <a href="/for-tattoo-artists" className="hover:text-white transition-colors">For artists</a>
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
@@ -456,6 +457,9 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             <p className="tl-text-grad-blue text-xs tracking-[0.3em] mb-3">FOR ARTISTS</p>
             <h3 className="font-display font-extrabold text-3xl tracking-[-0.02em] mb-2">Build your name.</h3>
             <p className="text-sm text-white/55 max-w-xs">Spotlights, technique deep-dives, and the business side most shops never talk about.</p>
+            <a href="/for-tattoo-artists" className="mt-4 inline-block text-sm font-semibold text-white hover:text-[#9db8d4] transition-colors">
+              Your profile is your portfolio. Join free &rarr;
+            </a>
           </div>
         </div>
         <div data-animate="" style={{ transitionDelay: '0.08s' }} className="relative rounded-2xl overflow-hidden min-h-[320px] flex items-end group">
@@ -554,6 +558,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
+              <a href="/for-tattoo-artists" className="hover:text-white transition-colors">For tattoo artists</a>
               <a href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</a>
               <a href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</a>
               <a href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</a>
@@ -564,6 +569,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               <a href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
+              <a href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</a>
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
               <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
