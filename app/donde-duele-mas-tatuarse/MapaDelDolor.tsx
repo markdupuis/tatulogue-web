@@ -184,7 +184,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
             ))}
           </ul>
 
-          <h3 className="mt-6 mb-2 text-xs uppercase tracking-[0.2em] text-white/45">Qué dice cada fuente (en inglés)</h3>
+          <h3 className="mt-6 mb-2 text-xs uppercase tracking-[0.2em] text-white/45">Qué dice cada fuente (citas en inglés)</h3>
           <ul className="space-y-2 text-sm">
             {spot.ratings.map(rt => (
               <li key={rt.source} className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-white/[0.06] pt-2">

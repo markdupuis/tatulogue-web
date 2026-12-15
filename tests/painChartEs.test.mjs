@@ -177,7 +177,7 @@ test('the page says pain varies, that it is not medical advice, and that the sou
   assert.match(page, /no un consejo médico/);
   assert.match(client, /El dolor cambia de persona a persona/);
   assert.match(page, /Fuentes, todas en inglés/);
-  assert.match(client, /Qué dice cada fuente \(en inglés\)/);
+  assert.match(client, /Qué dice cada fuente \(citas en inglés\)/);
 });
 
 test('every app link on the page uses its own src with the Mexican store', () => {
@@ -249,4 +249,50 @@ test('the Spanish dragon guide names Níðhöggr where the English one does', ()
   assert.match(es, /\[entrada de Wikipedia sobre Níðhöggr\]\(https:\/\/en\.wikipedia\.org\/wiki\/Nidhogg\) \(en inglés\) lo describe/);
   const count = s => (s.match(/Níðhöggr/g) || []).length;
   assert.equal(count(es), count(enPost));
+});
+
+// Two source points, on both charts. Kingpin's own sentence is only "Some tattoo
+// shops offer numbing creams that can be applied to the skin before tattooing";
+// "ask your artist" is our advice, so it stands apart from Kingpin's name. And in
+// Witkoś and Hartman-Petrycka (2020) bleeding came out at p = 0.052 (95% CI
+// 0.00-0.72), so it is not listed beside the clear factors as if it were one.
+test('the numbing cream tip keeps Kingpin apart from our own advice, in Spanish and English', () => {
+  const esLib = read('lib/painChartEs.js');
+  const enLib = read('lib/painChart.js');
+  const enPage = read('app/tattoo-pain-chart/page.tsx');
+  for (const [name, text] of [['es lib', esLib], ['es page', page]]) {
+    assert.match(text, /Nuestro consejo: pregúntale a tu tatuador antes de usar cualquiera\./, name);
+    assert.doesNotMatch(text, /Kingpin[^.]*: pregúntale a tu tatuador/, name);
+    assert.doesNotMatch(text, /estudios de tatuaje/, `${name}: "estudio" is the research word here`);
+  }
+  for (const [name, text] of [['en lib', enLib], ['en page', enPage]]) {
+    assert.match(text, /Our advice: ask your artist before you use any\./, name);
+    assert.doesNotMatch(text, /Kingpin[^.]*: ask your artist/, name);
+  }
+});
+
+test('bleeding is not listed among the study\'s clear pain factors, and its borderline result is said', () => {
+  const texts = [
+    ['es lib', read('lib/painChartEs.js'), /el sangrado, aunque ese resultado quedó en el límite \(p =\s+0\.052\)/],
+    ['es page', page, /el sangrado, aunque ese resultado quedó en el límite \(p =\s+0\.052\)/],
+    ['en lib', read('lib/painChart.js'), /bleeding too, though that result was borderline \(p = 0\.052\)/],
+    ['en page', read('app/tattoo-pain-chart/page.tsx'), /bleeding too, though that result was borderline \(p = 0\.052\)/],
+  ];
+  for (const [name, text, borderline] of texts) {
+    assert.match(text, borderline, name);
+    assert.doesNotMatch(text, /tiempo, el sangrado|time, bleeding/, name);
+  }
+});
+
+test('the Spanish wording reads naturally for readers in Mexico', () => {
+  const esLib = read('lib/painChartEs.js');
+  assert.doesNotMatch(esLib, /de 10 puntos/, 'reads as "level 10"');
+  assert.match(esLib, /scale: 'un número sobre 10'/);
+  assert.doesNotMatch(esLib, /dated: 'actualizada/, 'needs its noun: página actualizada');
+  assert.doesNotMatch(esLib, /ultradelgada|muchísimas|sorprendentemente\b|nombra igual|que lo preguntó/);
+  assert.match(esLib, /label: 'Parte de atrás de la rodilla'/);
+  assert.match(esLib, /label: 'Parte externa del brazo \(arriba del codo\)'/);
+  assert.match(page, /Removery, Zensa y Kingpin dicen que no tomes alcohol/);
+  assert.match(page, /&ldquo;Upper Arm&rdquo; \(parte de arriba del brazo\)/);
+  assert.match(page, /mira qué tanto suele doler/);
 });
