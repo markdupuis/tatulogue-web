@@ -13,3 +13,7 @@ export function certificateState(row: CertificateFields, now?: Date): Certificat
 export const CERTIFICATE_STATE_LABELS: Record<CertificateState, string>;
 export function certificateExpiryLabel(row: CertificateFields, now?: Date): string | null;
 export function canApproveCertificateOf(row: CertificateFields, adminId: string | null): boolean;
+export function isOwnArtistRow(row: { id?: string }, adminId: string | null): boolean;
+export const OWN_APPLICATION_NOTE: string;
+export const OWN_CERTIFICATE_NOTE: string;
+export function verificationErrorMessage(name: string, message: string | null | undefined): string;

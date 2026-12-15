@@ -91,7 +91,7 @@ test('nobody approves their own certificate', () => {
   const page = read('../app/admin/artists/page.tsx');
   const button = page.slice(page.indexOf('{needsCertificateReview(a) && canApproveCertificateOf(a, adminId) && ('), page.indexOf('Approve certificate\n'));
   assert.match(button, /onClick=\{\(\) => decide\(a, 'verified'\)\}/, 'the button sits behind the own-row rule');
-  assert.match(page, /needsCertificateReview\(a\) && !canApproveCertificateOf\(a, adminId\) && \(\s*<span[^>]*>Your own certificate: another admin approves it</, 'own row says why');
+  assert.match(page, /needsCertificateReview\(a\) \? OWN_CERTIFICATE_NOTE : OWN_APPLICATION_NOTE/, 'own row says why');
   // The page's own copy of the mark after an approval follows the database.
   assert.match(page, /status === 'verified' &&\s*canApproveCertificateOf\(a, adminId\) &&/, 'own approval leaves the mark off');
 });

@@ -508,12 +508,21 @@ export function getBugAttachmentUrl(attachmentPath: string): string {
 export async function setArtistVerificationStatus(
   artistId: string,
   status: VerificationStatus
-): Promise<boolean> {
-  const { error } = await supabase.rpc('set_artist_verification_status', {
-    target_artist_id: artistId,
-    new_status: status,
-  });
-  return !error;
+): Promise<{ ok: true } | { error: string }> {
+  try {
+    const { error } = await supabase.rpc('set_artist_verification_status', {
+      target_artist_id: artistId,
+      new_status: status,
+    });
+    if (error) {
+      console.error('[setArtistVerificationStatus] failed:', error);
+      return { error: error.message || 'unknown error' };
+    }
+    return { ok: true };
+  } catch (e) {
+    console.error('[setArtistVerificationStatus] failed:', e);
+    return { error: e instanceof Error ? e.message : 'network error' };
+  }
 }
 
 export async function fetchWaitlist(): Promise<WaitlistEntry[]> {

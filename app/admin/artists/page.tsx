@@ -10,7 +10,11 @@ import {
   canApproveCertificateOf,
   certificateExpiryLabel,
   certificateState,
+  isOwnArtistRow,
   needsCertificateReview,
+  OWN_APPLICATION_NOTE,
+  OWN_CERTIFICATE_NOTE,
+  verificationErrorMessage,
 } from '../../../lib/admin/certReview';
 import type { CertificateState } from '../../../lib/admin/certReview';
 import {
@@ -186,6 +190,7 @@ export default function ArtistApprovalsPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [viewerDoc, setViewerDoc] = useState<DocViewerState | null>(null);
   const [docError, setDocError] = useState<string | null>(null);
+  const [decideError, setDecideError] = useState<string | null>(null);
   const [adminId, setAdminId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -250,9 +255,14 @@ export default function ArtistApprovalsPage() {
   }
 
   async function decide(artist: ArtistRow, status: VerificationStatus) {
+    // Another admin reviews an admin's own application; the database refuses it too.
+    if (isOwnArtistRow(artist, adminId)) return;
     setBusyId(artist.id);
-    const ok = await setArtistVerificationStatus(artist.id, status);
-    if (ok) {
+    setDecideError(null);
+    const result = await setArtistVerificationStatus(artist.id, status);
+    if ('error' in result) {
+      setDecideError(verificationErrorMessage(displayName(artist), result.error));
+    } else {
       // The database marks the certificate on an approval when one is on file
       // and hasn't expired, and clears the mark otherwise; show the same here.
       setArtists((prev) =>
@@ -287,6 +297,14 @@ export default function ArtistApprovalsPage() {
         </p>
       ) : (
         <>
+          {decideError && (
+            <p role="alert" className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-2 text-sm text-[#F48D17]">
+              <span>{decideError}</span>
+              <button type="button" onClick={() => setDecideError(null)} className="underline" aria-label="Dismiss">
+                Dismiss
+              </button>
+            </p>
+          )}
           {docError && (
             <p role="alert" className="mb-4 rounded-lg border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-2 text-sm text-[#F48D17]">
               {docError}
@@ -416,6 +434,12 @@ export default function ArtistApprovalsPage() {
                           </td>
                           <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                             <div className="flex gap-2">
+                              {isOwnArtistRow(a, adminId) ? (
+                                <span className="text-xs font-semibold text-white">
+                                  {needsCertificateReview(a) ? OWN_CERTIFICATE_NOTE : OWN_APPLICATION_NOTE}
+                                </span>
+                              ) : (
+                              <>
                               {a.verification_status !== 'verified' && (
                                 <button
                                   type="button"
@@ -435,9 +459,6 @@ export default function ArtistApprovalsPage() {
                                 >
                                   Reject
                                 </button>
-                              )}
-                              {needsCertificateReview(a) && !canApproveCertificateOf(a, adminId) && (
-                                <span className="text-xs text-white/60">Your own certificate: another admin approves it</span>
                               )}
                               {needsCertificateReview(a) && canApproveCertificateOf(a, adminId) && (
                                 <button
@@ -459,6 +480,8 @@ export default function ArtistApprovalsPage() {
                                 >
                                   Revoke
                                 </button>
+                              )}
+                              </>
                               )}
                             </div>
                           </td>
