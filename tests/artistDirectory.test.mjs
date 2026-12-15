@@ -1,0 +1,228 @@
+// Tests for the verified artists' pages (/artists and /artists/<handle>):
+// the snapshot in content/artists/directory.json holds only public profile
+// fields, leaves out test and demo accounts, keeps no work photo while
+// SHOW_WORK_ON_WEB is off, gives each artist one URL-safe address that no
+// hand-made page in lib/artists.ts already uses, and each page's app link
+// reaches the /app smart link with its src intact. The city and style pages
+// and the sitemap link the pages.
+// Run with `npm test` (Node 18+).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import worker from '../src/worker.js';
+import {
+  CURATED_PAGES,
+  EXCLUDED_USERNAMES,
+  MAX_DESCRIPTION,
+  SHOW_WORK_ON_WEB,
+  artistDescription,
+  artistPath,
+  artistSchema,
+  artistSrc,
+  artistTitle,
+  artistsInCity,
+  artistsWithStyle,
+  buildDirectory,
+  byRegion,
+  cityFor,
+  displayName,
+  lineIsPrivate,
+  normalizeArtist,
+  pageArtists,
+  publicBio,
+  publicImage,
+  slugForUsername,
+  titleCaseCity,
+} from '../lib/artistDirectory.js';
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const directory = JSON.parse(read('content/artists/directory.json'));
+const cities = JSON.parse(read('content/cities/cities.json')).cities;
+const styles = JSON.parse(read('content/styles/styles.json')).styles;
+const artistsTs = read('lib/artists.ts');
+const curatedSlugs = new Set([...artistsTs.matchAll(/^\s{4}slug: '([^']+)'/gm)].map((m) => m[1]));
+
+// Same rule as srcParam in src/worker.js: anything else is logged as "direct".
+const SAFE_TOKEN = /^[A-Za-z0-9_-]{1,48}$/;
+
+// Every key a record may hold. Anything else (an email, phone, address,
+// booking link, rate, document) fails here before it can reach a page.
+const ALLOWED_KEYS = new Set([
+  'slug', 'username', 'name', 'bio', 'avatar', 'city', 'state', 'stateName', 'country', 'shop', 'styles',
+  'walkIns', 'posts', 'work', 'curatedSlug',
+]);
+
+// The app's style tags (lib/models/tattoo_style.dart in the app, release 1.0.16).
+const APP_STYLES = new Set([
+  'Abstract', 'Anime', 'Bio-mechanical', 'Bio-organic', 'Black & Grey', 'Blackwork', 'Calligraphy',
+  'Cover-ups', 'Cyber Sigilism', 'Dotwork', 'Fine Line', 'Geometric', 'Ignorant', 'Illustrative',
+  'Irezumi (Japanese)', 'Lettering', 'Mandala', 'Minimalist', 'Micro-realism', 'Neo-traditional',
+  'New School', 'Ornamental', 'Portrait', 'Realism', 'Sketch', 'Skin Tone Specialist', 'Surrealism',
+  'Traditional (Old School)', 'Trash Polka', 'Tribal', 'Watercolor',
+]);
+
+test('counted_on is a real date, not in the future', () => {
+  assert.match(directory.counted_on, /^\d{4}-\d{2}-\d{2}$/);
+  const d = new Date(`${directory.counted_on}T00:00:00Z`);
+  assert.ok(!Number.isNaN(d.getTime()));
+  assert.ok(d.getTime() <= Date.now());
+});
+
+test('the snapshot lists verified artists, and no more than the city counts know of', () => {
+  assert.ok(directory.artists.length >= 50, `only ${directory.artists.length} artists`);
+  const verified = JSON.parse(read('content/cities/cities.json')).totals.verified_artists;
+  assert.ok(directory.artists.length <= verified + 25, 'far more artists than the verified count');
+});
+
+test('every record holds public profile fields only', () => {
+  for (const a of directory.artists) {
+    for (const key of Object.keys(a)) assert.ok(ALLOWED_KEYS.has(key), `${a.username}: ${key}`);
+    for (const line of a.bio.split('\n')) assert.ok(!lineIsPrivate(line), `${a.username}: bio line with contact details`);
+    assert.doesNotMatch(JSON.stringify(a), /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, `${a.username}: an email address`);
+    if (a.avatar !== null) assert.equal(publicImage(a.avatar), a.avatar, `${a.username}: avatar off the media host`);
+  }
+});
+
+test('no work photo is kept while SHOW_WORK_ON_WEB is off', () => {
+  assert.equal(SHOW_WORK_ON_WEB, false, 'posts are for signed-in users: turning this on is the owner’s call');
+  for (const a of directory.artists) assert.deepEqual(a.work, [], a.username);
+  // The build drops work photos it is given, too.
+  const built = buildDirectory([{ username: 'someone', city: 'Ogden', state: 'Utah', work: ['https://media.tatulogue.com/uploads/x/1.jpg'] }], {
+    countedOn: '2026-12-15',
+    showWork: false,
+  });
+  assert.deepEqual(built.artists[0].work, []);
+});
+
+test('test and demo accounts are left out', () => {
+  for (const a of directory.artists) {
+    assert.ok(!EXCLUDED_USERNAMES.has(a.username), a.username);
+    assert.doesNotMatch(a.username, /^test|test$|demo/, a.username);
+  }
+  assert.equal(normalizeArtist({ username: 'artist_test', city: 'Ogden', state: 'Utah' }), null);
+  assert.equal(normalizeArtist({ username: 'nocity', city: '  ', state: 'Utah' }), null);
+});
+
+test('each artist has one URL-safe address, and none takes a hand-made page’s', () => {
+  const slugs = directory.artists.map((a) => a.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const a of directory.artists) {
+    assert.match(a.slug, /^[a-z0-9_]+(-[a-z0-9_]+)*$/, a.slug);
+    assert.equal(a.slug, slugForUsername(a.username));
+    if (a.curatedSlug) {
+      assert.ok(curatedSlugs.has(a.curatedSlug), `${a.username} -> ${a.curatedSlug}`);
+      assert.equal(artistPath(a), `/artists/${a.curatedSlug}`);
+    } else {
+      assert.ok(!curatedSlugs.has(a.slug), `${a.slug} is a hand-made page already`);
+      assert.equal(artistPath(a), `/artists/${a.slug}`);
+    }
+  }
+  for (const slug of Object.values(CURATED_PAGES)) assert.ok(curatedSlugs.has(slug), slug);
+  assert.equal(pageArtists(directory).length, directory.artists.filter((a) => !a.curatedSlug).length);
+});
+
+test('styles are the app’s own tags; places carry a state code', () => {
+  for (const a of directory.artists) {
+    for (const s of a.styles) assert.ok(APP_STYLES.has(s), `${a.username}: ${s}`);
+    assert.match(a.state, /^[A-Z]{2}$/, `${a.username}: ${a.state}`);
+    assert.ok(['US', 'CA', 'MX'].includes(a.country), a.country);
+    assert.equal(a.city, a.city.trim());
+    assert.match(a.city, /^\p{Lu}/u, a.city);
+  }
+});
+
+test('titles name the artist, handle and town; descriptions fit search results', () => {
+  for (const a of directory.artists) {
+    const title = artistTitle(a);
+    assert.match(title, new RegExp(`@${a.username.replace(/\./g, '\\.')}`));
+    assert.ok(title.includes(`${a.city}, ${a.state}`), title);
+    assert.ok(title.endsWith('| Tatulogue'), title);
+    const d = artistDescription(a);
+    assert.ok(d.length <= MAX_DESCRIPTION, `${a.username}: ${d.length}`);
+    assert.ok(d.includes(a.city), d);
+    assert.ok(displayName(a).length > 0);
+  }
+});
+
+test('structured data is an honest ProfilePage about a Person', () => {
+  for (const a of directory.artists) {
+    const s = artistSchema(a, artistDescription(a));
+    assert.equal(s['@type'], 'ProfilePage');
+    const p = s.mainEntity;
+    assert.equal(p['@type'], 'Person');
+    assert.equal(p.jobTitle, 'Tattoo artist');
+    assert.deepEqual(p.knowsAbout, a.styles);
+    assert.equal(p.homeLocation.address.addressLocality, a.city);
+    const text = JSON.stringify(s);
+    for (const key of ['telephone', 'email', 'streetAddress', 'postalCode', 'geo']) assert.ok(!text.includes(`"${key}":`), key);
+    if (a.shop) assert.equal(p.worksFor.name, a.shop);
+    else assert.equal(p.worksFor, undefined);
+  }
+});
+
+test('each page’s app links reach /app with the artist’s src', async () => {
+  for (const a of directory.artists.slice(0, 20)) {
+    const src = artistSrc(a);
+    assert.match(src, SAFE_TOKEN);
+    assert.ok(src.startsWith('artist_'), src);
+    const res = await worker.fetch(
+      new Request(`https://tatulogue.com/app?src=${src}&store=android`, {
+        headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14)' },
+      }),
+      { ASSETS: { fetch: () => new Response('asset') } },
+      { waitUntil() {} },
+    );
+    assert.equal(res.status, 302);
+    assert.ok(res.headers.get('location').includes(encodeURIComponent(`utm_campaign=${src}`)), src);
+  }
+});
+
+test('every city page lists the artists in its area, and every style page those who tag it', () => {
+  for (const c of cities) {
+    const listed = artistsInCity(directory, c);
+    assert.ok(listed.length > 0, c.slug);
+    for (const a of listed) assert.equal(cityFor(a, cities)?.slug, c.slug);
+  }
+  for (const s of styles) assert.ok(artistsWithStyle(directory, s.name).length > 0, s.slug);
+  const cityPage = read('app/tattoo-artists/[city]/page.tsx');
+  assert.match(cityPage, /cityDirectoryArtists\(c\)/);
+  assert.match(cityPage, /href=\{artistPath\(a\)\}/);
+  const stylePage = read('app/tattoo-styles/[style]/page.tsx');
+  assert.match(stylePage, /styleDirectoryArtists\(s\.name\)/);
+  assert.match(stylePage, /href=\{artistPath\(a\)\}/);
+});
+
+test('the index groups every artist once, and the sitemap and artists page link the pages', () => {
+  const grouped = byRegion(directory).flatMap((g) => g.artists.map((a) => a.slug));
+  assert.equal(grouped.length, directory.artists.length);
+  assert.equal(new Set(grouped).size, grouped.length);
+  assert.ok(existsSync(new URL('../app/artists/page.tsx', import.meta.url)));
+  const sitemap = read('app/sitemap.ts');
+  assert.match(sitemap, /getDirectoryArtists\(\)/);
+  assert.match(sitemap, /\$\{BASE_URL\}\/artists`/);
+  const route = read('app/artists/[slug]/page.tsx');
+  assert.match(route, /getDirectoryArtists\(\)\s*\.filter\(\(a\) => !ARTISTS\[a\.slug\]\)/);
+  assert.match(read('lib/forArtists.js'), /href: '\/artists'/);
+});
+
+test('bios lose lines with contact details or links, and keep the rest', () => {
+  const bio = 'Books open\nEmail me at someone@example.com\n555-123-4567 to book\nhttps://link.page/me\nlinktr.ee/me ok\nBlack and grey all day';
+  assert.equal(publicBio(bio), 'Books open\nBlack and grey all day');
+  assert.ok(publicBio('x '.repeat(500)).length <= 601);
+});
+
+test('cities are capitalized the way people write them', () => {
+  assert.equal(titleCaseCity('salt lake city'), 'Salt Lake City');
+  assert.equal(titleCaseCity('Las vegas'), 'Las Vegas');
+  assert.equal(titleCaseCity('mckinney'), 'McKinney');
+  assert.equal(titleCaseCity("St. John's"), "St. John's");
+  assert.equal(titleCaseCity('Santa María'), 'Santa María');
+});
+
+test('display names drop emoji and taglines but keep the name', () => {
+  const base = { username: 'someone', city: 'Ogden', state: 'UT', styles: [] };
+  assert.equal(displayName({ ...base, name: 'Joey Garcia | Tattoo Artist Utah' }), 'Joey Garcia');
+  assert.equal(displayName({ ...base, name: '⚡️Ashlyn⚡️' }), 'Ashlyn');
+  assert.equal(displayName({ ...base, name: '✶ 𝑨𝒏𝒕𝒉𝒐𝒏𝒚 ✶' }), 'Anthony');
+  assert.equal(displayName({ ...base, name: 'someone' }), '@someone');
+});

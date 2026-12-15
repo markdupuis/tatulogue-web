@@ -6,6 +6,7 @@ import InlineStyle from '@/components/site/InlineStyle';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import { smartLinkUrl, webAppUrl } from '@/lib/appLinks';
 import { CONVENTION_YEAR } from '@/lib/conventions';
+import { artistPath, cityDirectoryArtists, listName } from '@/lib/artistPages';
 import {
   INDEX_PATH,
   artistsInCityItself,
@@ -128,7 +129,10 @@ export default function CityPage({ params }: { params: { city: string } }) {
   const web = webAppUrl({ medium: 'city_page', campaign: src, content: c.slug }, src);
   const faq = cityFaq(c);
   const conventions = cityConventions(c);
-  const artistPages = cityArtistPages(c);
+  const listed = cityDirectoryArtists(c);
+  // Hand-made pages for artists the directory doesn't list (an industry page,
+  // or an artist outside the snapshot) still get their link.
+  const artistPages = cityArtistPages(c).filter(p => !listed.some(a => a.curatedSlug === p.slug));
   const others = getCities().filter(o => o.slug !== c.slug);
   const inCity = artistsInCityItself(c);
   const neighbours = neighbourList(c);
@@ -389,13 +393,31 @@ export default function CityPage({ params }: { params: { city: string } }) {
           </section>
         )}
 
-        {/* Artist pages on this site */}
-        {artistPages.length > 0 && (
-          <section aria-labelledby="featured" className="max-w-3xl">
+        {/* Every verified artist in the area with a page on this site */}
+        {(listed.length > 0 || artistPages.length > 0) && (
+          <section aria-labelledby="featured">
             <h2 id="featured" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
-              Artists from the area with a page on Tatulogue
+              Verified tattoo artists in {c.city}
+              {neighbours ? ' and next door' : ''}
             </h2>
-            <ul className="space-y-2.5">
+            <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
+              Each one has a page with their styles, shop and town, and a way to see their work in the app. Busiest
+              first, by posts in the app.
+            </p>
+            <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2 text-sm">
+              {listed.map(a => (
+                <li key={a.slug} className="text-white/70">
+                  <Link href={artistPath(a)} className={ACCENT}>
+                    {listName(a)}
+                  </Link>
+                  <span className="text-white/45">
+                    {' '}
+                    · {a.shop ? `${a.shop}, ` : ''}
+                    {a.city}
+                    {a.styles.length > 0 ? ` · ${a.styles.slice(0, 3).join(', ')}` : ''}
+                  </span>
+                </li>
+              ))}
               {artistPages.map(a => (
                 <li key={a.slug} className="text-white/70">
                   <Link href={`/artists/${a.slug}`} className={ACCENT}>

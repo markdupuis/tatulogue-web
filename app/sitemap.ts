@@ -5,6 +5,8 @@ import { getAllPostMeta, lastModifiedIso, shouldNoindex } from '@/lib/blog';
 import { AUTHORS } from '@/lib/authors';
 import { getCities } from '@/lib/cities';
 import { getStyles } from '@/lib/styles';
+import { ARTISTS } from '@/lib/artists';
+import { artistUrl, directoryCountedOn, getDirectoryArtists } from '@/lib/artistPages';
 
 const BASE_URL = 'https://tatulogue.com';
 
@@ -199,5 +201,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.3,
   }));
 
-  return [...staticRoutes, ...sectionIndexes, ...authorRoutes, ...blogRoutes, ...changelogRoutes];
+  // Artist pages: the hand-made ones in lib/artists.ts, then one per verified
+  // artist from the directory snapshot (content/artists/directory.json), dated
+  // by the day that snapshot was read.
+  const directoryDate = new Date(`${directoryCountedOn()}T00:00:00Z`);
+  const artistIndex: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/artists`,
+      lastModified: newest([lastCommitDate('app/artists/page.tsx')], directoryDate),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+  ];
+  const curatedArtistRoutes: MetadataRoute.Sitemap = Object.values(ARTISTS)
+    .filter(a => a.enabled !== false)
+    .map(a => ({
+      url: `${BASE_URL}/artists/${a.slug}`,
+      lastModified: newest([lastCommitDate('lib/artists.ts'), lastCommitDate('app/artists/[slug]/page.tsx')], newestBlog),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    }));
+  const directoryArtistRoutes: MetadataRoute.Sitemap = getDirectoryArtists()
+    .filter(a => !ARTISTS[a.slug])
+    .map(a => ({
+      url: artistUrl(a),
+      lastModified: directoryDate,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    }));
+
+  return [
+    ...staticRoutes,
+    ...sectionIndexes,
+    ...authorRoutes,
+    ...blogRoutes,
+    ...changelogRoutes,
+    ...artistIndex,
+    ...curatedArtistRoutes,
+    ...directoryArtistRoutes,
+  ];
 }
