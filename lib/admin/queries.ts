@@ -362,6 +362,13 @@ export async function sendPasswordReset(email: string, userId: string): Promise<
   return { ok: true };
 }
 
+// The signed-in admin's user id, or null. The Artists page hides Approve
+// certificate on the admin's own artist row: another admin approves it.
+export async function fetchCurrentUserId(): Promise<string | null> {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user?.id ?? null;
+}
+
 export async function fetchArtists(): Promise<ArtistRow[]> {
   // artist_profiles has no timestamp column -- "joined" date comes from users.
   const { data, error } = await supabase

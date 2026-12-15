@@ -6,7 +6,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { certificateState, needsCertificateReview, CERTIFICATE_STATE_LABELS } from '../lib/admin/certReview.js';
+import {
+  canApproveCertificateOf,
+  certificateExpiryLabel,
+  certificateState,
+  needsCertificateReview,
+  CERTIFICATE_STATE_LABELS,
+} from '../lib/admin/certReview.js';
 
 const NOW = new Date('2026-12-15T19:00:00Z');
 const row = (over = {}) => ({
@@ -59,7 +65,33 @@ test('the Artists page reads the mark, the certificate and its date', () => {
 test('the Artists page approves a verified artist again from the certificate list', () => {
   const page = read('../app/admin/artists/page.tsx');
   assert.match(page, /'certificate'/, 'a Certificate review filter');
-  const button = page.slice(page.indexOf('{needsCertificateReview(a) && ('), page.indexOf('Approve certificate\n'));
+  const button = page.slice(page.indexOf('{needsCertificateReview(a) && canApproveCertificateOf(a, adminId) && ('), page.indexOf('Approve certificate\n'));
   assert.match(button, /onClick=\{\(\) => decide\(a, 'verified'\)\}/, 'Approve certificate approves the artist again');
   assert.doesNotMatch(button, /'rejected'/);
+});
+
+test('the admin sees the expiry date the artist typed, as the calendar day they picked', () => {
+  assert.equal(certificateExpiryLabel(row({ cert_expires_at: '2027-03-01T00:00:00+00:00' }), NOW), 'Expires Mar 1, 2027');
+  assert.equal(certificateExpiryLabel(row({ cert_expires_at: '2026-12-01T00:00:00+00:00' }), NOW), 'Expired Dec 1, 2026');
+  assert.equal(certificateExpiryLabel(row(), NOW), 'No expiry date given');
+  assert.equal(certificateExpiryLabel(row({ certificate_doc: null, cert_expires_at: '2027-03-01T00:00:00+00:00' }), NOW), null);
+});
+
+test('the Artists page shows the expiry date in the Status column and beside the certificate', () => {
+  const page = read('../app/admin/artists/page.tsx');
+  const status = page.slice(page.indexOf('const cert = certificateState(a);'), page.indexOf('</td>', page.indexOf('const cert = certificateState(a);')));
+  assert.match(status, /certificateExpiryLabel\(a\)/, 'Status column');
+  const docs = page.slice(page.indexOf('Documents:'));
+  assert.match(docs, /BBP Cert: \{certificateExpiryLabel\(a\)\}/, 'beside the documents');
+});
+
+test('nobody approves their own certificate', () => {
+  assert.equal(canApproveCertificateOf({ ...row(), id: 'artist-1' }, 'admin-1'), true);
+  assert.equal(canApproveCertificateOf({ ...row(), id: 'admin-1' }, 'admin-1'), false);
+  const page = read('../app/admin/artists/page.tsx');
+  const button = page.slice(page.indexOf('{needsCertificateReview(a) && canApproveCertificateOf(a, adminId) && ('), page.indexOf('Approve certificate\n'));
+  assert.match(button, /onClick=\{\(\) => decide\(a, 'verified'\)\}/, 'the button sits behind the own-row rule');
+  assert.match(page, /needsCertificateReview\(a\) && !canApproveCertificateOf\(a, adminId\) && \(\s*<span[^>]*>Your own certificate: another admin approves it</, 'own row says why');
+  // The page's own copy of the mark after an approval follows the database.
+  assert.match(page, /status === 'verified' &&\s*canApproveCertificateOf\(a, adminId\) &&/, 'own approval leaves the mark off');
 });
