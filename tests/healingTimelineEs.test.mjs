@@ -286,7 +286,7 @@ test('the header\'s "Get the app" on this page opens the Mexican App Store too; 
   assert.match(chrome, /const appHref = headerAppHref\(source, appCc\);/);
   assert.match(chrome, /<a href=\{appHref\} data-app-cta="header"/);
   assert.match(chrome, /const cc = appCc \?\? headerStoreCountry\(lang\);/);
-  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{cc\} \/>/);
+  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{cc\} lang=\{lang\} \/>/);
   // The English tool passes no country.
   assert.match(read('app/tattoo-healing-timeline/page.tsx'), /<SiteHeader source=\{SRC\} webHref=\{web\} \/>/);
 });

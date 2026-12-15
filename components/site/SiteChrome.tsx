@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { webAppUrl } from '@/lib/appLinks';
-import { headerAppHref, headerStoreCountry } from '@/lib/headerLink';
+import { headerAppHref, headerButtonText, headerStoreCountry } from '@/lib/headerLink';
 import HtmlLang from './HtmlLang';
 
 export const FONT_LINK =
@@ -40,7 +40,7 @@ export function SiteHeader({
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
-          <HeaderJoinButton source={source} webHref={webHref} appCc={cc} />
+          <HeaderJoinButton source={source} webHref={webHref} appCc={cc} lang={lang} />
         </nav>
       </div>
     </header>
@@ -56,18 +56,25 @@ const HEADER_BTN =
  * free", which opens the web app. Pure markup, so it works on every page,
  * server-rendered or not. appCc picks the App Store country for iPhones
  * (SiteHeader passes "mx" on Spanish pages, like their own app links); without
- * it the link is as before (lib/headerLink.js).
+ * it the link is as before (lib/headerLink.js). lang picks the words: on a
+ * Spanish page both buttons read in Spanish (SiteHeader passes its lang).
  */
-export function HeaderJoinButton({ webHref, source = 'header', appCc }: { webHref?: string; source?: string; appCc?: string }) {
+export function HeaderJoinButton({
+  webHref,
+  source = 'header',
+  appCc,
+  lang,
+}: { webHref?: string; source?: string; appCc?: string; lang?: string }) {
   const web = webHref ?? webAppUrl({ medium: 'header', campaign: 'header_join' });
   const appHref = headerAppHref(source, appCc);
+  const words = headerButtonText(lang);
   return (
     <>
       <a href={appHref} data-app-cta="header" className={`md:hidden ${HEADER_BTN}`}>
-        Get the app
+        {words.app}
       </a>
       <a href={web} data-app-cta="header" className={`hidden md:inline-block ${HEADER_BTN}`}>
-        Join free
+        {words.web}
       </a>
     </>
   );

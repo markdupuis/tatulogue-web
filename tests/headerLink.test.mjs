@@ -6,7 +6,7 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import worker from '../src/worker.js';
-import { headerAppHref, headerStoreCountry } from '../lib/headerLink.js';
+import { headerAppHref, headerButtonText, headerStoreCountry } from '../lib/headerLink.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148';
@@ -28,7 +28,7 @@ test('the header link carries cc=mx on Spanish pages and is unchanged on English
 test('SiteHeader picks the country from the page lang, and an explicit appCc wins', () => {
   const chrome = read('components/site/SiteChrome.tsx');
   assert.match(chrome, /const cc = appCc \?\? headerStoreCountry\(lang\);/);
-  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{cc\} \/>/);
+  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{cc\} lang=\{lang\} \/>/);
   assert.match(chrome, /const appHref = headerAppHref\(source, appCc\);/);
 });
 
@@ -57,6 +57,38 @@ test('no English page passes a lang or store country to its header', () => {
     for (const tag of read(p).match(/<(SiteHeader|HeaderJoinButton)\b[^>]*>/g) ?? []) {
       assert.doesNotMatch(tag, /\b(lang|appCc)=/, `${p}: ${tag}`);
     }
+  }
+});
+
+test('the header button reads in Spanish on Spanish pages, phones and computers alike', () => {
+  for (const lang of ['es', 'es-MX', 'ES-mx', ' es-MX ']) {
+    assert.deepEqual(headerButtonText(lang), { app: 'Descarga la app', web: 'Únete gratis' }, lang);
+  }
+  // English pages keep exactly the words they had.
+  for (const lang of ['en', 'en-US', 'est', '', null, undefined]) {
+    assert.deepEqual(headerButtonText(lang), { app: 'Get the app', web: 'Join free' }, String(lang));
+  }
+});
+
+test('SiteHeader hands its lang to the button, and the button prints the words for it', () => {
+  const chrome = read('components/site/SiteChrome.tsx');
+  assert.match(chrome, /<HeaderJoinButton source=\{source\} webHref=\{webHref\} appCc=\{cc\} lang=\{lang\} \/>/);
+  assert.match(chrome, /const words = headerButtonText\(lang\);/);
+  // Both the phone and the computer button take their words from that, none is typed in.
+  const button = chrome.slice(chrome.indexOf('export function HeaderJoinButton'), chrome.indexOf('export function SiteFooter'));
+  assert.match(button, /\{words\.app\}/);
+  assert.match(button, /\{words\.web\}/);
+  assert.doesNotMatch(button, />\s*(Get the app|Join free)\s*</);
+});
+
+test('every Spanish page gives its header a Spanish lang, so its button reads in Spanish', () => {
+  for (const p of [
+    'app/significado-de-los-tatuajes/page.tsx',
+    'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
+    'app/donde-duele-mas-tatuarse/page.tsx',
+    'app/app-para-tatuadores/page.tsx',
+  ]) {
+    assert.match(read(p), /<SiteHeader [^>]*lang="es-MX"/, p);
   }
 });
 
