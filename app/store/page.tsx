@@ -69,14 +69,19 @@ function getProducts(): Product[] {
 function productSchema(product: Product) {
   const prices = product.variants.map((v) => v.price_cents);
   const raw = product.variants[0]?.image || product.thumbnail;
-  // Search engines want a full address; a picture served from public/ starts with "/".
-  const image = raw && raw.startsWith('/') ? `${SITE_URL}${raw}` : raw;
+  // A back-print tee lists its back print first (what tells it apart), then
+  // its front. Search engines want a full address; a picture served from
+  // public/ starts with "/".
+  const pictures = [product.detail_label ? product.detail_image : undefined, raw]
+    .filter((src): src is string => Boolean(src))
+    .filter((src, i, all) => all.indexOf(src) === i)
+    .map((src) => (src.startsWith('/') ? `${SITE_URL}${src}` : src));
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description,
-    ...(image ? { image: [image] } : {}),
+    ...(pictures.length ? { image: pictures } : {}),
     brand: { '@type': 'Brand', name: 'Tatulogue' },
     url: `${STORE_URL}#${product.slug}`,
     offers: {
