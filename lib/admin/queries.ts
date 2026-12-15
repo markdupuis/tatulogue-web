@@ -21,7 +21,7 @@ import type {
   TeamMember,
   VerificationStatus,
   WaitlistEntry,
-  WebSignupSourceStat,
+  SignupSourceStat,
 } from './types';
 
 const ANALYTICS_ROW_CAP = 10000;
@@ -785,18 +785,27 @@ export async function fetchAppLinkVisits(): Promise<AppLinkVisitStat[]> {
   return data as AppLinkVisitStat[];
 }
 
-/** Weekly sign-ups credited to the tatulogue.com page whose link brought them
- * (the web app records the link's src on each new account). Empty until the
- * signup_sources migration is applied and the web app update is live. */
-export async function fetchWebSignupSources(): Promise<WebSignupSourceStat[]> {
-  const { data, error } = await supabase
-    .from('signup_source_counts')
-    .select('week, src, platform, signups')
-    .order('week', { ascending: false })
-    .limit(ANALYTICS_ROW_CAP);
-
-  if (error || !data) return [];
-  return data as WebSignupSourceStat[];
+/** Weekly new accounts by the source they recorded, on every platform (web,
+ * ios, android): a tatulogue.com page, an Android invite link or an answer to
+ * "How did you hear about Tatulogue?" (signup_source_counts, from the
+ * Tat-logue repository's signup_sources). Read in pages of FETCH_PAGE_SIZE,
+ * in a fixed order, so the server's row limit can't cut weeks off "All time".
+ * null when it could not be read. */
+export async function fetchSignupSources(): Promise<SignupSourceStat[] | null> {
+  const rows: SignupSourceStat[] = [];
+  for (let from = 0; from < ANALYTICS_ROW_CAP; from += FETCH_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from('signup_source_counts')
+      .select('week, src, platform, signups')
+      .order('week', { ascending: false })
+      .order('src', { ascending: true })
+      .order('platform', { ascending: true })
+      .range(from, from + FETCH_PAGE_SIZE - 1);
+    if (error || !data) return null;
+    rows.push(...(data as SignupSourceStat[]));
+    if (data.length < FETCH_PAGE_SIZE) break;
+  }
+  return rows;
 }
 
 export async function fetchScreenVisits(): Promise<ScreenVisitStat[]> {

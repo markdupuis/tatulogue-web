@@ -5,7 +5,7 @@ import AdminShell from '../../../components/admin/AdminShell';
 import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
 import AppLinkVisits from '../../../components/admin/AppLinkVisits';
-import WebSignupSources from '../../../components/admin/WebSignupSources';
+import SignupSources from '../../../components/admin/SignupSources';
 import {
   fetchAppLinkVisits,
   fetchBangers,
@@ -13,7 +13,7 @@ import {
   fetchPostStats,
   fetchScreenVisits,
   fetchSearchQueries,
-  fetchWebSignupSources,
+  fetchSignupSources,
 } from '../../../lib/admin/queries';
 import type {
   AppLinkVisitStat,
@@ -21,7 +21,7 @@ import type {
   PostStat,
   ScreenVisitStat,
   SearchQueryStat,
-  WebSignupSourceStat,
+  SignupSourceStat,
 } from '../../../lib/admin/types';
 import type { TableColumn } from '../../../lib/admin/table-controls';
 import { useTableControls } from '../../../lib/admin/useTableControls';
@@ -89,7 +89,7 @@ export default function AnalyticsPage() {
   const [posts, setPosts] = useState<PostStat[]>([]);
   const [bangers, setBangers] = useState<PostStat[]>([]);
   const [appLinks, setAppLinks] = useState<AppLinkVisitStat[]>([]);
-  const [webSignups, setWebSignups] = useState<WebSignupSourceStat[]>([]);
+  const [signups, setSignups] = useState<SignupSourceStat[] | null>([]);
   const postTable = useTableControls(posts, POST_COLUMNS);
 
   useEffect(() => {
@@ -101,8 +101,8 @@ export default function AnalyticsPage() {
       fetchPostStats(POSTS_LIMIT),
       fetchBangers(BANGERS_LIMIT),
       fetchAppLinkVisits(),
-      fetchWebSignupSources(),
-    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows, appLinkRows, webSignupRows]) => {
+      fetchSignupSources(),
+    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows, appLinkRows, signupRows]) => {
       if (!active) return;
       setSearches(searchRows);
       setEvents(eventRows);
@@ -110,7 +110,7 @@ export default function AnalyticsPage() {
       setPosts(postRows);
       setBangers(bangerRows);
       setAppLinks(appLinkRows);
-      setWebSignups(webSignupRows);
+      setSignups(signupRows);
       setLoading(false);
     });
     return () => {
@@ -138,10 +138,10 @@ export default function AnalyticsPage() {
         <AppLinkVisits rows={appLinks} />
       </Section>
 
-      {/* Web sign-ups by page: which tatulogue.com page brought each new web app account */}
+      {/* Sign-ups by source: website page, invite link or answer, per platform */}
       <Section>
-        <h2 className={SECTION_HEADER}>Web sign-ups by page</h2>
-        <WebSignupSources rows={webSignups} />
+        <h2 className={SECTION_HEADER}>Sign-ups by source</h2>
+        <SignupSources rows={signups} />
       </Section>
 
       {/* 1. What people search */}

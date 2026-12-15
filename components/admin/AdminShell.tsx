@@ -141,10 +141,10 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
   }
 
   return (
-    <div className="min-h-screen bg-[#07070d] text-white flex">
+    <div className="min-h-screen bg-[#07070d] text-white flex flex-col md:flex-row">
       <Sidebar active={active} />
       <main className="flex-1 min-w-0">
-        <header className="border-b border-white/8 px-8 py-4 flex items-center justify-between">
+        <header className="border-b border-white/8 px-4 py-4 md:px-8 flex items-center justify-between">
           <h1 className="text-lg font-semibold">{title}</h1>
           <button
             type="button"
@@ -154,7 +154,7 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
             Sign out
           </button>
         </header>
-        <div className="px-8 py-8">{children}</div>
+        <div className="px-4 py-6 md:px-8 md:py-8">{children}</div>
       </main>
     </div>
   );
