@@ -299,7 +299,11 @@ export default function ProcesoDeCicatrizacionPage() {
               <p>
                 En Tatulogue buscas tatuadores por estilo y ubicación y ves su trabajo. La
                 app es gratis y está en español. La comunidad en México apenas empieza, así que si tu tatuador todavía
-                no está, pásale el link. Para el presupuesto, mira{' '}
+                no está, pásale{' '}
+                <Link href="/app-para-tatuadores" className={ACCENT}>
+                  esta página para tatuadores
+                </Link>
+                . Para el presupuesto, mira{' '}
                 <Link href="/blog/cuanto-cuesta-un-tatuaje-en-mexico" className={ACCENT}>
                   cuánto cuesta un tatuaje en México
                 </Link>

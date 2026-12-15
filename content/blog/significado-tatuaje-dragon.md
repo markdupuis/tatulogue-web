@@ -126,7 +126,7 @@ El tamaño lo es todo. Las escamas, garras, bigotes y la cara de un dragón nece
 
 Un dragón es un compromiso grande, así que busca a alguien que los dibuje todo el tiempo, en tu estilo. Para japonés, revisa espaldas completas y mangas en su portafolio, ya sanadas. Para tradicional, que las líneas sean gruesas y limpias. Para fine line, columnas sanadas, no solo fotos recién hechas.
 
-En la app gratis de Tatulogue buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_dragon_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale el link.
+En la app gratis de Tatulogue buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_dragon_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale [esta página para tatuadores](/app-para-tatuadores).
 
 Y antes de la cita, revisa [cuánto cuesta un tatuaje en México](/blog/cuanto-cuesta-un-tatuaje-en-mexico) y, cuando salgas, los [cuidados de un tatuaje nuevo](/blog/cuidados-de-un-tatuaje-nuevo).
 
