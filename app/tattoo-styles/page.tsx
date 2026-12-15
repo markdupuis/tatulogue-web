@@ -93,6 +93,14 @@ export default function TattooStylesPage() {
           <p className="mt-4 text-sm text-white/45">
             Counted on <time dateTime={stylesCountedOnIso()}>{stylesCountedOnLong()}</time>.
           </p>
+          <p className="mt-6">
+            <Link
+              href="/tattoo-style-quiz"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/85 transition-colors hover:border-white/35 hover:text-white"
+            >
+              Not sure yet? Take the 7-question style quiz &rarr;
+            </Link>
+          </p>
         </div>
       </section>
 

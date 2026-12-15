@@ -78,6 +78,12 @@ const STATIC_ROUTES: StaticRoute[] = [
     priority: 0.8,
   },
   {
+    path: '/tattoo-style-quiz',
+    sources: ['app/tattoo-style-quiz/page.tsx', 'app/tattoo-style-quiz/StyleQuiz.tsx', 'lib/styleQuiz.js'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/donde-duele-mas-tatuarse',
     sources: [
       'app/donde-duele-mas-tatuarse/page.tsx',
