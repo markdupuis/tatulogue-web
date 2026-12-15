@@ -22,7 +22,7 @@ import {
   townList,
 } from '@/lib/cities';
 
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 const cities = getCities();
 const SRC = citySrc('index');
@@ -72,11 +72,11 @@ export default function TattooArtistsByCityPage() {
       <section className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">TATTOO ARTISTS BY CITY</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">TATTOO ARTISTS BY CITY</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             Find a tattoo artist in your city
           </h1>
@@ -100,7 +100,7 @@ export default function TattooArtistsByCityPage() {
                 className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 transition-colors hover:border-white/25"
               >
                 <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-2">{c.stateName}</p>
-                <h2 className="font-display text-2xl font-black tracking-tight mb-1 group-hover:text-[#F5AF19] transition-colors">
+                <h2 className="font-display text-2xl font-black tracking-tight mb-1 tl-group-warm transition-colors">
                   {c.city}
                 </h2>
                 <p className="text-white/70 text-sm mb-4">
@@ -144,7 +144,7 @@ export default function TattooArtistsByCityPage() {
               has every one by month.
             </p>
             <p>
-              <a href={smartLinkUrl(SRC)} data-app-cta={`${SRC}_text`} className="font-semibold text-[#F5AF19] hover:text-white">
+              <a href={smartLinkUrl(SRC)} data-app-cta={`${SRC}_text`} className="font-semibold tl-text-warm hover:opacity-75">
                 Get the free app and search your city &rarr;
               </a>
             </p>

@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { fetchPrivateNames, nameFor } from './privateNames';
 import type {
   AdminUser,
   AffiliateOption,
@@ -20,7 +21,7 @@ import type {
   TeamMember,
   VerificationStatus,
   WaitlistEntry,
-  WebSignupSourceStat,
+  SignupSourceStat,
 } from './types';
 
 const ANALYTICS_ROW_CAP = 10000;
@@ -223,15 +224,15 @@ export async function fetchTeamMembers(): Promise<TeamMember[]> {
   const ids = (admins ?? []).map((a: { user_id: string }) => a.user_id);
   if (ids.length === 0) return [];
 
-  const { data: users } = await supabase
-    .from('users')
-    .select('id, full_name, username')
-    .in('id', ids);
+  const [{ data: users }, names] = await Promise.all([
+    supabase.from('users').select('id, full_name, username').in('id', ids),
+    fetchPrivateNames(supabase, ids),
+  ]);
 
   return (users ?? []).map(
     (u: { id: string; full_name: string | null; username: string | null }): TeamMember => ({
       user_id: u.id,
-      name: u.full_name || u.username || 'Member',
+      name: nameFor(names, u.id, u.full_name, u.username) || 'Member',
     })
   );
 }
@@ -254,6 +255,8 @@ export async function fetchUsers(): Promise<AdminUser[]> {
   const emailById = new Map<string, string | null>(
     (privateRows ?? []).map((p: { id: string; email: string | null }) => [p.id, p.email])
   );
+  // Full names move to user_private too (users.full_name becomes '').
+  const nameById = await fetchPrivateNames(supabase);
 
   const postRows = await fetchAllRows<{ author_id: string }>('posts', 'author_id', ['id']);
   const postCountByUser = new Map<string, number>();
@@ -270,7 +273,7 @@ export async function fetchUsers(): Promise<AdminUser[]> {
     return {
       id: userId,
       username: (row.username as string | null) ?? null,
-      full_name: (row.full_name as string | null) ?? null,
+      full_name: nameFor(nameById, userId, row.full_name as string | null),
       email: emailById.get(userId) ?? null,
       user_type: row.user_type as string,
       avatar: (row.avatar as string | null) ?? null,
@@ -359,12 +362,19 @@ export async function sendPasswordReset(email: string, userId: string): Promise<
   return { ok: true };
 }
 
+// The signed-in admin's user id, or null. The Artists page hides Approve
+// certificate on the admin's own artist row: another admin approves it.
+export async function fetchCurrentUserId(): Promise<string | null> {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user?.id ?? null;
+}
+
 export async function fetchArtists(): Promise<ArtistRow[]> {
   // artist_profiles has no timestamp column -- "joined" date comes from users.
   const { data, error } = await supabase
     .from('artist_profiles')
     .select(
-      'id, professional_name, shop_name, business_address, city, state, zip, country, phone, instagram_handle, specializations, verification_status'
+      'id, professional_name, shop_name, business_address, city, state, zip, country, phone, instagram_handle, specializations, verification_status, certificate_doc, cert_expires_at, has_bloodborne_pathogen_cert'
     );
 
   if (error || !data) {
@@ -405,6 +415,8 @@ export async function fetchArtists(): Promise<ArtistRow[]> {
   const emailById = new Map(
     (emailRows ?? []).map((u: { id: string; email: string | null }) => [u.id, u.email])
   );
+  // Full names live in user_private as well once users.full_name is blanked.
+  const nameById = await fetchPrivateNames(supabase, ids);
 
   return data
     .map((row: Record<string, unknown>): ArtistRow => {
@@ -412,7 +424,7 @@ export async function fetchArtists(): Promise<ArtistRow[]> {
       return {
         id: row.id as string,
         username: user?.username ?? null,
-        full_name: user?.full_name ?? null,
+        full_name: nameFor(nameById, row.id as string, user?.full_name),
         avatar: user?.avatar ?? null,
         professional_name: row.professional_name as string,
         shop_name: (row.shop_name as string | null) ?? null,
@@ -427,6 +439,9 @@ export async function fetchArtists(): Promise<ArtistRow[]> {
         specializations: (row.specializations as string[] | null) ?? [],
         verification_status: row.verification_status as VerificationStatus,
         created_at: user?.created_at ?? null,
+        certificate_doc: (row.certificate_doc as string | null) ?? null,
+        cert_expires_at: (row.cert_expires_at as string | null) ?? null,
+        has_bloodborne_pathogen_cert: row.has_bloodborne_pathogen_cert === true,
       };
     })
     .sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''));
@@ -493,12 +508,21 @@ export function getBugAttachmentUrl(attachmentPath: string): string {
 export async function setArtistVerificationStatus(
   artistId: string,
   status: VerificationStatus
-): Promise<boolean> {
-  const { error } = await supabase.rpc('set_artist_verification_status', {
-    target_artist_id: artistId,
-    new_status: status,
-  });
-  return !error;
+): Promise<{ ok: true } | { error: string }> {
+  try {
+    const { error } = await supabase.rpc('set_artist_verification_status', {
+      target_artist_id: artistId,
+      new_status: status,
+    });
+    if (error) {
+      console.error('[setArtistVerificationStatus] failed:', error);
+      return { error: error.message || 'unknown error' };
+    }
+    return { ok: true };
+  } catch (e) {
+    console.error('[setArtistVerificationStatus] failed:', e);
+    return { error: e instanceof Error ? e.message : 'network error' };
+  }
 }
 
 export async function fetchWaitlist(): Promise<WaitlistEntry[]> {
@@ -780,18 +804,27 @@ export async function fetchAppLinkVisits(): Promise<AppLinkVisitStat[]> {
   return data as AppLinkVisitStat[];
 }
 
-/** Weekly sign-ups credited to the tatulogue.com page whose link brought them
- * (the web app records the link's src on each new account). Empty until the
- * signup_sources migration is applied and the web app update is live. */
-export async function fetchWebSignupSources(): Promise<WebSignupSourceStat[]> {
-  const { data, error } = await supabase
-    .from('signup_source_counts')
-    .select('week, src, platform, signups')
-    .order('week', { ascending: false })
-    .limit(ANALYTICS_ROW_CAP);
-
-  if (error || !data) return [];
-  return data as WebSignupSourceStat[];
+/** Weekly new accounts by the source they recorded, on every platform (web,
+ * ios, android): a tatulogue.com page, an Android invite link or an answer to
+ * "How did you hear about Tatulogue?" (signup_source_counts, from the
+ * Tat-logue repository's signup_sources). Read in pages of FETCH_PAGE_SIZE,
+ * in a fixed order, so the server's row limit can't cut weeks off "All time".
+ * null when it could not be read. */
+export async function fetchSignupSources(): Promise<SignupSourceStat[] | null> {
+  const rows: SignupSourceStat[] = [];
+  for (let from = 0; from < ANALYTICS_ROW_CAP; from += FETCH_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from('signup_source_counts')
+      .select('week, src, platform, signups')
+      .order('week', { ascending: false })
+      .order('src', { ascending: true })
+      .order('platform', { ascending: true })
+      .range(from, from + FETCH_PAGE_SIZE - 1);
+    if (error || !data) return null;
+    rows.push(...(data as SignupSourceStat[]));
+    if (data.length < FETCH_PAGE_SIZE) break;
+  }
+  return rows;
 }
 
 export async function fetchScreenVisits(): Promise<ScreenVisitStat[]> {

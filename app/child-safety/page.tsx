@@ -19,14 +19,14 @@ export default function ChildSafetyPage() {
       <InlineStyle css={`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
       `} />
 
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</Link>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
@@ -43,7 +43,7 @@ export default function ChildSafetyPage() {
         <h1 className="text-4xl font-black mb-2">Child Safety Standards</h1>
         <p className="text-white/40 text-sm mb-1">TATULOGUE, LLC | State of Utah</p>
         <p className="text-white/30 text-xs mb-4">Last updated: August 25, 2026</p>
-        <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 mb-12 text-sm text-yellow-200/70">
+        <div className="rounded-xl border border-white/20 bg-white/[0.04] p-4 mb-12 text-sm text-white/75">
           Tatulogue is an 18+ platform. We have zero tolerance for child sexual abuse and exploitation (CSAE) in any form.
         </div>
 
@@ -67,19 +67,19 @@ export default function ChildSafetyPage() {
           </Section>
 
           <Section title="4. Reporting">
-            <p>If you encounter content or behavior on Tatulogue that violates these standards, report it immediately to <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>. We review all reports promptly.</p>
+            <p>If you encounter content or behavior on Tatulogue that violates these standards, report it immediately to <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a>. We review all reports promptly.</p>
           </Section>
 
           <Section title="5. Related Policies">
-            <p>This page supplements our <Link href="/terms" className="text-violet-400 hover:text-violet-300">Terms of Service</Link> and <Link href="/privacy" className="text-violet-400 hover:text-violet-300">Privacy Policy</Link>, which are incorporated by reference.</p>
+            <p>This page supplements our <Link href="/terms" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Terms of Service</Link> and <Link href="/privacy" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</Link>, which are incorporated by reference.</p>
           </Section>
 
           <Section title="6. Contact Information">
             <address className="not-italic space-y-1">
               <p className="font-semibold text-white/80">TATULOGUE, LLC</p>
               <p>1233 Nayon Dr, Layton, Utah 84040</p>
-              <p>Safety &amp; Reports: <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a></p>
-              <p>Website: <a href="https://tatulogue.com" className="text-violet-400 hover:text-violet-300">www.tatulogue.com</a></p>
+              <p>Safety &amp; Reports: <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a></p>
+              <p>Website: <a href="https://tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">www.tatulogue.com</a></p>
             </address>
           </Section>
 
@@ -89,7 +89,7 @@ export default function ChildSafetyPage() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>

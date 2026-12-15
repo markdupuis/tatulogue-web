@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { fetchPrivateNames, nameFor, searchPrivateNameIds, withPrivateName } from './privateNames';
 
 export const CONTACT_TYPES = ['artist', 'shop', 'supplier', 'investor', 'media', 'convention', 'enthusiast', 'other'] as const;
 export const PIPELINE_STAGES = [
@@ -384,10 +385,13 @@ export async function fetchCrmOwners(): Promise<CrmOwner[]> {
     return [];
   }
   const ids = admins.map((a) => a.user_id as string);
-  const { data: users } = await supabase.from('users').select('id, username, full_name').in('id', ids);
+  const [{ data: users }, names] = await Promise.all([
+    supabase.from('users').select('id, username, full_name').in('id', ids),
+    fetchPrivateNames(supabase, ids),
+  ]);
   return ids.map((id) => {
     const user = users?.find((u) => u.id === id);
-    return { id, name: user?.full_name || user?.username || id.slice(0, 8) };
+    return { id, name: nameFor(names, id, user?.full_name, user?.username) || id.slice(0, 8) };
   });
 }
 
@@ -506,27 +510,38 @@ export async function fetchLinkedUser(userId: string): Promise<CrmLinkedUser | n
     .eq('id', userId)
     .maybeSingle();
   if (!user) return null;
-  const { data: profile } = await supabase
-    .from('artist_profiles')
-    .select('verification_status')
-    .eq('id', userId)
-    .maybeSingle();
-  return { ...user, verification_status: profile?.verification_status ?? null } as CrmLinkedUser;
+  const [{ data: profile }, names] = await Promise.all([
+    supabase.from('artist_profiles').select('verification_status').eq('id', userId).maybeSingle(),
+    fetchPrivateNames(supabase, [userId]),
+  ]);
+  return withPrivateName(
+    { ...user, verification_status: profile?.verification_status ?? null } as CrmLinkedUser,
+    names
+  );
 }
+
+const SEARCH_APP_USERS_LIMIT = 8;
 
 export async function searchAppUsers(term: string): Promise<CrmLinkedUser[]> {
   const cleaned = term.trim().replace(/[%,()]/g, '');
   if (!cleaned) return [];
+  // Full names are matched in user_private: users.full_name is blank once the
+  // privacy migration is applied, so the users filter alone would only match
+  // usernames. Before it, no ids come back and the users filter does the work.
+  const nameMatchIds = await searchPrivateNameIds(supabase, cleaned, SEARCH_APP_USERS_LIMIT);
+  const idFilter = nameMatchIds.length > 0 ? `,id.in.(${nameMatchIds.join(',')})` : '';
   const { data, error } = await supabase
     .from('users')
     .select('id, username, full_name, user_type, created_at')
-    .or(`username.ilike.%${cleaned}%,full_name.ilike.%${cleaned}%`)
-    .limit(8);
+    .or(`username.ilike.%${cleaned}%,full_name.ilike.%${cleaned}%${idFilter}`)
+    .limit(SEARCH_APP_USERS_LIMIT);
   if (error) {
     console.error('[searchAppUsers] failed:', error);
     return [];
   }
-  return (data ?? []).map((u) => ({ ...u, verification_status: null })) as CrmLinkedUser[];
+  const rows = (data ?? []) as Omit<CrmLinkedUser, 'verification_status'>[];
+  const names = await fetchPrivateNames(supabase, rows.map((u) => u.id));
+  return rows.map((u) => ({ ...withPrivateName(u, names), verification_status: null }));
 }
 
 export async function linkContactToUser(contactId: string, user: CrmLinkedUser): Promise<CrmContact | null> {

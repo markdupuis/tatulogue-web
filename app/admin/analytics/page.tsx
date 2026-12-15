@@ -5,7 +5,7 @@ import AdminShell from '../../../components/admin/AdminShell';
 import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
 import AppLinkVisits from '../../../components/admin/AppLinkVisits';
-import WebSignupSources from '../../../components/admin/WebSignupSources';
+import SignupSources from '../../../components/admin/SignupSources';
 import {
   fetchAppLinkVisits,
   fetchBangers,
@@ -13,7 +13,7 @@ import {
   fetchPostStats,
   fetchScreenVisits,
   fetchSearchQueries,
-  fetchWebSignupSources,
+  fetchSignupSources,
 } from '../../../lib/admin/queries';
 import type {
   AppLinkVisitStat,
@@ -21,7 +21,7 @@ import type {
   PostStat,
   ScreenVisitStat,
   SearchQueryStat,
-  WebSignupSourceStat,
+  SignupSourceStat,
 } from '../../../lib/admin/types';
 import type { TableColumn } from '../../../lib/admin/table-controls';
 import { useTableControls } from '../../../lib/admin/useTableControls';
@@ -32,7 +32,7 @@ const POSTS_LIMIT = 20;
 const BANGERS_LIMIT = 10;
 
 const AUTHOR_CHIP_COLORS: Record<string, string> = {
-  admin: 'text-violet-400',
+  admin: 'text-white',
   artist: 'text-orange-300',
 };
 
@@ -89,7 +89,7 @@ export default function AnalyticsPage() {
   const [posts, setPosts] = useState<PostStat[]>([]);
   const [bangers, setBangers] = useState<PostStat[]>([]);
   const [appLinks, setAppLinks] = useState<AppLinkVisitStat[]>([]);
-  const [webSignups, setWebSignups] = useState<WebSignupSourceStat[]>([]);
+  const [signups, setSignups] = useState<SignupSourceStat[] | null>([]);
   const postTable = useTableControls(posts, POST_COLUMNS);
 
   useEffect(() => {
@@ -101,8 +101,8 @@ export default function AnalyticsPage() {
       fetchPostStats(POSTS_LIMIT),
       fetchBangers(BANGERS_LIMIT),
       fetchAppLinkVisits(),
-      fetchWebSignupSources(),
-    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows, appLinkRows, webSignupRows]) => {
+      fetchSignupSources(),
+    ]).then(([searchRows, eventRows, screenRows, postRows, bangerRows, appLinkRows, signupRows]) => {
       if (!active) return;
       setSearches(searchRows);
       setEvents(eventRows);
@@ -110,7 +110,7 @@ export default function AnalyticsPage() {
       setPosts(postRows);
       setBangers(bangerRows);
       setAppLinks(appLinkRows);
-      setWebSignups(webSignupRows);
+      setSignups(signupRows);
       setLoading(false);
     });
     return () => {
@@ -138,10 +138,10 @@ export default function AnalyticsPage() {
         <AppLinkVisits rows={appLinks} />
       </Section>
 
-      {/* Web sign-ups by page: which tatulogue.com page brought each new web app account */}
+      {/* Sign-ups by source: website page, invite link or answer, per platform */}
       <Section>
-        <h2 className={SECTION_HEADER}>Web sign-ups by page</h2>
-        <WebSignupSources rows={webSignups} />
+        <h2 className={SECTION_HEADER}>Sign-ups by source</h2>
+        <SignupSources rows={signups} />
       </Section>
 
       {/* 1. What people search */}
@@ -155,10 +155,10 @@ export default function AnalyticsPage() {
               <div key={`${row.query}-${i}`} className="flex items-center gap-3">
                 <div className="h-6 flex-1 overflow-hidden rounded-md bg-white/[0.04]">
                   <div
-                    className="flex h-full items-center rounded-md bg-violet-600 px-2"
+                    className="flex h-full items-center rounded-md bg-[linear-gradient(90deg,#F48D17,#F12711)] px-2"
                     style={{ width: barWidth(row.count, maxSearch) }}
                   >
-                    <span className="truncate text-xs text-white">{row.query}</span>
+                    <span className="truncate text-xs text-black">{row.query}</span>
                   </div>
                 </div>
                 <span className="w-10 shrink-0 text-right text-xs text-white/60">
@@ -183,7 +183,7 @@ export default function AnalyticsPage() {
                 <p className="mt-1 text-2xl font-semibold text-white">{row.count}</p>
                 <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[0.04]">
                   <div
-                    className="h-full rounded-full bg-violet-600"
+                    className="h-full rounded-full bg-[linear-gradient(90deg,#F48D17,#F12711)]"
                     style={{ width: barWidth(row.count, maxScreen) }}
                   />
                 </div>
@@ -213,7 +213,7 @@ export default function AnalyticsPage() {
         ) : postTable.rows.length === 0 ? (
           <p className="text-white/40">No posts match these filters.</p>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-white/8">
+          <div className="overflow-x-auto rounded-xl border border-white/8">
             <table className="w-full text-left text-sm">
               <thead className="bg-white/[0.03] text-xs uppercase text-white/40">
                 <tr>
@@ -266,7 +266,7 @@ export default function AnalyticsPage() {
                   #{i + 1}
                 </span>
                 <span className="min-w-0 flex-1 truncate text-white/80">{post.title}</span>
-                <span className="shrink-0 text-lg font-semibold text-violet-400">
+                <span className="shrink-0 text-lg font-semibold text-[#F48D17]">
                   {post.likes} ❤
                 </span>
               </div>

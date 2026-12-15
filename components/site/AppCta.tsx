@@ -44,7 +44,7 @@ const EN_LABELS: AppCtaLabels = {
   scan: 'Scan with your phone',
 };
 
-const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
+const ENERGY_GRADIENT = 'linear-gradient(135deg, #F48D17, #F12711)';
 
 export default function AppCta({
   tag,
@@ -105,8 +105,8 @@ export default function AppCta({
             data-app-cta={placement}
             target="_blank"
             rel="noopener"
-            className="hidden md:inline-flex px-6 py-3.5 rounded-full font-semibold text-sm text-white transition-[filter] hover:brightness-110"
-            style={{ background: ENERGY_GRADIENT, boxShadow: '0 0 40px -8px rgba(241,39,17,0.8)' }}
+            className="hidden md:inline-flex px-6 py-3.5 rounded-full font-semibold text-sm text-black transition-[filter] hover:brightness-110"
+            style={{ background: ENERGY_GRADIENT, boxShadow: '0 0 40px -8px rgba(244,141,23,0.8)' }}
           >
             {webLabel} &rarr;
           </a>
@@ -116,14 +116,14 @@ export default function AppCta({
           data-app-cta={placement}
           target="_blank"
           rel="noopener"
-          className="md:hidden inline-block mt-4 text-sm font-semibold text-[#F5AF19]"
+          className="md:hidden inline-block mt-4 text-sm font-semibold tl-text-warm"
         >
           {labels.orWeb} &rarr;
         </a>
       </div>
       <div data-app-qr="" className="hidden md:flex flex-col items-center gap-2.5">
         <div
-          className="h-[150px] w-[150px] overflow-hidden rounded-2xl bg-white p-1 shadow-[0_0_50px_-12px_rgba(245,175,25,0.45)]"
+          className="h-[150px] w-[150px] overflow-hidden rounded-2xl bg-white p-1 shadow-[0_0_50px_-12px_rgba(244,141,23,0.45)]"
           dangerouslySetInnerHTML={{ __html: qr }}
         />
         <p className="text-xs text-white/50">{labels.scan}</p>

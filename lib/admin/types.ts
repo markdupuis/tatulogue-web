@@ -95,9 +95,8 @@ export interface AppLinkVisitStat {
   sweep_visits?: number;
 }
 
-/** Weekly web app sign-ups by the tatulogue.com page whose link brought them
- * (signup_source_counts, from the Tat-logue repository's signup_sources). */
-export interface WebSignupSourceStat {
+/** One row of signup_source_counts: new accounts per week, source and platform. */
+export interface SignupSourceStat {
   week: string;
   src: string;
   platform: 'web' | 'ios' | 'android';
@@ -168,6 +167,11 @@ export interface ArtistRow {
   specializations: string[];
   verification_status: VerificationStatus;
   created_at: string | null;
+  /** Storage path of the Bloodborne Pathogen Certificate, if one is on file. */
+  certificate_doc: string | null;
+  cert_expires_at: string | null;
+  /** The "Bloodborne pathogen certified" mark; only an admin's approval sets it. */
+  has_bloodborne_pathogen_cert: boolean;
 }
 
 export interface ArtistDocPaths {

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import type { AppLinkVisitStat } from '../../lib/admin/types';
 import { filterNote, sweepsLeftOut } from '../../lib/admin/appLinkSweepNote';
+import RangeButtons, { type Range } from './RangeButtons';
 
 // Visits to tatulogue.com/app?src=… and tatulogue.com/get/<code>, counted by
 // the Cloudflare Worker before it sends the phone to its store. One row per
@@ -15,14 +16,6 @@ import { filterNote, sweepsLeftOut } from '../../lib/admin/appLinkSweepNote';
 // more columns show how many of the visits were sent to the App Store and to
 // Google Play; on a computer, an App Store badge tap counts there, while a
 // plain app button click ends on the QR page and counts in neither.
-
-type Range = 'week' | 'four_weeks' | 'all';
-
-const RANGES: { key: Range; label: string }[] = [
-  { key: 'week', label: 'This week' },
-  { key: 'four_weeks', label: 'Last 4 weeks' },
-  { key: 'all', label: 'All time' },
-];
 
 const TH = 'px-4 py-3 font-medium';
 const TD_NUM = 'px-4 py-3 text-right tabular-nums';
@@ -105,20 +98,7 @@ export default function AppLinkVisits({ rows }: { rows: AppLinkVisitStat[] }) {
         <p className="text-sm text-white/40">
           Visits to the app links before they go to the App Store or Google Play. Weeks start on Monday (UTC). {filterNote(leftOut)}
         </p>
-        <div className="flex gap-1 rounded-lg border border-white/8 bg-white/[0.02] p-1">
-          {RANGES.map((r) => (
-            <button
-              key={r.key}
-              type="button"
-              onClick={() => setRange(r.key)}
-              className={`rounded-md px-3 py-1 text-xs font-medium ${
-                range === r.key ? 'bg-violet-600 text-white' : 'text-white/50 hover:text-white'
-              }`}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        <RangeButtons label="Range for app link visits" range={range} onChange={setRange} />
       </div>
       {sources.length === 0 ? (
         <p className="text-white/40">No app link visits in this range yet.</p>

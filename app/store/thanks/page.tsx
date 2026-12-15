@@ -20,13 +20,10 @@ export default function ThanksPage() {
           __html: `
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .tl-text-grad-blue {
-          background: linear-gradient(135deg, #4E4376, #2B5876);
-          -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
-        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
+        .tl-text-grad-blue { color: #fff; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-        a:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
+        a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
       `,
         }}
       />
@@ -34,7 +31,7 @@ export default function ThanksPage() {
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</a>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
@@ -54,7 +51,7 @@ export default function ThanksPage() {
         />
         <div
           className="absolute top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.18), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.18), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 w-full py-28">
@@ -68,13 +65,13 @@ export default function ThanksPage() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="/store"
-              className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
+              className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-black shadow-[0_0_40px_-10px_rgba(244,141,23,0.8)]"
             >
               Back to the store
             </a>
             <a
               href="/"
-              className="rounded-full border border-white/20 hover:border-[#F5AF19] hover:text-[#F5AF19] hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
+              className="rounded-full border border-white/20 hover:border-white hover:text-white hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
             >
               Tatulogue home
             </a>
@@ -85,7 +82,7 @@ export default function ThanksPage() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>

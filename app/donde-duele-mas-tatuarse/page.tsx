@@ -18,6 +18,7 @@ import {
   scoreSpread,
 } from '@/lib/painChartEs';
 import MapaDelDolor from './MapaDelDolor';
+import { paintStyle } from '@/lib/chartColours';
 
 // The Spanish (Mexico) tattoo pain chart, for tattoo fans in Mexico. The
 // English chart is /tattoo-pain-chart; the two name each other with hreflang,
@@ -35,11 +36,11 @@ const EN_URL = `${SITE_URL}/tattoo-pain-chart`;
 // logs it in app_link_visits); cc=mx opens the Mexican App Store on iPhones.
 const SRC = 'es_dolor_tatuaje_mx';
 const APP_HREF = `/app?src=${SRC}&cc=mx`;
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 const TITLE = '¿Dónde duele más tatuarse? Mapa del dolor del tatuaje por zona | Tatulogue';
 const DESCRIPTION =
-  'Mapa del dolor del tatuaje, gratis: toca una zona del cuerpo y ve cuánto duele tatuarse ahí y por qué, de las zonas que más duelen a las menos dolorosas. Con cinco tablas de dolor publicadas. Sin IA.';
+  'Mapa del dolor del tatuaje, gratis: toca una zona del cuerpo y mira qué tanto suele doler y por qué, de las zonas que más duelen a las menos dolorosas. Con cinco tablas de dolor publicadas. Sin IA.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -121,7 +122,7 @@ export default function DondeDueleMasTatuarsePage() {
         <section className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
           <div
             className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
             aria-hidden
           />
           <div className="relative max-w-5xl mx-auto px-6">
@@ -130,7 +131,7 @@ export default function DondeDueleMasTatuarsePage() {
               <span className="mx-2">/</span>
               <span className="text-white/70">Dónde duele más tatuarse</span>
             </nav>
-            <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">HERRAMIENTA GRATIS · SIN IA</p>
+            <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">HERRAMIENTA GRATIS · SIN IA</p>
             <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
               ¿Dónde duele más tatuarse? Mapa del dolor por zona
             </h1>
@@ -138,7 +139,7 @@ export default function DondeDueleMasTatuarsePage() {
               ¿Cuánto te va a doler tu tatuaje? Toca una zona del cuerpo para ver qué tanto suele doler y por qué: hueso
               bajo la piel, terminaciones nerviosas, piel delgada o grasa que amortigua. Cada nivel sale de hasta cinco
               tablas de dolor de tatuajes publicadas, que leímos el <time dateTime={READ_ON}>{readOn}</time>. Todas están
-              en inglés y ligadas abajo. El dolor cambia de persona a persona, así que tómalo como una guía.
+              en inglés y con su link abajo. El dolor cambia de persona a persona, así que tómalo como una guía.
             </p>
           </div>
         </section>
@@ -175,7 +176,7 @@ export default function DondeDueleMasTatuarsePage() {
                       <tr key={s.id} className="border-t border-white/[0.06]">
                         <td className="px-4 py-3 font-semibold">{s.label}</td>
                         <td className="px-4 py-3 whitespace-nowrap">
-                          <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={{ backgroundColor: l.colour }} aria-hidden />
+                          <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={paintStyle(l.paint)} aria-hidden />
                           {l.label}
                         </td>
                         <td className="px-4 py-3 text-white/60 tabular-nums">
@@ -205,7 +206,7 @@ export default function DondeDueleMasTatuarsePage() {
                 piel más delgada, y las zonas huesudas suelen doler mucho. Las que duelen menos tienen algo de grasa,
                 pocas terminaciones nerviosas y no están cerca del hueso.
               </p>
-              <ul className="space-y-2 list-disc pl-5 marker:text-[#F5AF19]">
+              <ul className="space-y-2 list-disc pl-5 marker:text-white">
                 <li>
                   <strong className="text-white">Hueso justo debajo de la piel.</strong> Costillas, columna, codos,
                   espinillas, tobillos, manos y pies: hay poco entre la aguja y el hueso.
@@ -238,21 +239,22 @@ export default function DondeDueleMasTatuarsePage() {
                 <a href={SOURCES.witkos.href} hrefLang="en" target="_blank" rel="noopener" className={ACCENT}>
                   estudio de 2020 con 1,092 adultos tatuados
                 </a>
-                , lo que aumentó el dolor durante el tatuaje fue el tiempo, el sangrado, el nivel de estrés y haber
-                tomado analgésicos antes de la sesión. Mujeres y hombres reportaron el mismo dolor durante el tatuaje; las
-                mujeres reportaron más después.
+                , lo que aumentó el dolor durante el tatuaje fue un mayor nivel de estudios, el tiempo, el nivel de estrés
+                y haber tomado analgésicos antes de la sesión. Los autores también incluyen
+                el sangrado, aunque ese resultado quedó en el límite (p = 0.052). Mujeres y hombres reportaron el mismo
+                dolor durante el tatuaje; las mujeres reportaron más después.
               </p>
               <p>
                 Healthline agrega tu propia tolerancia al dolor, y que quienes ya tienen tatuajes pueden tener un umbral
-                más alto al dolor por presión. Un tatuador de mano pesada puede hacer que duela más, sombrear con varias
+                de dolor a la presión más alto. Un tatuador de mano pesada puede hacer que duela más, sombrear con varias
                 agujas a la vez suele doler más que una sola línea, y distraerte ayuda.
               </p>
               <p>
                 Para el día de la cita, Zensa dice que llegues después de dormir bien toda la noche y de hacer una comida
-                completa, Removery que tomes descansos en una sesión larga, y los tres dicen que no tomes alcohol: Removery
+                completa, Removery que tomes descansos en una sesión larga, y Removery, Zensa y Kingpin dicen que no tomes alcohol: Removery
                 y Zensa porque puede hacer la sangre más líquida, Kingpin porque puede aumentar el sangrado. Algunos
-                estudios de tatuaje ofrecen crema anestésica, comenta Kingpin: pregúntale a tu tatuador antes de usar
-                cualquiera. La molestia y la hinchazón pueden durar hasta una semana, dice Medical News Today; si el dolor
+                locales de tatuaje ofrecen crema anestésica para ponerse en la piel antes de tatuar, comenta Kingpin.
+                Nuestro consejo: pregúntale a tu tatuador antes de usar cualquiera. La molestia y la hinchazón pueden durar hasta una semana, dice Medical News Today; si el dolor
                 sigue o empeora, ve al médico. Para lo que sigue, revisa nuestra{' '}
                 <Link href="/proceso-de-cicatrizacion-de-un-tatuaje" className={ACCENT}>
                   línea de tiempo de cicatrización, día por día
@@ -274,10 +276,10 @@ export default function DondeDueleMasTatuarsePage() {
             <div className="space-y-4 text-white/65 leading-relaxed">
               <p>
                 Sin IA y sin una encuesta propia. El {readOn} leímos cinco tablas de dolor de tatuajes publicadas, todas
-                en inglés, y anotamos cómo califica cada una cada zona, tal como lo imprime. Dos dan un número sobre 10;
+                en inglés, y anotamos cómo califica cada una cada zona, tal como aparece en su página. Dos dan un número sobre 10;
                 tres solo ordenan las zonas en grupos. Luego cada calificación se vuelve un voto:
               </p>
-              <ol className="space-y-2 list-decimal pl-5 marker:text-[#F5AF19]">
+              <ol className="space-y-2 list-decimal pl-5 marker:text-white">
                 <li>
                   <strong className="text-white">Números.</strong> Menos de {VOTE_RULE.middleFrom} sobre 10 es un voto
                   bajo, de {VOTE_RULE.middleFrom} a 7 un voto medio, y {VOTE_RULE.higherFrom} o más un voto alto. Un rango
@@ -295,7 +297,7 @@ export default function DondeDueleMasTatuarsePage() {
                 </li>
               </ol>
               <p>
-                Kingpin califica &ldquo;Thighs&rdquo; (muslos) y &ldquo;Upper Arm&rdquo; (brazo) completos; los contamos
+                Kingpin califica &ldquo;Thighs&rdquo; (muslos) y &ldquo;Upper Arm&rdquo; (parte de arriba del brazo) completos; los contamos
                 para la parte externa del muslo y del brazo, porque las otras fuentes califican aparte la parte interna, y
                 más alto. Al tocar una zona ves lo que dice cada fuente con sus propias palabras, y si las fuentes no
                 coinciden o si solo una califica la zona. Es el mismo mapa que nuestra versión en inglés, con los mismos

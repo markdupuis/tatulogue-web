@@ -8,7 +8,7 @@ category: trends
 tags: [micro-realism, micro-realism-tattoo, tattoo-aging, tattoo-trends, fine-line, booking-a-tattoo]
 featured: false
 coverImage: "/images/blog/micro-realism-tattoos.jpg"
-coverAlt: "Micro realism tattoo graphic: a coin-sized portrait, fresh versus years healed"
+coverAlt: "Micro realism cover: the title beside a magnifying glass over a small fine-line eye"
 readTime: 8
 ---
 

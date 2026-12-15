@@ -119,7 +119,7 @@ export default function CrmShopPicker({ value, ownerId, inputClassName, onChange
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleAddShop}
               disabled={isCreating || !ownerId}
-              className={`${OPTION_CLASS} border-t border-white/8 text-violet-300 disabled:opacity-50`}
+              className={`${OPTION_CLASS} border-t border-white/8 text-[#F48D17] disabled:opacity-50`}
             >
               {isCreating ? 'Adding shop…' : `+ Add shop "${term}"`}
             </button>

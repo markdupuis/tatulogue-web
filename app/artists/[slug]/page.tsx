@@ -99,32 +99,29 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
-        .tl-text-grad-blue {
-          background: linear-gradient(135deg, #4E4376, #2B5876);
-          -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
+        .tl-text-grad-blue { color: #fff; }
         .tl-grain::after {
           content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
           mix-blend-mode: overlay;
         }
         .tl-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s; }
-        .tl-card:hover { transform: translateY(-8px); border-color: rgba(78,67,118,0.55); }
+        .tl-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.3); }
         .tl-card-img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
         .tl-card:hover .tl-card-img { transform: scale(1.06); }
-        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #4E4376); transition: filter .35s ease; }
+        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #000000); transition: filter .35s ease; }
         .tl-btn-blue:hover { filter: brightness(1.12); }
-        ::selection { background: #4E4376; color: #fff; }
-        a:focus-visible, button:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
+        ::selection { background: #fff; color: #000; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
       `} />
 
       {/* ── NAV ── */}
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</a>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
@@ -145,7 +142,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         />
         <div
           className="absolute top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'rgba(78,67,118,0.3)' }}
+          style={{ background: 'rgba(43,88,118,0.3)' }}
         />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-36 pb-16 sm:pt-44 sm:pb-24">
           <div className="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-14">
@@ -356,7 +353,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
                 className="tl-card-img h-full w-full object-cover opacity-70"
               />
               {img.placeholder && (
-                <span className="absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 text-center text-[10px] font-bold uppercase tracking-wider text-[#F5AF19]">
+                <span className="absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 text-center text-[10px] font-bold uppercase tracking-wider tl-text-warm">
                   Placeholder, awaiting artist photos
                 </span>
               )}
@@ -386,7 +383,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>

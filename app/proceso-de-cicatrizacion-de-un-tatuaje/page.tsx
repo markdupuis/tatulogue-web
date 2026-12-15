@@ -17,6 +17,7 @@ import {
 } from '@/lib/healingTimelineEs';
 import LineaDeTiempo from './LineaDeTiempo';
 import ListaConFuentes, { STAGE_COLOURS, SourceLinks } from './ListaConFuentes';
+import { MARKERS, WARM_TINT_STRONG, paintStyle } from '@/lib/chartColours';
 
 // The Spanish (Mexico) healing timeline, for tattoo fans in Mexico. The
 // English tool is /tattoo-healing-timeline; the two name each other with
@@ -33,7 +34,7 @@ const EN_URL = `${SITE_URL}/tattoo-healing-timeline`;
 // logs it in app_link_visits); cc=mx opens the Mexican App Store on iPhones.
 const SRC = 'es_cicatrizacion_tatuaje_mx';
 const APP_HREF = `/app?src=${SRC}&cc=mx`;
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 const TITLE = 'Proceso de cicatrización de un tatuaje día por día | Tatulogue';
 const DESCRIPTION =
@@ -96,10 +97,13 @@ function pageSchema() {
   };
 }
 
-const WARNING_STYLE: Record<string, { border: string; bg: string; dot: string }> = {
-  now: { border: 'border-[#f12711]/60', bg: 'bg-[#f12711]/[0.10]', dot: '#f12711' },
-  doctor: { border: 'border-[#f5641a]/45', bg: 'bg-[#f5641a]/[0.06]', dot: '#f5641a' },
-  check: { border: 'border-white/[0.10]', bg: 'bg-white/[0.03]', dot: '#F5AF19' },
+// The warning boxes, strongest first: a wash of the orange-to-red gradient for
+// "get help now", orange for "see a doctor", white for "check with your
+// artist" (lib/chartColours.js). No flat red.
+const WARNING_STYLE: Record<string, { border: string; bg: string; tint?: string; dot: string }> = {
+  now: { border: 'border-[#F48D17]/60', bg: '', tint: WARM_TINT_STRONG, dot: MARKERS.now },
+  doctor: { border: 'border-[#F48D17]/35', bg: 'bg-[#F48D17]/[0.05]', dot: MARKERS.doctor },
+  check: { border: 'border-white/[0.10]', bg: 'bg-white/[0.03]', dot: MARKERS.check },
 };
 
 const CTA_LABELS = {
@@ -131,7 +135,7 @@ export default function ProcesoDeCicatrizacionPage() {
         <section className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
           <div
             className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
             aria-hidden
           />
           <div className="relative max-w-5xl mx-auto px-6">
@@ -140,7 +144,7 @@ export default function ProcesoDeCicatrizacionPage() {
               <span className="mx-2">/</span>
               <span className="text-white/70">Proceso de cicatrización de un tatuaje</span>
             </nav>
-            <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">HERRAMIENTA GRATIS · SIN IA</p>
+            <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">HERRAMIENTA GRATIS · SIN IA</p>
             <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
               Proceso de cicatrización de un tatuaje, día por día
             </h1>
@@ -174,7 +178,7 @@ export default function ProcesoDeCicatrizacionPage() {
               {WARNINGS.map(w => {
                 const st = WARNING_STYLE[w.level];
                 return (
-                  <div key={w.level} className={`rounded-2xl border ${st.border} ${st.bg} p-6`}>
+                  <div key={w.level} className={`rounded-2xl border ${st.border} ${st.bg} p-6`} style={st.tint ? { backgroundImage: st.tint } : undefined}>
                     <h3 className="font-display text-xl font-black tracking-tight mb-2">{w.title}</h3>
                     <p className="text-white/70 text-sm leading-relaxed mb-4">
                       {w.lead}
@@ -223,7 +227,7 @@ export default function ProcesoDeCicatrizacionPage() {
               {STAGES.map((s, i) => (
                 <li key={s.id} id={s.id} className="scroll-mt-24 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                    <span className="inline-block w-3 h-3 rounded-full self-center" style={{ backgroundColor: STAGE_COLOURS[i] }} aria-hidden />
+                    <span className="inline-block w-3 h-3 rounded-full self-center" style={paintStyle(STAGE_COLOURS[i])} aria-hidden />
                     <h3 className="font-display text-xl font-black tracking-tight">
                       {s.label}: {s.name}
                     </h3>
@@ -236,11 +240,11 @@ export default function ProcesoDeCicatrizacionPage() {
                     </div>
                     <div>
                       <h4 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Qué hacer</h4>
-                      <ListaConFuentes lines={s.todo} marker="#7fb39a" />
+                      <ListaConFuentes lines={s.todo} marker={MARKERS.todo} />
                     </div>
                     <div>
                       <h4 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Qué evitar</h4>
-                      <ListaConFuentes lines={s.avoid} marker="#f12711" />
+                      <ListaConFuentes lines={s.avoid} marker={MARKERS.avoid} />
                     </div>
                   </div>
                 </li>

@@ -21,9 +21,10 @@ import {
   vote,
 } from '@/lib/painChartEs';
 import type { BodyView } from '@/lib/painChart';
-import { BACK, FRONT, OUTLINE, SKIN, ShapeEl } from '../tattoo-pain-chart/PainChart';
+import { BACK, FRONT, OUTLINE, SKIN, ShapeEl, WarmDefs } from '../tattoo-pain-chart/PainChart';
+import { SVG_WARM_ID, paintStyle, svgFill } from '@/lib/chartColours';
 
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 function MapaCuerpo({
   view,
@@ -49,6 +50,7 @@ function MapaCuerpo({
         role="group"
         aria-label={view === 'front' ? 'Mapa del cuerpo, de frente' : 'Mapa del cuerpo, de espalda'}
       >
+        <WarmDefs id={`${SVG_WARM_ID}-${view}`} />
         {OUTLINE.map((s, i) => (
           <ShapeEl key={`o${i}`} s={s} fill={SKIN} stroke="#07070d" strokeWidth={1.5} />
         ))}
@@ -74,7 +76,7 @@ function MapaCuerpo({
               aria-label={`${spot.label}: ${level.label}`}
               onClick={pick}
               onKeyDown={onKey}
-              className="cursor-pointer outline-none [&:focus-visible>*]:stroke-[#F5AF19] [&:focus-visible>*]:[stroke-width:4]"
+              className="cursor-pointer outline-none [&:focus-visible>*]:stroke-white [&:focus-visible>*]:[stroke-width:4]"
             >
               <title>{`${spot.label}: ${level.label}`}</title>
               {shapes
@@ -83,7 +85,7 @@ function MapaCuerpo({
                   <ShapeEl
                     key={i}
                     s={s}
-                    fill={level.colour}
+                    fill={svgFill(level.paint, `${SVG_WARM_ID}-${view}`)}
                     stroke="#07070d"
                     strokeWidth={1.5}
                     opacity={on ? 1 : 0.82}
@@ -114,7 +116,7 @@ function Escala({ n }: { n: number }) {
         <span
           key={l.id}
           className="h-2 flex-1 rounded-full"
-          style={{ backgroundColor: l.n <= n ? l.colour : 'rgba(255,255,255,0.08)' }}
+          style={l.n <= n ? paintStyle(l.paint) : { backgroundColor: 'rgba(255,255,255,0.08)' }}
         />
       ))}
     </div>
@@ -148,7 +150,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
         <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-white/60" aria-label="Niveles de dolor">
           {LEVELS.map(l => (
             <li key={l.id} className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-3 rounded-sm" style={{ backgroundColor: l.colour }} aria-hidden />
+              <span className="inline-block w-3 h-3 rounded-sm" style={paintStyle(l.paint)} aria-hidden />
               {l.label}
             </li>
           ))}
@@ -166,7 +168,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
           <div className="flex items-center gap-3 mb-3">
             <span
               className="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-[#07070d]"
-              style={{ backgroundColor: level.colour }}
+              style={paintStyle(level.paint)}
             >
               {level.label}
             </span>
@@ -184,7 +186,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
             ))}
           </ul>
 
-          <h3 className="mt-6 mb-2 text-xs uppercase tracking-[0.2em] text-white/45">Qué dice cada fuente (en inglés)</h3>
+          <h3 className="mt-6 mb-2 text-xs uppercase tracking-[0.2em] text-white/45">Qué dice cada fuente (citas en inglés)</h3>
           <ul className="space-y-2 text-sm">
             {spot.ratings.map(rt => (
               <li key={rt.source} className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-white/[0.06] pt-2">
@@ -240,11 +242,11 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
                         aria-pressed={on}
                         className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${
                           on
-                            ? 'border-[#F5AF19] bg-[#F5AF19]/10 text-white'
+                            ? 'border-white bg-white/10 text-white'
                             : 'border-white/10 bg-white/[0.03] text-white/75 hover:border-white/30 hover:text-white'
                         }`}
                       >
-                        <span className="inline-block w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: l.colour }} aria-hidden />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full shrink-0" style={paintStyle(l.paint)} aria-hidden />
                         {s.label}
                         <span className="sr-only">: {l.label}</span>
                       </button>

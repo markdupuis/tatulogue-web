@@ -60,7 +60,7 @@ export default function AuthorPage({ params }: { params: { slug: string } }) {
             className="h-32 w-32 rounded-full object-cover flex-shrink-0"
           />
           <div>
-            <p className="text-xs tracking-[0.3em] font-medium mb-3 text-[#8ea4cf]">AUTHOR</p>
+            <p className="text-xs tracking-[0.3em] font-medium mb-3 text-white/60">AUTHOR</p>
             <h1 className="text-4xl font-black tracking-tight leading-tight">{author.name}</h1>
             <p className="text-zinc-400 mt-1">{author.jobTitle}, Tatulogue</p>
           </div>
@@ -77,10 +77,10 @@ export default function AuthorPage({ params }: { params: { slug: string } }) {
             <li key={post.slug}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group block rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 hover:border-[#4E4376]/55 transition-all"
+                className="group block rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 hover:border-white/30 transition-all"
               >
                 <time dateTime={post.date} className="text-zinc-500 text-xs">{dateFormat.format(new Date(post.date))}</time>
-                <h3 className="mt-1 font-semibold leading-snug group-hover:text-[#b9c6e6] transition-colors">{post.title}</h3>
+                <h3 className="mt-1 font-semibold leading-snug group-hover:text-white/70 transition-colors">{post.title}</h3>
               </Link>
             </li>
           ))}

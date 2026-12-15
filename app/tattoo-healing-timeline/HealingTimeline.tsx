@@ -9,6 +9,7 @@
 import { useEffect, useState } from 'react';
 import { STAGES, WARNINGS, dateDaysBefore, dayLabel, daysSince, localToday, stageFor } from '@/lib/healingTimeline';
 import SourcedList, { STAGE_COLOURS, SourceLinks } from './SourcedList';
+import { BRAND, MARKERS, WARM_TINT, isGradient, paintStyle, solidOf } from '@/lib/chartColours';
 
 const QUICK: { label: string; days: number }[] = [
   { label: 'Today', days: 0 },
@@ -22,7 +23,7 @@ const QUICK: { label: string; days: number }[] = [
 const MAX_DAYS = 3650;
 
 const FIELD =
-  'w-full rounded-xl border border-white/15 bg-[#07070d] px-4 py-3 text-base text-white focus:border-[#F5AF19] focus:outline-none disabled:opacity-50 [color-scheme:dark]';
+  'w-full rounded-xl border border-white/15 bg-[#07070d] px-4 py-3 text-base text-white focus:border-white focus:outline-none disabled:opacity-50 [color-scheme:dark]';
 
 export default function HealingTimeline({ appHref }: { appHref: string }) {
   // The visitor's own today, known only in the browser; null while the page
@@ -50,7 +51,8 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
   const tooOld = day !== null && day > MAX_DAYS;
   const stage = day !== null && !future && !tooOld ? stageFor(day) : null;
   const stageIndex = stage ? STAGES.indexOf(stage) : -1;
-  const colour = stageIndex >= 0 ? STAGE_COLOURS[stageIndex] : '#F5AF19';
+  const paint = stageIndex >= 0 ? STAGE_COLOURS[stageIndex] : BRAND.white;
+  const warm = isGradient(paint);
   const emergency = WARNINGS.find(w => w.level === 'now');
   const urgent = WARNINGS.find(w => w.level === 'doctor');
 
@@ -125,7 +127,7 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
               aria-pressed={day === q.days}
               className={`rounded-full border px-3 py-1.5 text-xs transition-colors disabled:opacity-40 ${
                 day === q.days
-                  ? 'border-[#F5AF19] bg-[#F5AF19]/10 text-white'
+                  ? 'border-white bg-white/10 text-white'
                   : 'border-white/10 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white'
               }`}
             >
@@ -150,7 +152,7 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
                 >
                   <span
                     className={`block h-2 rounded-full transition-opacity ${on ? 'opacity-100' : stageIndex >= 0 && i < stageIndex ? 'opacity-60' : 'opacity-25 group-hover:opacity-50'}`}
-                    style={{ backgroundColor: STAGE_COLOURS[i] }}
+                    style={paintStyle(STAGE_COLOURS[i])}
                     aria-hidden
                   />
                   <span className={`mt-2 block text-[10px] sm:text-xs leading-tight ${on ? 'text-white font-semibold' : 'text-white/45'}`} aria-hidden>
@@ -179,8 +181,8 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
             That is more than ten years ago. Check the date, or see the last stage below.
           </p>
         ) : stage && day !== null ? (
-          <div className="rounded-2xl border bg-white/[0.03] p-6 sm:p-8" style={{ borderColor: `${colour}55` }}>
-            <p className="text-xs uppercase tracking-[0.2em] mb-2" style={{ color: colour }}>
+          <div className="rounded-2xl border bg-white/[0.03] p-6 sm:p-8" style={{ borderColor: `${solidOf(paint)}55` }}>
+            <p className={`text-xs uppercase tracking-[0.2em] mb-2 ${warm ? 'tl-text-warm' : ''}`} style={warm ? undefined : { color: paint }}>
               {dayLabel(day)}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight mb-2">{stage.name}</h2>
@@ -190,20 +192,20 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
             <div className="grid gap-7 md:grid-cols-3 text-sm text-white/75">
               <div>
                 <h3 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Normal at this stage</h3>
-                <SourcedList lines={stage.normal} marker={colour} />
+                <SourcedList lines={stage.normal} marker={paint} />
               </div>
               <div>
                 <h3 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">What to do</h3>
-                <SourcedList lines={stage.todo} marker="#7fb39a" />
+                <SourcedList lines={stage.todo} marker={MARKERS.todo} />
               </div>
               <div>
                 <h3 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">What to avoid</h3>
-                <SourcedList lines={stage.avoid} marker="#f12711" />
+                <SourcedList lines={stage.avoid} marker={MARKERS.avoid} />
               </div>
             </div>
 
             {emergency && urgent && (
-              <div className="mt-8 rounded-xl border border-[#f12711]/40 bg-[#f12711]/[0.07] p-5 text-sm">
+              <div className="mt-8 rounded-xl border border-[#F48D17]/40 p-5 text-sm" style={{ backgroundImage: WARM_TINT }}>
                 <p className="font-semibold text-white mb-2">Not normal at any stage</p>
                 <p className="text-white/80 leading-relaxed mb-4">
                   <strong className="text-white">{emergency.title}</strong> if you see a reaction in your tattoo and have
@@ -218,16 +220,16 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
                       911 or go to the emergency room:
                       <SourceLinks src={g.leadSrc} />
                     </p>
-                    <SourcedList lines={g.items} marker="#f12711" className="text-white/75" />
+                    <SourcedList lines={g.items} marker={MARKERS.now} className="text-white/75" />
                   </div>
                 ))}
                 <p className="text-white/80 leading-relaxed mb-2">
                   <strong className="text-white">{urgent.title}</strong> for any sign of infection:
                   <SourceLinks src={urgent.leadSrc} />
                 </p>
-                <SourcedList lines={urgent.items} marker="#f5641a" className="text-white/75" />
+                <SourcedList lines={urgent.items} marker={MARKERS.doctor} className="text-white/75" />
                 <p className="mt-4">
-                  <a href="#warnings" className="text-[#9db8d4] hover:text-white underline underline-offset-2">
+                  <a href="#warnings" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white underline underline-offset-2">
                     All the warning signs, and when to call your artist
                   </a>
                 </p>

@@ -40,7 +40,7 @@ export default function StyleQuiz() {
           Question {done ? QUESTIONS.length : step + 1} of {QUESTIONS.length}
         </span>
         {answers.length > 0 && !done ? (
-          <button type="button" onClick={back} className="normal-case tracking-normal text-sm text-[#9db8d4] hover:text-white">
+          <button type="button" onClick={back} className="normal-case tracking-normal text-sm text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
             &larr; Back
           </button>
         ) : null}
@@ -48,7 +48,7 @@ export default function StyleQuiz() {
       <div className="mt-3 h-1.5 rounded-full bg-white/[0.08] overflow-hidden" aria-hidden>
         <div
           className="h-full rounded-full transition-[width] duration-300"
-          style={{ width: `${progress}%`, background: 'linear-gradient(135deg, #F12711, #F5AF19)' }}
+          style={{ width: `${progress}%`, background: 'linear-gradient(135deg, #F48D17, #F12711)' }}
         />
       </div>
 
@@ -72,7 +72,7 @@ export default function StyleQuiz() {
                   aria-pressed={picked}
                   className={`rounded-xl border px-4 py-3.5 text-left text-[15px] font-semibold transition-colors ${
                     picked
-                      ? 'border-[#F5AF19] bg-[#F5AF19]/10 text-white'
+                      ? 'border-white bg-white/10 text-white'
                       : 'border-white/[0.12] bg-[#0c0c14] text-white/85 hover:border-white/35 hover:text-white'
                   }`}
                 >

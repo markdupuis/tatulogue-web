@@ -163,19 +163,40 @@ test('structured data is an honest ProfilePage about a Person', () => {
 });
 
 test('each page’s app links reach /app with the artist’s src', async () => {
-  for (const a of directory.artists.slice(0, 20)) {
-    const src = artistSrc(a);
-    assert.match(src, SAFE_TOKEN);
-    assert.ok(src.startsWith('artist_'), src);
-    const res = await worker.fetch(
-      new Request(`https://tatulogue.com/app?src=${src}&store=android`, {
-        headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14)' },
-      }),
-      { ASSETS: { fetch: () => new Response('asset') } },
-      { waitUntil() {} },
+  // The worker logs every /app visit to app_link_visits on the live database.
+  // Record those writes here instead: without this, every test run added 20
+  // Android "people" to the site's visit counts.
+  const originalFetch = globalThis.fetch;
+  const logged = [];
+  globalThis.fetch = async (url, init = {}) => {
+    logged.push({ url: String(url), body: init.body ? JSON.parse(init.body) : null });
+    return new Response(null, { status: 201 });
+  };
+  const pending = [];
+  try {
+    const artists = directory.artists.slice(0, 20);
+    for (const a of artists) {
+      const src = artistSrc(a);
+      assert.match(src, SAFE_TOKEN);
+      assert.ok(src.startsWith('artist_'), src);
+      const res = await worker.fetch(
+        new Request(`https://tatulogue.com/app?src=${src}&store=android`, {
+          headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14)' },
+        }),
+        { ASSETS: { fetch: () => new Response('asset') } },
+        { waitUntil(p) { pending.push(p); } },
+      );
+      assert.equal(res.status, 302);
+      assert.ok(res.headers.get('location').includes(encodeURIComponent(`utm_campaign=${src}`)), src);
+    }
+    await Promise.all(pending);
+    // One visit per link, under the artist's own src, and nothing else.
+    assert.deepEqual(
+      logged.map((l) => [new URL(l.url).pathname, l.body.src, l.body.platform, l.body.store]),
+      artists.map((a) => ['/rest/v1/app_link_visits', artistSrc(a), 'android', 'android']),
     );
-    assert.equal(res.status, 302);
-    assert.ok(res.headers.get('location').includes(encodeURIComponent(`utm_campaign=${src}`)), src);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });
 

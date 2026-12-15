@@ -159,7 +159,7 @@ export default function AffiliatesPage() {
               title={AFFILIATE_MANUAL_HINT}
               className="rounded-xl border border-white/8 bg-white/[0.03] p-4 text-center"
             >
-              <p className="text-2xl font-black text-violet-300">{totals.manual}</p>
+              <p className="text-2xl font-black text-[#F48D17]">{totals.manual}</p>
               <p className="mt-1 text-xs text-white/40">{AFFILIATE_MANUAL_LABEL}</p>
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function AffiliatesPage() {
               <span className="text-emerald-400">{AFFILIATE_CONFIRMED_LABEL}:</span> {AFFILIATE_CONFIRMED_HINT}
             </p>
             <p>
-              <span className="text-violet-300">{AFFILIATE_MANUAL_LABEL}:</span> {AFFILIATE_MANUAL_HINT}
+              <span className="text-[#F48D17]">{AFFILIATE_MANUAL_LABEL}:</span> {AFFILIATE_MANUAL_HINT}
             </p>
           </div>
 
@@ -203,11 +203,11 @@ export default function AffiliatesPage() {
             <button
               type="submit"
               disabled={creating}
-              className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black disabled:opacity-60"
             >
               {creating ? 'Adding…' : 'Add Affiliate'}
             </button>
-            {createError && <p className="text-sm text-red-400">{createError}</p>}
+            {createError && <p className="text-sm text-[#F48D17]">{createError}</p>}
             <p className="w-full text-xs text-white/30">
               Link to share: tatulogue.com/get/{code || '{code}'}
             </p>
@@ -272,7 +272,7 @@ export default function AffiliatesPage() {
                 ) : (
                   table.rows.map((s) => (
                     <tr key={s.code} className="border-b border-white/5 text-white/80">
-                      <td className="px-4 py-3 font-mono text-violet-300">{s.code}</td>
+                      <td className="px-4 py-3 font-mono text-[#F48D17]">{s.code}</td>
                       <td className="px-4 py-3">{s.name ?? '—'}</td>
                       <td className="px-4 py-3">
                         <button
@@ -288,7 +288,7 @@ export default function AffiliatesPage() {
                           <button
                             type="button"
                             onClick={() => downloadDataUrl(qrImages[s.code], qrFilename(s.code))}
-                            className="rounded-lg border border-violet-400/40 bg-violet-500/10 px-3 py-1.5 text-xs text-violet-200 hover:border-violet-300 hover:text-white"
+                            className="rounded-lg border border-[#F48D17]/40 bg-[#F48D17]/10 px-3 py-1.5 text-xs text-white hover:border-[#F48D17] hover:text-white"
                           >
                             Download QR
                           </button>
@@ -320,7 +320,7 @@ export default function AffiliatesPage() {
                           s.unverifiedSignups
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right text-violet-300">{s.manualAssignments}</td>
+                      <td className="px-4 py-3 text-right text-[#F48D17]">{s.manualAssignments}</td>
                       <td className="px-4 py-3 text-right">{s.conversionPct.toFixed(1)}%</td>
                     </tr>
                   ))

@@ -17,6 +17,7 @@ import {
   scoreSpread,
 } from '@/lib/painChart';
 import PainChart from './PainChart';
+import { paintStyle } from '@/lib/chartColours';
 
 const SITE_URL = 'https://tatulogue.com';
 const PAIN_PATH = '/tattoo-pain-chart';
@@ -24,7 +25,7 @@ const PAIN_URL = `${SITE_URL}${PAIN_PATH}`;
 // The /app smart link's src for every app link on this page (src/worker.js
 // logs it in app_link_visits).
 const SRC = 'tool_pain';
-const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
 const TITLE = 'Tattoo Pain Chart: How Much Does a Tattoo Hurt by Body Part? | Tatulogue';
 const DESCRIPTION =
@@ -107,7 +108,7 @@ export default function TattooPainChartPage() {
       <section data-app-bar-avoid className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -116,7 +117,7 @@ export default function TattooPainChartPage() {
             <span className="mx-2">/</span>
             <span className="text-white/70">Tattoo pain chart</span>
           </nav>
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">FREE TOOL · NO AI</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">FREE TOOL · NO AI</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             Tattoo pain chart
           </h1>
@@ -160,7 +161,7 @@ export default function TattooPainChartPage() {
                     <tr key={s.id} className="border-t border-white/[0.06]">
                       <td className="px-4 py-3 font-semibold">{s.label}</td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={{ backgroundColor: l.colour }} aria-hidden />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={paintStyle(l.paint)} aria-hidden />
                         {l.label}
                       </td>
                       <td className="px-4 py-3 text-white/60 tabular-nums">
@@ -190,7 +191,7 @@ export default function TattooPainChartPage() {
               skin, and bony areas usually hurt a lot. The spots that hurt less are padded with some fat, have few nerve
               endings and aren&apos;t close to bones.
             </p>
-            <ul className="space-y-2 list-disc pl-5 marker:text-[#F5AF19]">
+            <ul className="space-y-2 list-disc pl-5 marker:text-white">
               <li>
                 <strong className="text-white">Bone close under the skin.</strong> Ribs, spine, elbows, shins, ankles,
                 hands and feet: there is little between the needle and the bone.
@@ -222,8 +223,8 @@ export default function TattooPainChartPage() {
               <a href={SOURCES.witkos.href} target="_blank" rel="noopener" className={ACCENT}>
                 2020 study of 1,092 tattooed adults
               </a>
-              , the factors that increased pain during tattooing were time, bleeding, the level of stress and pain
-              medication taken before the session. Women and men
+              , the factors that increased pain during tattooing were a higher level of education, time, the level of
+              stress and pain medication taken before the session. The authors count bleeding too, though that result was borderline (p = 0.052). Women and men
               reported the same pain during tattooing; women reported more after it.
             </p>
             <p>
@@ -234,7 +235,7 @@ export default function TattooPainChartPage() {
             <p>
               For the day itself, Zensa says to arrive after a full night of sleep and eat a substantial meal, Removery
               to take breaks in a long session, and all three say to skip alcohol: Removery and Zensa because it can thin
-              the blood, Kingpin because it can increase bleeding. Some shops offer numbing cream, Kingpin notes: ask your artist before you use any. Soreness and swelling can
+              the blood, Kingpin because it can increase bleeding. Some shops offer numbing creams to put on the skin before tattooing, Kingpin notes. Our advice: ask your artist before you use any. Soreness and swelling can
               last up to a week, Medical News Today says; pain that lasts or gets worse is a reason to see a doctor. Our{' '}
               <Link href="/blog/tattoo-aftercare-guide" className={ACCENT}>
                 aftercare guide
@@ -255,7 +256,7 @@ export default function TattooPainChartPage() {
               down how each one rates every spot, as printed. Two print a number out of 10; three only sort spots into
               groups. Then each rating becomes one vote:
             </p>
-            <ol className="space-y-2 list-decimal pl-5 marker:text-[#F5AF19]">
+            <ol className="space-y-2 list-decimal pl-5 marker:text-white">
               <li>
                 <strong className="text-white">Numbers.</strong> Under {VOTE_RULE.middleFrom} out of 10 is a lower vote,{' '}
                 {VOTE_RULE.middleFrom} to 7 a middle vote, and {VOTE_RULE.higherFrom} or more a higher vote. A range like

@@ -32,15 +32,15 @@ const COLUMN_TINT: Record<RoadmapStatus, string> = {
 
 const STATUS_DOT: Record<RoadmapStatus, string> = {
   backlog: 'bg-white/40',
-  planned: 'bg-[#4E4376]',
+  planned: 'bg-[#2B5876]',
   in_progress: 'bg-[#F5AF19]',
   completed: 'bg-green-400',
 };
 
 const AVATAR_GRADIENTS = [
-  'linear-gradient(135deg,#2B5876,#4E4376)',
-  'linear-gradient(135deg,#F12711,#F5AF19)',
-  'linear-gradient(135deg,#4E4376,#F12711)',
+  'linear-gradient(135deg,#2B5876,#000000)',
+  'linear-gradient(135deg,#F48D17,#F12711)',
+  'linear-gradient(135deg,#000000,#2B5876)',
 ];
 
 function initials(name: string): string {
@@ -144,7 +144,7 @@ function BoardCard({ item, team, onEdit, onDelete }: BoardCardProps) {
             e.stopPropagation();
             onDelete(item.id);
           }}
-          className="text-xs text-white/30 hover:text-red-400"
+          className="text-xs text-white/30 hover:text-[#F48D17]"
         >
           Delete
         </button>
@@ -241,7 +241,7 @@ export default function RoadmapPage() {
                   onClick={() => setView(mode)}
                   className={`rounded-lg px-4 py-1.5 text-sm font-medium capitalize transition-colors ${
                     view === mode
-                      ? 'bg-[linear-gradient(135deg,#2B5876,#4E4376)] text-white'
+                      ? 'bg-[linear-gradient(135deg,#2B5876,#000000)] text-white'
                       : 'text-white/50 hover:text-white'
                   }`}
                 >
@@ -253,7 +253,7 @@ export default function RoadmapPage() {
             <button
               type="button"
               onClick={openCreate}
-              className="rounded-xl bg-[linear-gradient(135deg,#2B5876,#4E4376)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="rounded-xl bg-[linear-gradient(135deg,#2B5876,#000000)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               + New task
             </button>

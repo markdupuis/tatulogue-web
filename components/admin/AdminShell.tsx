@@ -72,7 +72,7 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
               <button
                 type="submit"
                 disabled={forgotStatus === 'sending'}
-                className="w-full rounded-xl bg-violet-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
+                className="w-full rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-sm font-medium text-black disabled:opacity-60"
               >
                 {forgotStatus === 'sending' ? 'Sending…' : 'Send reset link'}
               </button>
@@ -118,11 +118,11 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
               autoComplete="current-password"
               className="w-full rounded-xl bg-white px-3 py-2 text-black"
             />
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {error && <p className="text-sm text-[#F48D17]">{error}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-violet-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="w-full rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-sm font-medium text-black disabled:opacity-60"
             >
               {submitting ? 'Signing in…' : 'Sign in'}
             </button>
@@ -141,10 +141,10 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
   }
 
   return (
-    <div className="min-h-screen bg-[#07070d] text-white flex">
+    <div className="min-h-screen bg-[#07070d] text-white flex flex-col md:flex-row">
       <Sidebar active={active} />
       <main className="flex-1 min-w-0">
-        <header className="border-b border-white/8 px-8 py-4 flex items-center justify-between">
+        <header className="border-b border-white/8 px-4 py-4 md:px-8 flex items-center justify-between">
           <h1 className="text-lg font-semibold">{title}</h1>
           <button
             type="button"
@@ -154,7 +154,7 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
             Sign out
           </button>
         </header>
-        <div className="px-8 py-8">{children}</div>
+        <div className="px-4 py-6 md:px-8 md:py-8">{children}</div>
       </main>
     </div>
   );
