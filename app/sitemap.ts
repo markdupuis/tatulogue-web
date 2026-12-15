@@ -222,7 +222,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
   const directoryArtistRoutes: MetadataRoute.Sitemap = getDirectoryArtists()
-    .filter(a => !ARTISTS[a.slug])
+    .filter(a => !Object.prototype.hasOwnProperty.call(ARTISTS, a.slug))
     .map(a => ({
       url: artistUrl(a),
       lastModified: directoryDate,

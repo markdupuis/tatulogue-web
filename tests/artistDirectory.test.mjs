@@ -152,7 +152,7 @@ test('structured data is an honest ProfilePage about a Person', () => {
     assert.equal(p['@type'], 'Person');
     assert.equal(p.jobTitle, 'Tattoo artist');
     assert.deepEqual(p.knowsAbout, a.styles);
-    assert.equal(p.homeLocation.address.addressLocality, a.city);
+    assert.equal(p.workLocation.address.addressLocality, a.city);
     const text = JSON.stringify(s);
     for (const key of ['telephone', 'email', 'streetAddress', 'postalCode', 'geo']) assert.ok(!text.includes(`"${key}":`), key);
     if (a.shop) assert.equal(p.worksFor.name, a.shop);
@@ -201,7 +201,7 @@ test('the index groups every artist once, and the sitemap and artists page link 
   assert.match(sitemap, /getDirectoryArtists\(\)/);
   assert.match(sitemap, /\$\{BASE_URL\}\/artists`/);
   const route = read('app/artists/[slug]/page.tsx');
-  assert.match(route, /getDirectoryArtists\(\)\s*\.filter\(\(a\) => !ARTISTS\[a\.slug\]\)/);
+  assert.match(route, /getDirectoryArtists\(\)\s*\.filter\(\(a\) => !isCurated\(a\.slug\)\)/);
   assert.match(read('lib/forArtists.js'), /href: '\/artists'/);
 });
 
@@ -209,6 +209,25 @@ test('bios lose lines with contact details or links, and keep the rest', () => {
   const bio = 'Books open\nEmail me at someone@example.com\n555-123-4567 to book\nhttps://link.page/me\nlinktr.ee/me ok\nBlack and grey all day';
   assert.equal(publicBio(bio), 'Books open\nBlack and grey all day');
   assert.ok(publicBio('x '.repeat(500)).length <= 601);
+});
+
+test('contact details in other spellings are caught too', () => {
+  const caught = [
+    'Book at janedoe.com!', 'janedoe.tattoo', 'site: janedoe.ca', 'janedoe.co.uk', 'linktr.ee/jane',
+    '801/555/1234', '801 • 555 • 1234', '801_555_1234', 'call 555-1234', '+1 (801) 555-1234',
+    'jane at gmail dot com', 'jane@gmail', '𝐣𝐚𝐧𝐞@𝐠𝐦𝐚𝐢𝐥.𝐜𝐨𝐦',
+    'Venmo @jane-ink', 'CashApp $janeink', 'Shop: 123 Main St', 'Find us @ 𝟟𝟠𝟘𝟜 ℕ𝕎 𝟠𝟡𝕋ℍ 𝕊𝕋', 'Suite 4',
+  ];
+  for (const line of caught) assert.ok(lineIsPrivate(line), line);
+  const kept = [
+    'Black and grey all day', 'IG: @penn.ink.ton', 'NEO TRAD / BLACKWORK / ORNAMENTAL', 'Jan/Feb books open',
+    '30 years of tattoo experience', 'Specialist in b&g realism', 'Books open 2027',
+  ];
+  for (const line of kept) assert.ok(!lineIsPrivate(line), line);
+  // Names and shop names go through the same check.
+  const a = normalizeArtist({ username: 'someone', display_name: 'Jane 801-555-1234', shop_name: 'janedoe.com', city: 'Ogden', state: 'Utah' });
+  assert.equal(a.name, 'someone');
+  assert.equal(a.shop, null);
 });
 
 test('cities are capitalized the way people write them', () => {
@@ -225,4 +244,8 @@ test('display names drop emoji and taglines but keep the name', () => {
   assert.equal(displayName({ ...base, name: '⚡️Ashlyn⚡️' }), 'Ashlyn');
   assert.equal(displayName({ ...base, name: '✶ 𝑨𝒏𝒕𝒉𝒐𝒏𝒚 ✶' }), 'Anthony');
   assert.equal(displayName({ ...base, name: 'someone' }), '@someone');
+  assert.equal(displayName({ ...base, name: 'AC/DC Tattoo' }), 'AC/DC Tattoo');
+  assert.equal(displayName({ ...base, name: 'Izzy Bump//Denver Tattoo Artist' }), 'Izzy Bump');
+  // Names that are also object keys don't pass for hand-made pages.
+  assert.equal(normalizeArtist({ username: 'constructor', city: 'Ogden', state: 'Utah' }).curatedSlug, undefined);
 });

@@ -397,8 +397,8 @@ export default function CityPage({ params }: { params: { city: string } }) {
         {(listed.length > 0 || artistPages.length > 0) && (
           <section aria-labelledby="featured">
             <h2 id="featured" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
-              Verified tattoo artists in {c.city}
-              {neighbours ? ' and next door' : ''}
+              Tattoo artists in {c.city}
+              {neighbours ? ' and next door' : ''} with a page on Tatulogue
             </h2>
             <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
               Each one has a page with their styles, shop and town, and a way to see their work in the app. Busiest

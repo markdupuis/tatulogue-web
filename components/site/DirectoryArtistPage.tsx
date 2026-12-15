@@ -93,7 +93,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
               </>
             )}
             <span className="mx-2">/</span>
-            <span className="text-white/70">{name}</span>
+            <span className="text-white/70" aria-current="page">{name}</span>
           </nav>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">

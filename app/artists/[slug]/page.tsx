@@ -19,12 +19,14 @@ import {
 // snapshot in content/artists/directory.json (components/site/DirectoryArtistPage).
 // A hand-made page wins its slug; tests/artistDirectory.test.mjs checks that no
 // slug is claimed twice.
+const isCurated = (slug: string) => Object.prototype.hasOwnProperty.call(ARTISTS, slug);
+
 export function generateStaticParams() {
   const curated = Object.values(ARTISTS)
     .filter((a) => a.enabled !== false)
     .map((a) => ({ slug: a.slug }));
   const directory = getDirectoryArtists()
-    .filter((a) => !ARTISTS[a.slug])
+    .filter((a) => !isCurated(a.slug))
     .map((a) => ({ slug: a.slug }));
   return [...curated, ...directory];
 }
@@ -48,7 +50,7 @@ function directoryMetadata(slug: string): Metadata {
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  if (!ARTISTS[params.slug]) return directoryMetadata(params.slug);
+  if (!isCurated(params.slug)) return directoryMetadata(params.slug);
   const artist = ARTISTS[params.slug];
   if (!artist || artist.enabled === false) return {};
   const title = `${artist.name} at ${artist.shopName} | Tatulogue`;
@@ -70,7 +72,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 export default function ArtistPage({ params }: { params: { slug: string } }) {
-  if (!ARTISTS[params.slug]) {
+  if (!isCurated(params.slug)) {
     const listed = getDirectoryArtist(params.slug);
     if (!listed) notFound();
     return <DirectoryArtistPage artist={listed} />;

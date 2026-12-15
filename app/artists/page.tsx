@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: DIRECTORY_URL },
   openGraph: { title, description, url: DIRECTORY_URL, siteName: 'Tatulogue', type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 function longDate(iso: string): string {

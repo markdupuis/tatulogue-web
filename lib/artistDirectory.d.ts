@@ -63,6 +63,7 @@ export declare function titleCaseCity(value: string): string;
 export declare function regionCode(state: string, country: string): string;
 export declare function regionName(state: string, country: string): string;
 export declare function lineIsPrivate(line: string): boolean;
+export declare function nameIsPrivate(value: string): boolean;
 export declare function publicBio(bio: string | null | undefined): string;
 export declare function publicImage(value: unknown): string | null;
 export declare function plainName(value: string): string;
