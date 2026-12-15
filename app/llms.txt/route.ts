@@ -32,6 +32,7 @@ export function GET() {
     `- Tattoo meanings (what tattoo symbols mean, by culture and style, with sources): ${SITE_URL}/tattoo-meanings`,
     `- Significado de los tatuajes (the tattoo meanings in Spanish, for Mexico, with sources): ${SITE_URL}/significado-de-los-tatuajes`,
     `- Tattoo cost calculator (price ranges from linked shop pages and guides): ${SITE_URL}/tattoo-cost-calculator`,
+    `- Calculadora de precio de tatuajes (the cost calculator in Spanish, for Mexico, in pesos, from two linked Mexican price guides, with studio prices beside it): ${SITE_URL}/calculadora-de-precio-de-tatuajes`,
     `- Tattoo pain chart (pain by body part from five linked pain charts): ${SITE_URL}/tattoo-pain-chart`,
     `- Which tattoo style suits you? (a 7-question quiz that points to one of the style pages above): ${SITE_URL}/tattoo-style-quiz`,
     `- ¿Qué estilo de tatuaje va contigo? (the style quiz in Spanish, for Mexico, same questions and scoring): ${SITE_URL}/que-estilo-de-tatuaje-va-contigo`,

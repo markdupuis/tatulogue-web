@@ -170,11 +170,10 @@ export default function TattooStyleQuizPage() {
               .
             </p>
             <p>
-              En español:{' '}
+              The same quiz for Mexico, en español:{' '}
               <Link href={QUIZ_ES_PATH} className={ACCENT} hrefLang="es">
                 ¿Qué estilo de tatuaje va contigo?
               </Link>
-              , the same quiz for Mexico.
             </p>
             <p>
               <a href={appHref} data-app-cta="tool_quiz_find" className={`${ACCENT} font-semibold`}>

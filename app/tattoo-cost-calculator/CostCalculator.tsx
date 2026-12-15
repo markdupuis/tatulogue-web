@@ -100,9 +100,9 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
     base:
       region === 'us'
         ? `Middle of what the guides print for a ${tier.label.toLowerCase()} tattoo: the median low end to the median high end`
-        : `Cronoshare's range for "${result.sourceTier}"${
-            result.ink === 'colour' ? ' in colour' : result.ink === 'bw' ? ' in black and grey' : ', with no colour split'
-          }`,
+        : `Middle of Cronoshare's "${result.sourceTier}"${
+            result.ink === 'colour' ? ' in colour' : result.ink === 'bw' ? ' in black and grey' : ''
+          } and Finan.mx's "${MEXICO.finan[tier.id].as}": halfway between their low ends and between their high ends`,
     detail:
       detail === 'simple'
         ? 'Simple work: the lower half of that range'
@@ -235,7 +235,7 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
 
         {region === 'mx' && result.ink === 'any' ? (
           <p className="mt-4 text-xs text-white/50 leading-relaxed">
-            Cronoshare doesn&apos;t split this price by colour, so the range is the same for both.
+            Neither guide splits this price by colour, so the range is the same for both.
           </p>
         ) : null}
         {result.colourOnly ? (
@@ -305,6 +305,24 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
             </div>
           ) : (
             <div className="mt-3 text-sm space-y-3">
+              <ul className="space-y-1.5">
+                {result.quotes!.map(q => (
+                  <li key={q.source} className="flex justify-between gap-4">
+                    <span className="text-white/60">
+                      <SourceLink id={q.source} />
+                      <span className="text-white/40">
+                        {' '}
+                        · {q.as}
+                        {q.ink === 'colour' ? ', in colour' : ''}
+                      </span>
+                    </span>
+                    <span className="tabular-nums whitespace-nowrap text-white/80">
+                      {rangeText(q.low, q.high, 'MXN')}
+                      {q.plus ? '+' : ''}
+                    </span>
+                  </li>
+                ))}
+              </ul>
               <p className="text-white/60">
                 <SourceLink id="cronoshare" /> (from quotes sent through its site, January 2026):{' '}
                 {result.mxTier!.as}
@@ -342,6 +360,10 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
                 {MEXICO.shop.map(p => `${p.as} ${p.text}`).join('; ')}.
               </p>
               <p className="text-xs text-white/45 leading-relaxed">
+                The two guides disagree most on big work: Finan.mx puts a sleeve or whole back at MX$15,000 to
+                MX$35,000 and more, two to seven times Cronoshare&apos;s figures, so the calculator shows the middle and both
+                ranges. Finan.mx gives one range per size with no colour split; its 6 to 15 cm row is used for small and
+                medium, and its 16 to 30 cm row, which names a half sleeve among its examples, for large and half sleeve.
                 Cronoshare&apos;s table has one row, &ldquo;pequeño&rdquo;, for both tiny and small work. Its back
                 prices stand apart from the table: the calculator uses them when you pick Back, and it prints none for a
                 large back piece, so that size uses the table. It prints no figure for ribs, elbows or knees, or for the

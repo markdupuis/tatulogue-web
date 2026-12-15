@@ -330,11 +330,11 @@ export default function DondeDueleMasTatuarsePage() {
                 <Link href="/blog/cuanto-cuesta-un-tatuaje-en-mexico" className={ACCENT}>
                   cuánto cuesta un tatuaje en México
                 </Link>
-                , con precios en pesos, o usa la{' '}
-                <Link href="/tattoo-cost-calculator?region=mx" className={ACCENT}>
-                  calculadora de precio en modo México
-                </Link>{' '}
-                (por ahora en inglés, con precios en pesos). ¿Todavía no decides el estilo? Haz nuestro{' '}
+                , con precios en pesos, o usa nuestra{' '}
+                <Link href="/calculadora-de-precio-de-tatuajes" className={ACCENT}>
+                  calculadora de precio de tatuajes
+                </Link>
+                . ¿Todavía no decides el estilo? Haz nuestro{' '}
                 <Link href="/que-estilo-de-tatuaje-va-contigo" className={ACCENT}>
                   test de estilo de tatuaje
                 </Link>

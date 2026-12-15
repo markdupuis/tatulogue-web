@@ -16,6 +16,7 @@ import {
   PLACEMENTS,
   SHOP_RATES,
   MEXICO,
+  MX_READ_ON,
   STYLES,
   DETAILS,
   median,
@@ -128,44 +129,75 @@ test('placement changes nothing above the minimum, as no source prints a percent
   }
 });
 
-test('Mexico uses Cronoshare as printed, in pesos, for every size', () => {
+// Mexico takes the middle of two national guides, Cronoshare and Finan.mx, as
+// read on MX_READ_ON: halfway between their low ends and between their high ends.
+const mid = (a, b) => (a + b) / 2;
+const r50 = n => Math.round(n / 50) * 50;
+
+test('Mexico uses the middle of Cronoshare and Finan.mx, as printed, in pesos, for every size', () => {
   for (const s of SIZES) {
     const mx = MEXICO.sizes[s.id];
-    assert.ok(mx, `no Mexico tier for ${s.id}`);
+    const fin = MEXICO.finan[s.id];
+    assert.ok(mx, `no Cronoshare tier for ${s.id}`);
+    assert.ok(fin, `no Finan.mx tier for ${s.id}`);
     const pair = mx.bw || mx.any;
     const e = estimate({ size: s.id, placement: 'arm', region: 'mx' });
     assert.equal(e.currency, 'MXN');
     assert.equal(e.sourceTier, mx.as);
-    assert.equal(e.low, Math.round(Math.max(pair[0], MEXICO.minimum) / 50) * 50);
-    assert.equal(e.high, Math.round(Math.max(pair[1], MEXICO.minimum) / 50) * 50);
+    assert.deepEqual(e.quotes.map(q => q.source), ['cronoshare', 'finan']);
+    assert.deepEqual([e.steps[0].range.low, e.steps[0].range.high], [mid(pair[0], fin.any[0]), mid(pair[1], fin.any[1])]);
+    assert.equal(e.low, r50(Math.max(mid(pair[0], fin.any[0]), MEXICO.minimum)));
+    assert.equal(e.high, r50(Math.max(mid(pair[1], fin.any[1]), MEXICO.minimum)));
+    // Colour takes Cronoshare's own colour range; Finan.mx prints no colour split.
     const c = estimate({ size: s.id, placement: 'arm', region: 'mx', colour: true });
     assert.equal(c.colourMissing, !mx.colour);
-    if (mx.colour) assert.deepEqual([c.steps[0].range.low, c.steps[0].range.high], mx.colour);
+    if (mx.colour) assert.deepEqual([c.quotes[0].low, c.quotes[0].high], mx.colour);
+    assert.deepEqual([c.quotes[1].low, c.quotes[1].high], fin.any);
   }
   // Cronoshare's arm figures: "medio brazo" 4,000 to 6,000, "todo el brazo" 7,000 to 9,500, no colour split.
   assert.deepEqual(MEXICO.sizes['half-sleeve'].any, [4000, 6000]);
   assert.deepEqual(MEXICO.sizes['full-sleeve'].any, [7000, 9500]);
+  // Finan.mx's table, as printed.
+  assert.deepEqual(MEXICO.finan.tiny.any, [800, 1800]);
+  assert.deepEqual(MEXICO.finan.medium.any, [2000, 5000]);
+  assert.deepEqual(MEXICO.finan.large.any, [6000, 12000]);
+  assert.deepEqual(MEXICO.finan['full-sleeve'].any, [15000, 35000]);
+  assert.equal(MEXICO.finan['full-sleeve'].plus, true);
+  // The numbers a reader sees for a black-and-grey piece of typical detail on the arm.
+  const seen = id => {
+    const e = estimate({ size: id, placement: 'arm', region: 'mx' });
+    return [e.low, e.high];
+  };
+  assert.deepEqual(seen('tiny'), [750, 2400]);
+  assert.deepEqual(seen('medium'), [1700, 5300]);
+  assert.deepEqual(seen('full-sleeve'), [11000, 22250]);
+  assert.equal(estimate({ size: 'full-sleeve', placement: 'arm', region: 'mx' }).openEnded, true);
+  assert.ok(SOURCES.finan.href.startsWith('https://finan.mx/'));
+  assert.equal(SOURCES.finan.readOn, MX_READ_ON);
+  assert.equal(SOURCES.cronoshare.readOn, MX_READ_ON);
 });
 
 test('Mexico back pieces use Cronoshare back prices, not its arm price', () => {
   // "entre $2,000 MXN y $5,000 MXN por un tatuaje a color para toda la espalda"
   const full = estimate({ size: 'full-sleeve', placement: 'back', region: 'mx', colour: true });
   assert.equal(full.sourceTier, 'Toda la espalda');
-  assert.equal(full.low, 2000);
-  assert.equal(full.high, 5000);
+  assert.deepEqual([full.quotes[0].low, full.quotes[0].high], [2000, 5000]);
+  assert.equal(full.low, mid(2000, 15000));
+  assert.equal(full.high, mid(5000, 35000));
   assert.equal(full.colourApplied, true);
-  // It prints no black-and-grey whole-back figure: the colour one is shown, and flagged.
+  // It prints no black-and-grey whole-back figure: the colour one is used, and flagged.
   const fullBw = estimate({ size: 'full-sleeve', placement: 'back', region: 'mx' });
-  assert.equal(fullBw.low, 2000);
-  assert.equal(fullBw.high, 5000);
+  assert.deepEqual([fullBw.quotes[0].low, fullBw.quotes[0].high], [2000, 5000]);
   assert.equal(fullBw.colourOnly, true);
   // "Si el tatuaje es de tamaño pequeño o mediano ... en torno a $800 MXN y $1,600 MXN"
   for (const size of ['tiny', 'small', 'medium']) {
     for (const colour of [false, true]) {
       const e = estimate({ size, placement: 'back', region: 'mx', colour });
-      assert.equal(e.low, 800, size);
-      assert.equal(e.high, 1600, size);
+      assert.deepEqual([e.quotes[0].low, e.quotes[0].high], [800, 1600], size);
       assert.equal(e.ink, 'any');
+      const fin = MEXICO.finan[size].any;
+      assert.equal(e.low, r50(mid(800, fin[0])), size);
+      assert.equal(e.high, r50(mid(1600, fin[1])), size);
     }
   }
   // No back figure for a large piece: the table's "Tatuaje grande" stays.
@@ -188,7 +220,7 @@ test('Mexico never shows less than Cronoshare prints for the spot', () => {
           assert.ok(e.low >= floor && e.high >= e.low, `${s.id}/${p.id}/${d.id}/${colour}`);
           assert.equal(e.floor, floor);
         }
-  // The case the check found: a tiny, simple face piece showed MX$700 to 1,850.
+  // A tiny, simple face piece starts at the face figure.
   const face = estimate({ size: 'tiny', placement: 'head', detail: 'simple', region: 'mx' });
   assert.equal(face.low, 2500);
   assert.equal(face.high, 2500);
@@ -196,8 +228,9 @@ test('Mexico never shows less than Cronoshare prints for the spot', () => {
   assert.equal(hands.low, 800);
   const feet = estimate({ size: 'tiny', placement: 'feet', detail: 'simple', region: 'mx' });
   assert.equal(feet.low, 1200);
-  // Elbows and knees have no Cronoshare figure: only its MX$700 lowest price.
-  assert.equal(estimate({ size: 'tiny', placement: 'joints', detail: 'simple', region: 'mx' }).low, MEXICO.minimum);
+  // Elbows and knees have no figure of their own: the guides' middle, never under MX$700.
+  const knee = estimate({ size: 'tiny', placement: 'joints', detail: 'simple', region: 'mx' });
+  assert.equal(knee.low, r50(Math.max(mid(700, 800), MEXICO.minimum)));
 });
 
 test('the page no longer says Cronoshare has no back price', () => {
@@ -290,10 +323,11 @@ test('?region=mx opens the calculator on México, and nothing else changes the d
   assert.match(client, /regionFromQuery\(window\.location\.search\)/);
 });
 
-test('the Spanish Mexico price post is marked es-MX, quotes Cronoshare as the calculator does, and links both', () => {
+test('the Spanish Mexico price post is marked es-MX, quotes Cronoshare as the calculator does, and links the Spanish calculator and the app', () => {
   const md = readFileSync(new URL('../content/blog/cuanto-cuesta-un-tatuaje-en-mexico.md', import.meta.url), 'utf8');
   assert.match(md, /^lang: es-MX$/m);
-  assert.match(md, /\]\(\/tattoo-cost-calculator\?region=mx\)/);
+  assert.match(md, /\]\(\/calculadora-de-precio-de-tatuajes\)/);
+  assert.ok(md.includes(SOURCES.finan.href));
   // Its own /app src, which the worker accepts, and the Mexican App Store.
   const app = md.match(/\]\((\/app\?src=([^)&]+)&cc=mx)\)/);
   assert.ok(app, 'tracked app link');

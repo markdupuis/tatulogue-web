@@ -165,8 +165,12 @@ export default function SignificadoDeLosTatuajesPage() {
                 ¿Ya sabes qué te quieres hacer? Revisa{' '}
                 <Link href="/blog/cuanto-cuesta-un-tatuaje-en-mexico" className={ACCENT}>
                   cuánto cuesta un tatuaje en México
+                </Link>
+                , calcula un rango en pesos con nuestra{' '}
+                <Link href="/calculadora-de-precio-de-tatuajes" className={ACCENT}>
+                  calculadora de precio de tatuajes
                 </Link>{' '}
-                y, cuando salgas del estudio, los{' '}
+                y, cuando salgas del estudio, revisa los{' '}
                 <Link href="/blog/cuidados-de-un-tatuaje-nuevo" className={ACCENT}>
                   cuidados de un tatuaje nuevo
                 </Link>{' '}

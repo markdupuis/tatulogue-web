@@ -86,6 +86,7 @@ const SPANISH_PAGES = [
   'donde-duele-mas-tatuarse',
   'app-para-tatuadores',
   'que-estilo-de-tatuaje-va-contigo',
+  'calculadora-de-precio-de-tatuajes',
   ...RESULT_SLUGS_ES.map((slug) => `que-estilo-de-tatuaje-va-contigo/${slug}`),
   ...spanishPosts(),
 ];

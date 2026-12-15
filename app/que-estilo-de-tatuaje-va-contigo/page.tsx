@@ -187,10 +187,14 @@ export default function QueEstiloDeTatuajeVaContigoPage() {
                 , el{' '}
                 <Link href="/significado-de-los-tatuajes" className={ACCENT}>
                   significado de los tatuajes
-                </Link>{' '}
-                y{' '}
+                </Link>
+                ,{' '}
                 <Link href="/blog/cuanto-cuesta-un-tatuaje-en-mexico" className={ACCENT}>
                   cuánto cuesta un tatuaje en México
+                </Link>{' '}
+                y la{' '}
+                <Link href="/calculadora-de-precio-de-tatuajes" className={ACCENT}>
+                  calculadora de precio de tatuajes
                 </Link>
                 .
               </p>

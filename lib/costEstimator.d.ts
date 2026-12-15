@@ -1,4 +1,5 @@
 export declare const READ_ON: string;
+export declare const MX_READ_ON: string;
 
 export interface CostSource {
   name: string;
@@ -6,6 +7,8 @@ export interface CostSource {
   kind: string;
   dated: string;
   href: string;
+  /** Set on sources read on another day than READ_ON (the Mexico ones). */
+  readOn?: string;
 }
 export declare const SOURCES: Record<string, CostSource>;
 
@@ -60,8 +63,24 @@ export interface MexicoFloor {
   min: number;
   text: string;
 }
+/** One Finan.mx row: a single range with no colour split; `plus` marks its open top ("$35,000+"). */
+export interface MexicoGuideRow {
+  as: string;
+  any: [number, number];
+  plus?: boolean;
+}
+/** A guide's figure as used for one estimate in Mexico. */
+export interface MexicoQuote {
+  source: string;
+  as: string;
+  low: number;
+  high: number;
+  ink: 'bw' | 'colour' | 'any';
+  plus?: boolean;
+}
 export declare const MEXICO: {
   minimum: number;
+  finan: Record<string, MexicoGuideRow>;
   sizes: Record<string, MexicoSize>;
   back: Record<string, MexicoSize>;
   floors: Record<string, MexicoFloor>;
@@ -89,6 +108,8 @@ export interface Estimate {
   floorSource?: MexicoFloor | null;
   sourceTier?: string;
   mxTier?: MexicoSize;
+  quotes?: MexicoQuote[];
+  openEnded?: boolean;
 }
 
 export declare function mexicoTier(sizeId: string, placementId: string): MexicoSize;
