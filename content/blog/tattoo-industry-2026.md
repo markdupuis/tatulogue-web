@@ -77,7 +77,7 @@ Yes, the growth is. Establishments in the category that includes tattoo parlors 
 
 Source: [BLS Quarterly Census of Employment and Wages](https://www.bls.gov/cew/), industry 812199, private sector, read December 15, 2026.
 
-For a working tattooer, slower growth in shops plus a flat client pool feels a lot like a slump, and that's what the artist reports below describe. Same caveat as above: this category isn't tattoo-only.
+For a working tattooer, more shops competing while growth slows can feel a lot like a slump, whatever demand is doing, and that's what the artist reports below describe. Same caveat as above: this category isn't tattoo-only.
 
 ---
 

@@ -29,7 +29,7 @@ Blackwork is not trending. It's *grown*. There's a difference.
 
 It's not spiking on a hype cycle. It's been expanding steadily for over a decade because it solves every long-term problem at once. Packed black reads clean at scale. It ages without ambiguity. It works across placement, skin tone, and session count. When someone builds a sleeve or a bodysuit, blackwork is usually the structural backbone, even if other styles layer on top.
 
-The artists pushing it forward: bold illustrative work, ornamental geometry, Japanese-influenced blackwork, tribal-adjacent heavy pieces. They're some of the most technically dialed people working right now. Waitlists reflect that. [Browse artists working in blackwork and heavy styles on Tatulogue](https://app.tatulogue.com) and you'll see booking windows stretching six to twelve months out on the better ones.
+The artists pushing it forward: bold illustrative work, ornamental geometry, Japanese-influenced blackwork, tribal-adjacent heavy pieces. They're some of the most technically dialed people working right now. Waitlists reflect that. [Browse artists working in blackwork and heavy styles on Tatulogue](https://app.tatulogue.com) and check how each one books: DM, email, their website, or Books Closed. On the better ones, ask how far out they're booked before you fall for a design.
 
 It's not going anywhere. If you've been sitting on a blackwork concept, the time to book was a year ago. The second-best time is now.
 

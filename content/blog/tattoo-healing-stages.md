@@ -83,7 +83,7 @@ Fresh tattoos are misleading. They look sharp, saturated, and almost too perfect
 
 Healed work sits differently in the skin. Lines look slightly softer. Colors shift slightly warmer or cooler depending on the pigments used. Black and grey settles into the skin and takes on depth. This is normal and expected: an artist who's been doing this for years already accounts for how their work will look healed. That's part of the craft.
 
-The best way to vet an artist before booking is to look at their healed work, not just fresh photos from the day of. [Tatulogue](https://app.tatulogue.com) lets you browse artist portfolios specifically for healed results, not just the glamour shot from the wrap table. There's a significant difference between an artist who photographs well fresh and one whose work actually holds up.
+The best way to vet an artist before booking is to look at their healed work, not just fresh photos from the day of. On [Tatulogue](https://app.tatulogue.com), open an artist's Portfolio tab and look past the glamour shot from the wrap table. If every photo is fresh, ask them for healed ones before you book. There's a significant difference between an artist who photographs well fresh and one whose work actually holds up.
 
 ---
 
@@ -161,7 +161,7 @@ The short version: trust the process, don't pick, and wait the full six weeks be
 
 If you're still building out your aftercare routine or want to understand the full picture from day one through long-term maintenance, the [Tattoo Aftercare: The Complete Guide](/blog/tattoo-aftercare-guide) has everything organized in one place.
 
-And if you're at the point of booking your next session and want to specifically find artists whose work holds up long-term, healed examples, not just fresh photos, [browse artist portfolios on Tatulogue](https://app.tatulogue.com) before you commit.
+And if you're at the point of booking your next session and want to specifically find artists whose work holds up long-term, [browse artist portfolios on Tatulogue](https://app.tatulogue.com) and ask for healed examples, not just fresh photos, before you commit.
 
 ---
 
