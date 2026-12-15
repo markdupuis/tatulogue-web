@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { fetchPrivateNames, nameFor } from './privateNames';
 import type {
   AdminUser,
   AffiliateOption,
@@ -223,15 +224,15 @@ export async function fetchTeamMembers(): Promise<TeamMember[]> {
   const ids = (admins ?? []).map((a: { user_id: string }) => a.user_id);
   if (ids.length === 0) return [];
 
-  const { data: users } = await supabase
-    .from('users')
-    .select('id, full_name, username')
-    .in('id', ids);
+  const [{ data: users }, names] = await Promise.all([
+    supabase.from('users').select('id, full_name, username').in('id', ids),
+    fetchPrivateNames(supabase, ids),
+  ]);
 
   return (users ?? []).map(
     (u: { id: string; full_name: string | null; username: string | null }): TeamMember => ({
       user_id: u.id,
-      name: u.full_name || u.username || 'Member',
+      name: nameFor(names, u.id, u.full_name, u.username) || 'Member',
     })
   );
 }
@@ -254,6 +255,8 @@ export async function fetchUsers(): Promise<AdminUser[]> {
   const emailById = new Map<string, string | null>(
     (privateRows ?? []).map((p: { id: string; email: string | null }) => [p.id, p.email])
   );
+  // Full names move to user_private too (users.full_name becomes '').
+  const nameById = await fetchPrivateNames(supabase);
 
   const postRows = await fetchAllRows<{ author_id: string }>('posts', 'author_id', ['id']);
   const postCountByUser = new Map<string, number>();
@@ -270,7 +273,7 @@ export async function fetchUsers(): Promise<AdminUser[]> {
     return {
       id: userId,
       username: (row.username as string | null) ?? null,
-      full_name: (row.full_name as string | null) ?? null,
+      full_name: nameFor(nameById, userId, row.full_name as string | null),
       email: emailById.get(userId) ?? null,
       user_type: row.user_type as string,
       avatar: (row.avatar as string | null) ?? null,
@@ -405,6 +408,8 @@ export async function fetchArtists(): Promise<ArtistRow[]> {
   const emailById = new Map(
     (emailRows ?? []).map((u: { id: string; email: string | null }) => [u.id, u.email])
   );
+  // Full names live in user_private as well once users.full_name is blanked.
+  const nameById = await fetchPrivateNames(supabase, ids);
 
   return data
     .map((row: Record<string, unknown>): ArtistRow => {
@@ -412,7 +417,7 @@ export async function fetchArtists(): Promise<ArtistRow[]> {
       return {
         id: row.id as string,
         username: user?.username ?? null,
-        full_name: user?.full_name ?? null,
+        full_name: nameFor(nameById, row.id as string, user?.full_name),
         avatar: user?.avatar ?? null,
         professional_name: row.professional_name as string,
         shop_name: (row.shop_name as string | null) ?? null,
