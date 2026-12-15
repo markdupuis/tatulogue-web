@@ -606,7 +606,9 @@ function invitePreview(invite) {
 }
 
 // The store button's link: counted, then on to the store.
-const storeTapHref = (code, store) => `/get/${encodeURIComponent(code)}/store?to=${store}`;
+// A visit that came from scanning a QR page (via=qr) keeps that mark on its tap.
+const storeTapHref = (code, store, via) =>
+  `/get/${encodeURIComponent(code)}/store?to=${store}${via === 'qr' ? '&via=qr' : ''}`;
 
 // The web app link from an invite page. src names the code, so a web sign-up
 // is credited to it in signup_sources once the web app records sources
@@ -628,7 +630,7 @@ export function inviteWebAppLink(code) {
 const scriptValue = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 
 // platform: 'ios', 'android' or 'web' (a computer, or a link preview crawler).
-export function invitePage({ invite, platform, url }) {
+export function invitePage({ invite, platform, url, via }) {
   const phone = platform === 'ios' || platform === 'android';
   const showCode = invite.known !== false;
   const code = escapeHtml(invite.code);
@@ -640,22 +642,24 @@ export function invitePage({ invite, platform, url }) {
         <p class="code" id="code">${code}</p>
         <button type="button" class="copy" id="copy" data-code="${code}">Copy code</button>
         <p class="where">${
-          phone
-            ? `When you sign up with email, check &ldquo;Referred by&rdquo; says <strong>${code}</strong>. If it&rsquo;s empty, type it in.`
-            : `Sign up with email in the app or on the web, and put this code under &ldquo;Referred by&rdquo;.`
+          platform === 'ios'
+            ? `If the app asks to paste, tap <strong>Allow Paste</strong>: that fills in your code. Then sign up with email (not Google or Apple), and if &ldquo;Referred by&rdquo; is empty, type <strong>${code}</strong>.`
+            : platform === 'android'
+              ? `Sign up with email (not Google or Apple). If &ldquo;Referred by&rdquo; is empty, type <strong>${code}</strong>.`
+              : `Sign up with email (not Google or Apple) in the app or on the web, and put this code under &ldquo;Referred by&rdquo;.`
         }</p>
       </div>`
     : '';
 
   let actions;
   if (platform === 'ios') {
-    actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'ios'))}">Continue to the App Store</a>`;
+    actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'ios', via))}">Continue to the App Store</a>`;
   } else if (platform === 'android') {
-    actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'android'))}">Continue to Google Play</a>`;
+    actions = `<a class="go" id="go" href="${escapeHtml(storeTapHref(invite.code, 'android', via))}">Continue to Google Play</a>`;
   } else {
     actions = `<div class="stores">
-        <a href="${escapeHtml(storeTapHref(invite.code, 'ios'))}">App Store</a>
-        <a href="${escapeHtml(storeTapHref(invite.code, 'android'))}">Google Play</a>
+        <a href="${escapeHtml(storeTapHref(invite.code, 'ios', via))}">App Store</a>
+        <a href="${escapeHtml(storeTapHref(invite.code, 'android', via))}">Google Play</a>
       </div>
       <a class="go" href="${escapeHtml(inviteWebAppLink(invite.code))}">Join free on the web &rarr;</a>`;
   }
@@ -667,26 +671,38 @@ export function invitePage({ invite, platform, url }) {
       <p>Point your phone&rsquo;s camera here</p>
     </div>`;
 
-  // Copy: the Clipboard API where the browser allows it, else a hidden
-  // textarea and execCommand('copy'), which in-app browsers (Instagram,
-  // Facebook) still allow during a tap. If both fail, the code is selected so
-  // a long press copies it.
+  // Copy: a hidden textarea and execCommand('copy'), which in-app browsers
+  // (Instagram, Facebook) still allow during a tap, and the Clipboard API
+  // where the browser has it. If both fail, the code is selected so a long
+  // press copies it.
   // iPhone's store button writes the app's clipboard token first.
   const script = `<script>
 (function () {
   function legacyCopy(text) {
-    var a = document.createElement('textarea');
-    a.value = text; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.top = '0'; a.style.opacity = '0';
-    document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0, text.length);
-    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(a);
+    var a, ok = false;
+    try {
+      a = document.createElement('textarea');
+      a.value = text; a.setAttribute('readonly', '');
+      a.style.position = 'fixed'; a.style.top = '0'; a.style.opacity = '0'; a.style.fontSize = '16px';
+      document.body.appendChild(a); a.select(); a.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    } finally {
+      if (a && a.parentNode) a.parentNode.removeChild(a);
+    }
     return ok;
   }
+  // Both run inside the tap: execCommand at once, writeText called at once
+  // (only its answer comes later). Either one is enough.
   function copyText(text) {
+    var legacy = legacyCopy(text);
     if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+      var api;
+      try { api = navigator.clipboard.writeText(text); } catch (e) { api = Promise.reject(e); }
+      return Promise.resolve(api).then(function () { return true; }, function () { return legacy; });
     }
-    return Promise.resolve(legacyCopy(text));
+    return Promise.resolve(legacy);
   }
   var copy = document.getElementById('copy');
   if (copy) copy.addEventListener('click', function () {
@@ -724,8 +740,8 @@ ${previewTags(invitePreview(invite), url)}
   .card { width:min(92vw, 860px); display:grid; grid-template-columns: 1fr auto; gap:40px; align-items:center;
     padding:44px; border-radius:28px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.09); }
   .card.phone { grid-template-columns:1fr; width:min(94vw, 460px); padding:32px 24px; gap:0; text-align:center; }
-  .brand { font-weight:900; letter-spacing:.08em; font-size:15px; margin:0 0 22px; color:#f1f1f9; }
-  h1 { margin:0; font-size:38px; line-height:1.08; letter-spacing:-.03em; font-weight:900; }
+  .brand { font-weight:900; letter-spacing:.08em; font-size:15px; margin:0 0 22px; color:#fff; }
+  h1 { margin:0; color:#fff; font-size:38px; line-height:1.08; letter-spacing:-.03em; font-weight:900; }
   .phone h1 { font-size:30px; }
   p { color:rgba(241,241,249,.64); line-height:1.55; margin:12px 0 0; font-size:16px; }
   .codebox { margin-top:26px; padding:22px 22px 20px; border-radius:20px; position:relative;
@@ -742,6 +758,7 @@ ${previewTags(invitePreview(invite), url)}
   .go { display:inline-block; margin-top:24px; padding:15px 28px; border-radius:999px; color:#fff; font-weight:700; font-size:17px;
     text-decoration:none; background:linear-gradient(135deg,#F12711,#F5AF19); box-shadow:0 0 40px -8px rgba(241,39,17,.8); }
   .phone .go { display:block; }
+  .phone .go + .codebox { margin-top:24px; }
   .stores { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
   .stores a { display:inline-block; padding:12px 18px; border-radius:12px; color:#fff; text-decoration:none; font-weight:600;
     font-size:15px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); }
@@ -762,9 +779,8 @@ ${previewTags(invitePreview(invite), url)}
     <div>
       <p class="brand">TATULOGUE</p>
       <h1>${title}</h1>
-      <p>${phone ? 'Get the free app made for tattooers and tattoo culture.' : 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Your invite comes with you.'}</p>
-      ${codeBox}
-      ${actions}
+      <p>${phone ? 'Get the free app made for tattooers and tattoo culture.' : 'Scan the QR code with your phone to get the free app, made for tattooers and tattoo culture.'}</p>
+      ${platform === 'ios' ? `${actions}\n      ${codeBox}` : `${codeBox}\n      ${actions}`}
     </div>
     ${qr}
   </main>
@@ -860,9 +876,10 @@ export default {
       }
       const [invite] = await Promise.all([inviteFor(code), inBackground(ctx, Promise.all(logs))]);
 
-      // Link preview crawlers get the computer page with its preview tags,
-      // whatever device their user agent names.
-      return htmlResponse(invitePage({ invite, platform: bot ? 'web' : platform, url }));
+      // Every version of the page carries the link preview tags, so a
+      // crawler gets them whatever device its user agent names, and a phone
+      // whose browser looks like a bot still gets its own page and token.
+      return htmlResponse(invitePage({ invite, platform, url, via }));
     }
 
     return env.ASSETS.fetch(request);

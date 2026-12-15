@@ -76,7 +76,8 @@ test('/get/:code on Android: an invite page with the code, then Google Play with
   const html = await res.text();
   assert.match(html, /<p class="code" id="code">inkmaster<\/p>/);
   assert.match(html, /<button type="button" class="copy" id="copy" data-code="inkmaster">Copy code<\/button>/);
-  assert.match(html, /When you sign up with email, check &ldquo;Referred by&rdquo; says <strong>inkmaster<\/strong>/);
+  assert.match(html, /Sign up with email \(not Google or Apple\)\. If &ldquo;Referred by&rdquo; is empty, type <strong>inkmaster<\/strong>\./);
+  assert.ok(html.indexOf('class="codebox"') < html.indexOf('id="go"'), 'on Android the code comes before the store button');
   assert.match(html, />Continue to Google Play</);
   assert.match(html, /var ios = null;/); // no clipboard token on Android
   assert.doesNotMatch(html, /<svg/); // no QR code on a phone
@@ -107,6 +108,11 @@ test('/get/:code on iPhone: the code on the page, and the store button writes th
   const html = await res.text();
   assert.match(html, /<p class="code" id="code">inkmaster<\/p>/);
   assert.match(html, />Continue to the App Store</);
+  assert.match(html, /If the app asks to paste, tap <strong>Allow Paste<\/strong>/);
+  assert.match(html, /if &ldquo;Referred by&rdquo; is empty, type <strong>inkmaster<\/strong>/);
+  // The store button comes first, so a tap on Copy code is not the last thing
+  // written to the clipboard before the App Store.
+  assert.ok(html.indexOf('id="go"') < html.indexOf('class="codebox"'), 'on iPhone the store button comes first');
   // The token is made on the phone at the tap, with the phone's clock, in the
   // shape AppDelegate.swift reads: TATU_REF:<code>:<unix seconds>.
   assert.match(html, /var ios = "inkmaster";/);
@@ -124,6 +130,8 @@ test('/get/:code on iPhone: the code on the page, and the store button writes th
 
 test('the iPhone token script runs and writes the token the app accepts', async () => {
   const html = await (await get('/get/inkmaster', UA.iphone)).text();
+  // The textarea fallback: no document.body in this sandbox, so it fails
+  // quietly and the Clipboard API carries the copy.
   const script = html.slice(html.indexOf('<script>') + 8, html.indexOf('</script>'));
   const written = [];
   let went = null;
@@ -170,7 +178,8 @@ test('/get/:code on desktop: the code, a QR code that reopens the same link on a
   assert.ok(html.includes(qrSvg('https://tatulogue.com/get/inkmaster?via=qr', 'QR code: scan with your phone to get the Tatulogue app')));
   assert.match(html, /<p class="code" id="code">inkmaster<\/p>/);
   assert.match(html, /data-code="inkmaster">Copy code</);
-  assert.match(html, /put this code under &ldquo;Referred by&rdquo;/);
+  assert.match(html, /Sign up with email \(not Google or Apple\) in the app or on the web, and put this code under &ldquo;Referred by&rdquo;/);
+  assert.match(html, /Scan the QR code with your phone/);
   assert.match(html, /href="\/get\/inkmaster\/store\?to=ios">App Store</);
   assert.match(html, /href="\/get\/inkmaster\/store\?to=android">Google Play</);
   assert.match(html, /href="https:\/\/app\.tatulogue\.com\/\?utm_source=tatulogue\.com&amp;utm_medium=invite_page&amp;utm_campaign=referral_desktop&amp;src=referral_inkmaster&amp;ref=inkmaster"/);
@@ -231,16 +240,18 @@ test('invite links get a link preview with the code, for crawlers that claim a p
     assert.equal(tags['og:title'], 'You’re invited to Tatulogue');
     assert.match(tags['og:description'], /with invite code inkmaster\./);
     assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
-    assert.ok(html.includes('<svg'), 'crawlers get the computer page');
     assert.equal(clicks()[0].raw_payload.bot, true);
     assert.equal(visits()[0].is_bot, true);
   }
 });
 
-test('scanning the desktop QR on Android keeps the referral and marks the click as via QR', async () => {
+test('scanning the desktop QR on Android keeps the referral and marks the click and the tap as via QR', async () => {
   const res = await get('/get/inkmaster?via=qr', UA.android);
-  const tap = await get(storeButton(await res.text(), 'android'), UA.android);
+  const html = await res.text();
+  assert.match(html, /href="\/get\/inkmaster\/store\?to=android&amp;via=qr"/);
+  const tap = await get('/get/inkmaster/store?to=android&via=qr', UA.android);
   assert.equal(androidAppReadsCode(playReferrer(tap.headers.get('location'))), 'inkmaster');
+  assert.deepEqual(visits().map((v) => [v.src, v.via, v.store]), [['direct', 'qr', null], ['store_button', 'qr', 'android']]);
   assert.equal(clicks()[0].raw_payload.via, 'qr');
   assert.equal(clicks()[0].raw_payload.user_agent, UA.android);
 });
