@@ -16,6 +16,7 @@ import {
   SHARE_CARD,
   SITE_URL,
 } from '@/lib/styleQuiz';
+import { QUIZ_ES_PATH, QUIZ_ES_URL } from '@/lib/styleQuizEs';
 import StyleQuiz from './StyleQuiz';
 
 // The /app smart link's src for every app link on this page (src/worker.js
@@ -30,7 +31,11 @@ const DESCRIPTION = `Seven quick questions about lines, colour, size and vibe, a
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: QUIZ_URL },
+  // The Spanish (Mexico) version is /que-estilo-de-tatuaje-va-contigo.
+  alternates: {
+    canonical: QUIZ_URL,
+    languages: { 'en-US': QUIZ_URL, 'es-MX': QUIZ_ES_URL, 'x-default': QUIZ_URL },
+  },
   openGraph: {
     title: 'Which tattoo style suits you? Take the quiz',
     description: DESCRIPTION,
@@ -163,6 +168,13 @@ export default function TattooStyleQuizPage() {
                 tattoo healing timeline
               </Link>
               .
+            </p>
+            <p>
+              En español:{' '}
+              <Link href={QUIZ_ES_PATH} className={ACCENT} hrefLang="es">
+                ¿Qué estilo de tatuaje va contigo?
+              </Link>
+              , the same quiz for Mexico.
             </p>
             <p>
               <a href={appHref} data-app-cta="tool_quiz_find" className={`${ACCENT} font-semibold`}>

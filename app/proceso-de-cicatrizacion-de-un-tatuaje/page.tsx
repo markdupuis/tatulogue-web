@@ -319,7 +319,11 @@ export default function ProcesoDeCicatrizacionPage() {
                 <Link href="/donde-duele-mas-tatuarse" className={ACCENT}>
                   mapa del dolor
                 </Link>{' '}
-                te dice dónde duele más tatuarse, zona por zona.
+                te dice dónde duele más tatuarse, zona por zona, y nuestro{' '}
+                <Link href="/que-estilo-de-tatuaje-va-contigo" className={ACCENT}>
+                  test de estilo de tatuaje
+                </Link>{' '}
+                te ayuda a elegir el estilo.
               </p>
               <p>
                 <a href={APP_HREF} data-app-cta="es_cicatrizacion_buscar" className={`${ACCENT} font-semibold`}>

@@ -45,6 +45,8 @@ test('no English page passes a lang or store country to its header', () => {
     'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
     'app/donde-duele-mas-tatuarse/page.tsx',
     'app/app-para-tatuadores/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/[estilo]/page.tsx',
   ]);
   const walk = (dir) =>
     readdirSync(new URL(`../${dir}`, import.meta.url)).flatMap((f) => {
@@ -87,6 +89,8 @@ test('every Spanish page gives its header a Spanish lang, so its button reads in
     'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
     'app/donde-duele-mas-tatuarse/page.tsx',
     'app/app-para-tatuadores/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/[estilo]/page.tsx',
   ]) {
     assert.match(read(p), /<SiteHeader [^>]*lang="es-MX"/, p);
   }

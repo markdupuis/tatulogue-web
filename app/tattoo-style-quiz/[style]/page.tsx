@@ -17,6 +17,7 @@ import {
   resultMeta,
   resultSrc,
 } from '@/lib/styleQuiz';
+import { esResultPathFor, esResultUrlFor } from '@/lib/styleQuizEs';
 import ShareResult from '../ShareResult';
 
 // One page per quiz result, at /tattoo-style-quiz/<slug>: the quiz opens it
@@ -24,7 +25,9 @@ import ShareResult from '../ShareResult';
 // and share card (public/images/share/quiz/<slug>.jpg) name the style, so a
 // shared result shows what the sharer got. Only styles with a style page get
 // one. Kept out of search (noindex, follow): the style pages are the pages to
-// rank, and these are for sharing.
+// rank, and these are for sharing. Each names its Spanish twin
+// (/que-estilo-de-tatuaje-va-contigo/<slug-es>) with hreflang, and the twin
+// names it back.
 
 const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
@@ -35,10 +38,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { style: string } }): Metadata {
   const meta = resultMeta(params.style);
   if (!meta || !getStyle(params.style)) return {};
+  const es = esResultUrlFor(params.style);
   return {
     title: meta.title,
     description: meta.description,
-    alternates: { canonical: meta.url },
+    alternates: es
+      ? { canonical: meta.url, languages: { 'en-US': meta.url, 'es-MX': es, 'x-default': meta.url } }
+      : { canonical: meta.url },
     robots: { index: false, follow: true },
     openGraph: {
       title: meta.ogTitle,
@@ -186,6 +192,14 @@ export default function QuizResultPage({ params }: { params: { style: string } }
               </li>
             ))}
           </ul>
+          {esResultPathFor(params.style) ? (
+            <p className="mt-6 text-sm text-white/45">
+              En español:{' '}
+              <Link href={esResultPathFor(params.style)!} className="underline hover:text-white" hrefLang="es">
+                mi estilo de tatuaje
+              </Link>
+            </p>
+          ) : null}
         </section>
       </div>
 

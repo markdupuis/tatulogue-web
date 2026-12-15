@@ -334,7 +334,11 @@ export default function DondeDueleMasTatuarsePage() {
                 <Link href="/tattoo-cost-calculator?region=mx" className={ACCENT}>
                   calculadora de precio en modo México
                 </Link>{' '}
-                (por ahora en inglés, con precios en pesos).
+                (por ahora en inglés, con precios en pesos). ¿Todavía no decides el estilo? Haz nuestro{' '}
+                <Link href="/que-estilo-de-tatuaje-va-contigo" className={ACCENT}>
+                  test de estilo de tatuaje
+                </Link>
+                .
               </p>
               <p>
                 <a href={APP_HREF} data-app-cta="es_dolor_buscar" className={`${ACCENT} font-semibold`}>

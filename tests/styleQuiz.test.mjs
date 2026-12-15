@@ -152,7 +152,8 @@ test('the result page builds its share tags from resultMeta, for styles with a p
   assert.match(resultPage, /export function generateStaticParams\(\) \{\s*return RESULT_SLUGS\.filter\(slug => getStyle\(slug\)\)/);
   assert.match(resultPage, /const meta = resultMeta\(params\.style\);/);
   assert.match(resultPage, /title: meta\.title/);
-  assert.match(resultPage, /alternates: \{ canonical: meta\.url \}/);
+  assert.match(resultPage, /canonical: meta\.url, languages: \{ 'en-US': meta\.url, 'es-MX': es, 'x-default': meta\.url \}/);
+  assert.match(resultPage, /: \{ canonical: meta\.url \}/, 'a result with no Spanish twin keeps its plain canonical');
   assert.match(resultPage, /openGraph: \{\s*title: meta\.ogTitle,\s*description: meta\.description,\s*url: meta\.url,/);
   assert.match(resultPage, /images: \[\{ url: meta\.image, \.\.\.SHARE_CARD, alt: meta\.imageAlt \}\]/);
   assert.match(resultPage, /card: 'summary_large_image'/);

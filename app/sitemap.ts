@@ -86,6 +86,17 @@ const STATIC_ROUTES: StaticRoute[] = [
     priority: 0.8,
   },
   {
+    path: '/que-estilo-de-tatuaje-va-contigo',
+    sources: [
+      'app/que-estilo-de-tatuaje-va-contigo/page.tsx',
+      'app/que-estilo-de-tatuaje-va-contigo/TestDeEstilo.tsx',
+      'lib/styleQuiz.js',
+      'lib/styleQuizEs.js',
+    ],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/donde-duele-mas-tatuarse',
     sources: [
       'app/donde-duele-mas-tatuarse/page.tsx',
