@@ -26,6 +26,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'blogs', label: 'Blogs', href: '/admin/blogs', icon: '📝' },
   { key: 'bugs', label: 'Bug Reports', href: '/admin/bugs', icon: '🐛' },
   { key: 'crm', label: 'CRM', href: '/admin/crm', icon: '🤝' },
+  { key: 'instagram-artists', label: 'Instagram Artists', href: '/admin/instagram-artists', icon: '📸' },
   { key: 'roadmap', label: 'Roadmap', href: '/admin/roadmap', icon: '🗺️' },
   { key: 'users', label: 'Users', href: '/admin/users', icon: '👥' },
   { key: 'waitlist', label: 'Waitlist', href: '/admin/waitlist', icon: '📋' },
@@ -43,7 +44,7 @@ export default function Sidebar({ active }: SidebarProps) {
         {NAV_ITEMS.map((item) => {
           const isActive = item.key === active;
           const classes = isActive
-            ? 'text-violet-400 bg-violet-600/10 border border-violet-600/20'
+            ? 'text-white bg-[linear-gradient(135deg,#2B5876,#000000)] border border-white/20'
             : 'text-white/50 hover:text-white hover:bg-white/[0.04] border border-transparent';
           return (
             <Link
