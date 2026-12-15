@@ -1,0 +1,14 @@
+export declare const BRAND: { orange: string; red: string; blue: string; white: string };
+export declare const WARM_GRADIENT: string;
+export declare const BLUE_TINTS: Record<number, string>;
+export declare function blueTint(t: number): string;
+export declare const PAIN_PAINTS: Record<'low' | 'low-moderate' | 'moderate' | 'moderate-high' | 'high', string>;
+export declare const STAGE_PAINTS: string[];
+export declare function isGradient(paint: string): boolean;
+export declare function solidOf(paint: string): string;
+export declare function paintStyle(paint: string): { backgroundImage: string } | { backgroundColor: string };
+export declare const SVG_WARM_ID: string;
+export declare function svgFill(paint: string, warmId?: string): string;
+export declare const WARM_TINT: string;
+export declare const WARM_TINT_STRONG: string;
+export declare const MARKERS: { todo: string; avoid: string; now: string; doctor: string; check: string };

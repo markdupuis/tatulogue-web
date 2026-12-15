@@ -8,6 +8,7 @@ import { faqSchema, jsonLd } from '@/lib/cities';
 import { READ_ON, SOURCES, STAGES, WARNINGS, citedSources, healingFaq } from '@/lib/healingTimeline';
 import HealingTimeline from './HealingTimeline';
 import SourcedList, { STAGE_COLOURS, SourceLinks } from './SourcedList';
+import { MARKERS, WARM_TINT_STRONG, paintStyle } from '@/lib/chartColours';
 
 const SITE_URL = 'https://tatulogue.com';
 const HEAL_PATH = '/tattoo-healing-timeline';
@@ -77,10 +78,13 @@ function pageSchema() {
   };
 }
 
-const WARNING_STYLE: Record<string, { border: string; bg: string; dot: string }> = {
-  now: { border: 'border-[#f12711]/60', bg: 'bg-[#f12711]/[0.10]', dot: '#f12711' },
-  doctor: { border: 'border-[#f5641a]/45', bg: 'bg-[#f5641a]/[0.06]', dot: '#f5641a' },
-  check: { border: 'border-white/[0.10]', bg: 'bg-white/[0.03]', dot: '#F5AF19' },
+// The warning boxes, strongest first: a wash of the orange-to-red gradient for
+// "get help now", orange for "see a doctor", white for "check with your
+// artist" (lib/chartColours.js). No flat red.
+const WARNING_STYLE: Record<string, { border: string; bg: string; tint?: string; dot: string }> = {
+  now: { border: 'border-[#F48D17]/60', bg: '', tint: WARM_TINT_STRONG, dot: MARKERS.now },
+  doctor: { border: 'border-[#F48D17]/35', bg: 'bg-[#F48D17]/[0.05]', dot: MARKERS.doctor },
+  check: { border: 'border-white/[0.10]', bg: 'bg-white/[0.03]', dot: MARKERS.check },
 };
 
 export default function TattooHealingTimelinePage() {
@@ -143,7 +147,7 @@ export default function TattooHealingTimelinePage() {
             {WARNINGS.map(w => {
               const st = WARNING_STYLE[w.level];
               return (
-                <div key={w.level} className={`rounded-2xl border ${st.border} ${st.bg} p-6`}>
+                <div key={w.level} className={`rounded-2xl border ${st.border} ${st.bg} p-6`} style={st.tint ? { backgroundImage: st.tint } : undefined}>
                   <h3 className="font-display text-xl font-black tracking-tight mb-2">{w.title}</h3>
                   <p className="text-white/70 text-sm leading-relaxed mb-4">
                     {w.lead}
@@ -185,7 +189,7 @@ export default function TattooHealingTimelinePage() {
             {STAGES.map((s, i) => (
               <li key={s.id} id={s.id} className="scroll-mt-24 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                  <span className="inline-block w-3 h-3 rounded-full self-center" style={{ backgroundColor: STAGE_COLOURS[i] }} aria-hidden />
+                  <span className="inline-block w-3 h-3 rounded-full self-center" style={paintStyle(STAGE_COLOURS[i])} aria-hidden />
                   <h3 className="font-display text-xl font-black tracking-tight">
                     {s.label}: {s.name}
                   </h3>
@@ -198,11 +202,11 @@ export default function TattooHealingTimelinePage() {
                   </div>
                   <div>
                     <h4 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Do</h4>
-                    <SourcedList lines={s.todo} marker="#7fb39a" />
+                    <SourcedList lines={s.todo} marker={MARKERS.todo} />
                   </div>
                   <div>
                     <h4 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Avoid</h4>
-                    <SourcedList lines={s.avoid} marker="#f12711" />
+                    <SourcedList lines={s.avoid} marker={MARKERS.avoid} />
                   </div>
                 </div>
               </li>

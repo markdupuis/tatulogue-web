@@ -18,9 +18,25 @@ import {
   vote,
   type BodyView,
 } from '@/lib/painChart';
+import { BRAND, SVG_WARM_ID, paintStyle, svgFill } from '@/lib/chartColours';
 
 const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 export const SKIN = '#2a2a3a';
+
+/**
+ * The owner's orange-to-red gradient as an SVG paint, for the spots at the
+ * "High" level (lib/chartColours.js). Each body map has its own id.
+ */
+export function WarmDefs({ id }: { id: string }) {
+  return (
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={BRAND.orange} />
+        <stop offset="1" stopColor={BRAND.red} />
+      </linearGradient>
+    </defs>
+  );
+}
 const VOTE_WORD: Record<number, string> = { 1: 'lower', 2: 'middle', 3: 'higher' };
 
 export type Shape =
@@ -142,6 +158,7 @@ function BodyMap({
         role="group"
         aria-label={view === 'front' ? 'Body map, front' : 'Body map, back'}
       >
+        <WarmDefs id={`${SVG_WARM_ID}-${view}`} />
         {OUTLINE.map((s, i) => (
           <ShapeEl key={`o${i}`} s={s} fill={SKIN} stroke="#07070d" strokeWidth={1.5} />
         ))}
@@ -176,7 +193,7 @@ function BodyMap({
                   <ShapeEl
                     key={i}
                     s={s}
-                    fill={level.colour}
+                    fill={svgFill(level.paint, `${SVG_WARM_ID}-${view}`)}
                     stroke="#07070d"
                     strokeWidth={1.5}
                     opacity={on ? 1 : 0.82}
@@ -208,7 +225,7 @@ function LevelScale({ n }: { n: number }) {
         <span
           key={l.id}
           className="h-2 flex-1 rounded-full"
-          style={{ backgroundColor: l.n <= n ? l.colour : 'rgba(255,255,255,0.08)' }}
+          style={l.n <= n ? paintStyle(l.paint) : { backgroundColor: 'rgba(255,255,255,0.08)' }}
         />
       ))}
     </div>
@@ -242,7 +259,7 @@ export default function PainChart({ appHref }: { appHref: string }) {
         <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-white/60" aria-label="Pain levels">
           {LEVELS.map(l => (
             <li key={l.id} className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-3 rounded-sm" style={{ backgroundColor: l.colour }} aria-hidden />
+              <span className="inline-block w-3 h-3 rounded-sm" style={paintStyle(l.paint)} aria-hidden />
               {l.label}
             </li>
           ))}
@@ -260,7 +277,7 @@ export default function PainChart({ appHref }: { appHref: string }) {
           <div className="flex items-center gap-3 mb-3">
             <span
               className="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-[#07070d]"
-              style={{ backgroundColor: level.colour }}
+              style={paintStyle(level.paint)}
             >
               {level.label}
             </span>
@@ -338,7 +355,7 @@ export default function PainChart({ appHref }: { appHref: string }) {
                             : 'border-white/10 bg-white/[0.03] text-white/75 hover:border-white/30 hover:text-white'
                         }`}
                       >
-                        <span className="inline-block w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: l.colour }} aria-hidden />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full shrink-0" style={paintStyle(l.paint)} aria-hidden />
                         {s.label}
                         <span className="sr-only">: {l.label}</span>
                       </button>

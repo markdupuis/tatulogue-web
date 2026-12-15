@@ -3,9 +3,14 @@
 // by the interactive timeline alike.
 
 import { SOURCES, type SourcedLine } from '@/lib/healingTimeline';
+import { STAGE_PAINTS, paintStyle } from '@/lib/chartColours';
 
-/** One colour per stage, from angry red on day 0 to calm blue once healed. */
-export const STAGE_COLOURS = ['#f12711', '#f5641a', '#F5AF19', '#c9c46a', '#7fb39a', '#9db8d4'];
+/**
+ * One paint per stage, from the warm orange-to-red gradient on day 0 to the
+ * calm brand blue once healed (lib/chartColours.js, where each comes from).
+ * The first is a CSS gradient: draw these with paintStyle(), not as a colour.
+ */
+export const STAGE_COLOURS = STAGE_PAINTS;
 
 export function SourceLinks({ src }: { src: SourcedLine['src'] }) {
   return (
@@ -31,7 +36,7 @@ export default function SourcedList({
   className = '',
 }: {
   lines: SourcedLine[];
-  /** Colour of the bullet. */
+  /** Paint of the bullet: a colour or a CSS gradient. */
   marker: string;
   className?: string;
 }) {
@@ -39,7 +44,7 @@ export default function SourcedList({
     <ul className={`space-y-2.5 ${className}`}>
       {lines.map(l => (
         <li key={l.text} className="flex gap-2.5 leading-relaxed">
-          <span className="mt-[0.55em] inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: marker }} aria-hidden />
+          <span className="mt-[0.55em] inline-block w-1.5 h-1.5 rounded-full shrink-0" style={paintStyle(marker)} aria-hidden />
           <span>
             {l.text}
             <SourceLinks src={l.src} />

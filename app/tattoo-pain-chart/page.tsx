@@ -17,6 +17,7 @@ import {
   scoreSpread,
 } from '@/lib/painChart';
 import PainChart from './PainChart';
+import { paintStyle } from '@/lib/chartColours';
 
 const SITE_URL = 'https://tatulogue.com';
 const PAIN_PATH = '/tattoo-pain-chart';
@@ -160,7 +161,7 @@ export default function TattooPainChartPage() {
                     <tr key={s.id} className="border-t border-white/[0.06]">
                       <td className="px-4 py-3 font-semibold">{s.label}</td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={{ backgroundColor: l.colour }} aria-hidden />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={paintStyle(l.paint)} aria-hidden />
                         {l.label}
                       </td>
                       <td className="px-4 py-3 text-white/60 tabular-nums">

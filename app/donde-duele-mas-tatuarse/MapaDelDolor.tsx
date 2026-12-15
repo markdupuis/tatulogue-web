@@ -21,7 +21,8 @@ import {
   vote,
 } from '@/lib/painChartEs';
 import type { BodyView } from '@/lib/painChart';
-import { BACK, FRONT, OUTLINE, SKIN, ShapeEl } from '../tattoo-pain-chart/PainChart';
+import { BACK, FRONT, OUTLINE, SKIN, ShapeEl, WarmDefs } from '../tattoo-pain-chart/PainChart';
+import { SVG_WARM_ID, paintStyle, svgFill } from '@/lib/chartColours';
 
 const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
 
@@ -49,6 +50,7 @@ function MapaCuerpo({
         role="group"
         aria-label={view === 'front' ? 'Mapa del cuerpo, de frente' : 'Mapa del cuerpo, de espalda'}
       >
+        <WarmDefs id={`${SVG_WARM_ID}-${view}`} />
         {OUTLINE.map((s, i) => (
           <ShapeEl key={`o${i}`} s={s} fill={SKIN} stroke="#07070d" strokeWidth={1.5} />
         ))}
@@ -83,7 +85,7 @@ function MapaCuerpo({
                   <ShapeEl
                     key={i}
                     s={s}
-                    fill={level.colour}
+                    fill={svgFill(level.paint, `${SVG_WARM_ID}-${view}`)}
                     stroke="#07070d"
                     strokeWidth={1.5}
                     opacity={on ? 1 : 0.82}
@@ -114,7 +116,7 @@ function Escala({ n }: { n: number }) {
         <span
           key={l.id}
           className="h-2 flex-1 rounded-full"
-          style={{ backgroundColor: l.n <= n ? l.colour : 'rgba(255,255,255,0.08)' }}
+          style={l.n <= n ? paintStyle(l.paint) : { backgroundColor: 'rgba(255,255,255,0.08)' }}
         />
       ))}
     </div>
@@ -148,7 +150,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
         <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-white/60" aria-label="Niveles de dolor">
           {LEVELS.map(l => (
             <li key={l.id} className="flex items-center gap-1.5">
-              <span className="inline-block w-3 h-3 rounded-sm" style={{ backgroundColor: l.colour }} aria-hidden />
+              <span className="inline-block w-3 h-3 rounded-sm" style={paintStyle(l.paint)} aria-hidden />
               {l.label}
             </li>
           ))}
@@ -166,7 +168,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
           <div className="flex items-center gap-3 mb-3">
             <span
               className="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-[#07070d]"
-              style={{ backgroundColor: level.colour }}
+              style={paintStyle(level.paint)}
             >
               {level.label}
             </span>
@@ -244,7 +246,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
                             : 'border-white/10 bg-white/[0.03] text-white/75 hover:border-white/30 hover:text-white'
                         }`}
                       >
-                        <span className="inline-block w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: l.colour }} aria-hidden />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full shrink-0" style={paintStyle(l.paint)} aria-hidden />
                         {s.label}
                         <span className="sr-only">: {l.label}</span>
                       </button>

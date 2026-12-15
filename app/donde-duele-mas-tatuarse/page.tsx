@@ -18,6 +18,7 @@ import {
   scoreSpread,
 } from '@/lib/painChartEs';
 import MapaDelDolor from './MapaDelDolor';
+import { paintStyle } from '@/lib/chartColours';
 
 // The Spanish (Mexico) tattoo pain chart, for tattoo fans in Mexico. The
 // English chart is /tattoo-pain-chart; the two name each other with hreflang,
@@ -175,7 +176,7 @@ export default function DondeDueleMasTatuarsePage() {
                       <tr key={s.id} className="border-t border-white/[0.06]">
                         <td className="px-4 py-3 font-semibold">{s.label}</td>
                         <td className="px-4 py-3 whitespace-nowrap">
-                          <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={{ backgroundColor: l.colour }} aria-hidden />
+                          <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={paintStyle(l.paint)} aria-hidden />
                           {l.label}
                         </td>
                         <td className="px-4 py-3 text-white/60 tabular-nums">

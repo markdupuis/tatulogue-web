@@ -19,6 +19,7 @@ import {
   stageFor,
 } from '@/lib/healingTimelineEs';
 import ListaConFuentes, { STAGE_COLOURS, SourceLinks } from './ListaConFuentes';
+import { BRAND, MARKERS, WARM_TINT, isGradient, paintStyle, solidOf } from '@/lib/chartColours';
 
 const QUICK: { label: string; days: number }[] = [
   { label: 'Hoy', days: 0 },
@@ -60,7 +61,8 @@ export default function LineaDeTiempo({ appHref }: { appHref: string }) {
   const tooOld = day !== null && day > MAX_DAYS;
   const stage = day !== null && !future && !tooOld ? stageFor(day) : null;
   const stageIndex = stage ? STAGES.indexOf(stage) : -1;
-  const colour = stageIndex >= 0 ? STAGE_COLOURS[stageIndex] : '#F5AF19';
+  const paint = stageIndex >= 0 ? STAGE_COLOURS[stageIndex] : BRAND.white;
+  const warm = isGradient(paint);
   const emergency = WARNINGS.find(w => w.level === 'now');
   const urgent = WARNINGS.find(w => w.level === 'doctor');
 
@@ -160,7 +162,7 @@ export default function LineaDeTiempo({ appHref }: { appHref: string }) {
                 >
                   <span
                     className={`block h-2 rounded-full transition-opacity ${on ? 'opacity-100' : stageIndex >= 0 && i < stageIndex ? 'opacity-60' : 'opacity-25 group-hover:opacity-50'}`}
-                    style={{ backgroundColor: STAGE_COLOURS[i] }}
+                    style={paintStyle(STAGE_COLOURS[i])}
                     aria-hidden
                   />
                   <span className={`mt-2 block text-[10px] sm:text-xs leading-tight ${on ? 'text-white font-semibold' : 'text-white/45'}`} aria-hidden>
@@ -189,8 +191,8 @@ export default function LineaDeTiempo({ appHref }: { appHref: string }) {
             Eso fue hace más de diez años. Revisa la fecha, o mira la última etapa más abajo.
           </p>
         ) : stage && day !== null ? (
-          <div className="rounded-2xl border bg-white/[0.03] p-6 sm:p-8" style={{ borderColor: `${colour}55` }}>
-            <p className="text-xs uppercase tracking-[0.2em] mb-2" style={{ color: colour }}>
+          <div className="rounded-2xl border bg-white/[0.03] p-6 sm:p-8" style={{ borderColor: `${solidOf(paint)}55` }}>
+            <p className={`text-xs uppercase tracking-[0.2em] mb-2 ${warm ? 'tl-text-warm' : ''}`} style={warm ? undefined : { color: paint }}>
               {dayLabel(day)}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight mb-2">{stage.name}</h2>
@@ -200,20 +202,20 @@ export default function LineaDeTiempo({ appHref }: { appHref: string }) {
             <div className="grid gap-7 md:grid-cols-3 text-sm text-white/75">
               <div>
                 <h3 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Normal en esta etapa</h3>
-                <ListaConFuentes lines={stage.normal} marker={colour} />
+                <ListaConFuentes lines={stage.normal} marker={paint} />
               </div>
               <div>
                 <h3 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Qué hacer</h3>
-                <ListaConFuentes lines={stage.todo} marker="#7fb39a" />
+                <ListaConFuentes lines={stage.todo} marker={MARKERS.todo} />
               </div>
               <div>
                 <h3 className="text-xs uppercase tracking-[0.2em] text-white/45 mb-3">Qué evitar</h3>
-                <ListaConFuentes lines={stage.avoid} marker="#f12711" />
+                <ListaConFuentes lines={stage.avoid} marker={MARKERS.avoid} />
               </div>
             </div>
 
             {emergency && urgent && (
-              <div className="mt-8 rounded-xl border border-[#f12711]/40 bg-[#f12711]/[0.07] p-5 text-sm">
+              <div className="mt-8 rounded-xl border border-[#F48D17]/40 p-5 text-sm" style={{ backgroundImage: WARM_TINT }}>
                 <p className="font-semibold text-white mb-2">No es normal en ninguna etapa</p>
                 <p className="text-white/80 leading-relaxed mb-4">
                   <strong className="text-white">{emergency.title}</strong> si ves una reacción en tu tatuaje y tienes
@@ -234,14 +236,14 @@ export default function LineaDeTiempo({ appHref }: { appHref: string }) {
                         <SourceLinks src={g.local.src} />
                       </p>
                     )}
-                    <ListaConFuentes lines={g.items} marker="#f12711" className="text-white/75" />
+                    <ListaConFuentes lines={g.items} marker={MARKERS.now} className="text-white/75" />
                   </div>
                 ))}
                 <p className="text-white/80 leading-relaxed mb-2">
                   <strong className="text-white">{urgent.title}</strong> ante cualquier signo de infección:
                   <SourceLinks src={urgent.leadSrc} />
                 </p>
-                <ListaConFuentes lines={urgent.items} marker="#f5641a" className="text-white/75" />
+                <ListaConFuentes lines={urgent.items} marker={MARKERS.doctor} className="text-white/75" />
                 <p className="mt-4">
                   <a href="#senales" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white underline underline-offset-2">
                     Todas las señales de alerta, y cuándo llamar a tu tatuador

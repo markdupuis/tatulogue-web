@@ -16,16 +16,6 @@ const files = execSync('git ls-files app components lib src', { encoding: 'utf8'
   .filter((f) => /\.(tsx|ts|js|mjs|css)$/.test(f))
   .filter((f) => !/^(app|components)\/admin\//.test(f)); // staff-only pages
 
-// The healing-timeline charts colour their six stages on a scale of their own;
-// that data palette is a separate piece of work, not a button or link colour.
-const CHART_PALETTE_FILES = new Set([
-  'app/tattoo-healing-timeline/SourcedList.tsx',
-  'app/tattoo-healing-timeline/HealingTimeline.tsx',
-  'app/tattoo-healing-timeline/page.tsx',
-  'app/proceso-de-cicatrizacion-de-un-tatuaje/LineaDeTiempo.tsx',
-  'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
-]);
-
 const BANNED = [
   [/#F5AF19/i, 'amber #F5AF19'],
   [/245,\s*175,\s*25/, 'amber rgba(245,175,25)'],
@@ -34,12 +24,15 @@ const BANNED = [
   [/#9db8d4/i, 'light blue #9db8d4'],
   [/#8ea4cf|#b9c6e6|#9fb6dd/i, 'light blue link colour'],
   [/text-\[#F12711\]/i, 'flat red text'],
+  // The charts' old data scales: green, lime, yellow, amber-orange and flat red
+  // (pain chart), red-orange, olive, sage and light blue (healing timeline).
+  [/#3FB68B|#9ACD5A|#F5C542|#F39C34|#D1281C/i, 'old pain chart colour'],
+  [/#f5641a|#c9c46a|#7fb39a/i, 'old healing timeline colour'],
 ];
 
 test('no amber, violet or light-blue colour, and no flat red text, in the site code', () => {
   const hits = [];
   for (const f of files) {
-    if (CHART_PALETTE_FILES.has(f)) continue;
     const lines = readFileSync(f, 'utf8').split('\n');
     lines.forEach((line, i) => {
       if (/^\s*(\/\/|\*)/.test(line)) return; // comments may name the old values
@@ -58,7 +51,6 @@ const TAILWIND_HUE = /(?:^|[\s'"`:])(?:text|bg|border(?:-[trblxy])?|from|via|to|
 test('no Tailwind colour names (amber, yellow, violet and the rest) in the site code', () => {
   const hits = [];
   for (const f of files) {
-    if (CHART_PALETTE_FILES.has(f)) continue;
     const lines = readFileSync(f, 'utf8').split('\n');
     lines.forEach((line, i) => {
       if (/^\s*(\/\/|\*)/.test(line)) return;
@@ -190,4 +182,122 @@ test('warm buttons are orange to red with black text', () => {
 test('the header wordmark is white', () => {
   const chrome = readFileSync('components/site/SiteChrome.tsx', 'utf8');
   assert.match(chrome, /text-white">TATULOGUE</);
+});
+
+// Red only ever shows as the end of the orange-to-red gradient: a line of code
+// that names the brand red (#F12711 or rgba(241,39,17)) must be drawing a
+// gradient, an SVG gradient stop, or be the palette's own definition of it.
+test('no flat red anywhere: the brand red appears only inside a gradient', () => {
+  const hits = [];
+  for (const f of files) {
+    readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      if (/^\s*(\/\/|\*)/.test(line)) return;
+      if (!/#F12711|241,\s*39,\s*17/i.test(line)) return;
+      if (/gradient|stopColor|^\s*red: '#F12711',$/.test(line)) return;
+      hits.push(`${f}:${i + 1} ${line.trim().slice(0, 100)}`);
+    });
+  }
+  assert.deepEqual(hits, []);
+});
+
+// The pain chart's levels and the healing timeline's stages (lib/chartColours.js,
+// used by lib/painChart.js and app/tattoo-healing-timeline/SourcedList.tsx, in
+// both languages).
+const chart = await import('../lib/chartColours.js');
+const painChart = await import('../lib/painChart.js');
+const WARM = 'linear-gradient(135deg, #F48D17, #F12711)';
+const BRAND_SOLIDS = ['#F48D17', '#FFFFFF'];
+// A gradient is judged by both its ends; a colour by itself.
+const ends = (paint) => (paint === WARM ? ['#F48D17', '#F12711'] : [paint]);
+
+test('every chart colour is a brand colour, the warm gradient, or the brand blue mixed with white', () => {
+  for (const [t, hex] of Object.entries(chart.BLUE_TINTS)) assert.equal(chart.blueTint(Number(t)), hex, `blue + ${t} white`);
+  const tints = Object.values(chart.BLUE_TINTS);
+  const paints = [...Object.values(chart.PAIN_PAINTS), ...chart.STAGE_PAINTS, ...Object.values(chart.MARKERS)];
+  for (const p of paints) {
+    assert.ok(p === WARM || BRAND_SOLIDS.includes(p) || tints.includes(p), `${p} is not from the brand`);
+  }
+  assert.equal(chart.WARM_GRADIENT, WARM);
+  // The pain chart's levels take their paint from here, in order, low to high.
+  assert.deepEqual(painChart.LEVELS.map((l) => l.paint), Object.values(chart.PAIN_PAINTS));
+  assert.deepEqual(painChart.LEVELS.map((l) => l.id), Object.keys(chart.PAIN_PAINTS));
+});
+
+test('every chart colour reads on the black page, also under the badge\'s dark text', () => {
+  const hits = [];
+  for (const p of [...Object.values(chart.PAIN_PAINTS), ...chart.STAGE_PAINTS]) {
+    for (const stop of ends(p)) {
+      for (const ground of GROUNDS) {
+        const ratio = contrast(stop, ground);
+        if (ratio < 4.5) hits.push(`${stop} on ${ground} is ${ratio.toFixed(2)}:1`);
+      }
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
+// Colour blindness: the steps must stay apart for the two common red-green
+// kinds (deuteranopia, protanopia) and for tritanopia. Each colour is run
+// through the Machado, Oliveira and Fernandes (2009) full-severity simulation
+// and compared in CIELAB; a gradient counts by its own mean colour. Any two
+// steps must differ by at least 10 (about twice what most people notice).
+const linear = (h) => hexToRgb(h).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+const CVD = {
+  none: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+  deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  tritanopia: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+};
+const toLab = ([r, g, b]) => {
+  const X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047;
+  const Y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883;
+  const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
+};
+const seen = (paint, kind) => {
+  const cols = ends(paint).map(linear);
+  const mean = [0, 1, 2].map((i) => cols.reduce((a, c) => a + c[i], 0) / cols.length);
+  const m = CVD[kind];
+  return toLab(m.map((row) => Math.min(1, Math.max(0, row[0] * mean[0] + row[1] * mean[1] + row[2] * mean[2]))));
+};
+
+test('the chart steps stay apart for colour-blind readers too', () => {
+  const hits = [];
+  for (const [name, scale] of [['pain levels', Object.values(chart.PAIN_PAINTS)], ['healing stages', chart.STAGE_PAINTS]]) {
+    for (const kind of Object.keys(CVD)) {
+      for (let i = 0; i < scale.length; i++) {
+        for (let j = i + 1; j < scale.length; j++) {
+          const d = Math.hypot(...seen(scale[i], kind).map((v, k) => v - seen(scale[j], kind)[k]));
+          if (d < 10) hits.push(`${name}, ${kind}: ${scale[i]} and ${scale[j]} differ by ${d.toFixed(1)}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('the charts draw their levels with the paint helpers, so the gradient shows', () => {
+  for (const f of [
+    'app/tattoo-pain-chart/PainChart.tsx',
+    'app/donde-duele-mas-tatuarse/MapaDelDolor.tsx',
+    'app/tattoo-pain-chart/page.tsx',
+    'app/donde-duele-mas-tatuarse/page.tsx',
+    'app/tattoo-healing-timeline/SourcedList.tsx',
+    'app/tattoo-healing-timeline/HealingTimeline.tsx',
+    'app/tattoo-healing-timeline/page.tsx',
+    'app/proceso-de-cicatrizacion-de-un-tatuaje/ListaConFuentes.tsx',
+    'app/proceso-de-cicatrizacion-de-un-tatuaje/LineaDeTiempo.tsx',
+    'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
+  ]) {
+    const s = readFileSync(f, 'utf8');
+    // A gradient set as backgroundColor or as an SVG fill draws nothing.
+    assert.doesNotMatch(s, /backgroundColor:\s*(l|level)\.(paint|colour)|backgroundColor:\s*(STAGE_COLOURS|marker|colour)\b/, f);
+    assert.doesNotMatch(s, /fill=\{level\.(paint|colour)\}/, f);
+  }
+  for (const f of ['app/tattoo-pain-chart/PainChart.tsx', 'app/donde-duele-mas-tatuarse/MapaDelDolor.tsx']) {
+    const s = readFileSync(f, 'utf8');
+    assert.match(s, /<WarmDefs id=\{`\$\{SVG_WARM_ID\}-\$\{view\}`\} \/>/, f);
+    assert.match(s, /fill=\{svgFill\(level\.paint, `\$\{SVG_WARM_ID\}-\$\{view\}`\)\}/, f);
+  }
 });
