@@ -200,6 +200,7 @@ export default function ShopKitPage() {
         <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 sm:p-12">
           <AppCta
             tag={{ medium: 'shop_kit', campaign: 'shop_kit_page' }}
+            src="shop_kit_page"
             placement="shop_kit_end"
             heading="Not on Tatulogue yet?"
             body="Make your profile before the cards go out, so the clients who scan can find you. Free on iPhone, Android and the web."
