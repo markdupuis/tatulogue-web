@@ -31,6 +31,10 @@ export interface Product {
   // view buttons get visible captions; when unset the image is the chest
   // mark and the buttons look as they always have.
   detail_label?: string;
+  // Printful's own picture of the shirt seen from behind (a back-print tee).
+  // When set, the product view gets a Back view of the real shirt, and the
+  // flat back print stays as a close-up, labelled Print.
+  back_image?: string;
 }
 
 const GRAD_BLUE = 'linear-gradient(135deg, #2B5876, #000000)';
@@ -876,10 +880,11 @@ function ProductDetail({
   const [size, setSize] = useState(sizes[0] ?? '');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  // Open on the view the product card showed: the back print for a tee
-  // whose design is on the back, the garment otherwise.
-  const [view, setView] = useState<'garment' | 'detail'>(
-    product.detail_label && product.detail_image ? 'detail' : 'garment'
+  // A tee whose design is on the back opens on its back: the shirt seen
+  // from behind where Printful's picture of it exists, else the back print
+  // the product card showed. Other products open on the garment.
+  const [view, setView] = useState<'garment' | 'back' | 'detail'>(
+    product.back_image ? 'back' : product.detail_label && product.detail_image ? 'detail' : 'garment'
   );
 
   useEffect(() => {
@@ -951,12 +956,23 @@ function ProductDetail({
   // that would show the back.
   const garmentSrc = variant?.image || product.thumbnail;
   const hasOwnFront = Boolean(garmentSrc) && garmentSrc !== product.detail_image;
-  const views: { key: 'garment' | 'detail'; label: string }[] = product.detail_image && hasOwnFront
+  // With a picture of the shirt's back, Back shows that shirt and the flat
+  // print becomes a close-up called Print.
+  const backSrc = hasOwnFront ? product.back_image : undefined;
+  const views: { key: 'garment' | 'back' | 'detail'; label: string }[] = product.detail_image && hasOwnFront
     ? [
         { key: 'garment', label: 'Front' },
-        { key: 'detail', label: product.detail_label || 'The mark' },
+        ...(backSrc ? [{ key: 'back' as const, label: 'Back' }] : []),
+        { key: 'detail', label: backSrc ? 'Print' : product.detail_label || 'The mark' },
       ]
     : [];
+  function viewSrc(key: 'garment' | 'back' | 'detail'): string | undefined {
+    if (key === 'detail') return product.detail_image;
+    if (key === 'back' && backSrc) return backSrc;
+    return variant?.image || product.thumbnail;
+  }
+  const showsBack = view === 'back' && Boolean(backSrc);
+  const showsPrint = !showsBack && (view === 'detail' || view === 'back' || !hasOwnFront) && Boolean(product.detail_image);
   const detailAlt = labelledDetail
     ? `${product.detail_label} print of ${product.name}`
     : `The blackletter T printed on the ${product.name}`;
@@ -984,9 +1000,15 @@ function ProductDetail({
           <div className="p-3 sm:p-4 md:pr-0 md:sticky md:top-0 md:self-start">
             <div
               className="relative aspect-[5/4] md:aspect-square rounded-2xl overflow-hidden"
-              style={{ background: view === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
+              style={{ background: showsPrint ? '#07070d' : GARMENT_BACKDROP }}
             >
-              {(view === 'detail' || !hasOwnFront) && product.detail_image ? (
+              {showsBack ? (
+                <img
+                  src={backSrc}
+                  alt={`${product.name}, back`}
+                  className="absolute inset-0 w-full h-full object-contain p-6 sm:p-10"
+                />
+              ) : showsPrint ? (
                 <img
                   src={product.detail_image}
                   alt={detailAlt}
@@ -1017,7 +1039,7 @@ function ProductDetail({
                       style={{ background: v.key === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
                     >
                       <img
-                        src={v.key === 'detail' ? product.detail_image : variant.image || product.thumbnail}
+                        src={viewSrc(v.key)}
                         alt=""
                         className={`w-full h-full object-contain ${
                           v.key === 'detail' ? (labelledDetail ? 'p-1' : 'p-4') : 'p-1.5'
