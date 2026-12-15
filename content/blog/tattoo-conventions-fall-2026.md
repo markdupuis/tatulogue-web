@@ -8,7 +8,7 @@ category: culture
 tags: [tattoo-conventions-2026, tattoo-conventions, tattoo-convention-guide, fall-2026, tattoo-events]
 featured: false
 coverImage: "/images/blog/tattoo-conventions-fall-2026.jpg"
-coverAlt: "Tattoo convention floor with rows of artist booths and a crowd, fall 2026 guide"
+coverAlt: "Fall 2026 tattoo conventions cover: the title beside a calendar with show days marked and an admit-one ticket"
 readTime: 8
 ---
 

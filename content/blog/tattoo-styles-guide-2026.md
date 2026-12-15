@@ -121,7 +121,7 @@ Solid black work should behave the way we described under blackwork, though we f
 
 ## New School
 
-![Forearm tattoo of a cartoon girl in large glasses and a green beanie in saturated colors](/images/blog/tattoo-styles-guide-2026-10.jpg)
+![Illustration of the words NEW SCHOOL in bubble letters with heavy black and white outlines on a cartoon burst, showing the style's loud outlines and fills](/images/blog/tattoo-styles-guide-2026-10.jpg)
 
 [Wikipedia's new school entry](https://en.wikipedia.org/wiki/New_school_%28tattoo%29) describes it as heavy outlines, vivid colours and exaggerated depictions of the subject, compared to cartooning and graffiti art, with hip hop themes like jagged edges and bubble letters. It contrasts the bright colour range with old school's restricted palette. Sources disagree on when it started, anywhere from the 1970s to the 1990s.
 
