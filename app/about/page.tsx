@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HeaderJoinButton } from '@/components/site/SiteChrome';
-import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/about' },
@@ -10,7 +8,8 @@ export const metadata: Metadata = {
     'Tatulogue is a social platform that connects clients and enthusiasts with their local tattoo artists — find a tattooer by style and location, in one touch.',
 };
 
-const FIRE_GRADIENT = 'linear-gradient(135deg, #F48D17, #F12711)';
+const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
+const FIRE_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
 
 const FEATURES = [
   {
@@ -28,7 +27,7 @@ const FEATURES = [
   {
     name: 'Articles',
     detail:
-      'A community forum organized by Topic — Best Practices, Tutorials, Guest Spots.',
+      'A community forum organized by Topic — Best Practices, Tutorials, Guest Spots — with exclusive Topics for verified artists.',
   },
   {
     name: 'Search',
@@ -61,17 +60,17 @@ export default function AboutPage() {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <InlineStyle css={`
+      <style>{`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-      `} />
+      `}</style>
 
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
@@ -79,18 +78,26 @@ export default function AboutPage() {
               <Link href="/about" className="text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
-            <HeaderJoinButton />
+            <a
+              href="https://app.tatulogue.com"
+              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+            >
+              Join Tatulogue
+            </a>
           </nav>
         </div>
       </header>
 
       <div className="max-w-3xl mx-auto px-6 pt-28 pb-10">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase mb-4 tl-text-warm">
+        <p
+          className="text-xs font-bold tracking-[0.2em] uppercase mb-4 bg-clip-text text-transparent"
+          style={{ backgroundImage: BLUE_GRADIENT }}
+        >
           A catalog for tattoos
         </p>
         <h1 className="text-4xl sm:text-5xl font-black leading-[1.05] mb-5">
           There&apos;s an app for every industry. Somehow not one for{' '}
-          <span className="tl-text-warm">
+          <span className="bg-clip-text text-transparent" style={{ backgroundImage: BLUE_GRADIENT }}>
             finding a tattoo artist.
           </span>
         </h1>
@@ -137,7 +144,10 @@ export default function AboutPage() {
         <div className="grid gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature) => (
             <div key={feature.name} className="bg-[#07070d] p-6">
-              <h3 className="text-sm font-black uppercase tracking-wider mb-2 text-white">
+              <h3
+                className="text-sm font-black uppercase tracking-wider mb-2 bg-clip-text text-transparent"
+                style={{ backgroundImage: BLUE_GRADIENT }}
+              >
                 {feature.name}
               </h3>
               <p className="text-white/50 text-sm leading-relaxed">{feature.detail}</p>
@@ -161,7 +171,10 @@ export default function AboutPage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-6 py-8">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase mb-3 tl-text-warm">
+        <p
+          className="text-xs font-bold tracking-[0.2em] uppercase mb-3 bg-clip-text text-transparent"
+          style={{ backgroundImage: BLUE_GRADIENT }}
+        >
           Who&apos;s building it
         </p>
         <h2 className="text-3xl sm:text-4xl font-black mb-10">The Team</h2>
@@ -180,7 +193,10 @@ export default function AboutPage() {
                 className="w-full aspect-square rounded-xl object-cover grayscale mb-5"
               />
               <h3 className="text-lg font-black text-white">{member.name}</h3>
-              <p className="text-xs font-bold uppercase tracking-wider mt-1 mb-3 text-white inline-block">
+              <p
+                className="text-xs font-bold uppercase tracking-wider mt-1 mb-3 bg-clip-text text-transparent inline-block"
+                style={{ backgroundImage: BLUE_GRADIENT }}
+              >
                 {member.role}
               </p>
               <p className="text-white/60 text-sm font-medium leading-snug mb-3">{member.focus}</p>
@@ -213,12 +229,11 @@ export default function AboutPage() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
               <Link href="/store" className="hover:text-white transition-colors">Store</Link>
-              <Link href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</Link>
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>

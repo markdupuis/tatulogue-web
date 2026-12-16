@@ -1,7 +1,6 @@
 ---
 title: "How Tattoo Artists Price Tattoos: Flat Rate, Hourly, Day Rate and Tap-Out"
-seoTitle: "Hourly vs Flat Rate Tattoo Pricing: How Artists Charge"
-description: "Hourly vs flat rate tattoo pricing: how artists charge for flash and custom work, day and half-day rates, tap-outs, what the hourly clock covers, and deposits."
+description: "How tattoo artists price tattoos: flat rate flash, hourly, day and half day rates, tap-outs, deposits, and how to budget a multi-session sleeve."
 date: 2026-11-02
 author: Eric Marshall
 category: education
@@ -32,8 +31,6 @@ Same tattooer, different models. A lot of artists use all of them. Flash on the 
 
 Nobody is hiding the ball here. You just have to ask which one you're on.
 
-Want a ballpark before you ask? Our [tattoo cost calculator](/tattoo-cost-calculator) gives a range by size, placement, colour and detail, from published price guides and shop prices.
-
 ![Overhead view of a tattooer in black gloves working on a client's forearm sleeve with a coil machine](/images/blog/how-tattoo-artists-price-tattoos.jpg)
 
 ## Flat rate: how flash and wannados get priced
@@ -56,11 +53,9 @@ Hourly is just like it sounds, with rates often averaging between 150-250 / hr d
 
 An hourly rate should not include drawing time, stencil prep and placement, and any breaks taken.
 
-The drawing still gets paid for somewhere, usually through the deposit or a separate design fee. Our guide to [charging for tattoo draw time](/blog/charging-for-tattoo-draw-time) breaks down how shops handle it.
-
 Some shops make that mechanical. [Marked Studios in Reno](https://www.thumbtack.com/Marked-Studios-Inc-Reno-NV/service/1996240) says each artist's machine has a timer that records actual tattooing time, and you don't pay for breaks or down time. The artist behind [GabTatts](https://form.jotform.com/233524952962160) says the same thing in plainer words: they only charge for actual tattoo time.
 
-The guesstimate is the part people get burned on. Your skin, the placement and how well you sit all change the pace. Spots that hurt more usually mean more breaks and a slower session, so check your spot on our [interactive pain chart](/tattoo-pain-chart), or the [full pain guide](/blog/tattoo-pain-chart), before you assume a time estimate is a promise.
+The guesstimate is the part people get burned on. Your skin, the placement and how well you sit all change the pace. Spots that hurt more usually mean more breaks and a slower session, so check the [tattoo pain chart](/blog/tattoo-pain-chart) before you assume a time estimate is a promise.
 
 Hourly makes sense for custom work where nobody can honestly promise how long it takes. Just know the estimate is an estimate.
 

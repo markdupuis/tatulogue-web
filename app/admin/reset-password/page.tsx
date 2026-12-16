@@ -62,7 +62,7 @@ export default function ResetPasswordPage() {
         {sessionState === 'checking' && <p className="text-white/40">Checking your link…</p>}
 
         {sessionState === 'invalid' && (
-          <p className="text-sm text-[#F48D17]">
+          <p className="text-sm text-red-400">
             This link is invalid or has expired. Ask an admin to send a new password reset from
             the Users page.
           </p>
@@ -86,11 +86,11 @@ export default function ResetPasswordPage() {
               autoComplete="new-password"
               className="w-full rounded-xl bg-white px-3 py-2 text-black"
             />
-            {error && <p className="text-sm text-[#F48D17]">{error}</p>}
+            {error && <p className="text-sm text-red-500">{error}</p>}
             <button
               type="submit"
               disabled={submitState === 'submitting'}
-              className="w-full rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-sm font-medium text-black disabled:opacity-60"
+              className="w-full rounded-xl bg-violet-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
             >
               {submitState === 'submitting' ? 'Saving…' : 'Set password'}
             </button>
@@ -102,7 +102,7 @@ export default function ResetPasswordPage() {
             <p className="text-sm text-emerald-400">Password updated. You can sign in now.</p>
             <a
               href="/admin"
-              className="block w-full rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-center text-sm font-medium text-black"
+              className="block w-full rounded-xl bg-violet-600 px-3 py-2 text-center text-sm font-medium text-white"
             >
               Go to dashboard
             </a>

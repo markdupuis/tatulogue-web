@@ -76,33 +76,6 @@ export interface EventCountStat {
   count: number;
 }
 
-/** One row of the app_link_visit_people_counts view: visits from people to
- * /app or /get/<code> in one week, for one source and one device type.
- * sweep_visits counts the crawler-sweep visits left out of visits; it is
- * missing when the page falls back to app_link_visit_counts. */
-export interface AppLinkVisitStat {
-  week: string;
-  link: 'app' | 'get';
-  code: string | null;
-  src: string;
-  platform: 'ios' | 'android' | 'desktop';
-  visits: number;
-  qr_page_scans: number;
-  /** Of visits, how many were sent to the App Store / Google Play (absent
-   * before 20261214210000_app_link_visit_store.sql; null-store visits got a page). */
-  to_app_store?: number;
-  to_google_play?: number;
-  sweep_visits?: number;
-}
-
-/** One row of signup_source_counts: new accounts per week, source and platform. */
-export interface SignupSourceStat {
-  week: string;
-  src: string;
-  platform: 'web' | 'ios' | 'android';
-  signups: number;
-}
-
 export interface ScreenVisitStat {
   screen: string;
   count: number;
@@ -167,11 +140,6 @@ export interface ArtistRow {
   specializations: string[];
   verification_status: VerificationStatus;
   created_at: string | null;
-  /** Storage path of the Bloodborne Pathogen Certificate, if one is on file. */
-  certificate_doc: string | null;
-  cert_expires_at: string | null;
-  /** The "Bloodborne pathogen certified" mark; only an admin's approval sets it. */
-  has_bloodborne_pathogen_cert: boolean;
 }
 
 export interface ArtistDocPaths {

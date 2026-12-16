@@ -47,7 +47,7 @@ We couldn't find a solid source on how irezumi as a style ages, so we won't prom
 
 ![Forearm with a black ornamental tattoo of a skull with spiderweb linework](/images/blog/tattoo-styles-guide-2026-3.jpg)
 
-[Inkppl's blackwork guide](https://inkppl.com/en/magazine/styles/blackwork-tattoos-the-complete-guide-to-bold-black-ink) defines blackwork as any tattoo style that uses exclusively black ink, then splits it into geometric, ornamental, dotwork, blackout and illustrative work. [Tattoodo's blackwork guide](https://tattoodo.com/guides/styles/blackwork) describes thick outlines and bold, solid black areas set against intentional negative space, the bare skin left between them. Inkppl adds that a flat design has to be adapted to a three-dimensional, moving body: its curves, its muscle contours and how a pattern wraps around a limb.
+[Inkppl's blackwork guide](https://inkppl.com/en/magazine/styles/blackwork-tattoos-the-complete-guide-to-bold-black-ink) defines blackwork as any tattoo style that uses exclusively black ink, then splits it into geometric, ornamental, dotwork, blackout and illustrative work. [No Regrets Tattoo](https://noregrets.tattoo/uk/styles/blackwork/) describes heavy black lines and solid areas balanced against bare skin, patterns built to follow the body's curves.
 
 On aging, Inkppl calls black pigment the most stable tattoo ink and says it holds density longer than virtually any colour. It also warns that lines sitting too close together eventually blur into each other, and that dotwork packed too densely in small areas can read as a muddy grey patch after a decade. Spacing is the whole game.
 
@@ -121,7 +121,7 @@ Solid black work should behave the way we described under blackwork, though we f
 
 ## New School
 
-![Illustration of the words NEW SCHOOL in bubble letters with heavy black and white outlines on a cartoon burst, showing the style's loud outlines and fills](/images/blog/tattoo-styles-guide-2026-10.jpg)
+![Forearm tattoo of a cartoon girl in large glasses and a green beanie in saturated colors](/images/blog/tattoo-styles-guide-2026-10.jpg)
 
 [Wikipedia's new school entry](https://en.wikipedia.org/wiki/New_school_%28tattoo%29) describes it as heavy outlines, vivid colours and exaggerated depictions of the subject, compared to cartooning and graffiti art, with hip hop themes like jagged edges and bubble letters. It contrasts the bright colour range with old school's restricted palette. Sources disagree on when it started, anywhere from the 1970s to the 1990s.
 
@@ -135,7 +135,7 @@ We couldn't find a source on how new school specifically ages. Heavy outlines ar
 
 Knowing the style is step one. Finding someone who works in it, not someone who'll attempt it, is step two.
 
-Ask for style-specific work, healed. [Certified Tattoo Studios' longevity guide](https://certifiedtattoo.com/blog/fine-line-tattoos-tips-for-longevity) says a top artist will happily show healed tattoos, because that's what reveals how a piece lasts. Fresh photos only show day one. Our guide on [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) covers red flags in more detail. When the quote comes back, our [tattoo cost calculator](/tattoo-cost-calculator) gives you a range to compare it with.
+Ask for style-specific work, healed. [Certified Tattoo Studios' longevity guide](https://certifiedtattoo.com/blog/fine-line-tattoos-tips-for-longevity) says a top artist will happily show healed tattoos, because that's what reveals how a piece lasts. Fresh photos only show day one. Our guide on [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) covers red flags in more detail.
 
 Browse artists by style and location on [Tatulogue](https://app.tatulogue.com), and look for the healed portfolio work, not just the fresh shots.
 

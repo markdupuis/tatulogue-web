@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HeaderJoinButton } from '@/components/site/SiteChrome';
-import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/terms' },
@@ -16,17 +14,17 @@ export default function TermsPage() {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <InlineStyle css={`
+      <style>{`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-      `} />
+      `}</style>
 
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
@@ -34,7 +32,12 @@ export default function TermsPage() {
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
-            <HeaderJoinButton />
+            <a
+              href="https://app.tatulogue.com"
+              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+            >
+              Join Tatulogue
+            </a>
           </nav>
         </div>
       </header>
@@ -43,7 +46,7 @@ export default function TermsPage() {
         <h1 className="text-4xl font-black mb-2">Terms of Service</h1>
         <p className="text-white/40 text-sm mb-1">TATULOGUE, LLC | State of Utah</p>
         <p className="text-white/30 text-xs mb-4">Last updated: April 16, 2026</p>
-        <div className="rounded-xl border border-white/20 bg-white/[0.04] p-4 mb-12 text-sm text-white/75">
+        <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 mb-12 text-sm text-yellow-200/70">
           PLEASE READ THESE TERMS CAREFULLY. By accessing or using the Tatulogue platform, you agree to be legally bound by these Terms.
         </div>
 
@@ -60,7 +63,7 @@ export default function TermsPage() {
               <p>The Platform is intended exclusively for users 18 years of age or older. We comply fully with COPPA and do not knowingly collect information from minors.</p>
             </SubSection>
             <SubSection title="1.2 Account Registration">
-              <p>You agree to provide accurate information, maintain your account credentials confidentially, and accept responsibility for all activity under your account. Notify us immediately at <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a> of any unauthorized use.</p>
+              <p>You agree to provide accurate information, maintain your account credentials confidentially, and accept responsibility for all activity under your account. Notify us immediately at <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a> of any unauthorized use.</p>
             </SubSection>
             <SubSection title="1.3 Artist Verification">
               <p>Verification is voluntary and does not constitute an endorsement. Users engage with artists at their own risk and are responsible for confirming licensing and bloodborne pathogen certifications.</p>
@@ -75,7 +78,7 @@ export default function TermsPage() {
               <p>By posting User Content, you grant Tatulogue a limited, non-exclusive, royalty-free, worldwide license to display, distribute, and transmit your content solely within the Platform. This license terminates when you delete the content or close your account. We will not use your content in advertising without your express prior written consent.</p>
             </SubSection>
             <SubSection title="2.3 DMCA Policy">
-              <p>Send copyright infringement notices to <a href="mailto:DMCA@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">DMCA@tatulogue.com</a> with: (a) identification of the copyrighted work; (b) location of the infringing material; (c) your contact information; (d) a good faith belief statement; (e) a statement under penalty of perjury; and (f) your signature.</p>
+              <p>Send copyright infringement notices to <a href="mailto:DMCA@tatulogue.com" className="text-violet-400 hover:text-violet-300">DMCA@tatulogue.com</a> with: (a) identification of the copyrighted work; (b) location of the infringing material; (c) your contact information; (d) a good faith belief statement; (e) a statement under penalty of perjury; and (f) your signature.</p>
             </SubSection>
           </Section>
 
@@ -106,7 +109,7 @@ export default function TermsPage() {
           </Section>
 
           <Section title="6. Privacy">
-            <p>Our <Link href="/privacy" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Privacy Policy</Link> is incorporated into these Terms by reference. By using the Platform, you consent to the collection and use of your information as described therein.</p>
+            <p>Our <Link href="/privacy" className="text-violet-400 hover:text-violet-300">Privacy Policy</Link> is incorporated into these Terms by reference. By using the Platform, you consent to the collection and use of your information as described therein.</p>
           </Section>
 
           <Section title="7. Disclaimers of Warranties">
@@ -128,10 +131,10 @@ export default function TermsPage() {
 
           <Section title="10. Dispute Resolution; Binding Arbitration">
             <SubSection title="10.1 Informal Resolution">
-              <p>Contact us at <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a> first. We will attempt to resolve disputes informally for 30 days before formal proceedings.</p>
+              <p>Contact us at <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a> first. We will attempt to resolve disputes informally for 30 days before formal proceedings.</p>
             </SubSection>
             <SubSection title="10.2 Binding Arbitration">
-              <div className="rounded-lg border border-white/20 bg-white/[0.04] p-3 text-xs text-white/70">
+              <div className="rounded-lg border border-yellow-500/20 bg-yellow-500/5 p-3 text-xs text-yellow-200/60">
                 All disputes shall be resolved through final, binding arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules (www.adr.org). Arbitration shall be conducted in Utah or via telephonic/video conference.
               </div>
             </SubSection>
@@ -141,7 +144,7 @@ export default function TermsPage() {
               </div>
             </SubSection>
             <SubSection title="10.4 Opt-Out Right">
-              <p>You may opt out of binding arbitration within 30 days of first agreeing to these Terms by sending written notice to <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a> with your full name and account email.</p>
+              <p>You may opt out of binding arbitration within 30 days of first agreeing to these Terms by sending written notice to <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a> with your full name and account email.</p>
             </SubSection>
           </Section>
 
@@ -150,7 +153,7 @@ export default function TermsPage() {
           </Section>
 
           <Section title="12. Termination">
-            <p>You may delete your account at any time via Platform settings or by contacting <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a>. Tatulogue may suspend or terminate your account at any time for violations of these Terms or for any business reason.</p>
+            <p>You may delete your account at any time via Platform settings or by contacting <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>. Tatulogue may suspend or terminate your account at any time for violations of these Terms or for any business reason.</p>
           </Section>
 
           <Section title="13. Modifications to Terms">
@@ -161,9 +164,9 @@ export default function TermsPage() {
             <address className="not-italic space-y-1">
               <p className="font-semibold text-white/80">TATULOGUE, LLC</p>
               <p>1233 Nayon Dr, Layton, Utah 84040</p>
-              <p>Legal: <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a></p>
-              <p>DMCA: <a href="mailto:DMCA@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">DMCA@tatulogue.com</a></p>
-              <p>Website: <a href="https://tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">www.tatulogue.com</a></p>
+              <p>Legal: <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a></p>
+              <p>DMCA: <a href="mailto:DMCA@tatulogue.com" className="text-violet-400 hover:text-violet-300">DMCA@tatulogue.com</a></p>
+              <p>Website: <a href="https://tatulogue.com" className="text-violet-400 hover:text-violet-300">www.tatulogue.com</a></p>
             </address>
           </Section>
 
@@ -173,7 +176,7 @@ export default function TermsPage() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>

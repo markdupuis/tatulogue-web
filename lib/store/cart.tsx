@@ -10,16 +10,9 @@ import React, {
 } from 'react';
 
 const CART_STORAGE_KEY = 'tatu_cart_v1';
-// store_checkout refuses a line with more than 10 of one item; cap it here so
-// the cart never builds an order that checkout will reject.
-export const MAX_ITEM_QTY = 10;
-
-// A Printful sync variant: its numeric sync variant ID, or its Printful
-// external ID written as "@<hex>" (store_checkout takes both).
-export type SyncVariantRef = number | string;
 
 export interface CartItem {
-  sync_variant_id: SyncVariantRef;
+  sync_variant_id: number;
   product_slug: string;
   name: string;
   variant_name: string;
@@ -31,8 +24,8 @@ export interface CartItem {
 interface CartContextValue {
   items: CartItem[];
   add: (item: Omit<CartItem, 'qty'>, qty?: number) => void;
-  remove: (syncVariantId: SyncVariantRef) => void;
-  setQty: (syncVariantId: SyncVariantRef, qty: number) => void;
+  remove: (syncVariantId: number) => void;
+  setQty: (syncVariantId: number, qty: number) => void;
   clear: () => void;
   count: number;
   subtotalCents: number;
@@ -74,26 +67,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const existing = prev.find((i) => i.sync_variant_id === item.sync_variant_id);
       if (existing) {
         return prev.map((i) =>
-          i.sync_variant_id === item.sync_variant_id
-            ? { ...i, qty: Math.min(MAX_ITEM_QTY, i.qty + qty) }
-            : i
+          i.sync_variant_id === item.sync_variant_id ? { ...i, qty: i.qty + qty } : i
         );
       }
-      return [...prev, { ...item, qty: Math.min(MAX_ITEM_QTY, qty) }];
+      return [...prev, { ...item, qty }];
     });
   }, []);
 
-  const remove = useCallback((syncVariantId: SyncVariantRef) => {
+  const remove = useCallback((syncVariantId: number) => {
     setItems((prev) => prev.filter((i) => i.sync_variant_id !== syncVariantId));
   }, []);
 
-  const setQty = useCallback((syncVariantId: SyncVariantRef, qty: number) => {
+  const setQty = useCallback((syncVariantId: number, qty: number) => {
     setItems((prev) =>
       qty <= 0
         ? prev.filter((i) => i.sync_variant_id !== syncVariantId)
-        : prev.map((i) =>
-            i.sync_variant_id === syncVariantId ? { ...i, qty: Math.min(MAX_ITEM_QTY, qty) } : i
-          )
+        : prev.map((i) => (i.sync_variant_id === syncVariantId ? { ...i, qty } : i))
     );
   }, []);
 

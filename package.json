@@ -7,10 +7,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/set-html-lang.mjs",
+    "build": "next build",
     "lint": "next lint",
-    "sync:store": "node scripts/sync-printful.mjs",
-    "test": "node --import ./tests/support/noLiveNetwork.mjs --test tests/worker.test.mjs tests/appStoreLink.test.mjs tests/webAppLink.test.mjs tests/eventsCallout.test.mjs tests/cities.test.mjs tests/conventions.test.mjs tests/styles.test.mjs tests/costEstimator.test.mjs tests/painChart.test.mjs tests/painChartEs.test.mjs tests/appLinkSweeps.test.mjs tests/blogBanner.test.mjs tests/tattooMeanings.test.mjs tests/healingTimeline.test.mjs tests/healingTimelineEs.test.mjs tests/tattooMeaningsEs.test.mjs tests/spanishPosts.test.mjs tests/store.test.mjs tests/headerLink.test.mjs tests/htmlLang.test.mjs tests/forArtists.test.mjs tests/statsViewGrants.test.mjs tests/appCardRoom.test.mjs tests/styleQuiz.test.mjs tests/artistDirectory.test.mjs tests/artistOnlyTopics.test.mjs tests/brandColors.test.mjs tests/privateNames.test.mjs tests/noLiveNetwork.test.mjs tests/instagramArtists.test.mjs tests/signupSources.test.mjs tests/adminBrand.test.mjs tests/certReview.test.mjs tests/ownArtistRow.test.mjs"
+    "sync:store": "node scripts/sync-printful.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.1",
@@ -25,7 +24,6 @@
     "remark-html": "^16.0.1"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^20",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^18",

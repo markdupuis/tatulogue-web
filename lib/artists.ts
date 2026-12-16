@@ -1,7 +1,6 @@
 // Per-artist/investor landing page data for /artists/[slug].
 // Add a new entry here to publish a new page — the template consumes
 // this object, nothing else.
-import { srcTag } from './appStoreLink';
 
 export interface SocialLink {
   platform: 'instagram' | 'facebook' | 'tiktok' | 'twitter' | 'youtube' | 'website';
@@ -322,9 +321,6 @@ export function buildCtaUrl(a: ArtistLanding): string {
     utm_medium: a.utm.medium,
     utm_campaign: a.utm.campaign,
     utm_content: a.slug,
-    // The page's own src, like its App Store badge: the web app credits a
-    // sign-up that starts here to this page (lib/appStoreLink.js).
-    src: srcTag(a.utm.campaign),
   });
   return `${a.ctaHref}?${params.toString()}`;
 }

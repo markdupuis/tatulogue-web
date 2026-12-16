@@ -21,7 +21,7 @@ const ACCOUNT_LABELS: Record<AccountFilter, string> = {
 };
 
 const ACCOUNT_BADGE: Record<string, string> = {
-  artist: 'text-white bg-[#2B5876]/30 border-[#2B5876]/50',
+  artist: 'text-violet-300 bg-violet-400/10 border-violet-400/20',
   enthusiast: 'text-amber-300 bg-amber-400/10 border-amber-400/20',
   investor: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/20',
 };
@@ -29,7 +29,7 @@ const ACCOUNT_BADGE: Record<string, string> = {
 function pill(activeState: boolean): string {
   return `px-4 py-1.5 rounded-full text-sm border transition-colors ${
     activeState
-      ? 'bg-[linear-gradient(135deg,#F48D17,#F12711)] border-transparent text-black'
+      ? 'bg-violet-600 border-violet-600 text-white'
       : 'border-white/15 text-white/50 hover:border-white/30'
   }`;
 }
@@ -108,7 +108,7 @@ export default function WaitlistPage() {
     const states = new Set(entries.map((e) => e.state).filter(Boolean)).size;
     return [
       { label: 'Total', value: entries.length, color: 'text-white' },
-      { label: 'Artists', value: artists, color: 'text-white' },
+      { label: 'Artists', value: artists, color: 'text-violet-300' },
       { label: 'Enthusiasts', value: enthusiasts, color: 'text-amber-300' },
       { label: 'Investors', value: investors, color: 'text-emerald-300' },
       { label: 'States', value: states, color: 'text-white/60' },
@@ -177,7 +177,7 @@ export default function WaitlistPage() {
                 type="button"
                 onClick={handleExport}
                 disabled={filtered.length === 0}
-                className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
               >
                 Export CSV
               </button>

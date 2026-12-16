@@ -6,21 +6,8 @@ import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
 import { appProfileUrl } from '../../../lib/admin/app-links';
 import {
-  CERTIFICATE_STATE_LABELS,
-  canApproveCertificateOf,
-  certificateExpiryLabel,
-  certificateState,
-  isOwnArtistRow,
-  needsCertificateReview,
-  OWN_APPLICATION_NOTE,
-  OWN_CERTIFICATE_NOTE,
-  verificationErrorMessage,
-} from '../../../lib/admin/certReview';
-import type { CertificateState } from '../../../lib/admin/certReview';
-import {
   fetchArtistDocPaths,
   fetchArtists,
-  fetchCurrentUserId,
   getArtistDocSignedUrl,
   setArtistVerificationStatus,
 } from '../../../lib/admin/queries';
@@ -28,31 +15,21 @@ import type { ArtistDocPaths, ArtistRow, VerificationStatus } from '../../../lib
 import type { TableColumn } from '../../../lib/admin/table-controls';
 import { useTableControls } from '../../../lib/admin/useTableControls';
 
-// 'certificate': verified artists who added or renewed a certificate since
-// their approval. Approving them again shows them as certified in the app.
-type StatusFilter = 'all' | VerificationStatus | 'certificate';
+type StatusFilter = 'all' | VerificationStatus;
 
-const STATUS_FILTERS: StatusFilter[] = ['all', 'pending', 'verified', 'rejected', 'certificate'];
+const STATUS_FILTERS: StatusFilter[] = ['all', 'pending', 'verified', 'rejected'];
 
 const STATUS_LABELS: Record<StatusFilter, string> = {
   all: 'All',
   pending: 'Pending',
   verified: 'Verified',
   rejected: 'Rejected',
-  certificate: 'Certificate review',
-};
-
-const CERTIFICATE_STATE_CLASS: Record<CertificateState, string> = {
-  certified: 'text-white/70',
-  review: 'font-semibold text-white',
-  expired: 'text-white/40',
-  none: 'text-white/30',
 };
 
 const STATUS_BADGE: Record<VerificationStatus, string> = {
   pending: 'text-amber-300 bg-amber-400/10 border-amber-400/20',
   verified: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/20',
-  rejected: 'text-white/50 bg-white/5 border-white/15',
+  rejected: 'text-red-300 bg-red-400/10 border-red-400/20',
 };
 
 const DOC_LABELS: { key: keyof ArtistDocPaths; label: string }[] = [
@@ -105,7 +82,7 @@ function DetailField({ label, value, href }: DetailFieldProps) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-[#F48D17] underline decoration-[#F48D17]/30 hover:text-white"
+          className="text-sm text-violet-300 underline decoration-violet-300/30 hover:text-violet-200"
         >
           {value}
         </a>
@@ -119,7 +96,7 @@ function DetailField({ label, value, href }: DetailFieldProps) {
 function pill(activeState: boolean): string {
   return `px-4 py-1.5 rounded-full text-sm border transition-colors ${
     activeState
-      ? 'bg-[linear-gradient(135deg,#F48D17,#F12711)] border-transparent text-black'
+      ? 'bg-violet-600 border-violet-600 text-white'
       : 'border-white/15 text-white/50 hover:border-white/30'
   }`;
 }
@@ -190,12 +167,9 @@ export default function ArtistApprovalsPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [viewerDoc, setViewerDoc] = useState<DocViewerState | null>(null);
   const [docError, setDocError] = useState<string | null>(null);
-  const [decideError, setDecideError] = useState<string | null>(null);
-  const [adminId, setAdminId] = useState<string | null>(null);
 
   useEffect(() => {
     load();
-    fetchCurrentUserId().then(setAdminId);
   }, []);
 
   async function load() {
@@ -210,9 +184,7 @@ export default function ArtistApprovalsPage() {
   const quickFiltered = useMemo(() => {
     const query = search.trim().toLowerCase();
     return artists.filter((a) => {
-      const matchStatus =
-        statusFilter === 'all' ||
-        (statusFilter === 'certificate' ? needsCertificateReview(a) : a.verification_status === statusFilter);
+      const matchStatus = statusFilter === 'all' || a.verification_status === statusFilter;
       if (!matchStatus) return false;
       if (!query) return true;
       const haystack = [displayName(a), a.username ?? '', a.business_address ?? '']
@@ -230,7 +202,6 @@ export default function ArtistApprovalsPage() {
       pending: artists.filter((a) => a.verification_status === 'pending').length,
       verified: artists.filter((a) => a.verification_status === 'verified').length,
       rejected: artists.filter((a) => a.verification_status === 'rejected').length,
-      certificate: artists.filter((a) => needsCertificateReview(a)).length,
     };
   }, [artists]);
 
@@ -255,30 +226,11 @@ export default function ArtistApprovalsPage() {
   }
 
   async function decide(artist: ArtistRow, status: VerificationStatus) {
-    // Another admin reviews an admin's own application; the database refuses it too.
-    if (isOwnArtistRow(artist, adminId)) return;
     setBusyId(artist.id);
-    setDecideError(null);
-    const result = await setArtistVerificationStatus(artist.id, status);
-    if ('error' in result) {
-      setDecideError(verificationErrorMessage(displayName(artist), result.error));
-    } else {
-      // The database marks the certificate on an approval when one is on file
-      // and hasn't expired, and clears the mark otherwise; show the same here.
+    const ok = await setArtistVerificationStatus(artist.id, status);
+    if (ok) {
       setArtists((prev) =>
-        prev.map((a) =>
-          a.id === artist.id
-            ? {
-                ...a,
-                verification_status: status,
-                // ...but never on the admin's own row: another admin approves it.
-                has_bloodborne_pathogen_cert:
-                  status === 'verified' &&
-                  canApproveCertificateOf(a, adminId) &&
-                  needsCertificateReview({ ...a, verification_status: 'verified', has_bloodborne_pathogen_cert: false }),
-              }
-            : a
-        )
+        prev.map((a) => (a.id === artist.id ? { ...a, verification_status: status } : a))
       );
     }
     setBusyId(null);
@@ -289,7 +241,7 @@ export default function ArtistApprovalsPage() {
       {loading ? (
         <p className="text-white/40">Loading…</p>
       ) : loadError ? (
-        <p className="py-20 text-center text-sm text-[#F48D17]">
+        <p className="py-20 text-center text-sm text-red-400">
           Couldn&apos;t load artists — check the browser console for the query error.{' '}
           <button type="button" onClick={load} className="underline">
             Retry
@@ -297,28 +249,9 @@ export default function ArtistApprovalsPage() {
         </p>
       ) : (
         <>
-          {decideError && (
-            <p role="alert" className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-2 text-sm text-[#F48D17]">
-              <span>{decideError}</span>
-              <button type="button" onClick={() => setDecideError(null)} className="underline" aria-label="Dismiss">
-                Dismiss
-              </button>
-            </p>
-          )}
           {docError && (
-            <p role="alert" className="mb-4 rounded-lg border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-2 text-sm text-[#F48D17]">
+            <p role="alert" className="mb-4 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-2 text-sm text-red-300">
               {docError}
-            </p>
-          )}
-          {counts.certificate > 0 && statusFilter !== 'certificate' && (
-            <p className="mb-4 rounded-lg border border-white/20 bg-white/[0.04] px-4 py-2 text-sm text-white/80">
-              {counts.certificate === 1
-                ? '1 verified artist has a new or updated Bloodborne Pathogen Certificate to review.'
-                : `${counts.certificate} verified artists have a new or updated Bloodborne Pathogen Certificate to review.`}{' '}
-              Check it under Documents, then press Approve certificate to show them as certified in the app.{' '}
-              <button type="button" onClick={() => setStatusFilter('certificate')} className="underline">
-                Show them
-              </button>
             </p>
           )}
           <div className="mb-6 flex flex-wrap items-center gap-3">
@@ -402,7 +335,7 @@ export default function ArtistApprovalsPage() {
                               )}
                               <div>
                                 <p className="font-medium text-white group-hover:underline">{displayName(a)}</p>
-                                <p className="text-xs text-white/40 group-hover:text-white">@{a.username ?? 'unknown'}</p>
+                                <p className="text-xs text-white/40 group-hover:text-violet-300">@{a.username ?? 'unknown'}</p>
                               </div>
                             </a>
                           </td>
@@ -415,37 +348,18 @@ export default function ArtistApprovalsPage() {
                             >
                               {a.verification_status}
                             </span>
-                            {(() => {
-                              const cert = certificateState(a);
-                              // The date the artist typed, to check against the file.
-                              const expiry = cert && cert !== 'none' ? certificateExpiryLabel(a) : null;
-                              return cert ? (
-                                <>
-                                  <p className={`mt-1 text-xs ${CERTIFICATE_STATE_CLASS[cert]}`}>
-                                    {CERTIFICATE_STATE_LABELS[cert]}
-                                  </p>
-                                  {expiry && <p className="text-xs text-white/50">{expiry}</p>}
-                                </>
-                              ) : null;
-                            })()}
                           </td>
                           <td className="px-4 py-3 text-white/40">
                             {a.created_at ? new Date(a.created_at).toLocaleDateString() : '—'}
                           </td>
                           <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                             <div className="flex gap-2">
-                              {isOwnArtistRow(a, adminId) ? (
-                                <span className="text-xs font-semibold text-white">
-                                  {needsCertificateReview(a) ? OWN_CERTIFICATE_NOTE : OWN_APPLICATION_NOTE}
-                                </span>
-                              ) : (
-                              <>
                               {a.verification_status !== 'verified' && (
                                 <button
                                   type="button"
                                   disabled={busyId === a.id}
                                   onClick={() => decide(a, 'verified')}
-                                  className="rounded-lg bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-1.5 text-xs font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+                                  className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
                                 >
                                   Approve
                                 </button>
@@ -460,28 +374,15 @@ export default function ArtistApprovalsPage() {
                                   Reject
                                 </button>
                               )}
-                              {needsCertificateReview(a) && canApproveCertificateOf(a, adminId) && (
-                                <button
-                                  type="button"
-                                  disabled={busyId === a.id}
-                                  onClick={() => decide(a, 'verified')}
-                                  title="Approve this artist again: their profile then shows them as Bloodborne pathogen certified"
-                                  className="rounded-lg border border-white/20 bg-[linear-gradient(135deg,#2B5876,#000000)] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-                                >
-                                  Approve certificate
-                                </button>
-                              )}
                               {a.verification_status === 'verified' && (
                                 <button
                                   type="button"
                                   disabled={busyId === a.id}
                                   onClick={() => decide(a, 'rejected')}
-                                  className="rounded-lg border border-[#F48D17]/30 px-3 py-1.5 text-xs text-[#F48D17] transition-colors hover:border-[#F48D17]/60 disabled:opacity-50"
+                                  className="rounded-lg border border-red-400/30 px-3 py-1.5 text-xs text-red-300 transition-colors hover:border-red-400/60 disabled:opacity-50"
                                 >
                                   Revoke
                                 </button>
-                              )}
-                              </>
                               )}
                             </div>
                           </td>
@@ -524,9 +425,6 @@ export default function ArtistApprovalsPage() {
                                       </button>
                                     );
                                   })
-                                )}
-                                {certificateExpiryLabel(a) && (
-                                  <span className="text-xs text-white/50">BBP Cert: {certificateExpiryLabel(a)}</span>
                                 )}
                               </div>
                             </td>

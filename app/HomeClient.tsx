@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { appStoreUrl, playStoreUrl, webAppUrl, type CtaTag } from '@/lib/appLinks';
-import InlineStyle from '@/components/site/InlineStyle';
 
 // ── Image assets — all self-hosted in /public/images ──────────────────
 const HERO_BG       = '/images/hero-poster.jpg';
@@ -92,14 +90,15 @@ const US_STATES = [
   'Washington D.C.','Other (not USA)',
 ];
 
-const GRAD_BLUE   = 'linear-gradient(135deg, #2B5876, #000000)';
-const GRAD_ENERGY = 'linear-gradient(135deg, #F48D17, #F12711)';
+const GRAD_BLUE   = 'linear-gradient(135deg, #2B5876, #4E4376)';
+const GRAD_ENERGY = 'linear-gradient(135deg, #F12711, #F5AF19)';
 
-const MODAL_TAG: CtaTag = { medium: 'home', campaign: 'home_get_app', content: 'modal' };
+const APP_STORE_URL = 'https://apps.apple.com/us/app/tatulogue/id6794140876';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.tatulogue.app';
 // The waitlist table's account_type check allows 'investor' for this form.
 const INVESTOR_ACCOUNT_TYPE = 'investor';
 
-export default function HomeClient({ qrSvg }: { qrSvg: string }) {
+export default function HomeClient() {
   const [form, setForm] = useState({
     firstName: '', lastName: '', email: '', state: '', city: '',
   });
@@ -174,65 +173,59 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <InlineStyle css={`
+      <style>{`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
-        .tl-text-grad-blue { color: #fff; }
+        .tl-text-grad-blue {
+          background: linear-gradient(135deg, #4E4376, #2B5876);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
         .tl-grain::after {
           content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
           mix-blend-mode: overlay;
         }
         .tl-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s; }
-        .tl-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.3); }
+        .tl-card:hover { transform: translateY(-8px); border-color: rgba(78,67,118,0.55); }
         .tl-card-img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
         .tl-card:hover .tl-card-img { transform: scale(1.06); }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #000000); transition: filter .35s ease; }
+        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #4E4376); transition: filter .35s ease; }
         .tl-btn-blue:hover { filter: brightness(1.12); }
         .tl-pill { transition: border-color .35s ease, color .35s ease, background-color .35s ease; }
-        .tl-pill:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+        .tl-pill:hover { border-color: rgba(241,39,17,0.6); color: #F5AF19; }
         .tl-topic-active {
-          border-color: rgba(255,255,255,0.4); color: #fff;
-          background: linear-gradient(135deg, rgba(43,88,118,0.5), rgba(0,0,0,0.5));
+          border-color: rgba(78,67,118,0.7); color: #fff;
+          background: linear-gradient(135deg, rgba(43,88,118,0.5), rgba(78,67,118,0.5));
         }
         @keyframes tl-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .tl-marquee { animation: tl-marquee 48s linear infinite; }
         .tl-marquee-wrap:hover .tl-marquee { animation-play-state: paused; }
-        ::selection { background: #fff; color: #000; }
-        a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        ::selection { background: #4E4376; color: #fff; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) {
           .tl-marquee { animation: none; }
         }
-      `} />
+      `}</style>
 
       {/* ── NAV ── */}
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</a>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
-              <a href="/for-tattoo-artists" className="hover:text-white transition-colors">For artists</a>
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
             </div>
-            {/* Phones: straight to the right store via the /app smart link. Desktop: the QR modal. */}
-            <a
-              href="/app?src=home_header"
-              data-app-cta="home_header"
-              className="md:hidden tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgba(244,141,23,0.7)]"
-            >
-              Get the App
-            </a>
             <button
               type="button"
               onClick={() => setShowAppModal(true)}
-              className="hidden md:inline-block tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgba(244,141,23,0.7)]"
+              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
             >
               Get the App
             </button>
@@ -255,56 +248,27 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         />
         <div
           className="absolute top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.18), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.18), transparent 70%)' }}
         />
 
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28 pt-32 w-full">
           <p data-animate="" className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-6">TATULOGUE</p>
           <h1 data-animate="" style={{ transitionDelay: '0.08s' }} className="font-display font-black leading-[0.92] tracking-[-0.035em] text-5xl sm:text-7xl lg:text-8xl max-w-5xl">
-            Alternative social media for <span className="tl-text-warm">People Over Profit</span>.
+            Alternative social media for <span className="tl-text-grad-blue">People Over Profit</span>.
           </h1>
           <p data-animate="" style={{ transitionDelay: '0.16s' }} className="mt-7 max-w-xl text-base sm:text-lg text-white/65 leading-relaxed">
             Made for tattooers and tattoo culture.
           </p>
           <div data-animate="" style={{ transitionDelay: '0.24s' }} className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="/app?src=home_hero"
-              data-app-cta="home_hero"
-              className="md:hidden group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
-            >
-              Get the App <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </a>
             <button
               type="button"
               onClick={() => setShowAppModal(true)}
-              className="hidden md:inline-block group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
+              className="group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
             >
               Get the App <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
             </button>
-            <a href="/blog" className="rounded-full border border-white/20 hover:border-white hover:text-white hover:bg-white/5 px-7 py-3.5 font-medium transition-colors">
+            <a href="/blog" className="rounded-full border border-white/20 hover:border-[#F5AF19] hover:text-[#F5AF19] hover:bg-white/5 px-7 py-3.5 font-medium transition-colors">
               Browse articles
-            </a>
-          </div>
-        </div>
-
-        {/* Desktop: scan to get the app on a phone, no store search needed. */}
-        {/* data-app-qr: the corner app card (AppBar) stays down while this card is on screen. */}
-        <div data-app-qr="" className="absolute bottom-24 right-8 hidden lg:flex items-center gap-4 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/80 p-3 pr-5 backdrop-blur-xl">
-          <div
-            className="h-[104px] w-[104px] overflow-hidden rounded-xl bg-white p-0.5"
-            dangerouslySetInnerHTML={{ __html: qrSvg }}
-          />
-          <div>
-            <p className="text-[11px] tracking-[0.25em] text-white/40">SCAN TO GET THE APP</p>
-            <p className="mt-1.5 font-semibold leading-snug">Free on iPhone<br />and Android</p>
-            <a
-              href={webAppUrl({ medium: 'home', campaign: 'home_hero_qr' })}
-              data-app-cta="home_hero_qr"
-              target="_blank"
-              rel="noopener"
-              className="mt-1.5 inline-block text-sm font-semibold tl-text-warm hover:opacity-75 transition-colors"
-            >
-              Or join on the web &rarr;
             </a>
           </div>
         </div>
@@ -323,7 +287,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             alternative social media platform with features designed for tattooers.
           </p>
           <p className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-white">
-            With a rule of no AI content. <span className="tl-text-warm">Protect the art, protect the artist.</span>
+            With a rule of no AI content. <span className="tl-text-grad-blue">Protect the art, protect the artist.</span>
           </p>
           <p>
             Social media platforms today have become billion-dollar machines that cater only to
@@ -331,7 +295,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             media to function, by enhancing our lives and giving back to the community.
           </p>
           <p className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-white">
-            So we have a commitment to give back <span className="tl-text-warm">50% of all profits</span> back to the tattoo community.
+            So we have a commitment to give back <span className="tl-text-grad-blue">50% of all profits</span> back to the tattoo community.
           </p>
         </div>
       </section>
@@ -367,7 +331,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
                 </span>
               </div>
               <div className="p-6 flex flex-col gap-3 flex-1">
-                <h3 className="font-display font-bold text-xl leading-tight tracking-[-0.01em] tl-group-warm transition-colors">
+                <h3 className="font-display font-bold text-xl leading-tight tracking-[-0.01em] group-hover:text-[#F5AF19] transition-colors">
                   {post.title}
                 </h3>
                 <p className="text-sm text-white/45 leading-relaxed">{post.excerpt}</p>
@@ -375,25 +339,6 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             </a>
           ))}
         </div>
-
-        <p data-animate="" className="mt-10 text-sm text-white/45">
-          Free tools:{' '}
-          <a href="/tattoo-cost-calculator" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
-            tattoo cost calculator
-          </a>
-          {' · '}
-          <a href="/tattoo-pain-chart" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
-            tattoo pain chart
-          </a>
-          {' · '}
-          <a href="/tattoo-healing-timeline" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
-            tattoo healing timeline
-          </a>
-          {' · '}
-          <a href="/tattoo-style-quiz" className="text-white/80 underline underline-offset-4 hover:text-white transition-colors">
-            which tattoo style suits you?
-          </a>
-        </p>
       </section>
 
       {/* ── BROWSE BY TOPIC ── */}
@@ -454,16 +399,13 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             <p className="tl-text-grad-blue text-xs tracking-[0.3em] mb-3">FOR ARTISTS</p>
             <h3 className="font-display font-extrabold text-3xl tracking-[-0.02em] mb-2">Build your name.</h3>
             <p className="text-sm text-white/55 max-w-xs">Spotlights, technique deep-dives, and the business side most shops never talk about.</p>
-            <a href="/for-tattoo-artists" className="mt-4 inline-block text-sm font-semibold text-white hover:text-white/70 transition-colors">
-              Your profile is your portfolio. Join free &rarr;
-            </a>
           </div>
         </div>
         <div data-animate="" style={{ transitionDelay: '0.08s' }} className="relative rounded-2xl overflow-hidden min-h-[320px] flex items-end group">
           <img src={BG_CANVAS} alt="Person showing off their tattoos" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07070d] via-[#07070d]/40 to-transparent" />
           <div className="relative p-8">
-            <p className="text-xs tracking-[0.3em] tl-text-warm mb-3">FOR ENTHUSIASTS</p>
+            <p className="text-xs tracking-[0.3em] text-[#F5AF19] mb-3">FOR ENTHUSIASTS</p>
             <h3 className="font-display font-extrabold text-3xl tracking-[-0.02em] mb-2">Get it right the first time.</h3>
             <p className="text-sm text-white/55 max-w-xs">Know what to ask, what to pay, and how to find an artist worth the wait.</p>
           </div>
@@ -475,7 +417,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         <div data-animate="" className="relative tl-surface rounded-2xl overflow-hidden tl-grain px-6 sm:px-12 py-14 sm:py-20">
           <div
             className="absolute -top-24 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] blur-[120px] rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.32), rgba(244,141,23,0.12) 55%, transparent 75%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.32), rgba(241,39,17,0.12) 55%, transparent 75%)' }}
           />
           <div className="relative max-w-xl mx-auto">
             <div className="text-center mb-10">
@@ -500,31 +442,31 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-white/60 text-sm mb-1.5">First Name <span className="text-white">*</span></label>
+                    <label className="block text-white/60 text-sm mb-1.5">First Name <span className="text-[#F12711]">*</span></label>
                     <input type="text" name="firstName" required value={form.firstName} onChange={handleChange}
                       placeholder="David"
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-white focus:outline-none text-white placeholder-white/30" />
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-[#F5AF19] focus:outline-none text-white placeholder-white/30" />
                   </div>
                   <div>
                     <label className="block text-white/60 text-sm mb-1.5">Last Name</label>
                     <input type="text" name="lastName" value={form.lastName} onChange={handleChange}
                       placeholder="Smyth"
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-white focus:outline-none text-white placeholder-white/30" />
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-[#F5AF19] focus:outline-none text-white placeholder-white/30" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-white/60 text-sm mb-1.5">Email <span className="text-white">*</span></label>
+                  <label className="block text-white/60 text-sm mb-1.5">Email <span className="text-[#F12711]">*</span></label>
                   <input type="email" name="email" required value={form.email} onChange={handleChange}
                     placeholder="so.many.tattoos@gmail.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-white focus:outline-none text-white placeholder-white/30" />
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-[#F5AF19] focus:outline-none text-white placeholder-white/30" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-white/60 text-sm mb-1.5">State <span className="text-white">*</span></label>
+                    <label className="block text-white/60 text-sm mb-1.5">State <span className="text-[#F12711]">*</span></label>
                     <select name="state" required value={form.state} onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#13131c] border border-white/15 focus:border-white focus:outline-none text-white">
+                      className="w-full px-4 py-3 rounded-xl bg-[#13131c] border border-white/15 focus:border-[#F5AF19] focus:outline-none text-white">
                       <option value="" disabled>Select…</option>
                       {US_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
                     </select>
@@ -533,13 +475,13 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
                     <label className="block text-white/60 text-sm mb-1.5">City</label>
                     <input type="text" name="city" value={form.city} onChange={handleChange}
                       placeholder="e.g. Miami Beach"
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-white focus:outline-none text-white placeholder-white/30" />
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 focus:border-[#F5AF19] focus:outline-none text-white placeholder-white/30" />
                   </div>
                 </div>
 
 
                 <button type="submit" disabled={loading}
-                  className="tl-btn-energy w-full py-4 rounded-xl text-black font-bold transition disabled:opacity-60 mt-2 shadow-[0_0_30px_-8px_rgba(244,141,23,0.7)]">
+                  className="tl-btn-energy w-full py-4 rounded-xl text-white font-bold transition disabled:opacity-60 mt-2 shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)]">
                   {loading ? 'Sending…' : 'Get in touch'}
                 </button>
               </form>
@@ -552,21 +494,11 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
       <footer id="contact" className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
-              <a href="/for-tattoo-artists" className="hover:text-white transition-colors">For tattoo artists</a>
-              <a href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</a>
-              <a href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</a>
-              <a href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</a>
-              <a href="/tattoo-healing-timeline" className="hover:text-white transition-colors">Tattoo healing timeline</a>
-              <a href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</a>
-              <a href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</a>
-              <a href="/tattoo-style-quiz" className="hover:text-white transition-colors">Tattoo style quiz</a>
-              <a href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
-              <a href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</a>
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
               <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
@@ -602,24 +534,15 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             <h2 id="get-app-modal-title" className="font-display font-black text-2xl sm:text-3xl tracking-[-0.02em] text-center">
               Get the app
             </h2>
-            <p className="mt-2 text-sm text-white/55 text-center">Free on iPhone and Android.</p>
-
-            <div className="mt-7 hidden md:flex flex-col items-center gap-2.5">
-              <div
-                className="h-[176px] w-[176px] overflow-hidden rounded-2xl bg-white p-1"
-                dangerouslySetInnerHTML={{ __html: qrSvg }}
-              />
-              <p className="text-xs text-white/50">Point your phone&apos;s camera at the code</p>
-            </div>
+            <p className="mt-2 text-sm text-white/55 text-center">Pick your platform.</p>
 
             <div className="mt-8 space-y-4">
               <a
-                href={appStoreUrl('home_modal')}
-                data-app-cta="home_modal"
+                href={APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setShowAppModal(false)}
-                className="tl-btn-energy flex items-center justify-center gap-3 rounded-xl px-6 py-4 font-semibold text-black transition"
+                className="tl-btn-energy flex items-center justify-center gap-3 rounded-xl px-6 py-4 font-semibold text-white transition"
               >
                 <svg viewBox="0 0 384 512" className="w-6 h-6 fill-current" aria-hidden="true">
                   <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
@@ -628,8 +551,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               </a>
 
               <a
-                href={playStoreUrl('home_modal')}
-                data-app-cta="home_modal"
+                href={GOOGLE_PLAY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setShowAppModal(false)}
@@ -641,20 +563,6 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
                 Get it on Google Play
               </a>
             </div>
-
-            <p className="mt-6 text-center text-sm text-white/55">
-              On a computer?{' '}
-              <a
-                href={webAppUrl(MODAL_TAG)}
-                data-app-cta="home_modal"
-                target="_blank"
-                rel="noopener"
-                onClick={() => setShowAppModal(false)}
-                className="font-semibold tl-text-warm hover:opacity-75 transition-colors"
-              >
-                Join free on the web &rarr;
-              </a>
-            </p>
           </div>
         </div>
       )}

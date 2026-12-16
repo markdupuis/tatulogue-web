@@ -26,7 +26,7 @@ They agree on the basics. They disagree on details like how often to moisturize 
 
 ## Tattoo Healing Timeline at a Glance
 
-Healing time depends on who you ask and how big the piece is, so read the middle column as a map, not a stopwatch. For more on each stage, see our breakdown of [tattoo healing stages](/blog/tattoo-healing-stages). To see only your day, pick the date you got tattooed in our [tattoo healing timeline](/tattoo-healing-timeline): it shows what's normal, what to do and what to avoid at that stage, with the warning signs beside it.
+Healing time depends on who you ask and how big the piece is, so read the middle column as a map, not a stopwatch. For more on each stage, see our breakdown of [tattoo healing stages](/blog/tattoo-healing-stages).
 
 | Day / phase | What you will see | What to do |
 |---|---|---|

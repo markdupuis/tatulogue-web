@@ -8,7 +8,7 @@ category: education
 tags: [tattoo-ink, tattoo-safety, tattoo-regulation, fda, tattoo-health]
 featured: false
 coverImage: "/images/blog/tattoo-ink-regulation.jpg"
-coverAlt: "Tattoo ink rules cover: the title beside a checklist sheet and an ink drop"
+coverAlt: "Tattoo ink caps and bottles lined up on a studio tray"
 readTime: 8
 ---
 

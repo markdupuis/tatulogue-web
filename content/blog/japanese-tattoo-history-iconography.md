@@ -54,7 +54,7 @@ Color carries meaning too. Red and orange koi traditionally represent love and b
 
 Japanese dragons, *ryū*, are nothing like their Western counterparts. They're not malevolent. They're not fire-breathers hoarding gold. They're water deities. Creatures of rivers, lakes, seas. They're benevolent, powerful, and associated with wisdom, protection, and good fortune.
 
-That's why a dragon wrapping a bodysuit doesn't read as threatening: it reads as blessed. The claws, the whiskers, the horns all have their own details. Three-clawed dragons are typically associated with Japan; five-clawed with China. A knowledgeable artist knows the difference. For dragons across Japanese, Chinese and European traditions, claw counts and the pearl included, see our [dragon tattoo meaning guide](/blog/dragon-tattoo-meaning).
+That's why a dragon wrapping a bodysuit doesn't read as threatening: it reads as blessed. The claws, the whiskers, the horns all have their own details. Three-clawed dragons are typically associated with Japan; five-clawed with China. A knowledgeable artist knows the difference.
 
 ### Tigers
 

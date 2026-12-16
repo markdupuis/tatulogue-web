@@ -53,7 +53,7 @@ A consultation is a free sit-down where you and the artist lock in the idea: des
 
 Don't show up with a vague "I want something cool." Bring 2–3 reference images that show the *vibe* and *style*, not a design you expect copied line-for-line: most custom artists won't replicate another tattooer's piece, and you don't want them to. Let them draw it their way. That's what custom means.
 
-This is also the moment to be honest about budget (our [tattoo cost calculator](/tattoo-cost-calculator) gives you a ballpark to bring, and our breakdown of [how much tattoos cost](/blog/how-much-do-tattoos-cost) explains shop minimums and hourly rates) and ask the dumb questions now. How long will it take? One session or multiple? Where's the pain manageable for a first-timer? [Three Kings Tattoo's etiquette guide](https://www.threekingstattoo.com/tattoo-etiquette) is a good window into how a real shop runs its booking and what they expect from you. Good artists respect a client who asks instead of one who pretends to know everything.
+This is also the moment to be honest about budget and ask the dumb questions now. How long will it take? One session or multiple? Where's the pain manageable for a first-timer? [Three Kings Tattoo's etiquette guide](https://www.threekingstattoo.com/tattoo-etiquette) is a good window into how a real shop runs its booking and what they expect from you. Good artists respect a client who asks instead of one who pretends to know everything.
 
 ---
 
@@ -73,7 +73,7 @@ You show up, fill out a consent form, and get shown to the station. The artist p
 
 The stencil stage is the most important thirty seconds of the whole day. Take your time here. Move around, twist, check it standing straight and relaxed, not just frozen in a mirror pose. If a stencil only looks right when you're holding yourself stiff, it won't sit right on a moving body. Speak up now; once the needle's in, it's permanent.
 
-Then the machine starts and your brain recalibrates fast. The first few lines are the worst because of anticipation, not pain. After ten minutes most people settle in. It's an irritating scratch-burn, not the torture you built up in your head. Bring headphones, keep your phone charged, and don't watch the whole time if it makes you tense. Still choosing the spot? Our [tattoo pain chart](/tattoo-pain-chart) shows how much each part of the body tends to hurt.
+Then the machine starts and your brain recalibrates fast. The first few lines are the worst because of anticipation, not pain. After ten minutes most people settle in. It's an irritating scratch-burn, not the torture you built up in your head. Bring headphones, keep your phone charged, and don't watch the whole time if it makes you tense.
 
 ---
 
@@ -103,7 +103,7 @@ Aftercare is boring, repetitive, and the part that actually determines how your 
 
 When the wrap comes off, the tattoo looks wet, shiny, maybe slimy. That's plasma: blood, lymph, and excess ink weeping out. Totally normal. [Mad Rabbit's first-48-hours timeline](https://www.madrabbit.com/blogs/forever-brighter/tattoo-care-first-48-hours) walks through exactly what you'll see and when. The goal of that first wash is clearing the weep so it doesn't dry into thick scabs, which are the enemy of a clean heal.
 
-Then comes the itch. Around days four to seven it'll flake and peel like a sunburn and itch like hell. Do not scratch and do not pick the scabs: that's how you pull ink out and end up with patchy spots that need touching up. Slap it if you must, leave it otherwise. Our full [tattoo aftercare guide](/blog/tattoo-aftercare-guide) and the [tattoo healing stages](/blog/tattoo-healing-stages) breakdown cover the whole timeline, and our [tattoo healing timeline](/tattoo-healing-timeline) shows what's normal on your exact day, so you're not guessing at 2am wondering if that flaking is normal. It is.
+Then comes the itch. Around days four to seven it'll flake and peel like a sunburn and itch like hell. Do not scratch and do not pick the scabs: that's how you pull ink out and end up with patchy spots that need touching up. Slap it if you must, leave it otherwise. Our full [tattoo aftercare guide](/blog/tattoo-aftercare-guide) and the [tattoo healing stages](/blog/tattoo-healing-stages) breakdown cover the whole timeline day by day so you're not guessing at 2am wondering if that flaking is normal. It is.
 
 ---
 

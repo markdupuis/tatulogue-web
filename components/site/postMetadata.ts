@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { metaTitle, shouldNoindex, lastModifiedIso, type Post, type Section } from '@/lib/blog';
 import { getAuthorByName, authorUrl, SITE_URL } from '@/lib/authors';
-import { postLanguages } from '@/lib/tattooMeaningsEs';
 
 export const FALLBACK_OG_IMAGE = '/images/hero-poster.jpg';
 
@@ -23,13 +22,11 @@ export function buildPostMetadata(post: Post): Metadata {
   const author = getAuthorByName(post.author);
   const title = metaTitle(post);
   const ogTitle = post.seoTitle ?? post.title;
-  // hreflang, for a post with an English/Spanish twin (lib/tattooMeaningsEs.js).
-  const languages = post.section === 'blog' ? postLanguages(post.slug) : undefined;
 
   return {
     title,
     description: post.description,
-    alternates: languages ? { canonical: url, languages } : { canonical: url },
+    alternates: { canonical: url },
     robots: shouldNoindex(post) ? { index: false, follow: true } : undefined,
     openGraph: {
       title: ogTitle,
@@ -40,8 +37,6 @@ export function buildPostMetadata(post: Post): Metadata {
       modifiedTime: lastModifiedIso(post),
       authors: author ? [authorUrl(author)] : undefined,
       images: [{ url: absoluteImage(post.coverImage) }],
-      // "es-MX" -> "es_MX", the form Open Graph uses.
-      locale: post.lang ? post.lang.replace('-', '_') : undefined,
     },
     twitter: {
       card: 'summary_large_image',

@@ -74,7 +74,7 @@ export default function OverviewPage() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2 text-sm text-[#F48D17] hover:bg-white/[0.04]"
+                  className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2 text-sm text-violet-400 hover:bg-white/[0.04]"
                 >
                   {link.label}
                 </Link>

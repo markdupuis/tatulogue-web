@@ -2,9 +2,6 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllPostMeta, CATEGORY_LABELS, type PostMeta } from '@/lib/blog';
 import CategoryFilter from './components/CategoryFilter';
-import AppCta from '@/components/site/AppCta';
-import { HeaderJoinButton } from '@/components/site/SiteChrome';
-import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/blog' },
@@ -19,12 +16,15 @@ export const metadata: Metadata = {
   },
 };
 
+const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
+const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
+
 const CAT_COLORS: Record<string, string> = {
-  education: 'bg-[#2B5876]/20 text-white border-white/15',
-  spotlight: 'tl-text-warm border-white/15',
-  trends: 'bg-[#2B5876]/20 text-white border-white/15',
+  education: 'bg-[#2B5876]/20 text-[#9db8d4] border-[#4E4376]/40',
+  spotlight: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
+  trends: 'bg-amber-950/30 text-amber-300 border-amber-700/40',
   updates: 'bg-zinc-800/50 text-zinc-300 border-zinc-700/50',
-  about: 'tl-text-warm border-white/15',
+  about: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
 };
 
 function FeaturedCard({ post }: { post: PostMeta }) {
@@ -39,7 +39,7 @@ function FeaturedCard({ post }: { post: PostMeta }) {
 
   return (
     <Link href={`/blog/${post.slug}`} className="group block">
-      <div className="rounded-2xl border border-white/8 bg-white/[0.03] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-white/30 hover:shadow-2xl hover:shadow-[#2B5876]/20 md:flex">
+      <div className="rounded-2xl border border-white/8 bg-white/[0.03] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-[#4E4376]/55 hover:shadow-2xl hover:shadow-[#2B5876]/20 md:flex">
         <div className="md:w-[55%] bg-gradient-to-br from-zinc-800 to-zinc-900 aspect-video md:aspect-auto flex items-center justify-center text-7xl font-black text-white/10 flex-shrink-0 overflow-hidden">
           {post.coverImage ? (
             <img
@@ -60,14 +60,21 @@ function FeaturedCard({ post }: { post: PostMeta }) {
             </span>
             <span className="text-white/40 text-sm">{post.readTime} min read</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight mb-3 transition-colors tl-group-warm">
+          <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight mb-3 transition-colors group-hover:text-[#F5AF19]">
             {post.title}
           </h2>
           <p className="text-white/50 leading-relaxed mb-6 line-clamp-3">{post.description}</p>
           <div className="flex items-center justify-between">
             <span className="text-white/40 text-sm">{dateStr}</span>
             <span
-              className="text-sm font-semibold inline-block transition-transform group-hover:translate-x-1 tl-text-warm"
+              className="text-sm font-semibold inline-block transition-transform group-hover:translate-x-1"
+              style={{
+                background: BLUE_GRADIENT,
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
             >
               Read →
             </span>
@@ -88,18 +95,18 @@ export default function BlogIndex() {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <InlineStyle css={`
+      <style>{`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-      `} />
+      `}</style>
 
       {/* Nav */}
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <Link href="/blog" className="text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
@@ -107,7 +114,12 @@ export default function BlogIndex() {
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
-            <HeaderJoinButton />
+            <a
+              href="https://app.tatulogue.com"
+              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+            >
+              Join Tatulogue
+            </a>
           </nav>
         </div>
       </header>
@@ -121,17 +133,34 @@ export default function BlogIndex() {
         />
         <div
           className="absolute -top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.16), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.16), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-6xl mx-auto px-6">
-          <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-6 text-white">
+          <p
+            className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-6"
+            style={{
+              background: BLUE_GRADIENT,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              color: 'transparent',
+            }}
+          >
             TATULOGUE
           </p>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[0.95] mb-5 max-w-4xl">
             Alternative social media for
             <br />
-            <span className="tl-text-warm">
+            <span
+              style={{
+                background: BLUE_GRADIENT,
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
+            >
               People Over Profit.
             </span>
           </h1>
@@ -139,48 +168,6 @@ export default function BlogIndex() {
             Made for tattooers and tattoo culture. In-depth guides, artist spotlights, and a clear
             read on the craft — with a rule of no AI content.
           </p>
-          <Link
-            href="/tattoo-conventions-2027"
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
-          >
-            Planning 2027? Every tattoo convention, month by month &rarr;
-          </Link>
-          <Link
-            href="/tattoo-artists"
-            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
-          >
-            Tattoo artists by city &rarr;
-          </Link>
-          <Link
-            href="/tattoo-healing-timeline"
-            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
-          >
-            Is my tattoo healing normally? &rarr;
-          </Link>
-          <Link
-            href="/tattoo-cost-calculator"
-            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
-          >
-            What will my tattoo cost? &rarr;
-          </Link>
-          <Link
-            href="/tattoo-pain-chart"
-            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
-          >
-            Tattoo pain chart &rarr;
-          </Link>
-          <Link
-            href="/tattoo-style-quiz"
-            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
-          >
-            Which tattoo style suits you? &rarr;
-          </Link>
-          <Link
-            href="/tattoo-meanings"
-            className="mt-3 sm:mt-6 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/35 hover:text-white"
-          >
-            What does my tattoo mean? &rarr;
-          </Link>
         </div>
       </section>
 
@@ -188,7 +175,16 @@ export default function BlogIndex() {
         {/* Featured */}
         {featured && (
           <section>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] mb-5 tl-text-warm">
+            <p
+              className="text-xs font-semibold uppercase tracking-[0.3em] mb-5"
+              style={{
+                background: BLUE_GRADIENT,
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
+            >
               Featured
             </p>
             <FeaturedCard post={featured} />
@@ -205,18 +201,34 @@ export default function BlogIndex() {
               className="absolute -top-24 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full blur-[120px]"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(43,88,118,0.32), rgba(244,141,23,0.12) 55%, transparent 75%)',
+                  'radial-gradient(circle, rgba(43,88,118,0.32), rgba(241,39,17,0.12) 55%, transparent 75%)',
               }}
             />
           </div>
-          <div className="relative max-w-3xl mx-auto text-left">
-            <AppCta
-              tag={{ medium: 'blog', campaign: 'blog_index_cta', content: 'blog' }}
-              src="blog_index"
-              placement="blog_index"
-              heading="The articles are just the start."
-              body="Find artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android."
-            />
+          <div className="relative max-w-xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-black tracking-tight mb-3">
+              The articles are just the start.
+            </h2>
+            <p className="text-white/55 mb-7 leading-relaxed">
+              Browse portfolios, book sessions, and track your tattoo journey on Tatulogue.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href="https://app.tatulogue.com"
+                target="_blank"
+                rel="noopener"
+                className="px-7 py-3.5 rounded-full font-semibold text-sm text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)] transition-[filter] hover:brightness-110"
+                style={{ background: ENERGY_GRADIENT }}
+              >
+                Open Tatulogue
+              </Link>
+              <Link
+                href="/blog"
+                className="px-7 py-3.5 rounded-full border border-white/20 font-medium text-sm text-white/80 transition-colors hover:border-[#F5AF19] hover:text-[#F5AF19] hover:bg-white/5"
+              >
+                More Articles
+              </Link>
+            </div>
           </div>
         </section>
       </div>
@@ -224,20 +236,11 @@ export default function BlogIndex() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
-              <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
-              <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
-              <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>
-              <Link href="/tattoo-healing-timeline" className="hover:text-white transition-colors">Tattoo healing timeline</Link>
-              <Link href="/tattoo-cost-calculator" className="hover:text-white transition-colors">Tattoo cost calculator</Link>
-              <Link href="/tattoo-pain-chart" className="hover:text-white transition-colors">Tattoo pain chart</Link>
-              <Link href="/tattoo-style-quiz" className="hover:text-white transition-colors">Tattoo style quiz</Link>
-              <Link href="/tattoo-meanings" className="hover:text-white transition-colors">Tattoo meanings</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
               <Link href="/store" className="hover:text-white transition-colors">Store</Link>
-              <Link href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</Link>
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>

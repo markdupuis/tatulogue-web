@@ -110,7 +110,7 @@ Why it's a smart first move: an artist who's excited about the design tends to b
 
 ## What size and placement work best for a first tattoo?
 
-Go a bit bigger than you think and pick a spot that's easy to heal and slow to wear. The flat of the forearm, upper arm, shoulder, back and thigh are common first spots. They give the design room and stay away from high-friction areas like hands and feet. Most of them are also among the easier spots to sit for: tap any spot on our [tattoo pain chart](/tattoo-pain-chart) to check.
+Go a bit bigger than you think and pick a spot that's easy to heal and slow to wear. The flat of the forearm, upper arm, shoulder, back and thigh are common first spots. They give the design room and stay away from high-friction areas like hands and feet.
 
 That list isn't random. In the [Bustle piece](https://www.bustle.com/style/7-tattoos-that-actually-look-better-as-you-age-according-to-tattoo-artists-11941315), Gehrlich named the flat of the forearm, upper arms, shoulders, back and thighs as spots that hold up, and Villani said hands and feet fade quickly.
 

@@ -3,7 +3,7 @@ title: "What Is Tatulogue? The Platform Built for Tattoo Artists and Enthusiasts
 seoTitle: "What Is Tatulogue? The App for Tattoo Artists"
 description: "Tatulogue is a free alt social app for tattoo culture on iPhone, Android and web. Here's what it does, how artist verification works, and who it's for."
 date: 2026-05-01
-dateModified: 2026-12-15
+dateModified: 2026-10-05
 author: Mark Dupuis
 category: about
 tags: [tatulogue, tattoo-app, tattoo-platform]
@@ -45,7 +45,7 @@ Here's what's live right now, nothing more.
 - **A home feed with two tabs.** For You is a ranked discovery feed that leans toward nearby artists. Following is the people you follow.
 - **Photos, carousels, and video.** Post from your gallery or camera, add several photos to one post, or upload a video. Other people can like, comment, and save what you post.
 - **Bangers.** A full-screen vertical feed for short tattoo video. Process clips, shop life, whatever. Here's [what Bangers are](/changelog/what-are-bangers-tatulogue).
-- **Articles and topics.** Community articles are organized by topic, and anyone can write one by picking a topic, adding a title and body, and optionally a cover image and tags.
+- **Articles and topics.** Community articles are organized by topic, and anyone can write one by picking a topic, adding a title and body, and optionally a cover image and tags. Some topics are artists only, and only verified artists can join those.
 - **Messages.** Message people directly or start a group chat.
 - **Profiles you can follow.** Artist profiles have a Portfolio tab, and show the shop name and address. Follower and following counts sit on every profile.
 - **Safety basics.** Everyone has to confirm they're 18 or older. You can report posts and block users. Sensitive posts are blurred by default, with settings to show or hide them.
@@ -57,7 +57,7 @@ A badge only means something if there's a check behind it. Here's the check, ste
 1. **The certificate question comes first.** Artist signup asks if you have a valid bloodborne pathogen certificate. If you don't, the app points you to an Enthusiast account instead.
 2. **Upload three documents.** A government ID, your bloodborne pathogen certificate, and your tattoo license, each as an image or PDF. You can skip them at signup and add them later in Edit Profile, but you won't be verified until they're in.
 3. **An admin reviews them.** The documents go to private storage. A Tatulogue admin opens them from a review queue and approves or rejects the application.
-4. **The badge shows up.** Approved artists get a Verified Artist badge on their profile, plus a verified mark in posts, search results, and messages.
+4. **The badge shows up.** Approved artists get a Verified Artist badge on their profile, plus a verified mark in posts, search results, and messages. They can also join artist-only topics.
 
 ![Tattoo artist in a white t-shirt seated in a chair in a tattoo studio](/images/blog/what-is-tatulogue-3.jpg)
 

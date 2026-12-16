@@ -112,7 +112,7 @@ One catch. Instagram says eligibility for recommendations doesn't guarantee your
 
 Tatulogue is 18+, so you won't get banned for posted body parts. It's in our [terms](/terms): the platform is for users 18 and older. Chest pieces, thigh pieces, back pieces: post the work where it lives on the body.
 
-We built Tatulogue as a place for tattoo artists and collectors to show and find work by style and location. If you want the full rundown on how it works, read [what is Tatulogue](/blog/what-is-tatulogue), or go straight to our [page for tattoo artists](/for-tattoo-artists).
+We built Tatulogue as a place for tattoo artists and collectors to show and find work by style and location. If you want the full rundown on how it works, read [what is Tatulogue](/blog/what-is-tatulogue).
 
 ---
 

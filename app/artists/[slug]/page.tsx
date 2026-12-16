@@ -1,60 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ARTISTS, buildCtaUrl, getSocialIcon } from '../../../lib/artists';
-import AppCta from '@/components/site/AppCta';
-import { HeaderJoinButton } from '@/components/site/SiteChrome';
-import InlineStyle from '@/components/site/InlineStyle';
-import DirectoryArtistPage from '@/components/site/DirectoryArtistPage';
-import {
-  SHARE_CARD,
-  artistDescription,
-  artistTitle,
-  artistUrl,
-  getDirectoryArtist,
-  getDirectoryArtists,
-  isIndexable,
-} from '@/lib/artistPages';
-
-// Two kinds of page share this address: the hand-made pages in lib/artists.ts,
-// and one page for every other verified artist, built from the public profile
-// snapshot in content/artists/directory.json (components/site/DirectoryArtistPage).
-// A hand-made page wins its slug; tests/artistDirectory.test.mjs checks that no
-// slug is claimed twice.
-const isCurated = (slug: string) => Object.prototype.hasOwnProperty.call(ARTISTS, slug);
 
 export function generateStaticParams() {
-  const curated = Object.values(ARTISTS)
+  return Object.values(ARTISTS)
     .filter((a) => a.enabled !== false)
     .map((a) => ({ slug: a.slug }));
-  const directory = getDirectoryArtists()
-    .filter((a) => !isCurated(a.slug))
-    .map((a) => ({ slug: a.slug }));
-  return [...curated, ...directory];
-}
-
-function directoryMetadata(slug: string): Metadata {
-  const a = getDirectoryArtist(slug);
-  if (!a) return {};
-  const title = artistTitle(a);
-  const description = artistDescription(a);
-  const url = artistUrl(a);
-  const image = a.avatar
-    ? { url: a.avatar, alt: title }
-    : { url: `https://tatulogue.com${SHARE_CARD}`, width: 1200, height: 630, alt: 'Tatulogue' };
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: url },
-    // A page with no bio and no posts stays live and linked, but out of search
-    // until the artist adds one (isIndexable in lib/artistDirectory.js).
-    ...(isIndexable(a) ? {} : { robots: { index: false, follow: true } }),
-    openGraph: { title, description, url, siteName: 'Tatulogue', type: 'profile', images: [image] },
-    twitter: { card: a.avatar ? 'summary' : 'summary_large_image', title, description, images: [image.url] },
-  };
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  if (!isCurated(params.slug)) return directoryMetadata(params.slug);
   const artist = ARTISTS[params.slug];
   if (!artist || artist.enabled === false) return {};
   const title = `${artist.name} at ${artist.shopName} | Tatulogue`;
@@ -76,11 +30,6 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 export default function ArtistPage({ params }: { params: { slug: string } }) {
-  if (!isCurated(params.slug)) {
-    const listed = getDirectoryArtist(params.slug);
-    if (!listed) notFound();
-    return <DirectoryArtistPage artist={listed} />;
-  }
   const artist = ARTISTS[params.slug];
   if (!artist || artist.enabled === false) notFound();
   const ctaUrl = buildCtaUrl(artist);
@@ -95,33 +44,36 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <InlineStyle css={`
+      <style>{`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
-        .tl-text-grad-blue { color: #fff; }
+        .tl-text-grad-blue {
+          background: linear-gradient(135deg, #4E4376, #2B5876);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
         .tl-grain::after {
           content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
           mix-blend-mode: overlay;
         }
         .tl-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s; }
-        .tl-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.3); }
+        .tl-card:hover { transform: translateY(-8px); border-color: rgba(78,67,118,0.55); }
         .tl-card-img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
         .tl-card:hover .tl-card-img { transform: scale(1.06); }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #000000); transition: filter .35s ease; }
+        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #4E4376); transition: filter .35s ease; }
         .tl-btn-blue:hover { filter: brightness(1.12); }
-        ::selection { background: #fff; color: #000; }
-        a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-      `} />
+        ::selection { background: #4E4376; color: #fff; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
+      `}</style>
 
       {/* ── NAV ── */}
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</a>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
@@ -129,7 +81,12 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
             </div>
-            <HeaderJoinButton webHref={ctaUrl} source={artist.utm.campaign} />
+            <a
+              href={ctaUrl}
+              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+            >
+              Join Tatulogue
+            </a>
           </nav>
         </div>
       </header>
@@ -142,7 +99,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         />
         <div
           className="absolute top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'rgba(43,88,118,0.3)' }}
+          style={{ background: 'rgba(78,67,118,0.3)' }}
         />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-36 pb-16 sm:pt-44 sm:pb-24">
           <div className="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-14">
@@ -182,19 +139,9 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
                 ))}
               </div>
               <div className="mt-9 flex flex-wrap items-center gap-4">
-                {/* Phones go to the right store through the /app smart link; desktops open the web app. */}
-                <a
-                  href={`/app?src=${artist.utm.campaign}`}
-                  data-app-cta="artist_hero"
-                  className="md:hidden group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
-                >
-                  {artist.ctaLabel}{' '}
-                  <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </a>
                 <a
                   href={ctaUrl}
-                  data-app-cta="artist_hero"
-                  className="hidden md:inline-block group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
+                  className="group tl-btn-blue rounded-full text-white px-7 py-3.5 font-semibold shadow-[0_0_40px_-10px_rgba(43,88,118,0.9)]"
                 >
                   {artist.ctaLabel}{' '}
                   <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
@@ -353,7 +300,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
                 className="tl-card-img h-full w-full object-cover opacity-70"
               />
               {img.placeholder && (
-                <span className="absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 text-center text-[10px] font-bold uppercase tracking-wider tl-text-warm">
+                <span className="absolute inset-x-0 bottom-0 bg-black/80 px-2 py-1.5 text-center text-[10px] font-bold uppercase tracking-wider text-[#F5AF19]">
                   Placeholder, awaiting artist photos
                 </span>
               )}
@@ -362,20 +309,20 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
         </div>
 
         {/* Closing CTA */}
-        <div className="mt-16 tl-surface rounded-3xl p-8 sm:p-12 relative overflow-hidden tl-grain">
-          <AppCta
-            tag={{ medium: 'artist_page', campaign: artist.utm.campaign, content: artist.slug }}
-            src={artist.utm.campaign}
-            placement="artist_end"
-            heading={
-              <>
-                Follow <span className="tl-text-grad-blue">{firstName}</span> on TATULOGUE
-              </>
-            }
-            body="Find artists by style and location. Alternative social media for People Over Profit, made for tattooers and tattoo culture. Free on iPhone and Android."
-            webHref={ctaUrl}
-            webLabel={artist.ctaLabel}
-          />
+        <div className="mt-16 tl-surface rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden tl-grain">
+          <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em]">
+            Follow <span className="tl-text-grad-blue">{firstName}</span> on TATULOGUE
+          </h3>
+          <p className="mt-4 text-white/60 max-w-lg mx-auto">
+            Find artists by style and location. Alternative social media for People Over Profit,
+            made for tattooers and tattoo culture.
+          </p>
+          <a
+            href={ctaUrl}
+            className="tl-btn-energy inline-block mt-8 rounded-full px-8 py-4 font-bold text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+          >
+            {artist.ctaLabel}
+          </a>
         </div>
       </section>
 
@@ -383,12 +330,11 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>
               <a href="/store" className="hover:text-white transition-colors">Store</a>
-              <a href="/shop-kit" className="hover:text-white transition-colors">Free shop kit</a>
               <a href="/about" className="hover:text-white transition-colors">About</a>
               <a href="/contact" className="hover:text-white transition-colors">Contact</a>
               <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>

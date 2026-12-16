@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HeaderJoinButton } from '@/components/site/SiteChrome';
-import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/privacy' },
@@ -16,17 +14,17 @@ export default function PrivacyPage() {
         href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,600;0,800;0,900;1,800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet"
       />
-      <InlineStyle css={`
+      <style>{`
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-      `} />
+      `}</style>
 
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</Link>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>
@@ -34,7 +32,12 @@ export default function PrivacyPage() {
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
-            <HeaderJoinButton />
+            <a
+              href="https://app.tatulogue.com"
+              className="tl-btn-energy rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
+            >
+              Join Tatulogue
+            </a>
           </nav>
         </div>
       </header>
@@ -109,26 +112,26 @@ export default function PrivacyPage() {
             <SubSection title="3.6 Advertising and Third-Party Cookies">
               <p>We use third-party advertising companies, including Google, to serve ads when you visit our website. These vendors may use cookies, web beacons, and similar technologies to collect information about your visits to this and other websites (not including your name, address, email, or telephone number) in order to provide advertisements about goods and services of interest to you.</p>
               <p className="mt-3">Third-party vendors, including Google, use cookies to serve ads based on your prior visits to our website or other websites. Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the Internet.</p>
-              <p className="mt-3">You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Google Ads Settings</a>, or opt out of a third-party vendor&rsquo;s use of cookies for personalized advertising at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">aboutads.info</a>. For more information about how Google uses data when you use our partners&rsquo; sites or apps, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">How Google uses information from sites or apps that use our services</a>.</p>
+              <p className="mt-3">You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300">Google Ads Settings</a>, or opt out of a third-party vendor&rsquo;s use of cookies for personalized advertising at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300">aboutads.info</a>. For more information about how Google uses data when you use our partners&rsquo; sites or apps, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300">How Google uses information from sites or apps that use our services</a>.</p>
             </SubSection>
           </Section>
 
           <Section title="4. Data Retention">
-            <p>We retain your information for as long as your account is active. If you delete your account, we will delete or anonymize your information within a reasonable period, except where required by law. You may request deletion of specific content by contacting <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a>.</p>
+            <p>We retain your information for as long as your account is active. If you delete your account, we will delete or anonymize your information within a reasonable period, except where required by law. You may request deletion of specific content by contacting <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>.</p>
           </Section>
 
           <Section title="5. Your Rights and Choices">
             <ul className="list-disc pl-5 space-y-1">
               <li><strong className="text-white/80">Access and Correction:</strong> Update your profile at any time in Platform settings.</li>
-              <li><strong className="text-white/80">Account Deletion:</strong> Delete your account via settings or by contacting <a href="mailto:charlie@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">charlie@tatulogue.com</a>.</li>
+              <li><strong className="text-white/80">Account Deletion:</strong> Delete your account via settings or by contacting <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>.</li>
               <li><strong className="text-white/80">Marketing Opt-Out:</strong> Unsubscribe via any marketing email or contact us directly.</li>
               <li><strong className="text-white/80">Location:</strong> Disable location access in your device settings at any time.</li>
-              <li><strong className="text-white/80">California Residents:</strong> You may have additional rights under CCPA. Contact <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a> to exercise them.</li>
+              <li><strong className="text-white/80">California Residents:</strong> You may have additional rights under CCPA. Contact <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a> to exercise them.</li>
             </ul>
           </Section>
 
           <Section title="6. Children's Privacy">
-            <p>The Platform is intended exclusively for users 18 years of age or older. We do not knowingly collect personal information from minors. If you believe a minor has provided us information, contact <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a>.</p>
+            <p>The Platform is intended exclusively for users 18 years of age or older. We do not knowingly collect personal information from minors. If you believe a minor has provided us information, contact <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a>.</p>
           </Section>
 
           <Section title="7. Security">
@@ -143,15 +146,15 @@ export default function PrivacyPage() {
             <address className="not-italic space-y-1">
               <p className="font-semibold text-white/80">TATULOGUE, LLC</p>
               <p>1233 Nayon Dr, Layton, Utah 84040</p>
-              <p>Email: <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a></p>
-              <p>Website: <a href="https://tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">www.tatulogue.com</a></p>
+              <p>Email: <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a></p>
+              <p>Website: <a href="https://tatulogue.com" className="text-violet-400 hover:text-violet-300">www.tatulogue.com</a></p>
             </address>
           </Section>
 
           <Section title="10. If you are in the EU, EEA or UK">
             <p>Tatulogue is offered in the United States, Canada and Mexico, and we do not market it to people in the European Union, the European Economic Area or the United Kingdom. If you use it from there anyway, this section applies to you. It explains how we handle your information under the General Data Protection Regulation (GDPR) and the UK GDPR, in addition to the rest of this Privacy Policy.</p>
             <SubSection title="10.1 Who Is Responsible for Your Data">
-              <p>TATULOGUE, LLC, 1233 Nayon Dr, Layton, Utah 84040, USA, is the controller of your personal data. You can reach us about anything in this Privacy Policy at <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a>.</p>
+              <p>TATULOGUE, LLC, 1233 Nayon Dr, Layton, Utah 84040, USA, is the controller of your personal data. You can reach us about anything in this Privacy Policy at <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a>.</p>
             </SubSection>
             <SubSection title="10.2 Why We Are Allowed to Use Your Data">
               <ul className="list-disc pl-5 space-y-1">
@@ -178,13 +181,13 @@ export default function PrivacyPage() {
                 <li>object to our use of your data, including use based on our legitimate interests;</li>
                 <li>withdraw your consent at any time.</li>
               </ul>
-              <p>You can delete your account yourself with the Delete Account option on your profile screen in the app. For any other request, email <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a>. We will answer within one month. We may need to confirm your identity before we act on a request.</p>
+              <p>You can delete your account yourself with the Delete Account option on your profile screen in the app. For any other request, email <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a>. We will answer within one month. We may need to confirm your identity before we act on a request.</p>
             </SubSection>
             <SubSection title="10.6 International Transfers">
               <p>Tatulogue is based in the United States, and some of the service providers that help us run the Platform may process your data outside the EU, EEA or UK. These include Supabase (database, sign-in and storage), Cloudflare (website hosting and media storage), Google (ads and Google sign-in), Apple (Sign in with Apple), Brevo (account emails), and, if you buy from our store, Stripe (payments) and Printful (order fulfillment). When your data is transferred outside the EU, EEA or UK, we rely on the safeguards these providers offer, such as the European Commission&rsquo;s standard contractual clauses or equivalent protections.</p>
             </SubSection>
             <SubSection title="10.7 Complaints">
-              <p>If you are unhappy with how we handle your data, please contact us first at <a href="mailto:legal@tatulogue.com" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">legal@tatulogue.com</a>. You also have the right to complain to the data protection authority where you live or work.</p>
+              <p>If you are unhappy with how we handle your data, please contact us first at <a href="mailto:legal@tatulogue.com" className="text-violet-400 hover:text-violet-300">legal@tatulogue.com</a>. You also have the right to complain to the data protection authority where you live or work.</p>
             </SubSection>
           </Section>
 
@@ -194,7 +197,7 @@ export default function PrivacyPage() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</Link>
+            <Link href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</Link>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
               <Link href="/investors" className="hover:text-white transition-colors">Investors</Link>

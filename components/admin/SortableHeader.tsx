@@ -34,7 +34,7 @@ export default function SortableHeader({
         } ${isActive ? 'text-white' : ''}`}
       >
         <span>{children}</span>
-        <span aria-hidden="true" className={isActive ? 'text-white' : 'text-white/20'}>
+        <span aria-hidden="true" className={isActive ? 'text-violet-300' : 'text-white/20'}>
           {direction === 'asc' ? '↑' : direction === 'desc' ? '↓' : '↕'}
         </span>
       </button>

@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { SITE_URL } from '@/lib/authors';
-import { APP_STORE_URL, GOOGLE_PLAY_URL, smartLinkUrl } from '@/lib/appLinks';
-import { qrSvg } from '@/lib/qrSvg';
 
 export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/` },
 };
 
-const HOME_QR = qrSvg(smartLinkUrl('home'), 'QR code: scan with your phone to get the Tatulogue app');
+const APP_STORE_URL = 'https://apps.apple.com/us/app/tatulogue/id6794140876';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.tatulogue.app';
 
 // Only profiles that are confirmed to belong to Tatulogue belong here. The two
 // store listings are verified; add official social profile URLs when confirmed.
@@ -39,7 +38,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(mobileAppSchema) }} />
-      <HomeClient qrSvg={HOME_QR} />
+      <HomeClient />
     </>
   );
 }

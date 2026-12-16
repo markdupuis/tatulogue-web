@@ -1,14 +1,14 @@
 ---
 title: "Micro Realism Tattoos: Are They Really Booked Out, and Does Tiny Detail Blur?"
-seoTitle: "Micro Realism Tattoos: What They Are and How They Age"
-description: "What is a micro realism tattoo, and do they last? What artists and a dermatologist say about tiny detail blurring with age, and how to book one without regret."
+seoTitle: "Micro Realism Tattoos: Do They Blur Over Time?"
+description: "A micro realism tattoo looks like a photograph the size of a coin. Here is what named artists and a dermatologist say about demand, waiting lists, and whether tiny detail blurs."
 date: 2026-10-05
 author: Mark Dupuis
 category: trends
 tags: [micro-realism, micro-realism-tattoo, tattoo-aging, tattoo-trends, fine-line, booking-a-tattoo]
 featured: false
 coverImage: "/images/blog/micro-realism-tattoos.jpg"
-coverAlt: "Micro realism cover: the title beside a magnifying glass over a small fine-line eye"
+coverAlt: "Micro realism tattoo graphic: a coin-sized portrait, fresh versus years healed"
 readTime: 8
 ---
 
@@ -103,7 +103,7 @@ Ask for healed work, ask how the artist builds spacing and contrast, size the de
 - **Healed photos.** Freshly Inked suggests pieces at least a year or two healed. The Vanishing Tattoo's [micro realism guide](https://vanishingtattoo.com/styles/realism/micro-realism/) says to look for unfiltered healed photos. Our guide on [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) covers the rest.
 - **Spacing and contrast.** The Vanishing Tattoo says artists use strong contrast and negative space so ink can expand without losing the structure. Monolith says experienced artists account for spread through spacing and ink density. Godfrey says contrast still matters at small scale.
 - **Size.** Traveling artist Madeleine Rastelli told Business Insider that tattoos between a half inch and an inch with a lot of detail are harder to heal, and that going slightly larger makes a big difference. If you want to understand what happens when skin gets overloaded, read about [overworked skin](/blog/overworked-skin-tattoo).
-- **Placement.** Solana Tattoo Company in Fort Collins recommends [low-movement areas](https://www.solanatattoo.com/post/tiny-tattoos-what-you-need-to-know) like the forearm, upper back and thigh. Kayla O'Connor of Fleur Noire Tattoo in San Diego told GeekExtreme to avoid heavy sun exposure and friction from tight clothing. See our [tattoo placement guide](/blog/tattoo-placement-guide), and check how much a spot tends to hurt on our [tattoo pain chart](/tattoo-pain-chart).
+- **Placement.** Solana Tattoo Company in Fort Collins recommends [low-movement areas](https://www.solanatattoo.com/post/tiny-tattoos-what-you-need-to-know) like the forearm, upper back and thigh. Kayla O'Connor of Fleur Noire Tattoo in San Diego told GeekExtreme to avoid heavy sun exposure and friction from tight clothing. See our [tattoo placement guide](/blog/tattoo-placement-guide).
 - **Touch-ups.** Freshly Inked reports many artists in the style recommend a touch-up a few years after healing. Plan for one.
 
 The point is to verify, not to assume.

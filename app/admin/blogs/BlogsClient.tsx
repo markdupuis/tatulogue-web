@@ -43,7 +43,7 @@ const DEFAULT_FORM = {
 };
 
 const inputClass =
-  'w-full rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#F48D17] focus:outline-none';
+  'w-full rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-violet-500 focus:outline-none';
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
@@ -67,7 +67,7 @@ function IdeaCard({ idea, onMove, onSlug, onDelete }: IdeaCardProps) {
     <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4">
       <div className="flex items-start justify-between gap-2">
         <h3 className="font-semibold text-white">{idea.title}</h3>
-        <span className="flex-shrink-0 rounded-full border border-white/8 px-2 py-0.5 text-xs text-[#F48D17]">
+        <span className="flex-shrink-0 rounded-full border border-white/8 px-2 py-0.5 text-xs text-violet-400">
           {STATUS_LABELS[idea.status]}
         </span>
       </div>
@@ -101,14 +101,14 @@ function IdeaCard({ idea, onMove, onSlug, onDelete }: IdeaCardProps) {
             onChange={(e) => setSlugDraft(e.target.value)}
             onBlur={() => onSlug(idea.id, slugDraft.trim())}
             placeholder="published-slug"
-            className="flex-1 rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1 text-xs text-white placeholder-white/30 focus:border-[#F48D17] focus:outline-none"
+            className="flex-1 rounded-lg border border-white/8 bg-white/[0.02] px-2 py-1 text-xs text-white placeholder-white/30 focus:border-violet-500 focus:outline-none"
           />
           {idea.published_slug && (
             <a
               href={`/blog/${idea.published_slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-shrink-0 text-xs text-[#F48D17] hover:text-white"
+              className="flex-shrink-0 text-xs text-violet-400 hover:text-violet-300"
             >
               View
             </a>
@@ -131,7 +131,7 @@ function IdeaCard({ idea, onMove, onSlug, onDelete }: IdeaCardProps) {
         <button
           type="button"
           onClick={() => onDelete(idea.id)}
-          className="text-xs text-white/30 hover:text-[#F48D17]"
+          className="text-xs text-white/30 hover:text-red-400"
         >
           Delete
         </button>
@@ -145,7 +145,7 @@ function ExistingPostCard({ post, onEdit }: { post: ExistingPostSummary; onEdit:
     <button
       type="button"
       onClick={() => onEdit(post)}
-      className="w-full rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left transition-colors hover:border-[#F48D17]/40 hover:bg-white/[0.04]"
+      className="w-full rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left transition-colors hover:border-violet-500/40 hover:bg-white/[0.04]"
     >
       <div className="flex items-start justify-between gap-2">
         <h3 className="font-semibold text-white">{post.title}</h3>
@@ -165,7 +165,7 @@ function ExistingPostCard({ post, onEdit }: { post: ExistingPostSummary; onEdit:
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="text-xs text-[#F48D17] hover:text-white"
+          className="text-xs text-violet-400 hover:text-violet-300"
         >
           View →
         </a>
@@ -244,7 +244,7 @@ export default function BlogsClient({ existingPosts }: BlogsClientProps) {
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90"
+            className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500"
           >
             {showForm ? 'Close' : '+ Add new'}
           </button>
@@ -304,7 +304,7 @@ export default function BlogsClient({ existingPosts }: BlogsClientProps) {
             <button
               type="submit"
               disabled={submitting || !form.title.trim()}
-              className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
             >
               {submitting ? 'Saving…' : 'Create idea'}
             </button>
