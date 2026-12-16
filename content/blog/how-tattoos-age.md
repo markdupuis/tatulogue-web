@@ -98,7 +98,7 @@ What you actually need to see is healed work: work that's been in skin for at le
 
 Ask directly. Any artist worth booking will have healed photos of their work. If they don't, that's information. New artists may genuinely not have five-year-old healed shots, that's fair, but they should have six-month and one-year healed work available.
 
-[Tatulogue](https://app.tatulogue.com) is built specifically around this problem. Artists can catalogue their work with context, style, placement, how long it's been healed, so you're not just looking at fresh flash photos when you're vetting someone for a long piece. It's the information gap that costs collectors the most.
+[Tatulogue](https://app.tatulogue.com) is built around this problem. Artists tag their posts by style and keep their work on the Portfolio tab of their profile, so you can scroll a whole body of work instead of judging one fresh flash photo. The app doesn't record how long a piece has healed, so when a shot catches your eye, message the artist and ask how old it is. That gap, fresh versus healed, is the one that costs collectors the most.
 
 When you're looking at healed portfolios, ask yourself: does this hold up the same way it looks fresh, or did the style require conditions the skin couldn't maintain? That question alone will save you from a lot of regret.
 
@@ -125,7 +125,7 @@ Depends on the style and what's happened to it. Solid traditional and blackwork 
 
 The honest version: tattoos age. That's not a problem to solve: it's a reality to plan for. Pick styles that hold. Protect the investment from UV. Vet artists on healed work, not fresh shots. The collectors with the best-looking tattoos at fifty aren't the ones who got lucky: they made informed decisions at the booking stage.
 
-If you're building a collection and want to stay sharp on what holds and what doesn't, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we track this stuff: real healed work, honest takes on styles, and no content-farm filler.
+Vetting someone for a long piece? In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters. Then go through each artist's Portfolio tab looking for healed shots, not freshies. <a href="https://tatulogue.com/app?src=blog_how-tattoos-age" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

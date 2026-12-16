@@ -139,6 +139,57 @@ test('the four back-print tees also show their front, so Front and Back buttons 
   }
 });
 
+// A WebP's canvas size and whether it has transparency, from its header.
+function webpInfo(file) {
+  const b = readFileSync(file);
+  assert.equal(b.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(b.toString('ascii', 8, 12), 'WEBP');
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') {
+    return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3), alpha: Boolean(b[20] & 0x10) };
+  }
+  if (chunk === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff), alpha: Boolean((bits >> 28) & 1) };
+  }
+  return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff, alpha: false };
+}
+
+test("the four back-print tees show Printful's picture of the shirt's back, distinct from the front and the print", () => {
+  const backs = [];
+  for (const slug of BACK_PRINT_TEES) {
+    const p = products.find((x) => x.slug === slug);
+    const back = copy[slug].back_image;
+    assert.equal(back, `/images/store/${slug}-back-shirt.webp`, `${slug}: back_image`);
+    assert.ok(existsSync(publicFile(back)), `${slug}: missing ${back}`);
+    // The Back view is the shirt, not the front picture or the flat print.
+    for (const v of p.variants) assert.notEqual(back, v.image, `${slug} ${v.size}: back is not the front`);
+    assert.notEqual(back, copy[slug].detail_image, `${slug}: back is not the flat print`);
+    const backBytes = readFileSync(publicFile(back));
+    assert.ok(!backBytes.equals(readFileSync(publicFile(p.variants[0].image))), `${slug}: back file is not the front file`);
+    // Printful's back pictures are 588px square: kept at that size (never
+    // blown up), with the white background cut away for the store's backdrop.
+    const info = webpInfo(publicFile(back));
+    assert.ok(info.width <= 588 && info.height <= 588, `${slug}: ${info.width}x${info.height}, larger than the 588px source`);
+    assert.ok(info.alpha, `${slug}: back picture has no transparent background`);
+    backs.push(backBytes);
+  }
+  // Each tee has its own back picture.
+  for (let i = 0; i < backs.length; i++) {
+    for (let j = i + 1; j < backs.length; j++) {
+      assert.ok(!backs[i].equals(backs[j]), `${BACK_PRINT_TEES[i]} and ${BACK_PRINT_TEES[j]} share a back picture`);
+    }
+  }
+});
+
+test('every back_image named in copy.json is in public/', () => {
+  for (const [slug, entry] of Object.entries(copy)) {
+    if (entry.back_image === undefined) continue;
+    assert.match(entry.back_image, /^\/images\//, `${slug}: back_image`);
+    assert.ok(existsSync(publicFile(entry.back_image)), `${slug}: missing ${entry.back_image}`);
+  }
+});
+
 test('the four back-print tees have their store text', () => {
   for (const slug of BACK_PRINT_TEES) {
     const entry = copy[slug];

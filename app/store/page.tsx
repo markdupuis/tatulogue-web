@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 // Marketing copy keyed by product slug. The Printful sync also folds
 // description and seo_title into products.json, but reading copy.json here
 // means a copy edit goes live on the next build without a re-sync, and the
-// display-only fields (tagline, details, detail_image, detail_label) need no
+// display-only fields (tagline, details, detail_image, detail_label, back_image) need no
 // sync at all.
 interface StoreCopyEntry {
   description?: unknown;
@@ -32,6 +32,7 @@ interface StoreCopyEntry {
   details?: unknown;
   detail_image?: unknown;
   detail_label?: unknown;
+  back_image?: unknown;
 }
 
 function readJson(file: string): unknown {
@@ -61,6 +62,7 @@ function getProducts(): Product[] {
     if (typeof entry.detail_label === 'string' && entry.detail_label.trim()) {
       merged.detail_label = entry.detail_label.trim();
     }
+    if (typeof entry.back_image === 'string') merged.back_image = entry.back_image;
     return merged;
   });
 }
@@ -69,10 +71,11 @@ function getProducts(): Product[] {
 function productSchema(product: Product) {
   const prices = product.variants.map((v) => v.price_cents);
   const raw = product.variants[0]?.image || product.thumbnail;
-  // A back-print tee lists its back print first (what tells it apart), then
-  // its front. Search engines want a full address; a picture served from
-  // public/ starts with "/".
-  const pictures = [product.detail_label ? product.detail_image : undefined, raw]
+  // A back-print tee lists the shirt seen from behind first (what tells it
+  // apart, on the real shirt), then its front, then the flat back print.
+  // Search engines want a full address; a picture served from public/
+  // starts with "/".
+  const pictures = [product.back_image, raw, product.detail_label ? product.detail_image : undefined]
     .filter((src): src is string => Boolean(src))
     .filter((src, i, all) => all.indexOf(src) === i)
     .map((src) => (src.startsWith('/') ? `${SITE_URL}${src}` : src));

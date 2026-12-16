@@ -74,6 +74,17 @@ const STATIC_ROUTES: StaticRoute[] = [
     priority: 0.8,
   },
   {
+    path: '/calculadora-de-precio-de-tatuajes',
+    sources: [
+      'app/calculadora-de-precio-de-tatuajes/page.tsx',
+      'app/calculadora-de-precio-de-tatuajes/CalculadoraDePrecio.tsx',
+      'lib/costEstimator.js',
+      'lib/costEstimatorEs.js',
+    ],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/tattoo-pain-chart',
     sources: ['app/tattoo-pain-chart/page.tsx', 'app/tattoo-pain-chart/PainChart.tsx', 'lib/painChart.js'],
     changeFrequency: 'monthly',
@@ -82,6 +93,17 @@ const STATIC_ROUTES: StaticRoute[] = [
   {
     path: '/tattoo-style-quiz',
     sources: ['app/tattoo-style-quiz/page.tsx', 'app/tattoo-style-quiz/StyleQuiz.tsx', 'lib/styleQuiz.js'],
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/que-estilo-de-tatuaje-va-contigo',
+    sources: [
+      'app/que-estilo-de-tatuaje-va-contigo/page.tsx',
+      'app/que-estilo-de-tatuaje-va-contigo/TestDeEstilo.tsx',
+      'lib/styleQuiz.js',
+      'lib/styleQuizEs.js',
+    ],
     changeFrequency: 'monthly',
     priority: 0.8,
   },

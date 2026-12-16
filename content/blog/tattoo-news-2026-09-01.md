@@ -36,7 +36,7 @@ If you're near London or Amsterdam this weekend, both cities have a major show r
 
 ---
 
-Want stories like this in your inbox as they trend? Sign up for the [Tatulogue newsletter](https://tatulogue.com).
+Can't make it to London or Amsterdam? See what artists near you have been putting out: in the free Tatulogue app, open Search, tap Artists Near Me and set a radius. <a href="https://tatulogue.com/app?src=blog_tattoo-news-2026-09-01" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

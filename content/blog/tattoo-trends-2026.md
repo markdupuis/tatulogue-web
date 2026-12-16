@@ -29,7 +29,7 @@ Blackwork is not trending. It's *grown*. There's a difference.
 
 It's not spiking on a hype cycle. It's been expanding steadily for over a decade because it solves every long-term problem at once. Packed black reads clean at scale. It ages without ambiguity. It works across placement, skin tone, and session count. When someone builds a sleeve or a bodysuit, blackwork is usually the structural backbone, even if other styles layer on top.
 
-The artists pushing it forward: bold illustrative work, ornamental geometry, Japanese-influenced blackwork, tribal-adjacent heavy pieces. They're some of the most technically dialed people working right now. Waitlists reflect that. [Browse artists working in blackwork and heavy styles on Tatulogue](https://app.tatulogue.com) and you'll see booking windows stretching six to twelve months out on the better ones.
+The artists pushing it forward: bold illustrative work, ornamental geometry, Japanese-influenced blackwork, tribal-adjacent heavy pieces. They're some of the most technically dialed people working right now. Waitlists reflect that. [Browse artists working in blackwork and heavy styles on Tatulogue](https://app.tatulogue.com) and check how each one books: DM, email, their website, or Books Closed. On the better ones, ask how far out they're booked before you fall for a design.
 
 It's not going anywhere. If you've been sitting on a blackwork concept, the time to book was a year ago. The second-best time is now.
 
@@ -144,7 +144,7 @@ Ask whether the style has strong line work as its foundation. Packed black and b
 
 The landscape in 2026 is clear once you stop letting the feed do your thinking. Blackwork and neo-trad are earning their momentum. Fine line is worth pursuing carefully, from the right artist. Some stuff is fading for good reasons. And the collectors building the most interesting work are doing it artist-first, not trend-first.
 
-If you want to stay across what's moving in the tattoo world without the noise, the [Tatulogue newsletter](https://tatulogue.com) covers this kind of breakdown regularly: not hype, just what's actually worth paying attention to.
+Want to see which of these are actually showing up near you? In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick Blackwork, Neo-traditional, Fine Line or whatever you're weighing in the advanced filters. An artist's Portfolio tab tells you more than the feed does. <a href="https://tatulogue.com/app?src=blog_tattoo-trends-2026" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

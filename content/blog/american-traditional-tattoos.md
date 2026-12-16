@@ -116,7 +116,7 @@ Trad isn't the safe choice because it's boring. It's the safe choice because it 
 
 Two things to take with you. One, if you want a piece that holds, trad and neo trad are the smartest bets on skin, full stop. Two, vet on healed work and flash, not fresh booking photos.
 
-If you're building a collection and want honest takes on what holds and what doesn't, no content-farm filler, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we track the real stuff. Bold always holds. Now go find someone who can prove it on you.
+In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick Traditional (Old School) or Neo-traditional in the advanced filters. Then dig through each artist's Portfolio tab for healed trad, not just fresh flash. <a href="https://tatulogue.com/app?src=blog_american-traditional-tattoos" data-app-cta="post_end">Get the Tatulogue app</a>. Bold always holds. Now go find someone who can prove it on you.
 
 ---
 

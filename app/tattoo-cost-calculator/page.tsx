@@ -8,6 +8,7 @@ import { faqSchema, jsonLd } from '@/lib/cities';
 import {
   COLOUR,
   MINIMUMS,
+  MX_READ_ON,
   READ_ON,
   SHOP_RATES,
   SIZES,
@@ -24,6 +25,8 @@ import CostCalculator from './CostCalculator';
 const SITE_URL = 'https://tatulogue.com';
 const COST_PATH = '/tattoo-cost-calculator';
 const COST_URL = `${SITE_URL}${COST_PATH}`;
+const COST_ES_PATH = '/calculadora-de-precio-de-tatuajes';
+const COST_ES_URL = `${SITE_URL}${COST_ES_PATH}`;
 // The /app smart link's src for every app link on this page (src/worker.js
 // logs it in app_link_visits).
 const SRC = 'tool_cost';
@@ -34,16 +37,19 @@ const TITLE = 'Tattoo Cost Calculator: Estimate Your Tattoo Price (2026) | Tatul
 const DESCRIPTION =
   'Free tattoo cost calculator. Pick size, placement, style, colour and detail to see a typical price range, built only from shop price pages and guides we read and link. No AI.';
 
-function readOnLong(): string {
+function readOnLong(date: string = READ_ON): string {
   return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(
-    new Date(`${READ_ON}T00:00:00Z`),
+    new Date(`${date}T00:00:00Z`),
   );
 }
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: COST_URL },
+  alternates: {
+    canonical: COST_URL,
+    languages: { 'en-US': COST_URL, 'es-MX': COST_ES_URL, 'x-default': COST_URL },
+  },
   openGraph: {
     title: 'Tattoo cost calculator',
     description: DESCRIPTION,
@@ -74,7 +80,8 @@ function pageSchema() {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    dateModified: READ_ON,
+    // The later of the two read dates: the Mexican sources were re-read after the US ones.
+    dateModified: MX_READ_ON > READ_ON ? MX_READ_ON : READ_ON,
     inLanguage: 'en-US',
     isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
   };
@@ -178,8 +185,8 @@ export default function TattooCostCalculatorPage() {
           </h2>
           <div className="space-y-4 text-white/65 leading-relaxed">
             <p>
-              No AI, no survey of our own and no invented averages. We read every page below on {readOnLong()} and
-              wrote down the ranges as printed. Then the calculator does five plain steps:
+              No AI, no survey of our own and no invented averages. We read the US pages below on {readOnLong()} and
+              the Mexican ones on {readOnLong(MX_READ_ON)}, and wrote down the ranges as printed. Then the calculator does five plain steps:
             </p>
             <ol className="space-y-2 list-decimal pl-5 marker:text-white">
               <li>
@@ -211,8 +218,13 @@ export default function TattooCostCalculatorPage() {
             <p>
               Style and the ribs have no step of their own: no source we read prints a number for them, so we say what
               they do in words and leave the range alone. Tips aren&apos;t included. Prices are for the US unless you
-              pick México, which uses Cronoshare&apos;s peso ranges as printed, its back prices for the back, and its
-              hand, foot and face figures as the floor for those spots.
+              pick México, which takes the middle of two Mexican guides&apos; peso ranges, Cronoshare&apos;s and
+              Finan.mx&apos;s, uses Cronoshare&apos;s colour ranges, its back prices for the back, and its hand, foot and
+              face figures as the floor for those spots. En español, for Mexico:{' '}
+              <Link href={COST_ES_PATH} className={ACCENT} hrefLang="es">
+                calculadora de precio de tatuajes
+              </Link>
+              .
             </p>
           </div>
         </section>
@@ -313,7 +325,7 @@ export default function TattooCostCalculatorPage() {
         {/* Sources */}
         <section aria-labelledby="sources" className="max-w-4xl">
           <h2 id="sources" className="font-display text-xl md:text-2xl font-black tracking-tight mb-4">
-            Sources, all read on {readOnLong()}
+            Sources, read on {readOnLong()} unless marked
           </h2>
           <ul className="space-y-2 text-sm text-white/60">
             {Object.entries(SOURCES).map(([id, s]) => (
@@ -322,6 +334,7 @@ export default function TattooCostCalculatorPage() {
                   {s.name}
                 </a>{' '}
                 · {s.where} · {s.kind} · {s.dated}
+                {s.readOn && s.readOn !== READ_ON ? ` · read on ${readOnLong(s.readOn)}` : ''}
               </li>
             ))}
           </ul>

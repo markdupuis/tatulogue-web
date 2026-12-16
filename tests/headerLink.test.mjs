@@ -37,6 +37,7 @@ test('the Spanish pages give their header a Spanish lang or the Mexican store', 
   assert.match(read('app/significado-de-los-tatuajes/page.tsx'), /<SiteHeader [^>]*lang="es-MX"/);
   assert.match(read('app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx'), /<SiteHeader [^>]*appCc="mx"/);
   assert.match(read('app/donde-duele-mas-tatuarse/page.tsx'), /<SiteHeader [^>]*appCc="mx" lang="es-MX"/);
+  assert.match(read('app/calculadora-de-precio-de-tatuajes/page.tsx'), /<SiteHeader [^>]*appCc="mx" lang="es-MX"/);
 });
 
 test('no English page passes a lang or store country to its header', () => {
@@ -45,6 +46,9 @@ test('no English page passes a lang or store country to its header', () => {
     'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
     'app/donde-duele-mas-tatuarse/page.tsx',
     'app/app-para-tatuadores/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/[estilo]/page.tsx',
+    'app/calculadora-de-precio-de-tatuajes/page.tsx',
   ]);
   const walk = (dir) =>
     readdirSync(new URL(`../${dir}`, import.meta.url)).flatMap((f) => {
@@ -87,6 +91,8 @@ test('every Spanish page gives its header a Spanish lang, so its button reads in
     'app/proceso-de-cicatrizacion-de-un-tatuaje/page.tsx',
     'app/donde-duele-mas-tatuarse/page.tsx',
     'app/app-para-tatuadores/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/page.tsx',
+    'app/que-estilo-de-tatuaje-va-contigo/[estilo]/page.tsx',
   ]) {
     assert.match(read(p), /<SiteHeader [^>]*lang="es-MX"/, p);
   }

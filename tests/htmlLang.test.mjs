@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { setHtmlLang, pageLang, htmlLangOf, localeToLang } from '../lib/htmlLang.mjs';
+import { RESULT_SLUGS_ES } from '../lib/styleQuizEs.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'out');
@@ -79,7 +80,16 @@ function spanishPosts() {
     .map((f) => `blog/${f.slice(0, -3)}`);
 }
 
-const SPANISH_PAGES = ['significado-de-los-tatuajes', 'proceso-de-cicatrizacion-de-un-tatuaje', 'donde-duele-mas-tatuarse', 'app-para-tatuadores', ...spanishPosts()];
+const SPANISH_PAGES = [
+  'significado-de-los-tatuajes',
+  'proceso-de-cicatrizacion-de-un-tatuaje',
+  'donde-duele-mas-tatuarse',
+  'app-para-tatuadores',
+  'que-estilo-de-tatuaje-va-contigo',
+  'calculadora-de-precio-de-tatuajes',
+  ...RESULT_SLUGS_ES.map((slug) => `que-estilo-de-tatuaje-va-contigo/${slug}`),
+  ...spanishPosts(),
+];
 const ENGLISH_PAGES = ['index', 'blog', 'store', 'tattoo-meanings', 'tattoo-healing-timeline', 'tattoo-pain-chart', 'for-tattoo-artists', 'blog/tattoo-aftercare-guide', 'blog/rose-tattoo-meaning'];
 
 const built = existsSync(join(OUT, 'significado-de-los-tatuajes.html'));

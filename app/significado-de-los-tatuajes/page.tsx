@@ -154,14 +154,23 @@ export default function SignificadoDeLosTatuajesPage() {
               <p>
                 Casi todos los símbolos cargan más de un significado, y el estilo decide cuál se lee. Línea gruesa y pocos
                 colores dicen una cosa; una espalda completa japonesa con nubes y olas dice otra. Así que primero elige el
-                significado, y luego busca a un tatuador que haga ese símbolo, en ese estilo, cada semana.
+                significado, y luego busca a un tatuador que haga ese símbolo, en ese estilo, cada semana. ¿No sabes qué
+                estilo va contigo? Haz nuestro{' '}
+                <Link href="/que-estilo-de-tatuaje-va-contigo" className={ACCENT}>
+                  test de estilo de tatuaje
+                </Link>
+                : son siete preguntas.
               </p>
               <p>
                 ¿Ya sabes qué te quieres hacer? Revisa{' '}
                 <Link href="/blog/cuanto-cuesta-un-tatuaje-en-mexico" className={ACCENT}>
                   cuánto cuesta un tatuaje en México
+                </Link>
+                , calcula un rango en pesos con nuestra{' '}
+                <Link href="/calculadora-de-precio-de-tatuajes" className={ACCENT}>
+                  calculadora de precio de tatuajes
                 </Link>{' '}
-                y, cuando salgas del estudio, los{' '}
+                y, cuando salgas del estudio, revisa los{' '}
                 <Link href="/blog/cuidados-de-un-tatuaje-nuevo" className={ACCENT}>
                   cuidados de un tatuaje nuevo
                 </Link>{' '}

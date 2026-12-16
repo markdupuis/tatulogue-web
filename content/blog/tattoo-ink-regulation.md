@@ -116,7 +116,7 @@ If you do have a bad reaction, tell FDA. Its [cosmetic complaint page](https://w
 
 Here's the short version. The headline "new tattoo ink rules" overstates it. What's real: FDA's 2024 guidance for ink makers, a 2022 cosmetics law with adverse event reporting and recall powers, and state rules that vary by where you get tattooed. What's not real, or not confirmed: the deadlines and bill numbers floating around online that we couldn't find on an official source.
 
-If you want honest breakdowns like this when the rules actually change, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we'll cover it.
+The rules are half of it. The other half is who's holding the machine. In the free Tatulogue app, open Search, tap Artists Near Me and set a radius to see who's tattooing near you, then message artists from their profile and ask which inks they use before you book. <a href="https://tatulogue.com/app?src=blog_tattoo-ink-regulation" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

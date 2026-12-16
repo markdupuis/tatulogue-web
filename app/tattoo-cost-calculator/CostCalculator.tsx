@@ -51,11 +51,22 @@ function Choice({
   );
 }
 
-function Label({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
+const LABEL_CLASS = 'block text-xs uppercase tracking-[0.2em] text-white/45 mb-2.5';
+
+// A <label> for a select; for a row of buttons, a plain heading whose id the
+// row's role="group" names itself by, so screen readers say what the buttons pick.
+function Label({ children, htmlFor, id }: { children: React.ReactNode; htmlFor?: string; id?: string }) {
+  if (htmlFor) {
+    return (
+      <label htmlFor={htmlFor} className={LABEL_CLASS}>
+        {children}
+      </label>
+    );
+  }
   return (
-    <label htmlFor={htmlFor} className="block text-xs uppercase tracking-[0.2em] text-white/45 mb-2.5">
+    <p id={id} className={LABEL_CLASS}>
       {children}
-    </label>
+    </p>
   );
 }
 
@@ -100,9 +111,9 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
     base:
       region === 'us'
         ? `Middle of what the guides print for a ${tier.label.toLowerCase()} tattoo: the median low end to the median high end`
-        : `Cronoshare's range for "${result.sourceTier}"${
-            result.ink === 'colour' ? ' in colour' : result.ink === 'bw' ? ' in black and grey' : ', with no colour split'
-          }`,
+        : `Middle of Cronoshare's "${result.sourceTier}"${
+            result.ink === 'colour' ? ' in colour' : result.ink === 'bw' ? ' in black and grey' : ''
+          } and Finan.mx's "${MEXICO.finan[tier.id].as}", halfway between their low ends and between their high ends`,
     detail:
       detail === 'simple'
         ? 'Simple work: the lower half of that range'
@@ -123,8 +134,8 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
       {/* Inputs */}
       <div className="space-y-7">
         <div>
-          <Label>Where you&apos;re getting it</Label>
-          <div className="flex flex-wrap gap-2">
+          <Label id="cc-region">Where you&apos;re getting it</Label>
+          <div role="group" aria-labelledby="cc-region" className="flex flex-wrap gap-2">
             <Choice active={region === 'us'} onClick={() => setRegion('us')}>
               United States (USD)
             </Choice>
@@ -135,8 +146,8 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
         </div>
 
         <div>
-          <Label>Size</Label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <Label id="cc-size">Size</Label>
+          <div role="group" aria-labelledby="cc-size" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {SIZES.map(s => (
               <Choice key={s.id} active={size === s.id} onClick={() => setSize(s.id)} sub={s.inches}>
                 {s.label}
@@ -179,8 +190,8 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
         </div>
 
         <div>
-          <Label>Ink</Label>
-          <div className="flex flex-wrap gap-2">
+          <Label id="cc-ink">Ink</Label>
+          <div role="group" aria-labelledby="cc-ink" className="flex flex-wrap gap-2">
             <Choice active={!colour} onClick={() => setColour(false)}>
               Black and grey
             </Choice>
@@ -191,8 +202,8 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
         </div>
 
         <div>
-          <Label>Detail</Label>
-          <div className="grid grid-cols-3 gap-2">
+          <Label id="cc-detail">Detail</Label>
+          <div role="group" aria-labelledby="cc-detail" className="grid grid-cols-3 gap-2">
             {DETAILS.map(d => (
               <Choice key={d.id} active={detail === d.id} onClick={() => setDetail(d.id)} sub={d.hint}>
                 {d.label}
@@ -207,15 +218,18 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
       </div>
 
       {/* Result */}
-      <div className="lg:sticky lg:top-24 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 sm:p-7" aria-live="polite">
-        <p className="text-xs uppercase tracking-[0.2em] text-white/45">Typical price range</p>
-        <p className="font-display text-4xl sm:text-5xl font-black tracking-tight mt-2" data-cost-result="">
-          {result.low === result.high ? `From ${money(result.low, cur)}` : `${money(result.low, cur)}–${money(result.high, cur)}`}
-        </p>
-        <p className="text-sm text-white/55 mt-2">
-          {tier.label} ({tier.inches}), {styleLabel.toLowerCase()}, {colour ? 'colour' : 'black and grey'},{' '}
-          {place.label.toLowerCase()}. Before tip.
-        </p>
+      <div className="lg:sticky lg:top-24 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 sm:p-7">
+        <div aria-live="polite">
+          <p className="text-xs uppercase tracking-[0.2em] text-white/45">Typical price range</p>
+          <p className="font-display text-4xl sm:text-5xl font-black tracking-tight mt-2" data-cost-result="">
+            {result.low === result.high ? `From ${money(result.low, cur)}` : `${money(result.low, cur)}–${money(result.high, cur)}`}
+            {result.openEnded ? '+' : ''}
+          </p>
+          <p className="text-sm text-white/55 mt-2">
+            {tier.label} ({tier.inches}), {styleLabel.toLowerCase()}, {colour ? 'colour' : 'black and grey'},{' '}
+            {place.label.toLowerCase()}. Before tip.
+          </p>
+        </div>
 
         <ol className="mt-5 space-y-2.5 text-sm">
           {result.steps.map((s, i) => (
@@ -235,7 +249,7 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
 
         {region === 'mx' && result.ink === 'any' ? (
           <p className="mt-4 text-xs text-white/50 leading-relaxed">
-            Cronoshare doesn&apos;t split this price by colour, so the range is the same for both.
+            Neither guide splits this price by colour, so the range is the same for both.
           </p>
         ) : null}
         {result.colourOnly ? (
@@ -305,35 +319,24 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
             </div>
           ) : (
             <div className="mt-3 text-sm space-y-3">
-              <p className="text-white/60">
-                <SourceLink id="cronoshare" /> (from quotes sent through its site, January 2026):{' '}
-                {result.mxTier!.as}
-                {result.mxTier!.bw ? (
-                  <>
-                    , black and grey{' '}
-                    <span className="text-white/85 tabular-nums whitespace-nowrap">
-                      {rangeText(result.mxTier!.bw[0], result.mxTier!.bw[1], 'MXN')}
+              <ul className="space-y-1.5">
+                {result.quotes!.map(q => (
+                  <li key={q.source} className="flex justify-between gap-4">
+                    <span className="text-white/60">
+                      <SourceLink id={q.source} />
+                      <span className="text-white/40">
+                        {' '}
+                        · {q.as}
+                        {q.ink === 'colour' ? ', in colour' : ''}
+                      </span>
                     </span>
-                  </>
-                ) : null}
-                {result.mxTier!.colour ? (
-                  <>
-                    {result.mxTier!.bw ? ';' : ','} in colour{' '}
-                    <span className="text-white/85 tabular-nums whitespace-nowrap">
-                      {rangeText(result.mxTier!.colour[0], result.mxTier!.colour[1], 'MXN')}
+                    <span className="tabular-nums whitespace-nowrap text-white/80">
+                      {rangeText(q.low, q.high, 'MXN')}
+                      {q.plus ? '+' : ''}
                     </span>
-                  </>
-                ) : null}
-                {result.mxTier!.any ? (
-                  <>
-                    {' '}
-                    <span className="text-white/85 tabular-nums whitespace-nowrap">
-                      {rangeText(result.mxTier!.any[0], result.mxTier!.any[1], 'MXN')}
-                    </span>
-                  </>
-                ) : null}
-                .
-              </p>
+                  </li>
+                ))}
+              </ul>
               <p className="text-white/60">
                 By placement, Cronoshare prints {MEXICO.placements.map(p => `${p.as} ${p.text}`).join('; ')}.
               </p>
@@ -342,6 +345,13 @@ export default function CostCalculator({ appHref }: { appHref: string }) {
                 {MEXICO.shop.map(p => `${p.as} ${p.text}`).join('; ')}.
               </p>
               <p className="text-xs text-white/45 leading-relaxed">
+                The two guides disagree most on big work: Finan.mx puts a sleeve or whole back at{' '}
+                {rangeText(MEXICO.finan['full-sleeve'].any[0], MEXICO.finan['full-sleeve'].any[1], 'MXN')} and more,
+                where Cronoshare prints{' '}
+                {rangeText(MEXICO.sizes['full-sleeve'].any![0], MEXICO.sizes['full-sleeve'].any![1], 'MXN')} for a whole
+                arm and {rangeText(MEXICO.back['full-sleeve'].colour![0], MEXICO.back['full-sleeve'].colour![1], 'MXN')}{' '}
+                for a whole back in colour, so the calculator shows the middle and both ranges. Finan.mx gives one range per size with no colour split; its 6 to 15 cm row is used for small and
+                medium, and its 16 to 30 cm row, which names a half sleeve among its examples, for large and half sleeve.
                 Cronoshare&apos;s table has one row, &ldquo;pequeño&rdquo;, for both tiny and small work. Its back
                 prices stand apart from the table: the calculator uses them when you pick Back, and it prints none for a
                 large back piece, so that size uses the table. It prints no figure for ribs, elbows or knees, or for the

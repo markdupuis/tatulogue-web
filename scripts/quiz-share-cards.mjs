@@ -1,5 +1,7 @@
-// Makes the share cards for the tattoo style quiz:
-// public/images/share/quiz/quiz.jpg and one <slug>.jpg per result, 1200x630.
+// Makes the share cards for the tattoo style quiz, 1200x630:
+// public/images/share/quiz/quiz.jpg and one <slug>.jpg per result, and for the
+// Spanish (Mexico) quiz public/images/share/quiz-es/test.jpg and one
+// <slug-es>.jpg per result (lib/styleQuizEs.js). Same look, Spanish words.
 //
 // Built from text, the brand colours and the site's own logo only (no AI
 // images): the T mark from public/images/logo-mark.svg and the TATULOGUE
@@ -17,20 +19,24 @@
 // The glow behind the text is the same orange-to-red pair, faded out.
 //
 // Not part of the build. Run it after changing a result's words in
-// lib/styleQuiz.js, with Inter installed and Playwright available:
+// lib/styleQuiz.js or lib/styleQuizEs.js, with Inter installed and Playwright available:
 //   node scripts/quiz-share-cards.mjs
-// then commit the JPEGs. tests/styleQuiz.test.mjs checks every result has one.
+// then commit the JPEGs. tests/styleQuiz.test.mjs and tests/styleQuizEs.test.mjs
+// check every result has one.
 
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { RESULTS, RESULT_SLUGS, QUESTIONS, SHARE_CARD } from '../lib/styleQuiz.js';
+import { RESULTS_ES, RESULT_SLUGS_ES, QUESTIONS_ES, QUIZ_ES_PATH } from '../lib/styleQuizEs.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const root = new URL('../', import.meta.url);
 const outDir = new URL('public/images/share/quiz/', root);
+const outDirEs = new URL('public/images/share/quiz-es/', root);
 mkdirSync(outDir, { recursive: true });
+mkdirSync(outDirEs, { recursive: true });
 
 const INK = '#11100E';
 const WHITE = '#FFFFFF';
@@ -43,8 +49,8 @@ const textLogoGroup = textLogo.slice(0, textLogo.indexOf('</g>\n</g>\n</g>') + '
 // The wordmark is already pure white (rgb(255,255,255)) in public/logo.svg.
 const wordmark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="340.82 616.57 598.46 90.64">${textLogoGroup}</svg>`;
 
-function page(body) {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
+function page(body, lang = 'en') {
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { width: ${SHARE_CARD.width}px; height: ${SHARE_CARD.height}px; background: ${INK}; color: ${WHITE};
     font-family: 'Inter', sans-serif; overflow: hidden; position: relative; }
@@ -69,35 +75,75 @@ function page(body) {
   </div></body></html>`;
 }
 
-function resultCard(r) {
+// The words on each card, in English and in Spanish (Mexico).
+const WORDS = {
+  en: {
+    kicker: 'TATTOO STYLE QUIZ',
+    lead: 'My tattoo style is',
+    resultPill: 'What&rsquo;s yours? Take the quiz',
+    url: 'tatulogue.com/tattoo-style-quiz',
+    quizKicker: `FREE QUIZ &middot; ${QUESTIONS.length} QUESTIONS`,
+    quizName: 'Which tattoo style suits you?',
+    quizTag: 'Seven quick questions. Find your style, then your artist.',
+    quizPill: 'Take the quiz',
+  },
+  es: {
+    kicker: 'TEST DE ESTILO DE TATUAJE',
+    lead: 'Mi estilo de tatuaje es',
+    resultPill: '&iquest;Y el tuyo? Haz el test',
+    url: `tatulogue.com${QUIZ_ES_PATH}`,
+    quizKicker: `TEST GRATIS &middot; ${QUESTIONS_ES.length} PREGUNTAS`,
+    quizName: '&iquest;Qu&eacute; estilo de tatuaje va contigo?',
+    quizTag: 'Siete preguntas. Encuentra tu estilo y luego a tu tatuador.',
+    quizPill: 'Haz el test',
+  },
+};
+
+function resultCard(r, lang = 'en') {
+  const w = WORDS[lang];
   const size = r.short.length > 12 ? ' style="font-size: 100px"' : '';
   return page(`
-  <p class="kicker">TATTOO STYLE QUIZ</p>
-  <p class="lead">My tattoo style is</p>
+  <p class="kicker">${w.kicker}</p>
+  <p class="lead">${w.lead}</p>
   <p class="name"${size}>${r.short}</p>
   <div class="bar"></div>
   <p class="tag">${r.tagline}</p>
-  <div class="foot"><span class="pill">What&rsquo;s yours? Take the quiz</span><span class="url">tatulogue.com/tattoo-style-quiz</span></div>`);
+  <div class="foot"><span class="pill">${w.resultPill}</span><span class="url">${w.url}</span></div>`, lang);
 }
 
-function quizCard() {
+function quizCard(lang = 'en') {
+  const w = WORDS[lang];
   return page(`
-  <p class="kicker">FREE QUIZ &middot; ${QUESTIONS.length} QUESTIONS</p>
-  <p class="name q" style="margin-top: 22px">Which tattoo style suits you?</p>
+  <p class="kicker">${w.quizKicker}</p>
+  <p class="name q" style="margin-top: 22px">${w.quizName}</p>
   <div class="bar"></div>
-  <p class="tag">Seven quick questions. Find your style, then your artist.</p>
-  <div class="foot"><span class="pill">Take the quiz</span><span class="url">tatulogue.com/tattoo-style-quiz</span></div>`);
+  <p class="tag">${w.quizTag}</p>
+  <div class="foot"><span class="pill">${w.quizPill}</span><span class="url">${w.url}</span></div>`, lang);
 }
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: SHARE_CARD.width, height: SHARE_CARD.height }, deviceScaleFactor: 1 });
 const tab = await ctx.newPage();
-const cards = [['quiz', quizCard()], ...RESULT_SLUGS.map(slug => [slug, resultCard(RESULTS[slug])])];
-for (const [name, html] of cards) {
+const cards = [
+  [outDir, 'quiz', quizCard('en')],
+  ...RESULT_SLUGS.map(slug => [outDir, slug, resultCard(RESULTS[slug], 'en')]),
+  [outDirEs, 'test', quizCard('es')],
+  ...RESULT_SLUGS_ES.map(slug => [outDirEs, slug, resultCard(RESULTS_ES[slug], 'es')]),
+];
+for (const [dir, name, html] of cards) {
   await tab.setContent(html);
   await tab.evaluate(() => document.fonts.ready);
+  // Nothing may run off the card: the footer's pill and address must fit side by side.
+  const overflow = await tab.evaluate(() => {
+    const wrap = document.querySelector('.wrap').getBoundingClientRect();
+    return [...document.querySelectorAll('.wrap *')].some(el => {
+      const b = el.getBoundingClientRect();
+      return b.right > wrap.right + 1 || b.bottom > wrap.bottom + 1;
+    });
+  });
+  if (overflow) throw new Error(`${name}: text runs off the card`);
   const img = await tab.screenshot({ type: 'jpeg', quality: 88 });
-  writeFileSync(new URL(`${name}.jpg`, outDir), img);
-  console.log(`public/images/share/quiz/${name}.jpg`);
+  writeFileSync(new URL(`${name}.jpg`, dir), img);
+  console.log(new URL(`${name}.jpg`, dir).pathname.replace(/^.*\/public\//, 'public/'));
 }
 await browser.close();

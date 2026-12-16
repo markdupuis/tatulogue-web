@@ -237,7 +237,7 @@ test('Spanish pages link the chart; the sitemap and llms.txt list it', () => {
   assert.match(read('app/sitemap.ts'), /path: '\/donde-duele-mas-tatuarse'/);
   assert.match(read('app/llms.txt/route.ts'), /\/donde-duele-mas-tatuarse`/);
   // And the chart sends Spanish readers on to the Spanish pages.
-  for (const href of ['/proceso-de-cicatrizacion-de-un-tatuaje', '/blog/cuidados-de-un-tatuaje-nuevo', '/blog/cuanto-cuesta-un-tatuaje-en-mexico', '/tattoo-cost-calculator?region=mx']) {
+  for (const href of ['/proceso-de-cicatrizacion-de-un-tatuaje', '/blog/cuidados-de-un-tatuaje-nuevo', '/blog/cuanto-cuesta-un-tatuaje-en-mexico', '/calculadora-de-precio-de-tatuajes']) {
     assert.ok(page.includes(`href="${href}"`), href);
   }
 });

@@ -44,7 +44,8 @@
       "Wash cold, inside out. Tumble dry low. Don't iron the print"
     ],
     "detail_image": "/images/store/the-traditional-tee-back.webp",
-    "detail_label": "Back"
+    "detail_label": "Back",
+    "back_image": "/images/store/the-traditional-tee-back-shirt.webp"
   },
   "the-rebel-tee": {
     "description": "A skull with the blackletter T on its forehead, a red rose either side, and a banner underneath: ALTERNATIVE SOCIAL MEDIA FOR PEOPLE OVER PROFIT. A red ribbon carries tatulogue.com. TATULOGUE up top. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
@@ -58,7 +59,8 @@
       "Wash cold, inside out. Tumble dry low. Don't iron the print"
     ],
     "detail_image": "/images/store/the-rebel-tee-back.webp",
-    "detail_label": "Back"
+    "detail_label": "Back",
+    "back_image": "/images/store/the-rebel-tee-back-shirt.webp"
   },
   "the-artist-tee": {
     "description": "A tattooer's hands at work on a sleeved forearm, coil machine and all, under a banner reading PROTECT THE ART over the blackletter T. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
@@ -72,7 +74,8 @@
       "Wash cold, inside out. Tumble dry low. Don't iron the print"
     ],
     "detail_image": "/images/store/the-artist-tee-back.webp",
-    "detail_label": "Back"
+    "detail_label": "Back",
+    "back_image": "/images/store/the-artist-tee-back-shirt.webp"
   },
   "the-community-tee": {
     "description": "A handshake across a red heart with rays, under a banner reading FIND YOUR ARTIST. TATULOGUE up top, tatulogue.com at the bottom. Small T and wordmark on the left chest. Black tee, unisex fit, S–3XL. Printed when you order it.",
@@ -86,6 +89,7 @@
       "Wash cold, inside out. Tumble dry low. Don't iron the print"
     ],
     "detail_image": "/images/store/the-community-tee-back.webp",
-    "detail_label": "Back"
+    "detail_label": "Back",
+    "back_image": "/images/store/the-community-tee-back-shirt.webp"
   }
 }

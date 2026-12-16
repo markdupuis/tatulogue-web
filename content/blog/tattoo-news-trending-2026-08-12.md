@@ -51,7 +51,7 @@ Nico Winter, a tattoo artist in Ottawa, posted a video asking if anyone wanted t
 
 ---
 
-Want stories like this in your inbox as they trend? Sign up for the [Tatulogue newsletter](https://tatulogue.com): same no-hype approach to what's actually moving in tattoo culture, covered in [our trends breakdowns](/blog/tattoo-trends-2026) too.
+More on what's actually moving in tattoo culture, without the hype, is in [our trends breakdown](/blog/tattoo-trends-2026). To see what artists near you are putting on skin, open Search in the free Tatulogue app, tap Artists Near Me and set a radius. <a href="https://tatulogue.com/app?src=blog_tattoo-news-trending-2026-08-12" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

@@ -28,6 +28,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'bugs', label: 'Bug Reports', href: '/admin/bugs', icon: '🐛' },
   { key: 'crm', label: 'CRM', href: '/admin/crm', icon: '🤝' },
   { key: 'instagram-artists', label: 'Instagram Artists', href: '/admin/instagram-artists', icon: '📸' },
+  { key: 'instagram-posts', label: 'Instagram Posts', href: '/admin/instagram-posts', icon: '🗓️' },
   { key: 'roadmap', label: 'Roadmap', href: '/admin/roadmap', icon: '🗺️' },
   { key: 'users', label: 'Users', href: '/admin/users', icon: '👥' },
   { key: 'waitlist', label: 'Waitlist', href: '/admin/waitlist', icon: '📋' },

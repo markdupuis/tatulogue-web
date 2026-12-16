@@ -102,7 +102,7 @@ Y luego están los galeses. El [Flag Institute](https://www.flaginstitute.org/wp
 
 ## Significado del tatuaje de dragón por estilo
 
-El estilo decide qué dragón ve la gente. Así se lee en los estilos que más se piden. Las páginas de estilos están en inglés.
+El estilo decide qué dragón ve la gente. Así se lee en los estilos que más se piden. Las páginas de estilos están en inglés. ¿No sabes qué estilo va contigo? Haz nuestro [test de estilo de tatuaje](/que-estilo-de-tatuaje-va-contigo).
 
 **Japonés (irezumi):** el dios del mar y del agua. Grande, fluido, armado con nubes y olas, casi siempre en la espalda, una manga o el pecho. De esta tradición viene la creencia de los bomberos en la protección contra el fuego. Necesita espacio, y un tatuador que sepa las reglas del fondo.
 

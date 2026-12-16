@@ -120,7 +120,7 @@ But tattooing is not a nail appointment. The work is permanent. The artist-colle
 
 Tatulogue is built for the actual shape of this industry. If you want to be found for the work you actually do and connect with collectors who are specifically hunting what you make, [create your profile at app.tatulogue.com](https://app.tatulogue.com).
 
-Sign up for the Tatulogue newsletter at tatulogue.com and stay current with platform updates, artist features, and what's working in the booking side of the industry right now.
+Collecting, not tattooing? The same app works from your side: open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters to find artists by what they actually make, then message them from their profile. <a href="https://tatulogue.com/app?src=blog_tatulogue-vs-booksy-vs-styleseat" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 

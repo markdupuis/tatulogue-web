@@ -1,8 +1,9 @@
 ---
-title: "Is the Tattoo Industry in a Recession? What the Data Actually Says"
-seoTitle: "Is the Tattoo Industry Dying? What 2026 Data Shows"
-description: "Is the tattoo industry dying or just slowing down? Federal payroll data shows more shops and jobs into 2026, growing slower. What holds up and what's unknown."
+title: "Is the Tattoo Industry Dying or in a Recession? What the Data Actually Says"
+seoTitle: "Is the Tattoo Industry Dying? Mid-2026 Data Says No"
+description: "Is the tattoo industry dying or slowing down? Federal data to June 2026 shows more shops and jobs than a year ago, but growth keeps slowing."
 date: 2026-10-05
+dateModified: 2026-12-15
 author: Charlie Padilla
 category: culture
 tags: [tattoo-industry-2026, tattoo-industry, tattoo-recession, tattoo-business, tattoo-shops]
@@ -12,7 +13,7 @@ coverAlt: "Tattoo recession cover: the title beside a bar chart that rises, then
 readTime: 8
 ---
 
-> **TL;DR:** Is the tattoo industry dying? Not on the data we could find, and it doesn't show a tattoo recession either. Federal payroll numbers show more shops and jobs through early 2026, just growing much slower than before. One industry estimate has US revenue flat in 2025, and artists in Montreal report real slowdowns. What's missing is a clean count of tattoo-only shops and bookings, so nobody can honestly say "recession" or "boom."
+> **TL;DR:** Is the tattoo industry dying? Not on the data we could find, and it doesn't show a tattoo recession either. It is slowing down. Federal payroll numbers, now out through June 2026, show more shops and jobs than a year earlier, but growth has slowed every year since 2023. One industry estimate has US revenue flat in 2025, and artists in Montreal report real slowdowns. What's missing is a clean count of tattoo-only shops and bookings, so nobody can honestly say "recession" or "boom."
 
 ---
 
@@ -24,9 +25,9 @@ So we went looking for numbers. Real ones, from sources you can open yourself. H
 
 ---
 
-## Is the Tattoo Industry in a Recession in 2026?
+## Is the Tattoo Industry Dying in 2026?
 
-Not on any observed data we could find. The best official numbers show tattoo-inclusive businesses and jobs still rising through early 2026, but growth has slowed hard. Private estimates show a flat 2025. Artists report slow books. That's a cooling and a crowded market, not a documented collapse.
+No, not on any observed data we could find, and there's no documented recession either. The best official numbers show tattoo-inclusive businesses and jobs still rising through June 2026, but growth has slowed hard. Private estimates show a flat 2025. Artists report slow books. That's a cooling and a crowded market, not a documented collapse.
 
 One thing up front. We're not using "recession" in a technical sense. We mean one simple question: is the business shrinking? Shops closing, jobs dropping, spending falling.
 
@@ -36,7 +37,7 @@ The honest answer is that a few signals point to a stall, one official source sa
 
 ## What Does Federal Payroll Data Show?
 
-The Bureau of Labor Statistics counts employer businesses by industry code. Tattoo parlors sit inside "Other Personal Care Services," and that category kept growing through the first quarter of 2026: 34,197 establishments, up from 32,840 a year earlier. Growth is slowing, though.
+The Bureau of Labor Statistics counts employer businesses by industry code. Tattoo parlors sit inside "Other Personal Care Services," and that category kept growing through the second quarter of 2026: 34,112 establishments, up 2.7% on a year earlier. Growth is slowing, though.
 
 Here's the catch, and it's a big one. That code is a mixed bag. It includes [tattoo parlors](https://www.ibisworld.com/classifications/naics/812199/other-personal-care-services) next to day spas, tanning salons, massage parlors and hair removal. We can't tell you what share is tattoo shops.
 
@@ -49,9 +50,34 @@ With that said, here are the [BLS figures](https://data.bls.gov/cew/data/api/202
 - **2024:** 31,986 establishments, 181,112 jobs
 - **2025:** 33,417 establishments, 187,817 jobs
 
-Our math on those numbers: establishment growth ran about 10% in 2022 and 2023, then 6.9% in 2024 and 4.5% in 2025. Employment grew 3.7% in 2025. In the [first quarter of 2026](https://data.bls.gov/cew/data/api/2026/1/industry/812199.csv) it was still up about 4% on establishments and 3% on jobs compared to a year earlier.
+Our math on those numbers: establishment growth ran about 10% in 2022 and 2023, then 6.9% in 2024 and 4.5% in 2025. Employment grew 3.7% in 2025.
+
+2026 so far, each quarter against the same quarter a year earlier:
+
+- **[First quarter](https://data.bls.gov/cew/data/api/2026/1/industry/812199.csv):** 33,979 establishments, up 3.5%. Jobs in March up 3.6%.
+- **[Second quarter](https://data.bls.gov/cew/data/api/2026/2/industry/812199.csv):** 34,112 establishments, up 2.7%. Jobs in June 195,320, up 3.3%.
+
+One note if you read the first version of this post: we had 34,197 establishments for the first quarter. The BLS has since revised it to 33,979, so growth that quarter was 3.5%, not about 4%.
 
 That's a boom cooling off. It's not a crash. Jobs per business also slid from about 6.7 in 2019 to about 5.6 in 2025, which fits "more, smaller businesses." But because the category is mixed, we can't prove that's tattoo shops.
+
+---
+
+## Is the Tattoo Industry Slowing Down?
+
+Yes, the growth is. Establishments in the category that includes tattoo parlors grew about 10% a year in 2022 and 2023, then 6.9%, 4.5%, and 2.7% year on year by mid-2026. That's still growth. It's just a lot less of it, every year.
+
+| Period | Establishments vs. a year earlier |
+| --- | --- |
+| 2023 (annual average) | +10.3% |
+| 2024 (annual average) | +6.9% |
+| 2025 (annual average) | +4.5% |
+| January to March 2026 | +3.5% |
+| April to June 2026 | +2.7% |
+
+Source: [BLS Quarterly Census of Employment and Wages](https://www.bls.gov/cew/), industry 812199, private sector, read December 15, 2026.
+
+For a working tattooer, more shops competing while growth slows can feel a lot like a slump, whatever demand is doing, and that's what the artist reports below describe. Same caveat as above: this category isn't tattoo-only.
 
 ---
 
@@ -91,7 +117,7 @@ The "booming market" side has its own problem. Research firms publish forecasts,
 
 A lot. We couldn't find a tattoo-only count of shops opening and closing, state license numbers across the country, convention attendance reports, a survey of artist income, or a search-interest trend. Nothing we found measures bookings or hours in the chair. Those would settle this.
 
-We also can't say what happened after March 2026. The BLS hadn't published second-quarter numbers for this category when we checked.
+We also can't say what happened after June 2026. The BLS hadn't published third-quarter numbers for this category when we checked on December 15, 2026.
 
 And we can't say demand is flat or falling. The best survey we found is [Pew's 2023 poll](https://www.pewresearch.org/short-reads/2023/08/15/32-of-americans-have-a-tattoo-including-22-who-have-more-than-one/), which found 32% of US adults have a tattoo. That's one snapshot, with no trend we can use.
 
@@ -111,17 +137,23 @@ We'll update this when real numbers show up. Until then, we'd rather tell you wh
 
 Here's where it lands. The industry doesn't look like it's in a documented recession. It looks like a fast-growing trade that got crowded and hit a plateau, with some artists getting squeezed hard. The official numbers say still growing but slower. The private estimates say flat. The shop owners say tough. All three can be true.
 
-If you want more honest, practical reads on tattoo culture and the business behind it, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers it. And if you want to know why we built Tatulogue the way we did, read [why we won't take VC money](/blog/tatulogue-no-vc-no-ai).
+In a crowded market, being easy to find matters more. If you tattoo, Tatulogue is a free place to post your portfolio where collectors search by style and location: our [page for tattoo artists](/for-tattoo-artists) shows how to get set up. If you collect, <a href="https://tatulogue.com/app?src=blog_tattoo-industry-2026" data-app-cta="post_end">get the free Tatulogue app</a> and find artists near you by style. And if you want to know why we built Tatulogue the way we did, read [why we won't take VC money](/blog/tatulogue-no-vc-no-ai).
 
 ---
 
 ## FAQ
 
+**Is the tattoo industry dying?**
+Not on the data we found. BLS payroll data for the category that includes tattoo parlors shows 34,112 establishments in the second quarter of 2026, up 2.7% on a year earlier, with jobs up 3.3%. Growth is slowing, and some artists report slow books, but that's a cooling market, not a dying one.
+
 **Is the tattoo industry in a recession in 2026?**
-We found no observed data showing one. BLS payroll data for the category that includes tattoo parlors shows more establishments and jobs through the first quarter of 2026, though growth has slowed. IBISWorld estimates US revenue was flat in 2025. There's no clean tattoo-only count to settle it.
+We found no observed data showing one. BLS payroll data for the category that includes tattoo parlors shows more establishments and jobs through the second quarter of 2026, though growth has slowed. IBISWorld estimates US revenue was flat in 2025. There's no clean tattoo-only count to settle it.
+
+**Is the tattoo industry slowing down?**
+Its growth is. Establishments in the BLS category that includes tattoo parlors grew about 10% a year in 2022 and 2023, 6.9% in 2024, 4.5% in 2025 and 2.7% year on year by the second quarter of 2026. That category also includes spas, tanning and other services.
 
 **Are tattoo shops closing?**
-Individual shops close, same as in any trade. But we found no complete count of tattoo-only closures. BLS shows a net rise in establishments in the broader category through early 2026, while IBISWorld estimates the number of US tattoo artist businesses fell 1.8% in 2025.
+Individual shops close, same as in any trade. But we found no complete count of tattoo-only closures. BLS shows a net rise in establishments in the broader category through mid-2026, while IBISWorld estimates the number of US tattoo artist businesses fell 1.8% in 2025.
 
 **Is the tattoo market really growing 10% a year?**
 Research-firm forecasts say so. Fortune Business Insights projects 10.67% annual growth from 2026 to 2034, and IBISWorld says US revenue has climbed at a 10.9% compound annual rate through 2025. Those are projections and estimates, not observed counts, and IBISWorld had 2025 revenue flat.
@@ -139,10 +171,26 @@ Growth in the number of artists and shops can outpace growth in clients, so each
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Is the tattoo industry dying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on the data we found. BLS payroll data for the category that includes tattoo parlors shows 34,112 establishments in the second quarter of 2026, up 2.7% on a year earlier, with jobs up 3.3%. Growth is slowing, and some artists report slow books, but that's a cooling market, not a dying one."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Is the tattoo industry in a recession in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We found no observed data showing one. BLS payroll data for the category that includes tattoo parlors shows more establishments and jobs through the first quarter of 2026, though growth has slowed. IBISWorld estimates US revenue was flat in 2025. There's no clean tattoo-only count to settle it."
+        "text": "We found no observed data showing one. BLS payroll data for the category that includes tattoo parlors shows more establishments and jobs through the second quarter of 2026, though growth has slowed. IBISWorld estimates US revenue was flat in 2025. There's no clean tattoo-only count to settle it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the tattoo industry slowing down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its growth is. Establishments in the BLS category that includes tattoo parlors grew about 10% a year in 2022 and 2023, 6.9% in 2024, 4.5% in 2025 and 2.7% year on year by the second quarter of 2026. That category also includes spas, tanning and other services."
       }
     },
     {
@@ -150,7 +198,7 @@ Growth in the number of artists and shops can outpace growth in clients, so each
       "name": "Are tattoo shops closing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Individual shops close, same as in any trade. But we found no complete count of tattoo-only closures. BLS shows a net rise in establishments in the broader category through early 2026, while IBISWorld estimates the number of US tattoo artist businesses fell 1.8% in 2025."
+        "text": "Individual shops close, same as in any trade. But we found no complete count of tattoo-only closures. BLS shows a net rise in establishments in the broader category through mid-2026, while IBISWorld estimates the number of US tattoo artist businesses fell 1.8% in 2025."
       }
     },
     {

@@ -119,7 +119,7 @@ And ditch the idea that your first has to be a hidden, tiny, "starter" tattoo. P
 
 Three things to walk away with. One: the idea matters less than the artist and the execution; vet healed work, not fresh feeds. Two: show up fed, sober, rested, and ready to sit still; the day goes smooth when your body cooperates. Three: aftercare is unglamorous and you do it anyway, because a clean heal is half the tattoo.
 
-Your first won't be your last: almost nobody stops at one. The people walking around with collections they love didn't get lucky; they made smart calls at the booking stage and let good artists do good work. If you want to keep getting smarter before your next piece, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we break down styles, artists, and real healed work with zero content-farm filler.
+Your first won't be your last: almost nobody stops at one. The people walking around with collections they love didn't get lucky; they made smart calls at the booking stage and let good artists do good work. Ready to find the artist for your first? In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters. Scroll each artist's Portfolio tab, save the posts that hit to a folder, and message the one whose work you keep coming back to. <a href="https://tatulogue.com/app?src=blog_first-tattoo-guide" data-app-cta="post_end">Get the Tatulogue app</a>.
 
 ---
 
