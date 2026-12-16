@@ -8,6 +8,7 @@ import { faqSchema, jsonLd } from '@/lib/cities';
 import {
   COLOUR,
   MINIMUMS,
+  MX_READ_ON,
   READ_ON,
   SHOP_RATES,
   SIZES,
@@ -79,7 +80,8 @@ function pageSchema() {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    dateModified: READ_ON,
+    // The later of the two read dates: the Mexican sources were re-read after the US ones.
+    dateModified: MX_READ_ON > READ_ON ? MX_READ_ON : READ_ON,
     inLanguage: 'en-US',
     isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
   };
@@ -183,8 +185,8 @@ export default function TattooCostCalculatorPage() {
           </h2>
           <div className="space-y-4 text-white/65 leading-relaxed">
             <p>
-              No AI, no survey of our own and no invented averages. We read every page below on {readOnLong()} and
-              wrote down the ranges as printed. Then the calculator does five plain steps:
+              No AI, no survey of our own and no invented averages. We read the US pages below on {readOnLong()} and
+              the Mexican ones on {readOnLong(MX_READ_ON)}, and wrote down the ranges as printed. Then the calculator does five plain steps:
             </p>
             <ol className="space-y-2 list-decimal pl-5 marker:text-white">
               <li>

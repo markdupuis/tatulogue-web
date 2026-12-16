@@ -50,11 +50,22 @@ function Choice({
   );
 }
 
-function Label({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
+const LABEL_CLASS = 'block text-xs uppercase tracking-[0.2em] text-white/45 mb-2.5';
+
+// A <label> for a select; for a row of buttons, a plain heading whose id the
+// row's role="group" names itself by, so screen readers say what the buttons pick.
+function Label({ children, htmlFor, id }: { children: React.ReactNode; htmlFor?: string; id?: string }) {
+  if (htmlFor) {
+    return (
+      <label htmlFor={htmlFor} className={LABEL_CLASS}>
+        {children}
+      </label>
+    );
+  }
   return (
-    <label htmlFor={htmlFor} className="block text-xs uppercase tracking-[0.2em] text-white/45 mb-2.5">
+    <p id={id} className={LABEL_CLASS}>
       {children}
-    </label>
+    </p>
   );
 }
 
@@ -91,7 +102,7 @@ export default function CalculadoraDePrecio({ appHref }: { appHref: string }) {
 
   const inkWords = crono.ink === 'colour' ? ' a color' : crono.ink === 'bw' ? ' en negro y gris' : '';
   const stepText: Record<string, string> = {
-    base: `Punto medio entre Cronoshare (“${crono.as}”${inkWords}) y Finan.mx (“${finan.as}”): el promedio de sus precios más bajos y el promedio de sus precios más altos`,
+    base: `Punto medio entre Cronoshare (“${crono.as}”${inkWords}) y Finan.mx (“${finan.as}”), es decir, el promedio de sus precios más bajos y el de sus precios más altos`,
     detail:
       detail === 'simple'
         ? 'Trabajo sencillo: la mitad baja de ese rango'
@@ -108,8 +119,8 @@ export default function CalculadoraDePrecio({ appHref }: { appHref: string }) {
       {/* Opciones */}
       <div className="space-y-7">
         <div>
-          <Label>Tamaño</Label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <Label id="cp-tamano">Tamaño</Label>
+          <div role="group" aria-labelledby="cp-tamano" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {SIZES_ES.map(s => (
               <Choice key={s.id} active={size === s.id} onClick={() => setSize(s.id)} sub={s.cm}>
                 {s.label}
@@ -152,8 +163,8 @@ export default function CalculadoraDePrecio({ appHref }: { appHref: string }) {
         </div>
 
         <div>
-          <Label>Tinta</Label>
-          <div className="flex flex-wrap gap-2">
+          <Label id="cp-tinta">Tinta</Label>
+          <div role="group" aria-labelledby="cp-tinta" className="flex flex-wrap gap-2">
             <Choice active={!colour} onClick={() => setColour(false)}>
               Negro y gris
             </Choice>
@@ -164,8 +175,8 @@ export default function CalculadoraDePrecio({ appHref }: { appHref: string }) {
         </div>
 
         <div>
-          <Label>Detalle</Label>
-          <div className="grid grid-cols-3 gap-2">
+          <Label id="cp-detalle">Detalle</Label>
+          <div role="group" aria-labelledby="cp-detalle" className="grid grid-cols-3 gap-2">
             {DETAILS_ES.map(d => (
               <Choice key={d.id} active={detail === d.id} onClick={() => setDetail(d.id)} sub={d.hint}>
                 {d.label}
@@ -180,15 +191,18 @@ export default function CalculadoraDePrecio({ appHref }: { appHref: string }) {
       </div>
 
       {/* Resultado */}
-      <div className="lg:sticky lg:top-24 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 sm:p-7" aria-live="polite">
-        <p className="text-xs uppercase tracking-[0.2em] text-white/45">Rango de precio típico, en pesos</p>
-        <p className="font-display text-4xl sm:text-5xl font-black tracking-tight mt-2" data-cost-result="">
-          {result.low === result.high ? `Desde ${pesos(result.low)}` : `${pesos(result.low)}–${pesos(result.high)}`}
-        </p>
-        <p className="text-sm text-white/55 mt-2">
-          {tier.label} ({tier.cm}), {styleWords}, {colour ? 'a color' : 'negro y gris'},{' '}
-          {place.label.toLowerCase()}. Sin propina.
-        </p>
+      <div className="lg:sticky lg:top-24 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-6 sm:p-7">
+        <div aria-live="polite">
+          <p className="text-xs uppercase tracking-[0.2em] text-white/45">Rango de precio típico, en pesos</p>
+          <p className="font-display text-4xl sm:text-5xl font-black tracking-tight mt-2" data-cost-result="">
+            {result.low === result.high ? `Desde ${pesos(result.low)}` : `${pesos(result.low)}–${pesos(result.high)}`}
+            {result.openEnded ? ' o más' : ''}
+          </p>
+          <p className="text-sm text-white/55 mt-2">
+            {tier.label} ({tier.cm}), {styleWords}, {colour ? 'a color' : 'negro y gris'},{' '}
+            {place.label.toLowerCase()}. Sin propina.
+          </p>
+        </div>
 
         <ol className="mt-5 space-y-2.5 text-sm">
           {result.steps.map((s, i) => (
@@ -225,7 +239,18 @@ export default function CalculadoraDePrecio({ appHref }: { appHref: string }) {
         {placement === 'ribs' || placement === 'joints' ? (
           <p className="mt-4 text-xs text-white/50 leading-relaxed">
             Ninguna fuente mexicana que leímos da una cifra aparte para {placement === 'ribs' ? 'las costillas' : 'codos y rodillas'},
-            así que el rango no cambia. Son zonas difíciles: calcula que te salga en la mitad alta del rango.
+            así que el rango no cambia.
+          </p>
+        ) : null}
+        {placement === 'head' ? (
+          <p className="mt-4 text-xs text-white/50 leading-relaxed">
+            Cronoshare da su cifra para cara y cuello; no da una aparte para el resto de la cabeza, así que aquí se usa la
+            misma.
+          </p>
+        ) : null}
+        {result.openEnded ? (
+          <p className="mt-4 text-xs text-white/50 leading-relaxed">
+            Finan.mx da su precio para este tamaño como “o más”, sin tope, y por eso el rango dice “o más”.
           </p>
         ) : null}
 

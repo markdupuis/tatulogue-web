@@ -142,7 +142,7 @@ export default function CalculadoraDePrecioDeTatuajesPage() {
             </h1>
             <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed">
               ¿Cuánto te va a costar tu tatuaje? Elige el tamaño, la zona, el estilo, la tinta y el detalle. Te damos un
-              rango en pesos, paso por paso, con dos guías de precios para todo México que leímos el{' '}
+              rango en pesos, paso a paso, con dos guías de precios para todo México que leímos el{' '}
               <time dateTime={MX_READ_ON}>{readOn}</time>, y al lado lo que cobran estudios que publican sus precios.
               Cada fuente tiene su liga abajo. El precio cambia mucho de un tatuador a otro y de una ciudad a otra, así
               que tómalo como una guía, no como una cotización.
@@ -214,7 +214,8 @@ export default function CalculadoraDePrecioDeTatuajesPage() {
                   <FuenteLink id="cronoshare" /> para tu tamaño (a color si eliges color y Cronoshare da un rango aparte
                   para ese tamaño) y el de <FuenteLink id="finan" />, que no separa el color, y se queda con el punto medio:
                   el promedio de sus precios más bajos y el promedio de sus precios más altos. En la espalda usa los precios de
-                  espalda que da Cronoshare.
+                  espalda que da Cronoshare, menos en una pieza grande o de medio brazo: para esas no da precio de
+                  espalda, así que se usa su tabla.
                 </li>
                 <li>
                   <strong className="text-white">Detalle.</strong> Lo sencillo se queda con la mitad baja de ese rango, lo
@@ -456,7 +457,7 @@ export default function CalculadoraDePrecioDeTatuajesPage() {
             <p className="mt-4 text-xs text-white/40 leading-relaxed">
               Donde una página se contradice, lo decimos: Cronoshare pone su promedio nacional entre $700 y $7,000 en un
               recuadro y entre $700 y $8,000 en el texto. Las dos guías no son de estudios: Cronoshare es una plataforma de
-              cotizaciones y Finan.mx un sitio que compara préstamos. Comet Tattoo Studio da tamaños que se enciman (mini hasta 6 cm,
+              cotizaciones y Finan.mx un sitio de finanzas personales que ofrece opciones de préstamo, aunque dice que no presta directamente. Comet Tattoo Studio da tamaños que se enciman (mini hasta 6 cm,
               mediano de 4 a 8 cm). ¿Algo está mal o desactualizado? Avísanos en nuestra{' '}
               <Link href="/contact" className="underline hover:text-white">
                 página de contacto

@@ -53,6 +53,42 @@ test('the same peso range as the English calculator in México mode, for every c
   // The page computes with estimar() alone, never a figure of its own.
   assert.match(client, /estimar\(\{ size, placement, detail, colour \}\)/);
   assert.doesNotMatch(client, /region: 'us'/);
+  // And the English page's México button reaches the same estimate() with region 'mx'.
+  assert.match(read('app/tattoo-cost-calculator/CostCalculator.tsx'), /estimate\(\{[^}]*region[^}]*\}\)/);
+});
+
+test('the peso ranges are the ones worked out by hand from the two guides', () => {
+  // Cronoshare's figure for the size, ink and spot, and Finan.mx's row for the
+  // size: halfway between the low ends and between the high ends; simple keeps
+  // the lower half, detailed the upper half; never under Cronoshare's figure for
+  // the spot; rounded to $50. Each case below was worked out on paper.
+  const cases = [
+    // Cronoshare "Tatuaje pequeño" 700–3,000, Finan.mx "Mini / Micro" 800–1,800.
+    [{ size: 'tiny', placement: 'arm' }, [750, 2400]],
+    // Cronoshare 700–3,000, Finan.mx "Mediano (6 a 15 cm)" 2,000–5,000.
+    [{ size: 'small', placement: 'arm' }, [1350, 4000]],
+    // Cronoshare "Tatuaje mediano" a color 1,600–7,000, Finan.mx 2,000–5,000.
+    [{ size: 'medium', placement: 'arm', colour: true }, [1800, 6000]],
+    // Cronoshare "Todo el brazo" 7,000–9,500, Finan.mx "Proyecto Extenso" 15,000–35,000+.
+    [{ size: 'full-sleeve', placement: 'arm' }, [11000, 22250]],
+    // Cronoshare "Toda la espalda" (only in colour) 2,000–5,000, Finan.mx 15,000–35,000+.
+    [{ size: 'full-sleeve', placement: 'back' }, [8500, 20000]],
+    // 750–2,400, simple: 750–1,575; hands floor 800; rounded: 800–1,600.
+    [{ size: 'tiny', placement: 'hands', detail: 'simple' }, [800, 1600]],
+    // Face and neck floor 2,500 is above the whole 750–2,400 range.
+    [{ size: 'tiny', placement: 'head' }, [2500, 2500]],
+    // No back price for a large piece: "Tatuaje grande" a color 3,000–9,000 and
+    // Finan.mx "Grande" 6,000–12,000 make 4,500–10,500; detailed: 7,500–10,500.
+    [{ size: 'large', placement: 'back', detail: 'detailed', colour: true }, [7500, 10500]],
+  ];
+  for (const [input, [low, high]] of cases) {
+    const e = estimar(input);
+    assert.deepEqual([e.low, e.high], [low, high], JSON.stringify(input));
+  }
+  // Finan.mx's biggest row has no top, and the headline says so.
+  assert.equal(estimar({ size: 'full-sleeve', placement: 'arm' }).openEnded, true);
+  assert.equal(estimar({ size: 'medium', placement: 'arm' }).openEnded, false);
+  assert.match(client, /\{result\.openEnded \? ' o más' : ''\}/);
 });
 
 test('every choice has Spanish words, and styles use the app\'s own Spanish names', () => {
@@ -115,7 +151,7 @@ test('the studio prices are the ones each page prints, and stay out of the range
   assert.match(prices.poramoralarte, /Tatuaje Mini desde \$1,000/);
   assert.match(prices.goldline, /Costo mínimo \$1,500/);
   assert.match(prices.comet, /Mini \(hasta 6 cm\) \$1,400/);
-  assert.match(prices.comet, /una sesión, \$3,500 – \$8,000/);
+  assert.match(prices.comet, /como referencia: una sola sesión, \$3,500 – \$8,000/);
   assert.match(prices.moonink, /\$2,000 – \$3,600 en negro; \$2,600 – \$4,100 a color/);
   assert.match(prices.gar, /Mínimo del estudio \$3,000/);
   assert.match(prices.sss, /\$1,500 a \$2,500/);
@@ -124,6 +160,41 @@ test('the studio prices are the ones each page prints, and stay out of the range
   const e = estimar({ size: 'medium', placement: 'arm' });
   assert.deepEqual(e.quotes.map(q => q.source), ['cronoshare', 'finan']);
   assert.match(page, /no entran en el rango de la calculadora/);
+  // The page shows these lists themselves, not figures typed a second time.
+  assert.match(page, /const conPrecios = \[\.\.\.ESTUDIOS, \.\.\.PRENSA\]/);
+  assert.match(page, /\{TARIFAS\.map\(/);
+  assert.match(page, /\{ANTICIPOS\.map\(/);
+});
+
+test('the Mexico price post and the calculator say the same about each studio', () => {
+  // The two pages were written apart; where both name a studio's figure or
+  // rule, they must agree, word for word where the rule is quoted.
+  const post = read('content/blog/cuanto-cuesta-un-tatuaje-en-mexico.md');
+  const calc = JSON.stringify({ ESTUDIOS, TARIFAS, ANTICIPOS, FUENTES });
+  const shared = [
+    'Mini a color hasta 5 cm $1,500',
+    'de 6 a 10 cm en blanco y negro $2,200',
+    'de 6 a 10 cm a color $2,800',
+    'Costo mínimo $1,500',
+    'Anthrax 8:32, en Gold Line Tattoo Studio',
+    'a partir de 15 minutos, hasta completar una hora',
+    'se pierde si no llegas, si no avisas de un cambio con dos días de anticipación o si cambias la cita por segunda vez',
+  ];
+  for (const text of shared) {
+    assert.ok(post.toLowerCase().includes(text.toLowerCase()), `post: ${text}`);
+    assert.ok(calc.toLowerCase().includes(text.toLowerCase()), `calculator: ${text}`);
+  }
+  // Finan.mx's hourly range is for an established artist, in both.
+  assert.match(post, /tatuador consolidado[^.]*\$1,200 (y|a) \$2,500/);
+  assert.match(TARIFAS.find(t => t.source === 'finan').hora, /tatuador consolidado/);
+  // Neither calls an artist independent, which no source says, or says every
+  // deposit is lost only on a late cancellation.
+  for (const [name, text] of [['post', post], ['calculator', calc]]) {
+    assert.doesNotMatch(text, /independiente/, name);
+    assert.doesNotMatch(text, /cancelas fuera de tiempo/, name);
+    assert.doesNotMatch(text, /el rango habitual/, name);
+  }
+  assert.doesNotMatch(post, /zonas caras o turísticas el mínimo/);
 });
 
 test('the FAQ on the page and in its JSON-LD come from one list, with the calculator\'s numbers', () => {
@@ -231,6 +302,47 @@ test('review fixes stay: the CTA keeps the app\'s style names, and Spanish words
   assert.equal(FUENTES.goldline.name, 'Anthrax 8:32, en Gold Line Tattoo Studio');
   assert.equal(FUENTES.meganoticias.dated, '3 de julio de 2025');
   assert.equal(FUENTES.comet.pages.length, 3);
+});
+
+test('second review fixes stay: no unsourced advice, plain Spanish, and every app link counted under the page', () => {
+  // No source gives ribs, elbows or knees a price of their own, so no advice to expect more.
+  assert.doesNotMatch(client, /mitad alta del rango\./);
+  // The head uses Cronoshare's face-and-neck figure, and the page says so.
+  assert.match(client, /no da una aparte para el resto de la cabeza/);
+  assert.match(costFaqEs()[3].a, /la usa también para el resto de la cabeza/);
+  // The back exception is in the method too.
+  assert.match(page, /menos en una pieza grande o de medio brazo/);
+  // Spanish slips.
+  const words = [page, client, JSON.stringify(SIZES_ES), JSON.stringify(FUENTES), JSON.stringify(costFaqEs())].join(' ');
+  for (const slip of [/los tatuajes pequeño, mediano/, /menos que esa cifra/, /nota de prensa/, /dice válida/, /paso por paso/, /panel de muslo/, /compara préstamos/])
+    assert.doesNotMatch(words, slip, String(slip));
+  // One colon per step line: the step text itself has none.
+  assert.doesNotMatch(client.match(/base: `[^`]*`/)[0], /”\):/);
+  // Button rows are named groups; only the price and its summary are announced.
+  for (const id of ['cp-tamano', 'cp-tinta', 'cp-detalle']) {
+    assert.match(client, new RegExp(`<Label id="${id}">`), id);
+    assert.match(client, new RegExp(`role="group" aria-labelledby="${id}"`), id);
+  }
+  assert.equal((client.match(/aria-live=/g) || []).length, 1);
+  assert.doesNotMatch(client, /p-6 sm:p-7" aria-live/);
+  // Every app link on the page is counted under the calculator's own names.
+  const ctas = [...(page + client).matchAll(/data-app-cta="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(ctas.length >= 2);
+  for (const c of ctas) assert.match(c, /^es_calculadora_/, c);
+});
+
+test('the English calculator: read dates, no doubled Cronoshare range, and named button rows', () => {
+  const en = read('app/tattoo-cost-calculator/page.tsx');
+  const enClient = read('app/tattoo-cost-calculator/CostCalculator.tsx');
+  assert.doesNotMatch(en, /We read every page below on/);
+  assert.match(en, /the Mexican ones on \{readOnLong\(MX_READ_ON\)\}/);
+  assert.match(en, /dateModified: MX_READ_ON > READ_ON \? MX_READ_ON : READ_ON/);
+  assert.doesNotMatch(enClient, /two to seven times/);
+  assert.doesNotMatch(enClient, /from quotes sent through its site/);
+  assert.match(enClient, /\{result\.openEnded \? '\+' : ''\}/);
+  for (const id of ['cc-region', 'cc-size', 'cc-ink', 'cc-detail'])
+    assert.match(enClient, new RegExp(`role="group" aria-labelledby="${id}"`), id);
+  assert.equal((enClient.match(/aria-live=/g) || []).length, 1);
 });
 
 test('the English quiz names the Spanish one without a comma after its question mark', () => {

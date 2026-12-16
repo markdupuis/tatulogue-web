@@ -14,7 +14,7 @@ coverAlt: "Tapitas de tinta roja, amarilla y oscura alineadas en la charola de u
 readTime: 9
 ---
 
-> **En corto:** ¿Cuánto cuesta un tatuaje en México? Un tatuaje pequeño anda entre $700 y $3,000 pesos, y uno mediano entre $1,400 y $5,600, según la guía de precios de Cronoshare de 2026. Los estudios que publican tarifas cobran de $1,000 a $1,800 por lo más chico, y por hora de $1,200 a $2,500. Casi todos piden anticipo de $300 a $1,500, que se descuenta del total. La propina es voluntaria.
+> **En corto:** ¿Cuánto cuesta un tatuaje en México? Un tatuaje pequeño anda entre $700 y $3,000 pesos, y uno mediano entre $1,400 y $5,600, según la guía de precios de Cronoshare de 2026. Los estudios que publican tarifas cobran de $1,000 a $1,800 por lo más chico. Por hora, Estudio 6, en CDMX, cobra $1,200, y Finan.mx dice que un tatuador consolidado cobra de $1,200 a $2,500. Casi todos piden anticipo de $300 a $1,500, que se descuenta del total. La propina es voluntaria.
 
 ---
 
@@ -58,11 +58,11 @@ Fíjate en algo: los estudios de zonas turísticas cobran bastante más que el r
 
 ## ¿Cuánto cobra un tatuador por hora en México?
 
-Un estudio de la Ciudad de México, [Estudio 6 Tatuajes](https://www.estudio6tatuajes.com/es-mx/experiences/estudio-6-tatuajes-tatuajes-y-piercings-mbmmkr/), publica $1,200 por hora. La guía de [Finan.mx sobre el costo de un tatuaje](https://finan.mx/blog/educacion-financiera/cuanto-cuesta-un-tatuaje/) pone el rango habitual entre $1,200 y $2,500 la hora, y una sesión de día completo, de 6 a 8 horas, entre $6,000 y $14,000.
+Un estudio de la Ciudad de México, [Estudio 6 Tatuajes](https://www.estudio6tatuajes.com/es-mx/experiences/estudio-6-tatuajes-tatuajes-y-piercings-mbmmkr/), publica $1,200 por hora. La guía de [Finan.mx sobre el costo de un tatuaje](https://finan.mx/blog/educacion-financiera/cuanto-cuesta-un-tatuaje/) dice que un tatuador consolidado, con años de trayectoria, cobra habitualmente entre $1,200 y $2,500 la hora, y una sesión de día completo, de 6 a 8 horas, entre $6,000 y $14,000.
 
 Las piezas chicas casi nunca se cobran por hora: se cobran por pieza o por el mínimo del estudio. La hora entra cuando el trabajo ya es grande o lleva varias sesiones.
 
-Un detalle de Estudio 6 que vale la pena leer antes de agendar: ahí la hora se empieza a cobrar a partir de 15 minutos. Pregunta siempre cómo cobra tu estudio el tiempo, porque cada quien tiene su regla.
+Un detalle de Estudio 6 que vale la pena leer antes de agendar: ahí el costo por hora se aplica a partir de 15 minutos, hasta completar una hora. Pregunta siempre cómo cobra tu estudio el tiempo, porque cada quien tiene su regla.
 
 ---
 
@@ -78,7 +78,7 @@ Lo que encontramos por ciudad, en estudios que publican sus precios:
 - **Zona Guadalajara:** mínimo de $1,500 con Anthrax 8:32, que tatúa en Gold Line Tattoo Studio, en Zapopan; pequeño o flash desde $1,000 en Beatus Tattoo.
 - **Monterrey:** en San Nicolás de los Garza, Por Amor al Arte cobra desde $1,000 un mini y desde $2,000 un mediano.
 - **Caribe:** Ink Society, en Cancún, y Moonsglare PDC, en Quintana Roo, quedan arriba del rango nacional, como viste en la tabla.
-- **Tatuadores independientes:** [Xian of the Death](https://www.xianofthedeath.com/pages/tatuajes) da una cotización aproximada de $3,000 a $5,000.
+- **Sin ciudad en su página:** el tatuador [Xian of the Death](https://www.xianofthedeath.com/pages/tatuajes) da una cotización aproximada de $3,000 a $5,000 por piezas de 4 a 10 cm.
 
 No encontramos precios actuales publicados por estudios de Tijuana, Puebla, Querétaro o Mérida. Si vives ahí, pide dos o tres cotizaciones y compara.
 
@@ -117,7 +117,7 @@ Así lo manejan algunos estudios, según sus propias páginas:
 |---|---|---|
 | [Anthrax 8:32, en Gold Line Tattoo Studio](https://anthrax832.com.mx/cotiza/), Zapopan | $500 | No es reembolsable y se cuenta al costo total |
 | [Estudio 6 Tatuajes](https://www.estudio6tatuajes.com/es-mx/experiences/estudio-6-tatuajes-tatuajes-y-piercings-mbmmkr/), CDMX | $600 | Va a cuenta del total |
-| [Xian of the Death](https://www.xianofthedeath.com/pages/tatuajes), tatuador independiente | $1,000 | Se descuenta del precio final; se pierde si cambias la cita sin avisar con dos días o si la cambias por segunda vez |
+| [Xian of the Death](https://www.xianofthedeath.com/pages/tatuajes), tatuador | $1,000 | Se descuenta del precio final; se pierde si no llegas, si no avisas de un cambio con dos días de anticipación o si cambias la cita por segunda vez |
 
 El anticipo no es un truco para sacarte dinero. Con él, el tatuador aparta su tiempo y empieza a dibujar tu diseño. Si no llegas, esas horas se pierden.
 
@@ -155,7 +155,7 @@ Si vas a tatuarte en Estados Unidos, la cuenta cambia por completo: lee [cuánto
 
 Tres cosas para llevarte:
 
-1. **Un tatuaje pequeño en México anda entre $700 y $3,000 pesos** según la guía nacional, pero en estudios de zonas caras o turísticas el mínimo arranca en $1,500.
+1. **Un tatuaje pequeño en México anda entre $700 y $3,000 pesos** según la guía nacional, pero algunos tatuadores que publican precios piden un mínimo de $1,500, como Anthrax 8:32 en Zapopan, y en Cancún Ink Society cobra desde $1,800.
 2. **El anticipo es normal** y casi siempre se descuenta del total. Pregunta las reglas de cambio de cita antes de pagar.
 3. **La propina es voluntaria.** El regateo, mejor no.
 
@@ -175,7 +175,7 @@ Según la guía de Cronoshare de enero de 2026, un tatuaje pequeño cuesta de $7
 
 ### ¿Cuánto cobra un tatuador por hora en México?
 
-Estudio 6 Tatuajes, en la Ciudad de México, publica $1,200 por hora. Finan.mx pone el rango habitual entre $1,200 y $2,500 la hora, y una sesión de día completo, de 6 a 8 horas, entre $6,000 y $14,000.
+Estudio 6 Tatuajes, en la Ciudad de México, publica $1,200 por hora. Finan.mx dice que un tatuador consolidado cobra habitualmente entre $1,200 y $2,500 la hora, y una sesión de día completo, de 6 a 8 horas, entre $6,000 y $14,000.
 
 ### ¿Cuánto cuesta un brazo completo tatuado en México?
 
@@ -183,7 +183,7 @@ La guía de Cronoshare da de $7,000 a $9,500 pesos por un brazo completo y de $4
 
 ### ¿Cuánto es el anticipo para un tatuaje?
 
-Según Finan.mx, la mayoría de los estudios pide entre $300 y $1,500 pesos. En los estudios que revisamos va de $500 a $1,000, se descuenta del precio final y no se regresa si cancelas fuera de tiempo.
+Según Finan.mx, la mayoría de los estudios pide entre $300 y $1,500 pesos. En los estudios que revisamos va de $500 a $1,000 y se descuenta del precio final. Las reglas para cancelar cambian: con Anthrax 8:32 el anticipo no es reembolsable, y con Xian of the Death se pierde si no llegas o si no avisas de un cambio con dos días de anticipación.
 
 ### ¿Es obligatorio dejar propina al tatuador?
 
@@ -208,7 +208,7 @@ No. En México la propina al tatuador es voluntaria. Una tatuadora entrevistada 
       "name": "¿Cuánto cobra un tatuador por hora en México?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Estudio 6 Tatuajes, en la Ciudad de México, publica $1,200 por hora. Finan.mx pone el rango habitual entre $1,200 y $2,500 la hora, y una sesión de día completo, de 6 a 8 horas, entre $6,000 y $14,000."
+        "text": "Estudio 6 Tatuajes, en la Ciudad de México, publica $1,200 por hora. Finan.mx dice que un tatuador consolidado cobra habitualmente entre $1,200 y $2,500 la hora, y una sesión de día completo, de 6 a 8 horas, entre $6,000 y $14,000."
       }
     },
     {
@@ -224,7 +224,7 @@ No. En México la propina al tatuador es voluntaria. Una tatuadora entrevistada 
       "name": "¿Cuánto es el anticipo para un tatuaje?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Según Finan.mx, la mayoría de los estudios pide entre $300 y $1,500 pesos. En los estudios que revisamos va de $500 a $1,000, se descuenta del precio final y no se regresa si cancelas fuera de tiempo."
+        "text": "Según Finan.mx, la mayoría de los estudios pide entre $300 y $1,500 pesos. En los estudios que revisamos va de $500 a $1,000 y se descuenta del precio final. Las reglas para cancelar cambian: con Anthrax 8:32 el anticipo no es reembolsable, y con Xian of the Death se pierde si no llegas o si no avisas de un cambio con dos días de anticipación."
       }
     },
     {
