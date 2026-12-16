@@ -303,7 +303,7 @@ function BrandStyles() {
         @keyframes tl-spin { to { transform: rotate(360deg); } }
         .tl-spinner {
           width: 1rem; height: 1rem; border-radius: 9999px;
-          border: 2px solid rgba(0,0,0,0.25); border-top-color: #000;
+          border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff;
           animation: tl-spin .7s linear infinite;
         }
         .tl-faq summary { list-style: none; }
@@ -1413,7 +1413,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 type="button"
                 onClick={handleCheckout}
                 disabled={checkingOut || items.length === 0 || !isShippingValid}
-                className={`tl-btn-energy w-full py-4 rounded-xl text-black font-bold shadow-[0_0_30px_-8px_rgba(244,141,23,0.7)] flex items-center justify-center gap-2.5 ${
+                className={`tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(244,141,23,0.7)] flex items-center justify-center gap-2.5 ${
                   // Waiting on state + ZIP reads as plainly not ready yet; the
                   // redirect spinner stays bright.
                   checkingOut ? 'disabled:opacity-80' : 'disabled:opacity-40 disabled:saturate-50 disabled:shadow-none disabled:cursor-not-allowed'

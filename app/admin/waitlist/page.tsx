@@ -22,8 +22,8 @@ const ACCOUNT_LABELS: Record<AccountFilter, string> = {
 
 const ACCOUNT_BADGE: Record<string, string> = {
   artist: 'text-white bg-[#2B5876]/30 border-[#2B5876]/50',
-  enthusiast: 'text-[#F48D17] bg-[#F48D17]/10 border-[#F48D17]/30',
-  investor: 'text-white bg-white/10 border-white/30',
+  enthusiast: 'text-amber-300 bg-amber-400/10 border-amber-400/20',
+  investor: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/20',
 };
 
 function pill(activeState: boolean): string {
@@ -109,8 +109,8 @@ export default function WaitlistPage() {
     return [
       { label: 'Total', value: entries.length, color: 'text-white' },
       { label: 'Artists', value: artists, color: 'text-white' },
-      { label: 'Enthusiasts', value: enthusiasts, color: 'text-[#F48D17]' },
-      { label: 'Investors', value: investors, color: 'text-white' },
+      { label: 'Enthusiasts', value: enthusiasts, color: 'text-amber-300' },
+      { label: 'Investors', value: investors, color: 'text-emerald-300' },
       { label: 'States', value: states, color: 'text-white/60' },
     ];
   }, [entries]);

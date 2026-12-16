@@ -14,18 +14,17 @@ const EDGE_HANDLE_WIDTH = 8;
 const UNASSIGNED_LANE = '__unassigned__';
 
 const STATUS_BAR: Record<RoadmapStatus, string> = {
-  backlog: 'bg-white/[0.08] border-white/15 text-white',
-  planned: 'bg-[linear-gradient(135deg,#2B5876,#000000)] border-white/10 text-white',
-  // Black text on the warm gradient: white is 2.4:1 at its orange end.
-  in_progress: 'bg-[linear-gradient(135deg,#F48D17,#F12711)] border-white/10 text-black',
-  completed: 'bg-white/20 border-white/50 text-white',
+  backlog: 'bg-white/[0.08] border-white/15',
+  planned: 'bg-[linear-gradient(135deg,#2B5876,#000000)] border-white/10',
+  in_progress: 'bg-[linear-gradient(135deg,#F12711,#F5AF19)] border-white/10',
+  completed: 'bg-green-500/25 border-green-400/30',
 };
 
 const STATUS_FILL: Record<RoadmapStatus, string> = {
   backlog: 'bg-white/20',
   planned: 'bg-white/30',
   in_progress: 'bg-white/30',
-  completed: 'bg-white/15',
+  completed: 'bg-green-300/50',
 };
 
 const MONTH_NAMES = [
@@ -396,7 +395,7 @@ export default function GanttTimeline({
 
                   {showToday && (
                     <div
-                      className="absolute top-0 bottom-0 z-0 w-px bg-white/50"
+                      className="absolute top-0 bottom-0 z-0 w-px bg-[#F5AF19]/50"
                       style={{ left: todayOffset * DAY_WIDTH + DAY_WIDTH / 2 }}
                     />
                   )}
@@ -417,7 +416,7 @@ export default function GanttTimeline({
                     return (
                       <div
                         key={`${lane.key}-${item.id}`}
-                        className={`group absolute flex items-center overflow-hidden border text-xs shadow-sm ${
+                        className={`group absolute flex items-center overflow-hidden border text-xs text-white shadow-sm ${
                           clippedLeft ? '' : 'rounded-l-lg'
                         } ${clippedRight ? '' : 'rounded-r-lg'} ${
                           STATUS_BAR[item.status]
@@ -467,7 +466,6 @@ export default function GanttTimeline({
                           </span>
                         )}
                         <span className="relative z-[5] truncate px-2.5 font-medium">
-                          {item.status === 'completed' && '✓ '}
                           {item.title}
                         </span>
                         {/* Resize handle: end (hidden when the real end is clipped off-window) */}

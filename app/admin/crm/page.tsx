@@ -35,11 +35,11 @@ const PAGER_BUTTON_CLASS =
 
 const STAGE_COLORS: Record<string, string> = {
   new: 'bg-white/10 text-white/70',
-  contacted: 'bg-[#2B5876]/25 text-white/80',
-  responded: 'bg-[#2B5876]/45 text-white',
-  interested: 'bg-[#2B5876]/70 text-white',
-  committed: 'bg-[linear-gradient(135deg,#2B5876,#000000)] text-white ring-1 ring-white/20',
-  onboarded: 'bg-white font-medium text-black',
+  contacted: 'bg-sky-500/15 text-sky-300',
+  responded: 'bg-cyan-500/15 text-cyan-300',
+  interested: 'bg-amber-500/15 text-amber-300',
+  committed: 'bg-[#2B5876]/40 text-white',
+  onboarded: 'bg-emerald-500/15 text-emerald-300',
   not_interested: 'bg-[#F48D17]/15 text-[#F48D17]',
   dormant: 'bg-white/5 text-white/40',
 };
@@ -405,7 +405,7 @@ export default function CrmPage() {
                   <td className="px-4 py-3 text-white/60">{labelFor(c.contact_type)}</td>
                   <td className="px-4 py-3">
                     <span className={`rounded-full px-2 py-0.5 text-xs ${STAGE_COLORS[c.pipeline_stage]}`}>{labelFor(c.pipeline_stage)}</span>
-                    {c.linked_user_id && <span className="ml-2 text-xs text-white">✓ Linked</span>}
+                    {c.linked_user_id && <span className="ml-2 text-xs text-emerald-400">Linked</span>}
                   </td>
                   <td className="px-4 py-3">
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2B5876,#000000)] text-xs font-semibold text-white" title={ownerName(c.owner_user_id)}>

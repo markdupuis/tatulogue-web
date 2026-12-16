@@ -94,7 +94,7 @@ export default function CrmShopPicker({ value, ownerId, inputClassName, onChange
         aria-expanded={isDropdownVisible}
         aria-autocomplete="list"
       />
-      {value.shopContactId && <span className="mt-1 block text-[11px] text-white">✓ Linked to shop contact</span>}
+      {value.shopContactId && <span className="mt-1 block text-[11px] text-emerald-400">Linked to shop contact</span>}
       {isDropdownVisible && (
         <div role="listbox" className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-white/10 bg-[#14141f] shadow-lg">
           {results.map((shop) => (

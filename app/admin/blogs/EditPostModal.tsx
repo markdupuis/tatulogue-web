@@ -112,7 +112,7 @@ export default function EditPostModal({ slug, title, onClose }: EditPostModalPro
         <div className="flex items-center justify-between gap-3 border-t border-white/8 px-5 py-4">
           <div className="text-sm">
             {saveState === 'saved' && (
-              <span className="font-medium text-white">✓ Saved. Live in a few minutes once the site rebuilds.</span>
+              <span className="text-green-400">Saved. Live in a few minutes once the site rebuilds.</span>
             )}
             {saveState === 'error' && <span className="text-[#F48D17]">{saveError}</span>}
           </div>

@@ -73,7 +73,7 @@ This tier is where fine, delicate work gets risky. Not just for pain but for lon
 
 Here's the quick-reference version. Pain is subjective: your tolerance, the artist's hand speed, the session length, and how packed the work is all shift it, but the ranking holds up across almost every chart and every artist you'll ask.
 
-![Front and back body diagram shaded by tattoo pain level: ribs, spine, sternum, armpit, ankles, shins, hands and feet in the orange-to-red gradient as the most painful, with upper arm, outer forearm and outer thigh in light blue as the least painful](/images/blog/tattoo-pain-chart-body-diagram.svg)
+![Front and back body diagram colored by tattoo pain level: ribs, spine, sternum, armpit, ankles, shins, hands and feet in red as the most painful, with upper arm, outer forearm and outer thigh in green as the least painful](/images/blog/tattoo-pain-chart-body-diagram.svg)
 
 The same ranking as a table:
 

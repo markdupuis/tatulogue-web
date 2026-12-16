@@ -40,7 +40,7 @@ type CrmAddStatus = 'adding' | 'added' | 'exists' | 'error';
 
 const TYPE_CHIP_COLORS: Record<string, string> = {
   admin: 'text-white',
-  artist: 'text-[#F48D17]',
+  artist: 'text-orange-300',
 };
 
 const DEFAULT_TYPE_COLOR = 'text-white/40';
@@ -127,8 +127,8 @@ function Avatar({ user }: { user: AdminUser }) {
 function CrmAddControl({ status, onAdd }: { status: CrmAddStatus | undefined; onAdd: () => void }) {
   if (status === 'added' || status === 'exists') {
     return (
-      <span className={`text-xs ${status === 'added' ? 'font-medium text-white' : 'text-white/60'}`}>
-        {status === 'added' ? '✓ Added to CRM. ' : 'Already in CRM. '}
+      <span className={`text-xs ${status === 'added' ? 'text-emerald-400' : 'text-amber-300'}`}>
+        {status === 'added' ? 'Added to CRM. ' : 'Already in CRM. '}
         <Link href="/admin/crm" className="underline decoration-current/30 hover:text-white">
           Open CRM
         </Link>
@@ -390,10 +390,10 @@ export default function UsersPage() {
                           <span
                             className={`text-xs font-medium underline decoration-dotted ${
                               user.affiliate_source === 'manual'
-                                ? 'text-[#F48D17]'
-                                : user.affiliate_confirmed
                                 ? 'text-white'
-                                : 'text-white/50'
+                                : user.affiliate_confirmed
+                                ? 'text-emerald-400'
+                                : 'text-amber-300'
                             }`}
                             title={
                               user.affiliate_source === 'manual'
@@ -403,7 +403,6 @@ export default function UsersPage() {
                                 : `${AFFILIATE_UNVERIFIED_LABEL}: ${AFFILIATE_UNVERIFIED_HINT}`
                             }
                           >
-                            {user.affiliate_source !== 'manual' && user.affiliate_confirmed && '✓ '}
                             {user.affiliate_code}
                             {user.affiliate_source === 'manual' && ` (${AFFILIATE_MANUAL_LABEL.toLowerCase()})`}
                           </span>
@@ -428,7 +427,7 @@ export default function UsersPage() {
                         onClick={() => handleResetPassword(user)}
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                           status === 'sent'
-                            ? 'border-white/40 bg-white/10 text-white'
+                            ? 'border-emerald-500/40 text-emerald-400'
                             : status === 'error'
                             ? 'border-[#F48D17]/40 text-[#F48D17]'
                             : 'border-white/15 text-white/70 hover:text-white hover:bg-white/[0.04]'

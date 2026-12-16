@@ -50,8 +50,8 @@ const CERTIFICATE_STATE_CLASS: Record<CertificateState, string> = {
 };
 
 const STATUS_BADGE: Record<VerificationStatus, string> = {
-  pending: 'text-[#F48D17] bg-[#F48D17]/10 border-[#F48D17]/30',
-  verified: 'text-white bg-[#2B5876]/50 border-[#2B5876]',
+  pending: 'text-amber-300 bg-amber-400/10 border-amber-400/20',
+  verified: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/20',
   rejected: 'text-white/50 bg-white/5 border-white/15',
 };
 

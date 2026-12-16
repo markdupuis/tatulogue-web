@@ -149,7 +149,7 @@ function ExistingPostCard({ post, onEdit }: { post: ExistingPostSummary; onEdit:
     >
       <div className="flex items-start justify-between gap-2">
         <h3 className="font-semibold text-white">{post.title}</h3>
-        <span className="flex-shrink-0 rounded-full border border-white/30 bg-white/10 px-2 py-0.5 text-xs text-white">
+        <span className="flex-shrink-0 rounded-full border border-green-400/20 px-2 py-0.5 text-xs text-green-400">
           Live
         </span>
       </div>

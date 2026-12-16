@@ -99,7 +99,7 @@ export default function ResetPasswordPage() {
 
         {submitState === 'done' && (
           <div className="space-y-4">
-            <p className="text-sm font-medium text-white">✓ Password updated. You can sign in now.</p>
+            <p className="text-sm text-emerald-400">Password updated. You can sign in now.</p>
             <a
               href="/admin"
               className="block w-full rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-center text-sm font-medium text-black"
