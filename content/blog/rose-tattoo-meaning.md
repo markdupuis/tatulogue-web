@@ -8,6 +8,8 @@ author: Tatulogue Team
 category: education
 tags: [rose-tattoo, rose-tattoo-meaning, tattoo-meanings, tattoo-symbolism, american-traditional, black-and-grey]
 featured: false
+coverImage: "/images/blog/rose-tattoo-meaning.jpg"
+coverAlt: "Fine line rose tattoo with a long stem on the side of a man's neck"
 readTime: 9
 ---
 

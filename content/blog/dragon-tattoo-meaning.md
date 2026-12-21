@@ -8,6 +8,8 @@ author: Tatulogue Team
 category: education
 tags: [dragon-tattoo, dragon-tattoo-meaning, tattoo-meanings, japanese-tattoo, tattoo-symbolism, irezumi]
 featured: false
+coverImage: "/images/blog/dragon-tattoo-meaning.jpg"
+coverAlt: "Close-up of a red and black Japanese-style dragon tattoo on a forearm"
 readTime: 10
 ---
 

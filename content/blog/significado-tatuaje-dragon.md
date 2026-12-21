@@ -9,6 +9,8 @@ lang: es-MX
 category: education
 tags: [tatuaje-de-dragon, significado-tatuaje-dragon, significado-de-los-tatuajes, tatuaje-japones, irezumi, espanol]
 featured: false
+coverImage: "/images/blog/dragon-tattoo-meaning.jpg"
+coverAlt: "Primer plano de un tatuaje de dragón de estilo japonés en rojo y negro en el antebrazo"
 readTime: 10
 ---
 

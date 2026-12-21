@@ -8,6 +8,8 @@ author: Tatulogue Team
 category: education
 tags: [butterfly-tattoo, butterfly-tattoo-meaning, tattoo-meanings, tattoo-symbolism, fine-line, american-traditional]
 featured: false
+coverImage: "/images/blog/butterfly-tattoo-meaning.jpg"
+coverAlt: "Black and grey butterfly tattoo on a person's back, seen from behind"
 readTime: 9
 ---
 
