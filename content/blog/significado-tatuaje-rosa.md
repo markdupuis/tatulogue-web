@@ -9,6 +9,8 @@ lang: es-MX
 category: education
 tags: [tatuaje-de-rosa, significado-tatuaje-rosa, significado-de-los-tatuajes, tradicional-americano, black-and-grey, espanol]
 featured: false
+coverImage: "/images/blog/significado-tatuaje-rosa.jpg"
+coverAlt: "Tatuaje de una rosa con tallo en el dorso de una mano"
 readTime: 10
 ---
 

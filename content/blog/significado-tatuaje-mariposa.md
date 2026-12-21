@@ -9,6 +9,8 @@ lang: es-MX
 category: education
 tags: [tatuaje-de-mariposa, significado-tatuaje-mariposa, significado-de-los-tatuajes, mariposa-monarca, fine-line, espanol]
 featured: false
+coverImage: "/images/blog/significado-tatuaje-mariposa.jpg"
+coverAlt: "Tatuaje de mariposa en negro y gris en la espalda de una persona"
 readTime: 9
 ---
 
