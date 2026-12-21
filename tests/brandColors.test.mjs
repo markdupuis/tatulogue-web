@@ -16,10 +16,11 @@ const files = execSync('git ls-files app components lib src', { encoding: 'utf8'
   .filter((f) => /\.(tsx|ts|js|mjs|css)$/.test(f))
   .filter((f) => !/^(app|components)\/admin\//.test(f)); // staff-only pages
 
-// The one exception: the home page slogan, "People Over Profit". Mark asked on
-// 21 Dec 2026 for its earlier blue gradient back, in place of orange to red. It
-// is display-size text; its stops are under 4.5:1, so use it nowhere else.
-const SLOGAN_FILE = 'app/HomeClient.tsx';
+// The one exception: the slogan, "People Over Profit", on the home page and the
+// Articles page (rule in app/globals.css). Mark asked on 21 Dec 2026 for its
+// earlier blue gradient back, in place of orange to red. It is display-size
+// text; its stops are under 4.5:1, so use it nowhere else.
+const SLOGAN_FILE = 'app/globals.css';
 const SLOGAN_RULE = '.tl-text-slogan { background: linear-gradient(135deg, #4E4376, #2B5876); -webkit-background-clip: text; background-clip: text; color: transparent; }';
 
 const BANNED = [
@@ -187,12 +188,16 @@ test('warm buttons are orange to red with black text', () => {
   assert.deepEqual(hits, []);
 });
 
-test('the home page slogan keeps its blue gradient, and only the slogan uses it', () => {
-  const uses = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').filter((l) => l.includes('tl-text-slogan')).map((l) => [f, l.trim()]));
+test('the slogan keeps its blue gradient, and only the slogan uses it', () => {
+  const uses = files.flatMap((f) => {
+    const s = readFileSync(f, 'utf8');
+    return [...s.matchAll(/tl-text-slogan[^>{]*>\s*([^<]*)/g)].map((m) => [f, m[1].trim()]);
+  });
   assert.deepEqual(uses, [
-    [SLOGAN_FILE, SLOGAN_RULE],
-    [SLOGAN_FILE, 'Alternative social media for <span className="tl-text-slogan">People Over Profit</span>.'],
+    ['app/HomeClient.tsx', 'People Over Profit'],
+    ['app/blog/page.tsx', 'People Over Profit.'],
   ]);
+  assert.ok(readFileSync(SLOGAN_FILE, 'utf8').includes(SLOGAN_RULE));
 });
 
 test('the header wordmark is white', () => {

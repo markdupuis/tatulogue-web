@@ -131,7 +131,7 @@ export default function BlogIndex() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[0.95] mb-5 max-w-4xl">
             Alternative social media for
             <br />
-            <span className="tl-text-warm">
+            <span className="tl-text-slogan">
               People Over Profit.
             </span>
           </h1>
