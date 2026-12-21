@@ -17,6 +17,9 @@ export interface ArtistLanding {
   // the listing and stop generating its route without deleting the entry —
   // e.g. while waiting on the artist's permission to go live.
   enabled?: boolean;
+  // Defaults to true when omitted. Set false to leave this entry off the
+  // /investors page while its own /artists/[slug] page stays up.
+  showOnInvestors?: boolean;
   tagline: string;
   heroImage: string;
   heroImageAlt: string;
@@ -93,6 +96,7 @@ export const ARTISTS: Record<string, ArtistLanding> = {
     slug: 'beehive-worldwide',
     name: 'Abe Aguilar',
     type: 'industry',
+    showOnInvestors: false,
     tagline: 'Tattoo supply & distribution',
     heroImage: '/images/beehive-worldwide/abe-van.png',
     heroImageAlt: 'Abe Aguilar with the Beehive Worldwide supply van',

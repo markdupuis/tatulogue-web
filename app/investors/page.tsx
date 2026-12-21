@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 };
 
 export default function InvestorsPage() {
-  const allInvestors = Object.values(ARTISTS).filter((a) => a.enabled !== false);
+  const allInvestors = Object.values(ARTISTS).filter(
+    (a) => a.enabled !== false && a.showOnInvestors !== false,
+  );
   const artists = allInvestors.filter((a) => a.type === 'artist');
   const industry = allInvestors.filter((a) => a.type === 'industry');
 
@@ -134,6 +136,7 @@ export default function InvestorsPage() {
       </section>
 
       {/* ── INDUSTRY SECTION ── */}
+      {industry.length > 0 && (
       <section className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32">
         <p className="tl-text-grad-blue text-xs tracking-[0.3em] mb-4">INDUSTRY</p>
         <h2 className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.03em] mb-12">
@@ -174,6 +177,7 @@ export default function InvestorsPage() {
           ))}
         </div>
       </section>
+      )}
 
       {/* ── INVESTOR CONTACT ── */}
       <section id="investor-contact" className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32">
