@@ -179,6 +179,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
         .tl-text-grad-blue { color: #fff; }
+        .tl-text-slogan { background: linear-gradient(135deg, #4E4376, #2B5876); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .tl-grain::after {
           content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
@@ -261,7 +262,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28 pt-32 w-full">
           <p data-animate="" className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-6">TATULOGUE</p>
           <h1 data-animate="" style={{ transitionDelay: '0.08s' }} className="font-display font-black leading-[0.92] tracking-[-0.035em] text-5xl sm:text-7xl lg:text-8xl max-w-5xl">
-            Alternative social media for <span className="tl-text-warm">People Over Profit</span>.
+            Alternative social media for <span className="tl-text-slogan">People Over Profit</span>.
           </h1>
           <p data-animate="" style={{ transitionDelay: '0.16s' }} className="mt-7 max-w-xl text-base sm:text-lg text-white/65 leading-relaxed">
             Made for tattooers and tattoo culture.
