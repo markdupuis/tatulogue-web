@@ -29,6 +29,10 @@ body {
   text-decoration-color: #F48D17;
 }
 
+/* The slogan, "People Over Profit" (home page and Articles): blue, as Mark asked
+   on 21 Dec 2026. Below 4.5:1 on black, so only for that display-size line. */
+.tl-text-slogan { background: linear-gradient(135deg, #4E4376, #2B5876); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
 /* Marquee scroll animations */
 @keyframes scroll-left {
   from { transform: translateX(0); }
