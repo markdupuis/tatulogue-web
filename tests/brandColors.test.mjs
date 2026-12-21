@@ -16,6 +16,12 @@ const files = execSync('git ls-files app components lib src', { encoding: 'utf8'
   .filter((f) => /\.(tsx|ts|js|mjs|css)$/.test(f))
   .filter((f) => !/^(app|components)\/admin\//.test(f)); // staff-only pages
 
+// The one exception: the home page slogan, "People Over Profit". Mark asked on
+// 21 Dec 2026 for its earlier blue gradient back, in place of orange to red. It
+// is display-size text; its stops are under 4.5:1, so use it nowhere else.
+const SLOGAN_FILE = 'app/HomeClient.tsx';
+const SLOGAN_RULE = '.tl-text-slogan { background: linear-gradient(135deg, #4E4376, #2B5876); -webkit-background-clip: text; background-clip: text; color: transparent; }';
+
 const BANNED = [
   [/#F5AF19/i, 'amber #F5AF19'],
   [/245,\s*175,\s*25/, 'amber rgba(245,175,25)'],
@@ -36,6 +42,7 @@ test('no amber, violet or light-blue colour, and no flat red text, in the site c
     const lines = readFileSync(f, 'utf8').split('\n');
     lines.forEach((line, i) => {
       if (/^\s*(\/\/|\*)/.test(line)) return; // comments may name the old values
+      if (f === SLOGAN_FILE && line.trim() === SLOGAN_RULE) return;
       for (const [re, what] of BANNED) if (re.test(line)) hits.push(`${f}:${i + 1} ${what}`);
     });
   }
@@ -122,6 +129,7 @@ test('gradient text keeps WCAG AA contrast on the black page at every colour sto
   for (const f of files) {
     for (const [file, where, stops] of gradientTexts(f, readFileSync(f, 'utf8'))) {
       seen++;
+      if (file === SLOGAN_FILE && where === '.tl-text-slogan') continue;
       if (stops.length === 0) {
         hits.push(`${file} ${where}: gradient text whose colours this test can't read; use .tl-text-warm or white`);
         continue;
@@ -177,6 +185,14 @@ test('warm buttons are orange to red with black text', () => {
     }
   }
   assert.deepEqual(hits, []);
+});
+
+test('the home page slogan keeps its blue gradient, and only the slogan uses it', () => {
+  const uses = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').filter((l) => l.includes('tl-text-slogan')).map((l) => [f, l.trim()]));
+  assert.deepEqual(uses, [
+    [SLOGAN_FILE, SLOGAN_RULE],
+    [SLOGAN_FILE, 'Alternative social media for <span className="tl-text-slogan">People Over Profit</span>.'],
+  ]);
 });
 
 test('the header wordmark is white', () => {
