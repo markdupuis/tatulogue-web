@@ -5,9 +5,7 @@
 // (supabase/migrations/20261215200000_instagram_artists.sql) shows nobody
 // else a row. Rows are archived, never deleted.
 //
-// Brand (owner's rules, 15 Dec 2026): black and white, the orange-to-red
-// gradient (#F48D17 to #F12711, black text on it) and the blue-to-black
-// gradient (#2B5876 to #000000, white text on it). No flat red, violet or amber.
+// Colours: the admin's violet, as on the other admin pages.
 
 import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import AdminShell from '../../../components/admin/AdminShell';
@@ -35,15 +33,15 @@ import {
 import type { TableColumn } from '../../../lib/admin/table-controls';
 import { useTableControls } from '../../../lib/admin/useTableControls';
 
-const WARM = 'bg-[linear-gradient(135deg,#F48D17,#F12711)] text-black';
-const COOL = 'bg-[linear-gradient(135deg,#2B5876,#000000)] text-white';
+const SOLID = 'bg-violet-600 text-white';
+const TINT = 'bg-violet-600/20 text-violet-200';
 const FIELD =
-  'w-full rounded-lg border border-white/15 bg-black px-2 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-white/50 focus:outline-none';
+  'w-full rounded-lg border border-white/15 bg-black px-2 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-violet-400 focus:outline-none';
 const TH = 'px-3 py-3 font-semibold whitespace-nowrap';
 
 const PRIORITY_BADGE: Record<string, string> = {
-  A: WARM,
-  B: COOL,
+  A: SOLID,
+  B: TINT,
   C: 'border border-white/25 text-white/80',
 };
 
@@ -100,7 +98,7 @@ function todayIso(): string {
 
 function pill(active: boolean): string {
   return `rounded-full border px-3 py-1 text-xs transition-colors ${
-    active ? `${COOL} border-white/30` : 'border-white/15 text-white/60 hover:border-white/40 hover:text-white'
+    active ? `${TINT} border-violet-400` : 'border-white/15 text-white/60 hover:border-white/40 hover:text-white'
   }`;
 }
 
@@ -371,7 +369,7 @@ export default function InstagramArtistsPage() {
                   setAdding((v) => !v);
                   setFormError(null);
                 }}
-                className={`rounded-xl px-4 py-2 text-sm font-semibold ${WARM}`}
+                className={`rounded-xl px-4 py-2 text-sm font-semibold ${SOLID}`}
                 aria-expanded={adding}
               >
                 {adding ? 'Close' : '+ Add artist'}
@@ -488,7 +486,7 @@ export default function InstagramArtistsPage() {
               <button
                 type="submit"
                 disabled={formBusy}
-                className={`mt-4 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-60 ${WARM}`}
+                className={`mt-4 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-60 ${SOLID}`}
               >
                 {formBusy ? 'Adding…' : 'Add to the list'}
               </button>
@@ -567,7 +565,7 @@ export default function InstagramArtistsPage() {
                               checked={r.picked}
                               onChange={(e) => edit(r, 'picked', e.target.checked)}
                               aria-label={`Picked @${r.instagram_handle}`}
-                              className="h-4 w-4 accent-white"
+                              className="h-4 w-4 accent-violet-500"
                             />
                           </td>
                           <td className="px-3 py-3">

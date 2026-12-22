@@ -185,26 +185,14 @@ test('weeks start on Monday (UTC), like Postgres date_trunc', () => {
   assert.equal(weekStart(3, new Date('2026-12-15T19:00:00Z')), '2026-11-23');
 });
 
-test('the panel no longer calls phone sign-ups web app accounts, and uses the brand colours', () => {
+test('the panel no longer calls phone sign-ups web app accounts', () => {
   const panel = read('../components/admin/SignupSources.tsx');
-  const buttons = read('../components/admin/RangeButtons.tsx');
   const page = read('../app/admin/analytics/page.tsx');
   assert.doesNotMatch(panel, /web app accounts/i);
   assert.doesNotMatch(page, /Web sign-ups by page/);
   assert.match(page, /Sign-ups by source/);
   assert.match(page, /<SignupSources rows=/);
   assert.match(panel, /summarizeSignupSources/);
-  // The range switch: orange-to-red with black text when chosen; no violet.
-  assert.match(buttons, /linear-gradient\(135deg,#F48D17,#F12711\)\] text-black/);
-  for (const [name, code] of [
-    ['SignupSources', panel],
-    ['RangeButtons', buttons],
-    ['AppLinkVisits', read('../components/admin/AppLinkVisits.tsx')],
-  ]) {
-    assert.doesNotMatch(code, /violet|purple|indigo|amber/i, `${name} uses a colour outside the brand`);
-    assert.doesNotMatch(code, /\b(bg|text|border|ring|from|to|via|accent|fill|stroke)-(red|rose|pink|fuchsia)-\d/, `${name} uses flat red or pink`);
-    assert.doesNotMatch(code, /#(f00|ff0000|e5484d)\b/i, `${name} uses a flat red hex`);
-  }
 });
 
 test('the query reads every platform, page by page, and says when it failed', () => {

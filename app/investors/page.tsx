@@ -32,27 +32,30 @@ export default function InvestorsPage() {
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
-        .tl-text-grad-blue { color: #fff; }
+        .tl-text-grad-blue {
+          background: linear-gradient(135deg, #4E4376, #2B5876);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
         .tl-grain::after {
           content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
           mix-blend-mode: overlay;
         }
         .tl-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s; }
-        .tl-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.3); }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-card:hover { transform: translateY(-8px); border-color: rgba(78,67,118,0.55); }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #000000); transition: filter .35s ease; }
+        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #4E4376); transition: filter .35s ease; }
         .tl-btn-blue:hover { filter: brightness(1.12); }
-        ::selection { background: #fff; color: #000; }
-        a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        ::selection { background: #4E4376; color: #fff; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
       `} />
 
       {/* ── NAV ── */}
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
           <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</a>
             <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="text-white transition-colors">Investors</a>
@@ -73,7 +76,7 @@ export default function InvestorsPage() {
         />
         <div
           className="absolute top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'rgba(43,88,118,0.3)' }}
+          style={{ background: 'rgba(78,67,118,0.3)' }}
         />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-36 pb-16 sm:pt-44 sm:pb-24">
           <p className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-6">
@@ -183,7 +186,7 @@ export default function InvestorsPage() {
       <section id="investor-contact" className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-24 sm:pb-32">
         <div className="tl-surface rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden tl-grain">
           <h3 className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em]">
-            Interested in <span className="tl-text-warm">investing</span>?
+            Interested in <span className="tl-text-grad-blue">investing</span>?
           </h3>
           <p className="mt-4 text-white/60 max-w-lg mx-auto">
             If you&apos;re a tattoo artist or in the tattoo industry and want to learn about
@@ -191,7 +194,7 @@ export default function InvestorsPage() {
           </p>
           <a
             href="mailto:charlie@tatulogue.com?subject=Investor%20Inquiry%20%E2%80%94%20Tatulogue"
-            className="tl-btn-energy inline-block mt-8 rounded-full px-8 py-4 font-bold text-black shadow-[0_0_30px_-6px_rgba(244,141,23,0.7)]"
+            className="tl-btn-energy inline-block mt-8 rounded-full px-8 py-4 font-bold text-white shadow-[0_0_30px_-6px_rgba(241,39,17,0.7)]"
           >
             Contact us
           </a>
@@ -202,7 +205,7 @@ export default function InvestorsPage() {
       <footer className="border-t border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</a>
+            <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/investors" className="hover:text-white transition-colors">Investors</a>

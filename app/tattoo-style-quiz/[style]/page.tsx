@@ -26,7 +26,7 @@ import ShareResult from '../ShareResult';
 // one. Kept out of search (noindex, follow): the style pages are the pages to
 // rank, and these are for sharing.
 
-const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
+const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
 export function generateStaticParams() {
   return RESULT_SLUGS.filter(slug => getStyle(slug)).map(slug => ({ style: slug }));
@@ -93,7 +93,7 @@ export default function QuizResultPage({ params }: { params: { style: string } }
       <section data-app-bar-avoid className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -104,7 +104,7 @@ export default function QuizResultPage({ params }: { params: { style: string } }
             <span className="mx-2">/</span>
             <span className="text-white/70">{r.short}</span>
           </nav>
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">TATTOO STYLE QUIZ · RESULT</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">TATTOO STYLE QUIZ · RESULT</p>
           <h1 className="font-display text-5xl md:text-7xl font-black tracking-tight leading-[0.95] mb-4 max-w-4xl">
             {r.short}
           </h1>
@@ -147,7 +147,7 @@ export default function QuizResultPage({ params }: { params: { style: string } }
               <a
                 href={appHref}
                 data-app-cta="tool_quiz_result"
-                className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]"
+                className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]"
               >
                 See {copy.inSentence} work in the app &rarr;
               </a>
@@ -163,7 +163,7 @@ export default function QuizResultPage({ params }: { params: { style: string } }
           <h2 id="ask" className="font-display text-xl md:text-2xl font-black tracking-tight mb-3">
             What to ask a {copy.inSentence} artist
           </h2>
-          <ol className="space-y-2 list-decimal pl-5 text-white/65 leading-relaxed marker:text-white">
+          <ol className="space-y-2 list-decimal pl-5 text-white/65 leading-relaxed marker:text-[#F5AF19]">
             {copy.ask.map(q => (
               <li key={q}>{q}</li>
             ))}

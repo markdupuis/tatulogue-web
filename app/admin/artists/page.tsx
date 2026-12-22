@@ -52,7 +52,7 @@ const CERTIFICATE_STATE_CLASS: Record<CertificateState, string> = {
 const STATUS_BADGE: Record<VerificationStatus, string> = {
   pending: 'text-amber-300 bg-amber-400/10 border-amber-400/20',
   verified: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/20',
-  rejected: 'text-white/50 bg-white/5 border-white/15',
+  rejected: 'text-red-300 bg-red-400/10 border-red-400/20',
 };
 
 const DOC_LABELS: { key: keyof ArtistDocPaths; label: string }[] = [
@@ -105,7 +105,7 @@ function DetailField({ label, value, href }: DetailFieldProps) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-[#F48D17] underline decoration-[#F48D17]/30 hover:text-white"
+          className="text-sm text-violet-300 underline decoration-violet-300/30 hover:text-violet-200"
         >
           {value}
         </a>
@@ -119,7 +119,7 @@ function DetailField({ label, value, href }: DetailFieldProps) {
 function pill(activeState: boolean): string {
   return `px-4 py-1.5 rounded-full text-sm border transition-colors ${
     activeState
-      ? 'bg-[linear-gradient(135deg,#F48D17,#F12711)] border-transparent text-black'
+      ? 'bg-violet-600 border-violet-600 text-white'
       : 'border-white/15 text-white/50 hover:border-white/30'
   }`;
 }
@@ -289,7 +289,7 @@ export default function ArtistApprovalsPage() {
       {loading ? (
         <p className="text-white/40">Loading…</p>
       ) : loadError ? (
-        <p className="py-20 text-center text-sm text-[#F48D17]">
+        <p className="py-20 text-center text-sm text-red-400">
           Couldn&apos;t load artists — check the browser console for the query error.{' '}
           <button type="button" onClick={load} className="underline">
             Retry
@@ -298,7 +298,7 @@ export default function ArtistApprovalsPage() {
       ) : (
         <>
           {decideError && (
-            <p role="alert" className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-2 text-sm text-[#F48D17]">
+            <p role="alert" className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-2 text-sm text-red-300">
               <span>{decideError}</span>
               <button type="button" onClick={() => setDecideError(null)} className="underline" aria-label="Dismiss">
                 Dismiss
@@ -306,7 +306,7 @@ export default function ArtistApprovalsPage() {
             </p>
           )}
           {docError && (
-            <p role="alert" className="mb-4 rounded-lg border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-2 text-sm text-[#F48D17]">
+            <p role="alert" className="mb-4 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-2 text-sm text-red-300">
               {docError}
             </p>
           )}
@@ -402,7 +402,7 @@ export default function ArtistApprovalsPage() {
                               )}
                               <div>
                                 <p className="font-medium text-white group-hover:underline">{displayName(a)}</p>
-                                <p className="text-xs text-white/40 group-hover:text-white">@{a.username ?? 'unknown'}</p>
+                                <p className="text-xs text-white/40 group-hover:text-violet-300">@{a.username ?? 'unknown'}</p>
                               </div>
                             </a>
                           </td>
@@ -445,7 +445,7 @@ export default function ArtistApprovalsPage() {
                                   type="button"
                                   disabled={busyId === a.id}
                                   onClick={() => decide(a, 'verified')}
-                                  className="rounded-lg bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-1.5 text-xs font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+                                  className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
                                 >
                                   Approve
                                 </button>
@@ -466,7 +466,7 @@ export default function ArtistApprovalsPage() {
                                   disabled={busyId === a.id}
                                   onClick={() => decide(a, 'verified')}
                                   title="Approve this artist again: their profile then shows them as Bloodborne pathogen certified"
-                                  className="rounded-lg border border-white/20 bg-[linear-gradient(135deg,#2B5876,#000000)] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                                  className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
                                 >
                                   Approve certificate
                                 </button>
@@ -476,7 +476,7 @@ export default function ArtistApprovalsPage() {
                                   type="button"
                                   disabled={busyId === a.id}
                                   onClick={() => decide(a, 'rejected')}
-                                  className="rounded-lg border border-[#F48D17]/30 px-3 py-1.5 text-xs text-[#F48D17] transition-colors hover:border-[#F48D17]/60 disabled:opacity-50"
+                                  className="rounded-lg border border-red-400/30 px-3 py-1.5 text-xs text-red-300 transition-colors hover:border-red-400/60 disabled:opacity-50"
                                 >
                                   Revoke
                                 </button>

@@ -4,7 +4,6 @@
 // The Spanish twin of app/tattoo-healing-timeline/SourcedList.tsx.
 
 import { SOURCES, type SourcedLineEs } from '@/lib/healingTimelineEs';
-import { paintStyle } from '@/lib/chartColours';
 
 export { STAGE_COLOURS } from '../tattoo-healing-timeline/SourcedList';
 
@@ -19,7 +18,7 @@ export function SourceLinks({ src }: { src: SourcedLineEs['src'] }) {
           title={SOURCES[id].lang === 'en' ? 'Página en inglés' : undefined}
           target="_blank"
           rel="noopener"
-          className="text-white/80 underline decoration-white/15 underline-offset-2 hover:text-white"
+          className="text-[#9db8d4]/80 underline decoration-white/15 underline-offset-2 hover:text-white"
         >
           {SOURCES[id].short}
           {SOURCES[id].lang === 'en' && (
@@ -47,7 +46,7 @@ export default function ListaConFuentes({
     <ul className={`space-y-2.5 ${className}`}>
       {lines.map(l => (
         <li key={l.text} className="flex gap-2.5 leading-relaxed">
-          <span className="mt-[0.55em] inline-block w-1.5 h-1.5 rounded-full shrink-0" style={paintStyle(marker)} aria-hidden />
+          <span className="mt-[0.55em] inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: marker }} aria-hidden />
           <span>
             {l.text}
             <SourceLinks src={l.src} />

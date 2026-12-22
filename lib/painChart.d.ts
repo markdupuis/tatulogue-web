@@ -20,8 +20,7 @@ export interface PainLevel {
   n: number;
   id: string;
   label: string;
-  /** A colour or a CSS gradient (lib/chartColours.js): draw it with paintStyle() or svgFill(). */
-  paint: string;
+  colour: string;
 }
 export declare const LEVELS: PainLevel[];
 

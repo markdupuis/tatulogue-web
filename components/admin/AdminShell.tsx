@@ -72,7 +72,7 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
               <button
                 type="submit"
                 disabled={forgotStatus === 'sending'}
-                className="w-full rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-sm font-medium text-black disabled:opacity-60"
+                className="w-full rounded-xl bg-violet-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
               >
                 {forgotStatus === 'sending' ? 'Sending…' : 'Send reset link'}
               </button>
@@ -118,11 +118,11 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
               autoComplete="current-password"
               className="w-full rounded-xl bg-white px-3 py-2 text-black"
             />
-            {error && <p className="text-sm text-[#F48D17]">{error}</p>}
+            {error && <p className="text-sm text-red-500">{error}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-2 text-sm font-medium text-black disabled:opacity-60"
+              className="w-full rounded-xl bg-violet-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
             >
               {submitting ? 'Signing in…' : 'Sign in'}
             </button>

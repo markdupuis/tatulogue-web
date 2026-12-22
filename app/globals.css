@@ -7,31 +7,10 @@
 html { scroll-behavior: smooth; }
 body {
   background: #000;
-  color: #fff;
+  color: #f1f1f9;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-
-/* Brand accent text. The owner's rules (15 Dec 2026): colour comes as a
-   gradient, orange to red; no flat red, no amber. Orange #F48D17 is the orange
-   part of the app's fan gradient, red #F12711 the app's enthusiastGradientStart
-   (Tat-logue lib/theme.dart); see the project's brand/colors.md. Both ends pass
-   WCAG AA (4.5:1) as text on the site's near-black ground.
-   .tl-text-warm: always; .tl-hover-warm: on hover; .tl-group-warm: on hover of
-   the .group around it. Not for icons drawn in currentColor: use white. */
-.tl-text-warm,
-.tl-hover-warm:hover,
-.group:hover .tl-group-warm {
-  background-image: linear-gradient(135deg, #F48D17, #F12711);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-decoration-color: #F48D17;
-}
-
-/* The slogan, "People Over Profit" (home page and Articles): blue, as Mark asked
-   on 21 Dec 2026. Below 4.5:1 on black, so only for that display-size line. */
-.tl-text-slogan { background: linear-gradient(135deg, #4E4376, #2B5876); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Marquee scroll animations */
 @keyframes scroll-left {

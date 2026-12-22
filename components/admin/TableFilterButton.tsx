@@ -24,7 +24,7 @@ interface TableFilterButtonProps<T> {
 }
 
 const FIELD_CLASS =
-  'rounded-lg border border-white/15 bg-[#0c0c14] px-2 py-1.5 text-xs text-white focus:border-[#F48D17] focus:outline-none';
+  'rounded-lg border border-white/15 bg-[#0c0c14] px-2 py-1.5 text-xs text-white focus:border-violet-400 focus:outline-none';
 
 export default function TableFilterButton<T>({
   columns,
@@ -81,7 +81,7 @@ export default function TableFilterButton<T>({
         aria-expanded={isOpen}
         className={`rounded-xl border px-3 py-2 text-sm transition-colors ${
           activeCount > 0
-            ? 'border-[#F48D17]/60 bg-[#F48D17]/10 text-white'
+            ? 'border-violet-400/60 bg-violet-500/10 text-violet-200'
             : 'border-white/8 bg-white/[0.03] text-white/70 hover:text-white'
         }`}
       >
@@ -100,7 +100,7 @@ export default function TableFilterButton<T>({
                     type="button"
                     onClick={() => onMatchModeChange(mode)}
                     className={`px-2.5 py-1 font-medium ${
-                      matchMode === mode ? 'bg-[linear-gradient(135deg,#F48D17,#F12711)] text-black' : 'text-white/60 hover:text-white'
+                      matchMode === mode ? 'bg-violet-600 text-white' : 'text-white/60 hover:text-white'
                     }`}
                   >
                     {mode === 'and' ? 'ALL (AND)' : 'ANY (OR)'}
@@ -158,7 +158,7 @@ export default function TableFilterButton<T>({
                       type="button"
                       aria-label="Remove filter"
                       onClick={() => onRulesChange(rules.filter((r) => r.id !== rule.id))}
-                      className="ml-auto px-1 text-white/40 hover:text-[#F48D17]"
+                      className="ml-auto px-1 text-white/40 hover:text-red-400"
                     >
                       ×
                     </button>
@@ -172,7 +172,7 @@ export default function TableFilterButton<T>({
             <button
               type="button"
               onClick={handleAddRule}
-              className="text-xs font-medium text-[#F48D17] hover:text-white"
+              className="text-xs font-medium text-violet-300 hover:text-violet-200"
             >
               + Add filter
             </button>

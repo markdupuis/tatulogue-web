@@ -38,7 +38,7 @@ export default function ShareResult({ url, text }: { url: string; text: string }
       <button
         type="button"
         onClick={share}
-        className="tl-btn-energy inline-flex rounded-full px-6 py-3 text-sm font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]"
+        className="tl-btn-energy inline-flex rounded-full px-6 py-3 text-sm font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]"
       >
         {copied ? 'Link copied' : 'Share my result'}
       </button>

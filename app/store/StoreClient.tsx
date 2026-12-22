@@ -33,7 +33,7 @@ export interface Product {
   detail_label?: string;
 }
 
-const GRAD_BLUE = 'linear-gradient(135deg, #2B5876, #000000)';
+const GRAD_BLUE = 'linear-gradient(135deg, #2B5876, #4E4376)';
 // Lighter studio backdrop so black garments read clearly on the dark page.
 const GARMENT_BACKDROP = 'radial-gradient(circle at 50% 38%, #4a4a57 0%, #2a2a34 48%, #17171f 100%)';
 const ZIP_PATTERN = /^\d{5}(-\d{4})?$/;
@@ -273,9 +273,12 @@ function BrandStyles() {
         .font-display { font-family: 'Archivo', system-ui, sans-serif; }
         .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
-        .tl-text-grad-blue { color: #fff; }
+        .tl-text-grad-blue {
+          background: linear-gradient(135deg, #4E4376, #2B5876);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
         .tl-text-grad-energy {
-          background: linear-gradient(135deg, #F48D17, #F12711);
+          background: linear-gradient(135deg, #F12711, #F5AF19);
           -webkit-background-clip: text; background-clip: text; color: transparent;
         }
         .tl-grain::after {
@@ -285,17 +288,17 @@ function BrandStyles() {
         }
         .tl-photo { filter: grayscale(1) contrast(1.12) brightness(.92); }
         .tl-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s; }
-        .tl-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.35); }
+        .tl-card:hover { transform: translateY(-6px); border-color: rgba(245,175,25,0.35); }
         .tl-card-img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
         .tl-card:hover .tl-card-img { transform: scale(1.05); }
-        .tl-btn-energy { background: linear-gradient(135deg, #F48D17, #F12711); color: #000; transition: filter .35s ease; }
+        .tl-btn-energy { background: linear-gradient(135deg, #F12711, #F5AF19); transition: filter .35s ease; }
         .tl-btn-energy:hover { filter: brightness(1.08) saturate(1.1); }
-        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #000000); transition: filter .35s ease; }
+        .tl-btn-blue { background: linear-gradient(135deg, #2B5876, #4E4376); transition: filter .35s ease; }
         .tl-btn-blue:hover { filter: brightness(1.12); }
         @keyframes tl-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .tl-marquee { animation: tl-marquee 40s linear infinite; }
-        ::selection { background: #fff; color: #000; }
-        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        ::selection { background: #4E4376; color: #fff; }
+        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #F5AF19; outline-offset: 2px; }
         @keyframes tl-spin { to { transform: rotate(360deg); } }
         .tl-spinner {
           width: 1rem; height: 1rem; border-radius: 9999px;
@@ -322,7 +325,7 @@ function StoreNav({ onOpenCart }: { onOpenCart: () => void }) {
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="backdrop-blur-xl bg-[#07070d]/60 border-b border-white/[0.08]">
         <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-          <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl text-white">TATULOGUE</a>
+          <a href="/" className="font-display font-black tracking-[-0.04em] text-xl sm:text-2xl">TATULOGUE</a>
           <div className="hidden md:flex items-center gap-9 text-sm text-white/60">
             <a href="/blog" className="hover:text-white transition-colors">Articles</a>
             <a href="/investors" className="hover:text-white transition-colors">Investors</a>
@@ -341,11 +344,11 @@ function StoreNav({ onOpenCart }: { onOpenCart: () => void }) {
               type="button"
               onClick={onOpenCart}
               aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}
-              className="relative flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-white hover:text-white px-5 py-2.5 text-sm font-medium transition-colors min-h-[44px]"
+              className="relative flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#F5AF19] hover:text-[#F5AF19] px-5 py-2.5 text-sm font-medium transition-colors min-h-[44px]"
             >
               Cart
               {count > 0 && (
-                <span className="tl-btn-energy absolute -top-2 -right-2 min-w-[1.35rem] h-[1.35rem] px-1 rounded-full text-[11px] font-bold text-black flex items-center justify-center">
+                <span className="tl-btn-energy absolute -top-2 -right-2 min-w-[1.35rem] h-[1.35rem] px-1 rounded-full text-[11px] font-bold text-white flex items-center justify-center">
                   {count}
                 </span>
               )}
@@ -362,7 +365,7 @@ function StoreFooter() {
     <footer className="border-t border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl text-white">TATULOGUE</a>
+          <a href="/" className="font-display font-black tracking-[-0.04em] text-2xl">TATULOGUE</a>
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
             <a href="/blog" className="hover:text-white transition-colors">Articles</a>
             <a href="/investors" className="hover:text-white transition-colors">Investors</a>
@@ -391,7 +394,7 @@ function ComingSoonHero() {
       />
       <div
         className="absolute top-10 right-0 w-[26rem] h-[26rem] rounded-full blur-[150px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.18), transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.18), transparent 70%)' }}
         aria-hidden
       />
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-28 w-full">
@@ -410,7 +413,7 @@ function ComingSoonHero() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackAppClick('ios', 'coming_soon')}
-            className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-black shadow-[0_0_40px_-10px_rgba(244,141,23,0.8)]"
+            className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
           >
             App Store
           </a>
@@ -420,13 +423,13 @@ function ComingSoonHero() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackAppClick('android', 'coming_soon')}
-            className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-black shadow-[0_0_40px_-10px_rgba(244,141,23,0.8)]"
+            className="tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
           >
             Google Play
           </a>
           <a
             href="/blog"
-            className="rounded-full border border-white/20 hover:border-white hover:text-white hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
+            className="rounded-full border border-white/20 hover:border-[#F5AF19] hover:text-[#F5AF19] hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
           >
             Read the articles
           </a>
@@ -470,7 +473,7 @@ function StoreHero({
       />
       <div
         className="absolute top-0 right-0 w-[30rem] h-[30rem] rounded-full blur-[150px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.2), transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.2), transparent 70%)' }}
         aria-hidden
       />
 
@@ -489,7 +492,7 @@ function StoreHero({
           <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href="#shop"
-              className="group tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-black shadow-[0_0_40px_-10px_rgba(244,141,23,0.8)]"
+              className="group tl-btn-energy rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-10px_rgba(241,39,17,0.8)]"
             >
               Shop the collection{' '}
               <span className="inline-block group-hover:translate-y-0.5 transition-transform" aria-hidden>
@@ -498,7 +501,7 @@ function StoreHero({
             </a>
             <a
               href="#get-the-app"
-              className="rounded-full border border-white/25 hover:border-white hover:text-white bg-[#07070d]/30 hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
+              className="rounded-full border border-white/25 hover:border-[#F5AF19] hover:text-[#F5AF19] bg-[#07070d]/30 hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
             >
               Get the free app
             </a>
@@ -522,7 +525,7 @@ function StoreHero({
           <button
             type="button"
             onClick={() => onSelect(featured)}
-            className="group absolute right-5 bottom-[18%] w-64 flex items-center gap-3 rounded-2xl p-3 pr-4 text-left bg-[#0c0c14]/85 backdrop-blur-md border border-white/10 hover:border-white/60 shadow-2xl transition-colors"
+            className="group absolute right-5 bottom-[18%] w-64 flex items-center gap-3 rounded-2xl p-3 pr-4 text-left bg-[#0c0c14]/85 backdrop-blur-md border border-white/10 hover:border-[#F5AF19]/60 shadow-2xl transition-colors"
           >
             <span className="w-16 h-16 rounded-xl overflow-hidden shrink-0" style={{ background: GARMENT_BACKDROP }}>
               <img src={garmentImage(featured)} alt="" className="w-full h-full object-contain p-1" />
@@ -530,7 +533,7 @@ function StoreHero({
             <span className="min-w-0">
               <span className="block text-sm font-semibold truncate">{featured.name}</span>
               <span className="block text-xs text-white/50 mt-0.5">
-                from {lowest} · <span className="tl-text-warm group-hover:underline">Shop</span>
+                from {lowest} · <span className="text-[#F5AF19] group-hover:underline">Shop</span>
               </span>
             </span>
           </button>
@@ -552,7 +555,7 @@ function ValuesTicker() {
       {BRAND_VALUES.map((value) => (
         <li key={value} className="flex items-center gap-6 pr-6 whitespace-nowrap">
           <span className="font-display font-extrabold uppercase tracking-[-0.01em] text-lg sm:text-2xl">{value}</span>
-          <TMark className="w-5 h-5 text-white" />
+          <TMark className="w-5 h-5 text-[#F5AF19]" />
         </li>
       ))}
     </ul>
@@ -610,7 +613,7 @@ function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Pr
       </div>
       <div className="p-3.5 sm:p-7 flex flex-col gap-3 sm:gap-5 flex-1">
         <div className="min-w-0">
-          <h3 className="font-display font-extrabold text-[15px] sm:text-2xl leading-tight tracking-[-0.02em] tl-group-warm transition-colors">
+          <h3 className="font-display font-extrabold text-[15px] sm:text-2xl leading-tight tracking-[-0.02em] group-hover:text-[#F5AF19] transition-colors">
             {/* The button covers the whole card (after:inset-0) so the card is one target. */}
             <button
               type="button"
@@ -642,7 +645,7 @@ function ProductCard({ product, onSelect }: { product: Product; onSelect: (p: Pr
             <span className="font-body font-normal text-[11px] sm:text-xs text-white/40 mr-1">from</span>
             {formatShortPrice(minPriceCents(product))}
           </p>
-          <span className="shrink-0 text-[11px] sm:text-sm font-semibold tl-text-warm whitespace-nowrap" aria-hidden>
+          <span className="shrink-0 text-[11px] sm:text-sm font-semibold text-[#F5AF19] whitespace-nowrap" aria-hidden>
             Choose size <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
           </span>
         </div>
@@ -681,7 +684,7 @@ function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p
       <ul className="mt-10 grid gap-px sm:grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.08]">
         {TRUST_POINTS.map((point) => (
           <li key={point.title} className="bg-[#0b0b12] p-5 sm:p-6 flex gap-4">
-            <span className="text-white mt-0.5">
+            <span className="text-[#F5AF19] mt-0.5">
               <LineIcon name={point.icon} />
             </span>
             <span>
@@ -751,11 +754,11 @@ function GetTheApp() {
       <div className="relative tl-surface rounded-3xl overflow-hidden tl-grain grid md:grid-cols-12 items-stretch">
         <div
           className="absolute -top-32 -left-24 w-[36rem] h-[36rem] blur-[120px] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.4), rgba(244,141,23,0.12) 55%, transparent 75%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(43,88,118,0.4), rgba(241,39,17,0.12) 55%, transparent 75%)' }}
           aria-hidden
         />
         <div className="relative md:col-span-7 p-7 sm:p-12 lg:p-16">
-          <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-5 tl-text-warm">THE APP</p>
+          <p className="text-xs sm:text-sm tracking-[0.35em] font-medium mb-5 text-[#F5AF19]">THE APP</p>
           <h2 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl">
             Rep it on the street. Find your artist in the app.
           </h2>
@@ -770,7 +773,7 @@ function GetTheApp() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackAppClick('ios', 'store_app_block')}
-              className="tl-btn-energy inline-flex items-center justify-center gap-3 rounded-xl px-6 py-4 font-semibold text-black shadow-[0_0_30px_-8px_rgba(244,141,23,0.7)]"
+              className="tl-btn-energy inline-flex items-center justify-center gap-3 rounded-xl px-6 py-4 font-semibold text-white shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)]"
             >
               <AppleIcon />
               Download on the App Store
@@ -793,7 +796,7 @@ function GetTheApp() {
               href={webAppUrl(storeAppTag('store_app_block'), 'store_app_block')}
               data-app-cta="store_app_block"
               onClick={() => trackAppClick('web', 'store_app_block')}
-              className="text-white/80 underline underline-offset-4 tl-hover-warm"
+              className="text-white/80 underline underline-offset-4 hover:text-[#F5AF19]"
             >
               Join on the web
             </a>
@@ -975,7 +978,7 @@ function ProductDetail({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full border border-white/15 bg-[#07070d]/70 text-white/70 hover:text-white hover:border-white transition-colors"
+          className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full border border-white/15 bg-[#07070d]/70 text-white/70 hover:text-white hover:border-[#F5AF19] transition-colors"
         >
           ✕
         </button>
@@ -1012,7 +1015,7 @@ function ProductDetail({
                       onClick={() => setView(v.key)}
                       aria-pressed={view === v.key}
                       className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-colors ${
-                        view === v.key ? 'border-white' : 'border-white/10 hover:border-white/40'
+                        view === v.key ? 'border-[#F5AF19]' : 'border-white/10 hover:border-white/40'
                       }`}
                       style={{ background: v.key === 'detail' ? '#07070d' : GARMENT_BACKDROP }}
                     >
@@ -1033,7 +1036,7 @@ function ProductDetail({
                       <span
                         aria-hidden="true"
                         className={`text-[11px] tracking-[0.2em] uppercase ${
-                          view === v.key ? 'tl-text-warm' : 'text-white/50'
+                          view === v.key ? 'text-[#F5AF19]' : 'text-white/50'
                         }`}
                       >
                         {v.label}
@@ -1067,7 +1070,7 @@ function ProductDetail({
                       aria-pressed={c === color}
                       className={`rounded-full border px-4 py-2 text-sm transition-colors min-h-[44px] ${
                         c === color
-                          ? 'border-white text-white'
+                          ? 'border-[#4E4376] text-white'
                           : 'border-white/15 text-white/60 hover:border-white/40'
                       }`}
                       style={c === color ? { background: GRAD_BLUE } : undefined}
@@ -1095,7 +1098,7 @@ function ProductDetail({
                         aria-label={extra ? `${s}, ${formatPrice(price as number)}` : s}
                         className={`rounded-xl border px-1 sm:px-3.5 py-2 text-sm transition-colors sm:min-w-[56px] min-h-[48px] flex flex-col items-center justify-center leading-tight ${
                           s === size
-                            ? 'border-white text-white'
+                            ? 'border-[#4E4376] text-white'
                             : 'border-white/15 text-white/70 hover:border-white/40'
                         }`}
                         style={s === size ? { background: GRAD_BLUE } : undefined}
@@ -1118,7 +1121,7 @@ function ProductDetail({
               <button
                 type="button"
                 onClick={handleAdd}
-                className="tl-btn-energy flex-1 py-4 rounded-xl text-black font-bold shadow-[0_0_30px_-8px_rgba(244,141,23,0.7)]"
+                className="tl-btn-energy flex-1 py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)]"
               >
                 {added ? 'Added ✓' : `Add to cart · ${formatPrice(variant.price_cents * qty)}`}
               </button>
@@ -1127,7 +1130,7 @@ function ProductDetail({
             <ul className="grid gap-2.5 text-sm text-white/60">
               {TRUST_POINTS.slice(0, 3).map((point) => (
                 <li key={point.title} className="flex items-center gap-3">
-                  <span className="text-white">
+                  <span className="text-[#F5AF19]">
                     <LineIcon name={point.icon} />
                   </span>
                   {point.title}
@@ -1141,7 +1144,7 @@ function ProductDetail({
                 <ul className="mt-4 grid gap-1.5 text-sm text-white/55">
                   {product.details.map((d) => (
                     <li key={d} className="flex gap-2.5">
-                      <span className="tl-text-warm" aria-hidden>
+                      <span className="text-[#F5AF19]" aria-hidden>
                         —
                       </span>
                       {d}
@@ -1216,7 +1219,7 @@ function CartLine({ item }: { item: CartItem }) {
           <button
             type="button"
             onClick={() => remove(item.sync_variant_id)}
-            className="text-xs text-white/40 tl-hover-warm transition-colors underline underline-offset-2 min-h-[44px]"
+            className="text-xs text-white/40 hover:text-[#F5AF19] transition-colors underline underline-offset-2 min-h-[44px]"
           >
             Remove
           </button>
@@ -1321,7 +1324,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close cart"
-            className="w-11 h-11 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white transition-colors"
+            className="w-11 h-11 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-[#F5AF19] transition-colors"
           >
             ✕
           </button>
@@ -1334,7 +1337,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-white/20 hover:border-white hover:text-white px-6 py-3 text-sm font-medium transition-colors"
+              className="rounded-full border border-white/20 hover:border-[#F5AF19] hover:text-[#F5AF19] px-6 py-3 text-sm font-medium transition-colors"
             >
               Keep browsing
             </button>
@@ -1358,7 +1361,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                     value={stateCode}
                     onChange={(e) => handleStateChange(e.target.value)}
                     aria-label="US state"
-                    className="flex-1 min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5 text-sm text-white focus:border-white focus:outline-none [&>option]:bg-[#0c0c14]"
+                    className="flex-1 min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5 text-sm text-white focus:border-[#F5AF19] focus:outline-none [&>option]:bg-[#0c0c14]"
                   >
                     <option value="">State</option>
                     {US_STATES.map((s) => (
@@ -1375,7 +1378,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                     maxLength={10}
                     placeholder="ZIP"
                     aria-label="ZIP code"
-                    className="w-28 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-white focus:outline-none"
+                    className="w-28 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[#F5AF19] focus:outline-none"
                   />
                 </div>
               </fieldset>
@@ -1383,7 +1386,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 Shipping calculated at Printful&apos;s live rate — enter state + ZIP.
               </p>
               {error && (
-                <p role="alert" className="text-sm text-white border border-white/30 bg-white/[0.06] rounded-xl px-4 py-3">
+                <p role="alert" className="text-sm text-[#F5AF19] border border-[#F12711]/40 bg-[#F12711]/10 rounded-xl px-4 py-3">
                   {error}
                 </p>
               )}
@@ -1391,7 +1394,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 type="button"
                 onClick={handleCheckout}
                 disabled={checkingOut || items.length === 0 || !isShippingValid}
-                className={`tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(244,141,23,0.7)] flex items-center justify-center gap-2.5 ${
+                className={`tl-btn-energy w-full py-4 rounded-xl text-white font-bold shadow-[0_0_30px_-8px_rgba(241,39,17,0.7)] flex items-center justify-center gap-2.5 ${
                   // Waiting on state + ZIP reads as plainly not ready yet; the
                   // redirect spinner stays bright.
                   checkingOut ? 'disabled:opacity-80' : 'disabled:opacity-40 disabled:saturate-50 disabled:shadow-none disabled:cursor-not-allowed'

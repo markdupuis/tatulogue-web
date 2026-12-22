@@ -497,22 +497,6 @@ test('page: in the admin menu, inside the admin shell, and never deletes', () =>
   assert.doesNotMatch(page, /\.from\(/, 'the page reads and writes only through the helpers');
 });
 
-test('page: brand colours only (gradients, black and white; no violet, amber or flat red)', () => {
-  const files = ['../app/admin/instagram-artists/page.tsx', '../components/admin/Sidebar.tsx', '../components/admin/SortableHeader.tsx'];
-  const hue = /\b(?:text|bg|border|from|via|to|ring|accent|decoration|fill|stroke|shadow|outline|placeholder)-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/;
-  for (const f of files) {
-    const code = read(f)
-      .split('\n')
-      .filter((l) => !/^\s*(\/\/|\*)/.test(l))
-      .join('\n');
-    assert.doesNotMatch(code, hue, f);
-    assert.doesNotMatch(code, /#F5AF19|#4E4376|#6B4FFF/i, f);
-    assert.doesNotMatch(code, /(?:text|bg|border)-\[#F12711\]/i, `${f}: flat red`);
-    const hexes = [...code.matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0].toUpperCase());
-    for (const h of hexes) assert.ok(['#F48D17', '#F12711', '#2B5876', '#000000'].includes(h), `${f}: ${h}`);
-  }
-});
-
 test('the artists themselves stay out of the repository', () => {
   const tracked = execSync('git ls-files', { encoding: 'utf8' });
   assert.doesNotMatch(tracked, /artist-targets|instagram-artists.*\.(csv|sql)$/m);

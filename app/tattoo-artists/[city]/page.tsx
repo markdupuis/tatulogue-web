@@ -34,8 +34,8 @@ import {
   type CityRecord,
 } from '@/lib/cities';
 
-const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
-const ENERGY_GRADIENT = 'linear-gradient(135deg, #F48D17, #F12711)';
+const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
+const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
 
 export function generateStaticParams() {
   return getCities().map(c => ({ city: c.slug }));
@@ -151,7 +151,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
       <section className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -162,7 +162,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
             <span className="mx-2">/</span>
             <span className="text-white/70">{c.city}</span>
           </nav>
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">
             TATTOO ARTISTS · {c.city.toUpperCase()}, {c.stateName.toUpperCase()}
           </p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
@@ -185,7 +185,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
             <a
               href={appHref}
               data-app-cta={`${src}_hero`}
-              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]"
+              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]"
             >
               See their work in the app &rarr;
             </a>
@@ -257,7 +257,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
           </h2>
           <ol className="grid gap-5 md:grid-cols-2">
             <li className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
-              <p className="tl-text-warm text-sm font-semibold mb-1.5">1. Pick the style first</p>
+              <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">1. Pick the style first</p>
               <p className="text-white/65 text-sm leading-relaxed">
                 The closest shop is rarely the right one. Decide what you want (black and grey, traditional, fine
                 line) and look for someone who does it every week. Our guide on{' '}
@@ -268,7 +268,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
               </p>
             </li>
             <li className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
-              <p className="tl-text-warm text-sm font-semibold mb-1.5">2. Search {c.city} in the app</p>
+              <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">2. Search {c.city} in the app</p>
               <p className="text-white/65 text-sm leading-relaxed">
                 In Tatulogue, open Search and type &ldquo;{c.city}&rdquo;. To narrow it, open Advanced Filters, type{' '}
                 {c.city} under Location, pick it from the list, then choose a Tattoo Style.
@@ -277,7 +277,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
               </p>
             </li>
             <li className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
-              <p className="tl-text-warm text-sm font-semibold mb-1.5">3. Judge the work, not the follower count</p>
+              <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">3. Judge the work, not the follower count</p>
               <p className="text-white/65 text-sm leading-relaxed">
                 Go through each artist&apos;s Portfolio. Look for your style done more than once, clean lines, and healed
                 shots, not just fresh photos under ring lights. The &ldquo;Verified Artist&rdquo; badge means Tatulogue
@@ -289,7 +289,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
               </p>
             </li>
             <li className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
-              <p className="tl-text-warm text-sm font-semibold mb-1.5">4. Book the way they ask</p>
+              <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">4. Book the way they ask</p>
               <p className="text-white/65 text-sm leading-relaxed">
                 Every profile has a Message button, so you can ask about a piece right in the app. Some artists also set
                 how they book: &ldquo;DM to Book&rdquo; opens that chat, &ldquo;Email to Book&rdquo; opens your email,

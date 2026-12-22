@@ -8,7 +8,7 @@ category: culture
 tags: [tattoo-industry-2026, tattoo-industry, tattoo-recession, tattoo-business, tattoo-shops]
 featured: false
 coverImage: "/images/blog/tattoo-industry-2026.jpg"
-coverAlt: "Tattoo recession cover: the title beside a bar chart that rises, then levels off and dips slightly"
+coverAlt: "Tattoo industry 2026: is it a recession? What the numbers show and what they don't"
 readTime: 8
 ---
 

@@ -1,8 +1,7 @@
 'use client';
 
-// The week-range switch on the admin Analytics panels. The chosen range is the
-// brand's orange-to-red gradient with black text (black reads at 5.0:1 or more
-// on it; white would not), the others white on black.
+// The week-range switch on the admin Analytics panels. The chosen range is
+// violet with white text, as elsewhere in the admin; the others white on black.
 
 export type Range = 'week' | 'four_weeks' | 'all';
 
@@ -12,7 +11,7 @@ export const RANGES: { key: Range; label: string }[] = [
   { key: 'all', label: 'All time' },
 ];
 
-const ACTIVE = 'bg-[linear-gradient(135deg,#F48D17,#F12711)] text-black';
+const ACTIVE = 'bg-violet-600 text-white';
 const IDLE = 'text-white/50 hover:text-white';
 
 export default function RangeButtons({

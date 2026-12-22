@@ -58,7 +58,7 @@ export default function SignupSources({ rows }: { rows: SignupSourceStat[] | nul
                 <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{totals[p.key]}</p>
               </div>
             ))}
-            <div className="rounded-xl border border-white/15 bg-[linear-gradient(135deg,#2B5876,#000000)] px-4 py-3">
+            <div className="rounded-xl border border-violet-600/20 bg-violet-600/10 px-4 py-3">
               <p className="text-xs uppercase text-white/80">All platforms</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{totals.total}</p>
             </div>

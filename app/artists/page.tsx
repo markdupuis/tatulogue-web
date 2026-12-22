@@ -87,7 +87,7 @@ export default function ArtistsIndexPage() {
             <a
               href={smartLinkUrl(SRC)}
               data-app-cta={`${SRC}_hero`}
-              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]"
+              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]"
             >
               See their work in the app &rarr;
             </a>

@@ -38,9 +38,9 @@ const STAGE_COLORS: Record<string, string> = {
   contacted: 'bg-sky-500/15 text-sky-300',
   responded: 'bg-cyan-500/15 text-cyan-300',
   interested: 'bg-amber-500/15 text-amber-300',
-  committed: 'bg-[#2B5876]/40 text-white',
+  committed: 'bg-violet-500/20 text-violet-300',
   onboarded: 'bg-emerald-500/15 text-emerald-300',
-  not_interested: 'bg-[#F48D17]/15 text-[#F48D17]',
+  not_interested: 'bg-red-500/15 text-red-300',
   dormant: 'bg-white/5 text-white/40',
 };
 
@@ -64,7 +64,7 @@ function initials(name: string): string {
 
 function chipClass(active: boolean): string {
   return `rounded-full border px-3 py-1 text-xs ${
-    active ? 'border-[#F48D17] bg-[#F48D17]/20 text-white' : 'border-white/10 text-white/50 hover:text-white'
+    active ? 'border-violet-400 bg-violet-600/20 text-violet-200' : 'border-white/10 text-white/50 hover:text-white'
   }`;
 }
 
@@ -269,7 +269,7 @@ export default function CrmPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search name, shop, Instagram or email…"
-          className="w-full max-w-sm rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#F48D17] focus:outline-none"
+          className="w-full max-w-sm rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-violet-400 focus:outline-none"
         />
         <TableFilterButton
           columns={columns}
@@ -285,7 +285,7 @@ export default function CrmPage() {
         <button
           type="button"
           onClick={() => setShowNew(true)}
-          className="ml-auto rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black hover:opacity-90"
+          className="ml-auto rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500"
         >
           + New contact
         </button>
@@ -317,17 +317,17 @@ export default function CrmPage() {
       </div>
 
       {checked.size > 0 && (
-        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-[#F48D17]/30 bg-[#F48D17]/10 px-4 py-3 text-sm text-white/80">
+        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-violet-400/30 bg-violet-600/10 px-4 py-3 text-sm text-white/80">
           <span>{checked.size} selected</span>
           {checked.size < filtered.length && (
-            <button type="button" onClick={() => setChecked(new Set(filtered.map((c) => c.id)))} className="text-xs text-[#F48D17] hover:underline">
+            <button type="button" onClick={() => setChecked(new Set(filtered.map((c) => c.id)))} className="text-xs text-violet-300 hover:underline">
               Select all {filtered.length} matching
             </button>
           )}
           <select
             value={bulkType}
             onChange={(e) => setBulkType(e.target.value as ContactType | '')}
-            className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-white focus:border-[#F48D17] focus:outline-none"
+            className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-white focus:border-violet-400 focus:outline-none"
           >
             <option value="">Change type to…</option>
             {CONTACT_TYPES.map((t) => (
@@ -338,7 +338,7 @@ export default function CrmPage() {
             type="button"
             onClick={handleBulkTypeChange}
             disabled={!bulkType || bulkSaving}
-            className="rounded-lg bg-[linear-gradient(135deg,#F48D17,#F12711)] px-3 py-1.5 text-sm font-medium text-black hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg bg-violet-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {bulkSaving ? 'Saving…' : 'Apply'}
           </button>
@@ -363,7 +363,7 @@ export default function CrmPage() {
                     aria-label="Select all contacts on this page"
                     checked={pageAllChecked}
                     onChange={togglePageChecked}
-                    className="h-4 w-4 accent-[#F48D17]"
+                    className="h-4 w-4 accent-violet-500"
                   />
                 </th>
                 <SortableHeader columnKey="name" sort={table.sort} onSort={table.toggleSort} className={TH_CLASS}>
@@ -395,7 +395,7 @@ export default function CrmPage() {
                       aria-label={`Select ${c.display_name}`}
                       checked={checked.has(c.id)}
                       onChange={() => toggleChecked(c.id)}
-                      className="h-4 w-4 accent-[#F48D17]"
+                      className="h-4 w-4 accent-violet-500"
                     />
                   </td>
                   <td className="px-4 py-3">
@@ -408,12 +408,12 @@ export default function CrmPage() {
                     {c.linked_user_id && <span className="ml-2 text-xs text-emerald-400">Linked</span>}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2B5876,#000000)] text-xs font-semibold text-white" title={ownerName(c.owner_user_id)}>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-600 text-xs font-semibold text-white" title={ownerName(c.owner_user_id)}>
                       {initials(ownerName(c.owner_user_id))}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-white/50">{c.last_contacted_at ? formatDate(c.last_contacted_at) : 'Never'}</td>
-                  <td className={`px-4 py-3 ${isOverdue(c) ? 'font-medium text-[#F48D17]' : 'text-white/50'}`}>
+                  <td className={`px-4 py-3 ${isOverdue(c) ? 'font-medium text-red-400' : 'text-white/50'}`}>
                     {c.next_follow_up_at ? formatDate(c.next_follow_up_at) : ''}
                   </td>
                 </tr>
