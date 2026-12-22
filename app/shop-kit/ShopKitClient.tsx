@@ -195,7 +195,7 @@ export default function ShopKitClient() {
 
   const btn =
     'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[filter,background-color,border-color] disabled:opacity-50';
-  const primary = `${btn} tl-btn-energy text-black`;
+  const primary = `${btn} tl-btn-energy text-white`;
   const secondary = `${btn} border border-white/20 text-white hover:border-white/45 hover:bg-white/[0.06]`;
 
   return (

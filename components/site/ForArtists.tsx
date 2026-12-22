@@ -7,15 +7,17 @@ import { appHref, linkParts } from '@/lib/forArtists';
 // Spanish /app-para-tatuadores. Each page renders the header, footer and its
 // own <article lang>; this fills the article from its copy (lib/forArtists.js).
 //
-// Looks: only the site's own styles. The orange-to-red button is SITE_STYLES'
-// tl-btn-energy (components/site/SiteChrome.tsx); small accent text is white
-// (.tl-text-grad-blue now just means white: the owner's rules leave no light or
-// violet text colour) and .tl-surface is the one the artist pages already use
-// (app/artists/[slug]/page.tsx); the hero picture is the home
+// Looks: only the site's own styles. The orange-to-amber button is
+// SITE_STYLES' tl-btn-energy (components/site/SiteChrome.tsx); the blue-to-violet
+// "artist" gradient (#2B5876 to #4E4376) and .tl-surface are the ones the artist
+// pages already use (app/artists/[slug]/page.tsx); the hero picture is the home
 // page's own "For artists" picture (public/images/bg-artists.jpg).
 
 export const FOR_ARTISTS_STYLES = `
-  .tl-text-grad-blue { color: #fff; }
+  .tl-text-grad-blue {
+    background: linear-gradient(135deg, #4E4376, #2B5876);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .tl-surface { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
 `;
 
@@ -50,9 +52,9 @@ export type ForArtistsCopy = {
   otherLang: { label: string; text: string; href: string; hrefLang: string };
 };
 
-const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
+const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 const HERO_BTN =
-  'tl-btn-energy inline-block rounded-full px-7 py-3.5 font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]';
+  'tl-btn-energy inline-block rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]';
 
 function Rich({ text }: { text: string }) {
   return (

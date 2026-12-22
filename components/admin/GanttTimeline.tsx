@@ -15,7 +15,7 @@ const UNASSIGNED_LANE = '__unassigned__';
 
 const STATUS_BAR: Record<RoadmapStatus, string> = {
   backlog: 'bg-white/[0.08] border-white/15',
-  planned: 'bg-[linear-gradient(135deg,#2B5876,#000000)] border-white/10',
+  planned: 'bg-[linear-gradient(135deg,#2B5876,#4E4376)] border-white/10',
   in_progress: 'bg-[linear-gradient(135deg,#F12711,#F5AF19)] border-white/10',
   completed: 'bg-green-500/25 border-green-400/30',
 };

@@ -39,7 +39,7 @@ type AffiliateSaveStatus = 'idle' | 'saving' | 'error';
 type CrmAddStatus = 'adding' | 'added' | 'exists' | 'error';
 
 const TYPE_CHIP_COLORS: Record<string, string> = {
-  admin: 'text-white',
+  admin: 'text-violet-400',
   artist: 'text-orange-300',
 };
 
@@ -118,7 +118,7 @@ function Avatar({ user }: { user: AdminUser }) {
     );
   }
   return (
-    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2B5876,#000000)] text-xs font-semibold text-white">
+    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-xs font-semibold text-white">
       {initial(user)}
     </div>
   );
@@ -142,7 +142,7 @@ function CrmAddControl({ status, onAdd }: { status: CrmAddStatus | undefined; on
       onClick={onAdd}
       className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
         status === 'error'
-          ? 'border-[#F48D17]/40 text-[#F48D17]'
+          ? 'border-red-500/40 text-red-400'
           : 'border-white/15 text-white/70 hover:text-white hover:bg-white/[0.04]'
       }`}
     >
@@ -268,7 +268,7 @@ export default function UsersPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search username, name, email, or affiliate code…"
-          className="w-full max-w-sm rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#F48D17] focus:outline-none"
+          className="w-full max-w-sm rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-violet-400 focus:outline-none"
         />
         <TableFilterButton
           columns={USER_COLUMNS}
@@ -283,7 +283,7 @@ export default function UsersPage() {
         </span>
         <Link
           href="/admin/affiliates"
-          className="shrink-0 text-sm text-[#F48D17] underline decoration-[#F48D17]/30 hover:text-white"
+          className="shrink-0 text-sm text-violet-300 underline decoration-violet-300/30 hover:text-violet-200"
         >
           View affiliate dashboard →
         </Link>
@@ -346,7 +346,7 @@ export default function UsersPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Open profile in a new tab"
-                        className="hover:text-white hover:underline"
+                        className="hover:text-violet-300 hover:underline"
                       >
                         @{user.username}
                       </a>
@@ -370,7 +370,7 @@ export default function UsersPage() {
                         defaultValue={user.affiliate_code ?? ''}
                         onChange={(e) => handleAffiliateChange(user, e.target.value)}
                         onBlur={() => setEditingAffiliateId(null)}
-                        className="rounded-lg border border-white/15 bg-[#0c0c14] px-2 py-1 text-xs text-white focus:border-[#F48D17] focus:outline-none"
+                        className="rounded-lg border border-white/15 bg-[#0c0c14] px-2 py-1 text-xs text-white focus:border-violet-400 focus:outline-none"
                       >
                         <option value="">— none —</option>
                         {affiliateOptions.map((opt) => (
@@ -390,7 +390,7 @@ export default function UsersPage() {
                           <span
                             className={`text-xs font-medium underline decoration-dotted ${
                               user.affiliate_source === 'manual'
-                                ? 'text-white'
+                                ? 'text-violet-300'
                                 : user.affiliate_confirmed
                                 ? 'text-emerald-400'
                                 : 'text-amber-300'
@@ -412,7 +412,7 @@ export default function UsersPage() {
                           </span>
                         )}
                         {affiliateSaveStatus[user.id] === 'error' && (
-                          <span className="text-xs text-[#F48D17]">failed</span>
+                          <span className="text-xs text-red-400">failed</span>
                         )}
                       </button>
                     )}
@@ -429,7 +429,7 @@ export default function UsersPage() {
                           status === 'sent'
                             ? 'border-emerald-500/40 text-emerald-400'
                             : status === 'error'
-                            ? 'border-[#F48D17]/40 text-[#F48D17]'
+                            ? 'border-red-500/40 text-red-400'
                             : 'border-white/15 text-white/70 hover:text-white hover:bg-white/[0.04]'
                         }`}
                       >

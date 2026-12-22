@@ -8,7 +8,7 @@ category: trends
 tags: [nostalgia-tattoos, y2k-tattoos, retro-tattoos, tribal-tattoos, tattoo-trends]
 featured: false
 coverImage: "/images/blog/nostalgia-tattoos.jpg"
-coverAlt: "Nostalgia tattoos cover: the title beside a striped orange-to-red retro sunset"
+coverAlt: "Nostalgia tattoos graphic: cherries, bows and butterflies from the 70s through the early 2000s"
 readTime: 8
 ---
 

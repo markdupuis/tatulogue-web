@@ -67,7 +67,7 @@ test('every zone lands on the same level as in the English chart, and in the sam
     const l = levelOf(s);
     const e = en.levelOf(en.SPOTS.find(x => x.id === s.id));
     assert.equal(l.id, e.id, s.id);
-    assert.equal(l.paint, e.paint, s.id);
+    assert.equal(l.colour, e.colour, s.id);
     assert.equal(l.n, e.n, s.id);
   }
   assert.deepEqual(rankedSpots().map(s => s.id), en.rankedSpots().map(s => s.id));
@@ -117,7 +117,7 @@ test('every zone has a Spanish name, article, area, reasons and a why that names
 });
 
 test('the map draws every zone with the English chart\'s shapes', () => {
-  assert.match(client, /import \{ BACK, FRONT, OUTLINE, SKIN, ShapeEl, WarmDefs \} from '\.\.\/tattoo-pain-chart\/PainChart';/);
+  assert.match(client, /import \{ BACK, FRONT, OUTLINE, SKIN, ShapeEl \} from '\.\.\/tattoo-pain-chart\/PainChart';/);
   for (const name of ['OUTLINE', 'FRONT', 'BACK']) assert.match(enClient, new RegExp(`export const ${name}: Shape\\[\\]`));
   assert.match(enClient, /export function ShapeEl\(/);
   for (const s of SPOTS) assert.match(enClient, new RegExp(`spot: '${s.id}'`), `${s.id} is not drawn`);

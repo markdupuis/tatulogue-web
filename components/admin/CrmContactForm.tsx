@@ -23,7 +23,7 @@ interface CrmContactFormProps {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#F48D17] focus:outline-none';
+  'w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-violet-400 focus:outline-none';
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -260,7 +260,7 @@ export default function CrmContactForm({ initial, owners, defaultOwnerId, submit
       <button
         type="submit"
         disabled={saving || !displayName.trim()}
-        className="rounded-xl bg-[linear-gradient(135deg,#F48D17,#F12711)] px-4 py-2 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50"
+        className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50"
       >
         {saving ? 'Saving…' : submitLabel}
       </button>

@@ -18,19 +18,21 @@ import { eventsCalloutFor, splitForCallout } from '@/lib/eventsCallout';
 import { srcTag, tagAppStoreLinks, tagPlayStoreLinks, tagWebAppLinks } from '@/lib/appStoreLink';
 import InlineStyle from './InlineStyle';
 
-// Colours, by the owner's rules (15 Dec 2026): logo and name white only;
-// colour comes as gradients, orange to red (fans) and blue to black (artists);
-// everything else black and white, no violet, amber or light blue. Values from
-// the app's lib/theme.dart: blue = artistGradientStart, black = pureBlack,
-// red = enthusiastGradientStart; the orange is the orange part of the app's own
-// fan gradient (see the project's brand/colors.md). Small accent text is white.
+// Brand palette — blue identity gradient (#2B5876 → #4E4376),
+// red-orange energy gradient (#F12711 → #F5AF19). No violet/purple.
+const BRAND = {
+  blueFrom: '#2B5876',
+  blueTo: '#4E4376',
+  energyFrom: '#F12711',
+  energyTo: '#F5AF19',
+} as const;
 
 const CAT_COLORS: Record<string, string> = {
-  education: 'bg-[#2B5876]/30 text-white border-white/15',
-  spotlight: 'tl-text-warm border-white/15',
-  trends: 'bg-[#2B5876]/30 text-white border-white/15',
+  education: 'bg-[#2B5876]/30 text-[#9fb6dd] border-[#4E4376]/50',
+  spotlight: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
+  trends: 'bg-[#2B5876]/30 text-[#9fb6dd] border-[#4E4376]/50',
   updates: 'bg-zinc-800/50 text-zinc-300 border-zinc-700/50',
-  about: 'tl-text-warm border-white/15',
+  about: 'bg-orange-950/40 text-amber-400 border-orange-800/40',
 };
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -74,10 +76,10 @@ const PROSE = `prose prose-invert prose-lg max-w-none
               prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
               prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
               prose-p:text-zinc-300 prose-p:leading-relaxed
-              prose-a:text-white prose-a:underline prose-a:decoration-white/30 prose-a:underline-offset-4 hover:prose-a:decoration-white
+              prose-a:text-[#8ea4cf] prose-a:no-underline hover:prose-a:text-[#b9c6e6]
               prose-strong:text-white prose-strong:font-semibold
-              prose-blockquote:border-l-white/40 prose-blockquote:bg-[#2B5876]/15 prose-blockquote:rounded-r-lg prose-blockquote:py-1
-              prose-code:text-white prose-code:bg-zinc-900 prose-code:rounded prose-code:px-1.5 prose-code:text-sm
+              prose-blockquote:border-l-[#4E4376] prose-blockquote:bg-[#2B5876]/15 prose-blockquote:rounded-r-lg prose-blockquote:py-1
+              prose-code:text-amber-400 prose-code:bg-zinc-900 prose-code:rounded prose-code:px-1.5 prose-code:text-sm
               prose-hr:border-white/10
               prose-li:text-zinc-300
               prose-table:text-sm [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto prose-th:text-zinc-300 prose-td:text-zinc-400 prose-thead:border-white/20 prose-tbody:border-white/10
@@ -167,7 +169,13 @@ export default function PostPage({ post }: { post: Post }) {
         <header className="pt-28 pb-10 border-b border-white/[0.08]">
           <div className="max-w-3xl mx-auto px-6">
             <p
-              className="text-xs tracking-[0.3em] font-medium mb-5 text-white/60"
+              className="text-xs tracking-[0.3em] font-medium mb-5"
+              style={{
+                background: `linear-gradient(135deg, ${BRAND.blueTo}, ${BRAND.blueFrom})`,
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
             >
               {isChangelog ? 'CHANGELOG' : es ? ES.articles : 'ARTICLES'}
             </p>
@@ -263,7 +271,7 @@ export default function PostPage({ post }: { post: Post }) {
               <div>
                 <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">{es ? ES.writtenBy : 'Written by'}</p>
                 <p className="font-semibold text-white">
-                  <Link href={`/authors/${author.slug}`} className="hover:text-white/70 transition-colors">
+                  <Link href={`/authors/${author.slug}`} className="hover:text-[#b9c6e6] transition-colors">
                     {author.name}
                   </Link>
                   <span className="text-zinc-500 font-normal">, {author.jobTitle}</span>
@@ -271,7 +279,7 @@ export default function PostPage({ post }: { post: Post }) {
                 <p className="text-sm text-zinc-400 leading-relaxed mt-2">{author.bio}</p>
                 <Link
                   href={`/authors/${author.slug}`}
-                  className="inline-block mt-3 text-sm text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors"
+                  className="inline-block mt-3 text-sm text-[#8ea4cf] hover:text-[#b9c6e6] transition-colors"
                 >
                   {es ? ES.moreFrom(author.name.split(' ')[0]) : `More from ${author.name.split(' ')[0]}`} →
                 </Link>
@@ -290,7 +298,7 @@ export default function PostPage({ post }: { post: Post }) {
           <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
             <div
               className="absolute -right-10 top-0 w-48 h-48 rounded-full blur-3xl"
-              style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.18), rgba(244,141,23,0.08) 55%, transparent 75%)' }}
+              style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.18), rgba(245,175,25,0.08) 55%, transparent 75%)' }}
             />
           </div>
           <AppCta
@@ -320,10 +328,10 @@ export default function PostPage({ post }: { post: Post }) {
               <Link
                 key={p.slug}
                 href={`${basePath}/${p.slug}`}
-                className="group block rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 hover:border-white/30 transition-all hover:-translate-y-0.5"
+                className="group block rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 hover:border-[#4E4376]/55 transition-all hover:-translate-y-0.5"
               >
                 <p className="text-zinc-500 text-xs mb-2">{shortFmt.format(new Date(p.date))}</p>
-                <h3 className="font-semibold leading-snug mb-2 transition-colors line-clamp-2 group-hover:text-white/70">{p.title}</h3>
+                <h3 className="font-semibold leading-snug mb-2 transition-colors line-clamp-2 group-hover:text-[#b9c6e6]">{p.title}</h3>
                 <p className="text-zinc-400 text-sm line-clamp-2 leading-relaxed">{p.description}</p>
               </Link>
             ))}

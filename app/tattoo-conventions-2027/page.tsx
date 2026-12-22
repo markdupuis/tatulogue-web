@@ -20,6 +20,7 @@ import { eventsCalloutFor } from '@/lib/eventsCallout';
 const PAGE_URL = 'https://tatulogue.com/tattoo-conventions-2027';
 // The Events call-out (lib/eventsCallout.js), null while its switch is off.
 const EVENTS_HREF = eventsCalloutFor('tattoo-conventions-2027');
+const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
 
 const conventions = getConventions();
 const usCount = conventions.filter(c => c.country === 'US').length;
@@ -65,7 +66,7 @@ function jsonLd(data: unknown): string {
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors">
+    <a href={href} target="_blank" rel="noopener" className="text-[#9db8d4] hover:text-white transition-colors">
       {children}
     </a>
   );
@@ -75,7 +76,7 @@ function ConventionCard({ c }: { c: Convention }) {
   const place = [c.city, c.regionName, c.country === 'US' ? '' : c.countryName].filter(Boolean).join(', ');
   return (
     <li id={c.id} className="scroll-mt-24 rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 flex flex-col">
-      <p className={`text-sm font-semibold mb-1.5 ${c.dates_confirmed ? 'tl-text-warm' : 'text-white/60'}`}>
+      <p className={`text-sm font-semibold mb-1.5 ${c.dates_confirmed ? 'text-[#F5AF19]' : 'text-white/60'}`}>
         {c.dates_confirmed ? (
           <time dateTime={c.start_date}>{c.when}, {CONVENTION_YEAR}</time>
         ) : (
@@ -121,12 +122,12 @@ export default function TattooConventionsPage() {
           aria-hidden
         />
         <div className="relative max-w-6xl mx-auto px-6">
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-white/60">
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#8ea4cf]">
             TATTOO CONVENTIONS {CONVENTION_YEAR}
           </p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             Every tattoo convention in {CONVENTION_YEAR},{' '}
-            <span className="tl-text-warm">
+            <span className="bg-clip-text text-transparent" style={{ backgroundImage: BLUE_GRADIENT }}>
               month by month.
             </span>
           </h1>
@@ -155,11 +156,11 @@ export default function TattooConventionsPage() {
           </nav>
           <nav aria-label="Jump to a country" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {regions.map(group => (
-              <a key={group.country} href={`#${group.country.toLowerCase()}`} className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <a key={group.country} href={`#${group.country.toLowerCase()}`} className="text-[#9db8d4] hover:text-white">
                 {group.countryName} by {group.country === 'US' ? 'state' : group.country === 'CA' ? 'province' : 'state'} →
               </a>
             ))}
-            <a href="#villain-arts" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+            <a href="#villain-arts" className="text-[#9db8d4] hover:text-white">
               Villain Arts {CONVENTION_YEAR} tour →
             </a>
           </nav>
@@ -269,29 +270,29 @@ export default function TattooConventionsPage() {
             </p>
             <p>
               Getting tattooed on the road means healing on the road. Our{' '}
-              <Link href="/blog/tattoo-aftercare-guide" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <Link href="/blog/tattoo-aftercare-guide" className="text-[#9db8d4] hover:text-white">
                 aftercare guide
               </Link>{' '}
               covers the first few weeks, and{' '}
-              <Link href="/blog/how-to-vet-a-tattoo-artist" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <Link href="/blog/how-to-vet-a-tattoo-artist" className="text-[#9db8d4] hover:text-white">
                 how to vet a tattoo artist
               </Link>{' '}
               helps you pick who to sit with.
             </p>
             <p>
               Going sooner? Our{' '}
-              <Link href="/blog/tattoo-conventions-winter-2026" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <Link href="/blog/tattoo-conventions-winter-2026" className="text-[#9db8d4] hover:text-white">
                 winter 2026–27 tattoo conventions guide
               </Link>{' '}
               covers shows from November 2026 through February 2027, and the{' '}
-              <Link href="/blog/tattoo-conventions-fall-2026" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <Link href="/blog/tattoo-conventions-fall-2026" className="text-[#9db8d4] hover:text-white">
                 fall 2026 guide
               </Link>{' '}
               has the season just past, with tips on what to expect at a show.
             </p>
             <p className="text-sm text-white/45">
               Spotted a wrong date, or a show we missed? Tell us through our{' '}
-              <Link href="/contact" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <Link href="/contact" className="text-[#9db8d4] hover:text-white">
                 contact page
               </Link>
               , with a link to the organizer&apos;s page.

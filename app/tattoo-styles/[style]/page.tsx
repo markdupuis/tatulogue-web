@@ -30,7 +30,7 @@ import {
   type StyleRecord,
 } from '@/lib/styles';
 
-const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
+const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
 export function generateStaticParams() {
   return getStyles().map(s => ({ style: s.slug }));
@@ -126,7 +126,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
       <section className="relative overflow-hidden pt-28 sm:pt-32 pb-12 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -137,7 +137,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
             <span className="mx-2">/</span>
             <span className="text-white/70">{copy.display}</span>
           </nav>
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">TATTOO STYLES · {copy.display.toUpperCase()}</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">TATTOO STYLES · {copy.display.toUpperCase()}</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             {copy.artistFocus?.heading ?? `${copy.display} tattoos`}
           </h1>
@@ -158,7 +158,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
             <a
               href={appHref}
               data-app-cta={`${src}_hero`}
-              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_40px_-8px_rgba(244,141,23,0.8)]"
+              className="tl-btn-energy inline-flex rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_40px_-8px_rgba(241,39,17,0.8)]"
             >
               See {copy.inSentence} work in the app &rarr;
             </a>
@@ -225,11 +225,11 @@ export default function StylePage({ params }: { params: { style: string } }) {
             Is {copy.inSentence} right for you?
           </h2>
           <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
-            <p className="tl-text-warm text-sm font-semibold mb-1.5">Suits you if</p>
+            <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">Suits you if</p>
             <p className="text-white/65 text-sm leading-relaxed">{copy.suits}</p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
-            <p className="tl-text-warm text-sm font-semibold mb-1.5">Think twice if</p>
+            <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">Think twice if</p>
             <p className="text-white/65 text-sm leading-relaxed">{copy.thinkTwice}</p>
           </div>
         </section>
@@ -239,7 +239,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
           <h2 id="ask" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
             What to ask a {copy.inSentence} artist
           </h2>
-          <ol className="space-y-3 text-white/70 leading-relaxed list-decimal pl-5 marker:text-white">
+          <ol className="space-y-3 text-white/70 leading-relaxed list-decimal pl-5 marker:text-[#F5AF19]">
             {copy.ask.map(q => (
               <li key={q}>{q}</li>
             ))}

@@ -17,7 +17,6 @@ import {
   scoreSpread,
 } from '@/lib/painChart';
 import PainChart from './PainChart';
-import { paintStyle } from '@/lib/chartColours';
 
 const SITE_URL = 'https://tatulogue.com';
 const PAIN_PATH = '/tattoo-pain-chart';
@@ -25,7 +24,7 @@ const PAIN_URL = `${SITE_URL}${PAIN_PATH}`;
 // The /app smart link's src for every app link on this page (src/worker.js
 // logs it in app_link_visits).
 const SRC = 'tool_pain';
-const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors';
+const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
 const TITLE = 'Tattoo Pain Chart: How Much Does a Tattoo Hurt by Body Part? | Tatulogue';
 const DESCRIPTION =
@@ -108,7 +107,7 @@ export default function TattooPainChartPage() {
       <section data-app-bar-avoid className="relative overflow-hidden pt-28 sm:pt-32 pb-10 border-b border-white/8">
         <div
           className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(244,141,23,0.22), transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(241,39,17,0.22), transparent 70%)' }}
           aria-hidden
         />
         <div className="relative max-w-5xl mx-auto px-6">
@@ -117,7 +116,7 @@ export default function TattooPainChartPage() {
             <span className="mx-2">/</span>
             <span className="text-white/70">Tattoo pain chart</span>
           </nav>
-          <p className="text-xs tracking-[0.3em] font-medium mb-5 tl-text-warm">FREE TOOL · NO AI</p>
+          <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#F5AF19]">FREE TOOL · NO AI</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
             Tattoo pain chart
           </h1>
@@ -161,7 +160,7 @@ export default function TattooPainChartPage() {
                     <tr key={s.id} className="border-t border-white/[0.06]">
                       <td className="px-4 py-3 font-semibold">{s.label}</td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={paintStyle(l.paint)} aria-hidden />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle" style={{ backgroundColor: l.colour }} aria-hidden />
                         {l.label}
                       </td>
                       <td className="px-4 py-3 text-white/60 tabular-nums">
@@ -191,7 +190,7 @@ export default function TattooPainChartPage() {
               skin, and bony areas usually hurt a lot. The spots that hurt less are padded with some fat, have few nerve
               endings and aren&apos;t close to bones.
             </p>
-            <ul className="space-y-2 list-disc pl-5 marker:text-white">
+            <ul className="space-y-2 list-disc pl-5 marker:text-[#F5AF19]">
               <li>
                 <strong className="text-white">Bone close under the skin.</strong> Ribs, spine, elbows, shins, ankles,
                 hands and feet: there is little between the needle and the bone.
@@ -256,7 +255,7 @@ export default function TattooPainChartPage() {
               down how each one rates every spot, as printed. Two print a number out of 10; three only sort spots into
               groups. Then each rating becomes one vote:
             </p>
-            <ol className="space-y-2 list-decimal pl-5 marker:text-white">
+            <ol className="space-y-2 list-decimal pl-5 marker:text-[#F5AF19]">
               <li>
                 <strong className="text-white">Numbers.</strong> Under {VOTE_RULE.middleFrom} out of 10 is a lower vote,{' '}
                 {VOTE_RULE.middleFrom} to 7 a middle vote, and {VOTE_RULE.higherFrom} or more a higher vote. A range like

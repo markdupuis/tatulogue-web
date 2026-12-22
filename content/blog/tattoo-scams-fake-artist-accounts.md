@@ -8,7 +8,7 @@ category: education
 tags: [tattoo-scams, tattoo-safety, tattoo-deposits, fake-artist-accounts, booking-a-tattoo]
 featured: false
 coverImage: "/images/blog/tattoo-scams-fake-artist-accounts.jpg"
-coverAlt: "Tattoo scams cover: the title beside a verified artist profile with a check shield and a dashed fake copy behind it"
+coverAlt: "Tattoo scams graphic: fake artist accounts, real deposits lost"
 readTime: 9
 ---
 
