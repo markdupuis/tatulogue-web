@@ -59,6 +59,8 @@ export interface AdminUser {
   affiliate_code: string | null;
   affiliate_confirmed: boolean;
   affiliate_source: AffiliateSource;
+  /** null when the block list couldn't be read. */
+  banned: boolean | null;
 }
 
 export interface AffiliateOption {
