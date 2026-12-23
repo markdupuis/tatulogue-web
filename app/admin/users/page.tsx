@@ -29,6 +29,7 @@ import {
   fetchUsers,
   sendPasswordReset,
   setManualAffiliate,
+  setUserBanned,
 } from '../../../lib/admin/queries';
 import type { FilterRule, TableColumn } from '../../../lib/admin/table-controls';
 import type { AdminUser, AffiliateOption } from '../../../lib/admin/types';
@@ -36,6 +37,7 @@ import { useTableControls } from '../../../lib/admin/useTableControls';
 
 type ResetStatus = 'idle' | 'sending' | 'sent' | 'error';
 type AffiliateSaveStatus = 'idle' | 'saving' | 'error';
+type BanStatus = 'saving' | { error: string };
 type CrmAddStatus = 'adding' | 'added' | 'exists' | 'error';
 
 const TYPE_CHIP_COLORS: Record<string, string> = {
@@ -52,6 +54,11 @@ function getAffiliateCheck(user: AdminUser): string | null {
   if (!user.affiliate_code) return null;
   if (user.affiliate_source === 'manual') return AFFILIATE_MANUAL_LABEL;
   return user.affiliate_confirmed ? AFFILIATE_CONFIRMED_LABEL : AFFILIATE_UNVERIFIED_LABEL;
+}
+
+function getBanLabel(user: AdminUser): string | null {
+  if (user.banned === null) return null;
+  return user.banned ? 'Banned' : 'Active';
 }
 
 // Lets the Affiliates page deep-link here (?affiliate=<code>&verified=no) by
@@ -81,6 +88,7 @@ const USER_COLUMNS: TableColumn<AdminUser>[] = [
   { key: 'user_type', label: 'Type', kind: 'choice', getValue: (u) => u.user_type },
   { key: AFFILIATE_COLUMN_KEY, label: 'Affiliate', kind: 'choice', getValue: (u) => u.affiliate_code },
   { key: AFFILIATE_CHECK_COLUMN_KEY, label: 'Affiliate code check', kind: 'choice', getValue: getAffiliateCheck },
+  { key: 'banned', label: 'Status', kind: 'choice', getValue: getBanLabel },
   { key: 'post_count', label: 'Posts', kind: 'number', getValue: (u) => u.post_count },
   { key: 'created_at', label: 'Joined', kind: 'date', getValue: (u) => u.created_at },
 ];
@@ -151,6 +159,33 @@ function CrmAddControl({ status, onAdd }: { status: CrmAddStatus | undefined; on
   );
 }
 
+function BanControl({ user, status, onToggle }: { user: AdminUser; status: BanStatus | undefined; onToggle: () => void }) {
+  // Admins can't be banned (the database refuses it too).
+  if (user.user_type === 'admin' || user.banned === null) return null;
+  const saving = status === 'saving';
+  return (
+    <>
+      <button
+        type="button"
+        disabled={saving}
+        onClick={onToggle}
+        className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+          user.banned
+            ? 'border-white/15 text-white/70 hover:text-white hover:bg-white/[0.04]'
+            : 'border-red-500/40 text-red-400 hover:bg-red-500/10'
+        }`}
+      >
+        {saving ? 'Saving…' : user.banned ? 'Unban' : 'Ban'}
+      </button>
+      {typeof status === 'object' && (
+        <span role="alert" className="text-xs text-red-400">
+          Failed: {status.error}
+        </span>
+      )}
+    </>
+  );
+}
+
 export default function UsersPage() {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [affiliateOptions, setAffiliateOptions] = useState<AffiliateOption[]>([]);
@@ -159,6 +194,7 @@ export default function UsersPage() {
   const [resetStatus, setResetStatus] = useState<Record<string, ResetStatus>>({});
   const [editingAffiliateId, setEditingAffiliateId] = useState<string | null>(null);
   const [affiliateSaveStatus, setAffiliateSaveStatus] = useState<Record<string, AffiliateSaveStatus>>({});
+  const [banStatus, setBanStatus] = useState<Record<string, BanStatus | undefined>>({});
   const [crmStatus, setCrmStatus] = useState<Record<string, CrmAddStatus>>({});
 
   useEffect(() => {
@@ -245,6 +281,31 @@ export default function UsersPage() {
     const input = await buildCrmContactFromUser(user, adminId, appProfileUrl(user.id));
     const created = await createCrmContact(input);
     setCrmStatus((prev) => ({ ...prev, [user.id]: created ? 'added' : 'error' }));
+  }
+
+  async function handleToggleBan(user: AdminUser) {
+    const name = user.username ? `@${user.username}` : user.email || 'this user';
+    const banning = !user.banned;
+    let reason = '';
+    if (banning) {
+      const answer = window.prompt(
+        `Ban ${name} from Tatulogue?\n\nThey are signed out everywhere, can't sign in, and can't sign up again with the same email or username. Posts they already made stay up.\n\nReason (optional, only admins see it):`
+      );
+      if (answer === null) return;
+      reason = answer;
+    } else if (!window.confirm(`Unban ${name}? They will be able to sign in again.`)) {
+      return;
+    }
+
+    setBanStatus((prev) => ({ ...prev, [user.id]: 'saving' }));
+    const result = await setUserBanned(user.id, banning, reason);
+    if (result.ok) {
+      setUsers((prev) => prev.map((u) => (u.id === user.id ? { ...u, banned: banning } : u)));
+    }
+    setBanStatus((prev) => ({
+      ...prev,
+      [user.id]: result.ok ? undefined : { error: result.error ?? 'unknown error' },
+    }));
   }
 
   function resetButtonLabel(status: ResetStatus | undefined): string {
@@ -353,6 +414,11 @@ export default function UsersPage() {
                     ) : (
                       '—'
                     )}
+                    {user.banned && (
+                      <span className="ml-2 rounded border border-red-500/40 px-1.5 py-0.5 text-[10px] font-medium uppercase text-red-400">
+                        Banned
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-white/80">{user.full_name || '—'}</td>
                   <td className="px-4 py-3 text-white/60">{user.email || '—'}</td>
@@ -438,6 +504,11 @@ export default function UsersPage() {
                       <CrmAddControl
                         status={crmStatus[user.id]}
                         onAdd={() => handleAddToCrm(user)}
+                      />
+                      <BanControl
+                        user={user}
+                        status={banStatus[user.id]}
+                        onToggle={() => handleToggleBan(user)}
                       />
                     </div>
                   </td>
