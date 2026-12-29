@@ -347,8 +347,8 @@ export default function AltInfluencersPage() {
                     onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value }))}
                     className={`${FIELD} mt-1`}
                   >
-                    <option value="A">A: 100K+, in the US, Canada or Mexico</option>
-                    <option value="B">B: smaller, or location not confirmed</option>
+                    <option value="A">A: strong fit, in the US, Canada or Mexico</option>
+                    <option value="B">B: low engagement, or location not confirmed</option>
                     <option value="C">C: long shot, or outside those countries</option>
                   </select>
                 </label>
