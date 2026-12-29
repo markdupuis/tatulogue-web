@@ -25,6 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'alt-influencers', label: 'Alt Influencers', href: '/admin/alt-influencers', icon: '🦇' },
   { key: 'analytics', label: 'Analytics', href: '/admin/analytics', icon: '📈' },
   { key: 'artists', label: 'Artist Approvals', href: '/admin/artists', icon: '🎨' },
+  { key: 'blocked-instagram', label: 'Blocked Instagram', href: '/admin/blocked-instagram', icon: '🚫' },
   { key: 'blogs', label: 'Blogs', href: '/admin/blogs', icon: '📝' },
   { key: 'bugs', label: 'Bug Reports', href: '/admin/bugs', icon: '🐛' },
   { key: 'crm', label: 'CRM', href: '/admin/crm', icon: '🤝' },
