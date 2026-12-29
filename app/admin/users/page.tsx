@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import AdminShell from '../../../components/admin/AdminShell';
+import FindMeModal from '../../../components/admin/FindMeModal';
 import SortableHeader from '../../../components/admin/SortableHeader';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
 import {
@@ -31,8 +32,9 @@ import {
   setManualAffiliate,
   setUserBanned,
 } from '../../../lib/admin/queries';
+import { FIND_ME_STATUS, findMeStatus } from '../../../lib/admin/findMe';
 import type { FilterRule, TableColumn } from '../../../lib/admin/table-controls';
-import type { AdminUser, AffiliateOption } from '../../../lib/admin/types';
+import type { AdminUser, AffiliateOption, FindMeRow } from '../../../lib/admin/types';
 import { useTableControls } from '../../../lib/admin/useTableControls';
 
 type ResetStatus = 'idle' | 'sending' | 'sent' | 'error';
@@ -89,6 +91,7 @@ const USER_COLUMNS: TableColumn<AdminUser>[] = [
   { key: AFFILIATE_COLUMN_KEY, label: 'Affiliate', kind: 'choice', getValue: (u) => u.affiliate_code },
   { key: AFFILIATE_CHECK_COLUMN_KEY, label: 'Affiliate code check', kind: 'choice', getValue: getAffiliateCheck },
   { key: 'banned', label: 'Status', kind: 'choice', getValue: getBanLabel },
+  { key: 'find_me', label: 'Find me image', kind: 'choice', getValue: findMeStatus },
   { key: 'post_count', label: 'Posts', kind: 'number', getValue: (u) => u.post_count },
   { key: 'created_at', label: 'Joined', kind: 'date', getValue: (u) => u.created_at },
 ];
@@ -186,6 +189,26 @@ function BanControl({ user, status, onToggle }: { user: AdminUser; status: BanSt
   );
 }
 
+function FindMeCell({ user, onOpen }: { user: AdminUser; onOpen: () => void }) {
+  const status = findMeStatus(user);
+  if (!status || !user.username) return <span className="text-white/25">—</span>;
+  const image = user.find_me?.image_url;
+  const color =
+    status === FIND_ME_STATUS.sent ? 'text-emerald-400' : status === FIND_ME_STATUS.notSent ? 'text-amber-300' : 'text-white/50';
+  return (
+    <button type="button" onClick={onOpen} className="group flex items-center gap-2 text-left">
+      {image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt="" loading="lazy" className="h-12 w-[38px] shrink-0 rounded object-cover" />
+      )}
+      <span>
+        <span className={`block text-xs ${color}`}>{status}</span>
+        <span className="block text-xs text-violet-300 group-hover:underline">{image ? 'Open' : 'Make image'}</span>
+      </span>
+    </button>
+  );
+}
+
 export default function UsersPage() {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [affiliateOptions, setAffiliateOptions] = useState<AffiliateOption[]>([]);
@@ -196,6 +219,8 @@ export default function UsersPage() {
   const [affiliateSaveStatus, setAffiliateSaveStatus] = useState<Record<string, AffiliateSaveStatus>>({});
   const [banStatus, setBanStatus] = useState<Record<string, BanStatus | undefined>>({});
   const [crmStatus, setCrmStatus] = useState<Record<string, CrmAddStatus>>({});
+  const [findMeFilter, setFindMeFilter] = useState('');
+  const [findMeUserId, setFindMeUserId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -235,13 +260,14 @@ export default function UsersPage() {
 
   const searched = useMemo(() => {
     const term = search.trim().toLowerCase();
-    if (!term) return users;
-    return users.filter((u) =>
+    const listed = findMeFilter ? users.filter((u) => findMeStatus(u) === findMeFilter) : users;
+    if (!term) return listed;
+    return listed.filter((u) =>
       [u.username, u.full_name, u.email, u.affiliate_code]
         .filter((v): v is string => Boolean(v))
         .some((v) => v.toLowerCase().includes(term))
     );
-  }, [users, search]);
+  }, [users, search, findMeFilter]);
   const table = useTableControls(searched, USER_COLUMNS);
   const filtered = table.rows;
   const { setRules } = table;
@@ -250,6 +276,13 @@ export default function UsersPage() {
     const urlRules = readAffiliateRulesFromUrl();
     if (urlRules.length > 0) setRules(urlRules);
   }, [setRules]);
+
+  const findMeUser = users.find((u) => u.id === findMeUserId);
+  const closeFindMe = useCallback(() => setFindMeUserId(null), []);
+  const handleFindMeChange = useCallback(
+    (row: FindMeRow) => setUsers((prev) => prev.map((u) => (u.id === findMeUserId ? { ...u, find_me: row } : u))),
+    [findMeUserId]
+  );
 
   async function handleResetPassword(user: AdminUser) {
     if (!user.email) return;
@@ -331,6 +364,19 @@ export default function UsersPage() {
           placeholder="Search username, name, email, or affiliate code…"
           className="w-full max-w-sm rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-violet-400 focus:outline-none"
         />
+        <select
+          aria-label="Find me image"
+          value={findMeFilter}
+          onChange={(e) => setFindMeFilter(e.target.value)}
+          className="rounded-xl border border-white/8 bg-[#0c0c14] px-3 py-2 text-sm text-white focus:border-violet-400 focus:outline-none"
+        >
+          <option value="">Find me image: everyone</option>
+          {Object.values(FIND_ME_STATUS).map((label) => (
+            <option key={label} value={label}>
+              {label} ({users.filter((u) => findMeStatus(u) === label).length})
+            </option>
+          ))}
+        </select>
         <TableFilterButton
           columns={USER_COLUMNS}
           rows={users}
@@ -374,6 +420,9 @@ export default function UsersPage() {
                 </SortableHeader>
                 <SortableHeader columnKey="affiliate_code" sort={table.sort} onSort={table.toggleSort} className={TH_CLASS}>
                   Affiliate
+                </SortableHeader>
+                <SortableHeader columnKey="find_me" sort={table.sort} onSort={table.toggleSort} className={TH_CLASS}>
+                  Find me image
                 </SortableHeader>
                 <SortableHeader columnKey="post_count" sort={table.sort} onSort={table.toggleSort} className={TH_CLASS}>
                   Posts
@@ -483,6 +532,9 @@ export default function UsersPage() {
                       </button>
                     )}
                   </td>
+                  <td className="px-4 py-3">
+                    <FindMeCell user={user} onOpen={() => setFindMeUserId(user.id)} />
+                  </td>
                   <td className="px-4 py-3 text-white/80">{user.post_count}</td>
                   <td className="px-4 py-3 text-white/40">{formatDate(user.created_at)}</td>
                   <td className="px-4 py-3">
@@ -518,6 +570,15 @@ export default function UsersPage() {
             </tbody>
           </table>
         </div>
+      )}
+      {findMeUser?.find_me && (
+        <FindMeModal
+          key={findMeUser.id}
+          user={findMeUser}
+          row={findMeUser.find_me}
+          onChange={handleFindMeChange}
+          onClose={closeFindMe}
+        />
       )}
     </AdminShell>
   );
