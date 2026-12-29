@@ -3,6 +3,7 @@ export interface SignupSourceRow {
   src: string | null;
   platform: string | null;
   signups: number | string;
+  also_counted?: number | string;
 }
 
 export type SourceKind = 'page' | 'invite' | 'answer' | 'other';

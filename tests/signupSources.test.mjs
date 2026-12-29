@@ -1,5 +1,5 @@
 // Checks the admin Analytics page's "Sign-ups by source" panel: phone rows are
-// split by platform, answers to "How did you hear about Tatulogue?" and invite
+// split by platform, answers to "How did you hear about TATULOGUE?" and invite
 // links are kept apart from website pages, answers read as words, and the
 // panel uses the brand's colours. Made-up counts only. Run with `npm test`.
 import { test } from 'node:test';
@@ -200,7 +200,8 @@ test('the query reads every platform, page by page, and says when it failed', ()
   const fn = queries.slice(queries.indexOf('export async function fetchSignupSources'));
   const body = fn.slice(0, fn.indexOf('\n}\n'));
   assert.match(body, /\.from\('signup_source_counts'\)/);
-  assert.match(body, /\.select\('week, src, platform, signups'\)/);
+  // Every column: also_counted only exists after the app's next database change.
+  assert.match(body, /\.select\('\*'\)/);
   assert.doesNotMatch(body, /\.eq\('platform'/);
   // The server returns at most 1,000 rows a request: read on until a short page.
   assert.match(body, /\.range\(from, from \+ FETCH_PAGE_SIZE - 1\)/);
@@ -218,4 +219,17 @@ test('the admin menu marks the current page and fits phones', () => {
   assert.match(sidebar, /w-full md:w-56/);
   assert.match(shell, /flex flex-col md:flex-row/);
   assert.match(read('../components/admin/RangeButtons.tsx'), /role="group" aria-label=\{label\}/);
+});
+
+test('someone with both a page and an answer counts once in the totals', () => {
+  const { totals, groups } = summarizeSignupSources(
+    [
+      { week: '2026-12-28', src: 'home_header', platform: 'web', signups: 3, also_counted: 2 },
+      { week: '2026-12-28', src: 'asked_google', platform: 'web', signups: 4, also_counted: 0 },
+    ],
+    null,
+  );
+  assert.equal(totals.web, 5);
+  assert.equal(totals.total, 5);
+  assert.equal(groups.find((g) => g.kind === 'page').subtotal.total, 3);
 });

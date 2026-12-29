@@ -834,7 +834,7 @@ export async function fetchSignupSources(): Promise<SignupSourceStat[] | null> {
   for (let from = 0; from < ANALYTICS_ROW_CAP; from += FETCH_PAGE_SIZE) {
     const { data, error } = await supabase
       .from('signup_source_counts')
-      .select('week, src, platform, signups')
+      .select('*')
       .order('week', { ascending: false })
       .order('src', { ascending: true })
       .order('platform', { ascending: true })
