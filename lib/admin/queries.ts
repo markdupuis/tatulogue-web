@@ -1,5 +1,6 @@
 import { supabase } from '../supabase';
 import { banUser, fetchBannedUserIds, unbanUser, type BanResult } from './userBans';
+import { EMPTY_FIND_ME, fetchFindMeImages } from './findMe';
 import { fetchPrivateNames, nameFor } from './privateNames';
 import type {
   AdminUser,
@@ -272,6 +273,10 @@ export async function fetchUsers(): Promise<AdminUser[]> {
     console.error('[fetchUsers] block list read failed:', err);
     return null;
   });
+  const findMeById = await fetchFindMeImages(supabase).catch((err: unknown) => {
+    console.error('[fetchUsers] find me images read failed:', err);
+    return null;
+  });
 
   return data.map((row: Record<string, unknown>): AdminUser => {
     const userId = row.id as string;
@@ -289,6 +294,7 @@ export async function fetchUsers(): Promise<AdminUser[]> {
       affiliate_confirmed: affiliate?.confirmed ?? false,
       affiliate_source: affiliate?.source ?? null,
       banned: bannedIds ? bannedIds.has(userId) : null,
+      find_me: findMeById ? findMeById.get(userId) ?? EMPTY_FIND_ME : null,
     };
   });
 }
