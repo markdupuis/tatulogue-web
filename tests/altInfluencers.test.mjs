@@ -110,7 +110,7 @@ test('add form: checks the handle, count and dates before saving', () => {
 
 test('filters and search', () => {
   const rows = [
-    { instagram_handle: 'one', priority: 'A', area: 'US, Canada or Mexico', scenes: 'goth', picked: true, dm_sent_on: '2026-12-29', archived_at: null },
+    { instagram_handle: 'one', priority: 'A', area: 'US, Canada, Australia or New Zealand', scenes: 'goth', picked: true, dm_sent_on: '2026-12-29', archived_at: null },
     { instagram_handle: 'two', priority: 'B', area: 'Location not confirmed', other_platforms: 'Twitch', picked: false, dm_sent_on: null, archived_at: null },
     { instagram_handle: 'three', priority: 'C', picked: false, archived_at: '2026-12-29' },
   ];
