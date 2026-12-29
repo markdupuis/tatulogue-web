@@ -30,6 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'crm', label: 'CRM', href: '/admin/crm', icon: '🤝' },
   { key: 'instagram-artists', label: 'Instagram Artists', href: '/admin/instagram-artists', icon: '📸' },
   { key: 'roadmap', label: 'Roadmap', href: '/admin/roadmap', icon: '🗺️' },
+  { key: 'system-messages', label: 'System Messages', href: '/admin/system-messages', icon: '📣' },
   { key: 'users', label: 'Users', href: '/admin/users', icon: '👥' },
   { key: 'waitlist', label: 'Waitlist', href: '/admin/waitlist', icon: '📋' },
 ];
