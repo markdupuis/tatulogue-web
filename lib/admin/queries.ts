@@ -1,4 +1,6 @@
 import { supabase } from '../supabase';
+import { banUser, fetchBannedUserIds, unbanUser, type BanResult } from './userBans';
+import { EMPTY_FIND_ME, fetchFindMeImages } from './findMe';
 import { fetchPrivateNames, nameFor } from './privateNames';
 import type {
   AdminUser,
@@ -267,6 +269,15 @@ export async function fetchUsers(): Promise<AdminUser[]> {
   const [signupRows, overrides] = await Promise.all([fetchSignupEvents(), fetchManualOverrides()]);
   const affiliateByUser = resolveUserAffiliates(signupRows, overrides);
 
+  const bannedIds = await fetchBannedUserIds(supabase).catch((err: unknown) => {
+    console.error('[fetchUsers] block list read failed:', err);
+    return null;
+  });
+  const findMeById = await fetchFindMeImages(supabase).catch((err: unknown) => {
+    console.error('[fetchUsers] find me images read failed:', err);
+    return null;
+  });
+
   return data.map((row: Record<string, unknown>): AdminUser => {
     const userId = row.id as string;
     const affiliate = affiliateByUser.get(userId);
@@ -282,6 +293,8 @@ export async function fetchUsers(): Promise<AdminUser[]> {
       affiliate_code: affiliate?.code ?? null,
       affiliate_confirmed: affiliate?.confirmed ?? false,
       affiliate_source: affiliate?.source ?? null,
+      banned: bannedIds ? bannedIds.has(userId) : null,
+      find_me: findMeById ? findMeById.get(userId) ?? EMPTY_FIND_ME : null,
     };
   });
 }
@@ -337,6 +350,12 @@ export async function clearManualAffiliate(userId: string): Promise<boolean> {
   }
   await logAdminAction('manual_affiliate_cleared', userId);
   return true;
+}
+
+export async function setUserBanned(userId: string, banned: boolean, reason = ''): Promise<BanResult> {
+  const result = banned ? await banUser(supabase, userId, reason) : await unbanUser(supabase, userId);
+  if (result.ok) await logAdminAction(banned ? 'user_banned' : 'user_unbanned', userId);
+  return result;
 }
 
 export const PASSWORD_RESET_REDIRECT = 'https://tatulogue.com/admin/reset-password';

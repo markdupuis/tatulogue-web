@@ -22,6 +22,7 @@ const OVERVIEW_ITEM: NavItem = { key: 'overview', label: 'Overview', href: '/adm
 const NAV_ITEMS: NavItem[] = [
   OVERVIEW_ITEM,
   { key: 'affiliates', label: 'Affiliates', href: '/admin/affiliates', icon: '🔗' },
+  { key: 'alt-influencers', label: 'Alt Influencers', href: '/admin/alt-influencers', icon: '🦇' },
   { key: 'analytics', label: 'Analytics', href: '/admin/analytics', icon: '📈' },
   { key: 'artists', label: 'Artist Approvals', href: '/admin/artists', icon: '🎨' },
   { key: 'blocked-instagram', label: 'Blocked Instagram', href: '/admin/blocked-instagram', icon: '🚫' },
@@ -54,7 +55,7 @@ export default function Sidebar({ active }: SidebarProps) {
     // page keeps the full width; from md (768px) up it is the left column.
     <aside className="w-full md:w-56 md:shrink-0 md:min-h-screen border-b md:border-b-0 md:border-r border-white/8 bg-white/[0.02] flex flex-col">
       <div className="px-4 pt-4 pb-2 md:py-6">
-        <div className="text-lg font-semibold text-white">Tatulogue</div>
+        <div className="text-lg font-semibold text-white">TATULOGUE</div>
         <div className="text-xs text-white/40">Admin</div>
       </div>
 

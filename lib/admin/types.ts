@@ -47,6 +47,13 @@ export interface TeamMember {
 
 export type AffiliateSource = 'manual' | 'auto' | null;
 
+export interface FindMeRow {
+  image_url: string | null;
+  source: 'template' | 'uploaded';
+  needs_photo: boolean;
+  instagram_sent_at: string | null;
+}
+
 export interface AdminUser {
   id: string;
   username: string | null;
@@ -59,6 +66,10 @@ export interface AdminUser {
   affiliate_code: string | null;
   affiliate_confirmed: boolean;
   affiliate_source: AffiliateSource;
+  /** null when the block list couldn't be read. */
+  banned: boolean | null;
+  /** Their "Find me on Tatulogue" image; null when that list couldn't be read. */
+  find_me: FindMeRow | null;
 }
 
 export interface AffiliateOption {
