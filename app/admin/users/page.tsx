@@ -322,7 +322,7 @@ export default function UsersPage() {
     let reason = '';
     if (banning) {
       const answer = window.prompt(
-        `Ban ${name} from Tatulogue?\n\nThey are signed out everywhere, can't sign in, and can't sign up again with the same email or username. Posts they already made stay up.\n\nReason (optional, only admins see it):`
+        `Ban ${name} from TATULOGUE?\n\nThey are signed out everywhere, can't sign in, and can't sign up again with the same email or username. Posts they already made stay up.\n\nReason (optional, only admins see it):`
       );
       if (answer === null) return;
       reason = answer;
