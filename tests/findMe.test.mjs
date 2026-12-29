@@ -15,6 +15,7 @@ import {
   setInstagramSent,
 } from '../lib/admin/findMe.js';
 import { coverCrop, handleText } from '../lib/admin/findMeImage.js';
+import { assertKeywords } from './support/postText.mjs';
 
 const ADMIN = '11111111-1111-4111-8111-111111111111';
 const ARTIST = '22222222-2222-4222-8222-222222222222';
@@ -124,6 +125,7 @@ test('caption: the brand name is always in capitals', () => {
   assert.match(caption, /Find @made\.up\.ink on TATULOGUE/);
   assert.doesNotMatch(caption, /Tatulogue/);
   assert.match(caption, /www\.tatulogue\.com/);
+  assertKeywords(caption);
 });
 
 function fakeClient({ session = { access_token: 't', user: { id: ADMIN } }, error = null, updated = [{}] } = {}) {
