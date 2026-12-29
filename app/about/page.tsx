@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/about' },
   title: 'About | TATULOGUE',
   description:
-    'TATULOGUE is alternative social media for People Over Profit, made for tattooers and tattoo culture. Find a local tattooer by style and location, in one touch.',
+    'TATULOGUE is ALTERNATIVE SOCIAL MEDIA made for tattooers and tattoo culture. Find a local tattooer by style and location, in one touch.',
 };
 
 const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';

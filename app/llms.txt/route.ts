@@ -16,7 +16,7 @@ export function GET() {
   const lines = [
     '# TATULOGUE',
     '',
-    '> TATULOGUE (tatulogue.com) is alternative social media for People Over Profit, made for tattooers and tattoo culture. Discover artists by style and location and share work.',
+    '> TATULOGUE (tatulogue.com) is ALTERNATIVE SOCIAL MEDIA made for tattooers and tattoo culture. Discover artists by style and location and share work.',
     '',
     '## Key pages',
     `- What is TATULOGUE: ${SITE_URL}/blog/what-is-tatulogue`,

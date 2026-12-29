@@ -263,8 +263,8 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
 
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28 pt-32 w-full">
           <p data-animate="" className="tl-text-grad-blue text-xs sm:text-sm tracking-[0.35em] font-medium mb-6">TATULOGUE</p>
-          <h1 data-animate="" style={{ transitionDelay: '0.08s' }} className="font-display font-black leading-[0.92] tracking-[-0.035em] text-5xl sm:text-7xl lg:text-8xl max-w-5xl">
-            Alternative social media for <span className="tl-text-grad-blue">People Over Profit</span>.
+          <h1 data-animate="" style={{ transitionDelay: '0.08s' }} className="font-display font-black leading-[0.92] tracking-[-0.035em] text-[2.5rem] sm:text-7xl lg:text-8xl max-w-5xl">
+            ALTERNATIVE <span className="tl-text-grad-blue">SOCIAL MEDIA</span>
           </h1>
           <p data-animate="" style={{ transitionDelay: '0.16s' }} className="mt-7 max-w-xl text-base sm:text-lg text-white/65 leading-relaxed">
             Made for tattooers and tattoo culture.
