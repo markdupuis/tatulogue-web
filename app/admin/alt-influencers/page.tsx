@@ -75,8 +75,8 @@ const ADD_FIELDS: Array<[keyof AltInfluencer, string, string]> = [
   ['name_shown', 'Name shown', ''],
   ['city', 'City', ''],
   ['state_region', 'State or region', 'TX, ON…'],
-  ['country', 'Country', 'USA, Mexico…'],
-  ['area', 'Can they join', 'US, Canada or Mexico'],
+  ['country', 'Country', 'USA, Australia…'],
+  ['area', 'Can they join', 'US, Canada, Australia or New Zealand'],
   ['scenes', 'Scene', 'goth; metal'],
   ['followers', 'Followers', '95K, or leave empty'],
   ['followers_checked_on', 'Follower count date', 'YYYY-MM-DD'],
@@ -347,7 +347,7 @@ export default function AltInfluencersPage() {
                     onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value }))}
                     className={`${FIELD} mt-1`}
                   >
-                    <option value="A">A: strong fit, in the US, Canada or Mexico</option>
+                    <option value="A">A: strong fit, in the US, Canada, Australia or New Zealand</option>
                     <option value="B">B: low engagement, or location not confirmed</option>
                     <option value="C">C: long shot, or outside those countries</option>
                   </select>
