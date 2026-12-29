@@ -22,6 +22,7 @@ const OVERVIEW_ITEM: NavItem = { key: 'overview', label: 'Overview', href: '/adm
 const NAV_ITEMS: NavItem[] = [
   OVERVIEW_ITEM,
   { key: 'affiliates', label: 'Affiliates', href: '/admin/affiliates', icon: '🔗' },
+  { key: 'alt-influencers', label: 'Alt Influencers', href: '/admin/alt-influencers', icon: '🦇' },
   { key: 'analytics', label: 'Analytics', href: '/admin/analytics', icon: '📈' },
   { key: 'artists', label: 'Artist Approvals', href: '/admin/artists', icon: '🎨' },
   { key: 'blogs', label: 'Blogs', href: '/admin/blogs', icon: '📝' },
