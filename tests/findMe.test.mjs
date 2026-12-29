@@ -7,6 +7,7 @@ import { PGlite } from '@electric-sql/pglite';
 import {
   EMPTY_FIND_ME,
   FIND_ME_STATUS,
+  buildCaption,
   cleanInstagramHandle,
   findMeStatus,
   pickTattoos,
@@ -116,6 +117,13 @@ test('instagram names: junk is dropped', () => {
   assert.equal(cleanInstagramHandle(' @Made.Up '), 'made.up');
   assert.equal(cleanInstagramHandle('two names'), null);
   assert.equal(cleanInstagramHandle(null), null);
+});
+
+test('caption: the brand name is always in capitals', () => {
+  const caption = buildCaption('made.up', 'made.up.ink');
+  assert.match(caption, /Find @made\.up\.ink on TATULOGUE/);
+  assert.doesNotMatch(caption, /Tatulogue/);
+  assert.match(caption, /www\.tatulogue\.com/);
 });
 
 function fakeClient({ session = { access_token: 't', user: { id: ADMIN } }, error = null, updated = [{}] } = {}) {

@@ -52,7 +52,7 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
       <div className="min-h-screen bg-[#07070d] text-white flex items-center justify-center px-4">
         <div className="w-full max-w-sm rounded-xl border border-white/8 bg-white/[0.02] px-6 py-8">
           <h1 className="text-2xl font-semibold">Reset password</h1>
-          <p className="text-sm text-white/40 mb-6">Tatulogue dashboard</p>
+          <p className="text-sm text-white/40 mb-6">TATULOGUE dashboard</p>
 
           {forgotStatus === 'sent' ? (
             <p className="text-sm text-white/70">
@@ -99,7 +99,7 @@ export default function AdminShell({ active, title, children }: AdminShellProps)
       <div className="min-h-screen bg-[#07070d] text-white flex items-center justify-center px-4">
         <div className="w-full max-w-sm rounded-xl border border-white/8 bg-white/[0.02] px-6 py-8">
           <h1 className="text-2xl font-semibold">Admin</h1>
-          <p className="text-sm text-white/40 mb-6">Tatulogue dashboard</p>
+          <p className="text-sm text-white/40 mb-6">TATULOGUE dashboard</p>
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <input

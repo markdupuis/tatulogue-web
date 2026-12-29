@@ -188,7 +188,7 @@ export default function FindMeModal({ user, row, onChange, onClose }: FindMeModa
   }
 
   const missing = !photo
-    ? 'Tatulogue has no photo of this artist. Add one to make the image.'
+    ? 'TATULOGUE has no photo of this artist. Add one to make the image.'
     : tattoos !== null && !tattoo
       ? 'This artist has not posted a tattoo picture. Add one to make the image.'
       : null;
@@ -206,7 +206,7 @@ export default function FindMeModal({ user, row, onChange, onClose }: FindMeModa
     >
       <div className="my-4 w-full max-w-4xl rounded-2xl border border-white/8 bg-[#0c0c14] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-base font-semibold text-white">Find me on Tatulogue: @{username}</h2>
+          <h2 className="text-base font-semibold text-white">Find me on TATULOGUE: @{username}</h2>
           <button type="button" onClick={onClose} className="text-sm text-white/60 hover:text-white">
             Close
           </button>
@@ -216,7 +216,7 @@ export default function FindMeModal({ user, row, onChange, onClose }: FindMeModa
           <div className="flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl border border-white/8 bg-white/[0.03] text-center text-sm text-white/60">
             {shown ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={shown} alt={`Find me on Tatulogue image for @${username}`} className="h-full w-full object-contain" />
+              <img src={shown} alt={`Find me on TATULOGUE image for @${username}`} className="h-full w-full object-contain" />
             ) : (
               <span className="px-6">{missing ?? 'Making the image…'}</span>
             )}
