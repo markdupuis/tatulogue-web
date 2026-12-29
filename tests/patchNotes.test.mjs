@@ -13,6 +13,7 @@ import {
   sortReleases,
   suggestPhoto,
 } from '../lib/admin/patchNotes.js';
+import { assertKeywords } from './support/postText.mjs';
 
 const ADMIN = '11111111-1111-4111-8111-111111111111';
 const WEB_ADMIN = '22222222-2222-4222-8222-222222222222';
@@ -89,6 +90,7 @@ test('first releases: each has its own person from the library, and the brand in
   for (const r of rows) {
     assert.ok(findPhoto(r.photo), r.photo);
     assert.doesNotMatch(buildCaption(r), /Tatulogue/);
+    assertKeywords(buildCaption(r));
     assert.ok(buildCaption(r).length <= 2200, 'Instagram allows 2,200 characters');
   }
 });
