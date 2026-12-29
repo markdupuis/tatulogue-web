@@ -4,7 +4,7 @@ seoTitle: "Rose Tattoo Meaning: Love, Loss and Secrets"
 description: "Rose tattoo meaning goes from Aphrodite and the Virgin Mary to the Wars of the Roses and trad flash. Here's what a rose says by color, pairing and style."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [rose-tattoo, rose-tattoo-meaning, tattoo-meanings, tattoo-symbolism, american-traditional, black-and-grey]
 featured: false
@@ -127,7 +127,7 @@ Think about how the bloom faces. A rose facing the camera works on flat spots li
 
 Every artist can draw a rose. Not every artist can draw yours. A trad rose needs a confident, heavy line. A black and grey rose needs smooth shading that will still be smooth in ten years. A fine line rose needs a steady single needle.
 
-Look for healed roses in their portfolio, not just fresh ones. In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters, then go through the work artists near you have posted. <a href="https://tatulogue.com/app?src=blog_rose-tattoo-meaning" data-app-cta="post_inline">Get the Tatulogue app</a>.
+Look for healed roses in their portfolio, not just fresh ones. In the free TATULOGUE app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters, then go through the work artists near you have posted. <a href="https://tatulogue.com/app?src=blog_rose-tattoo-meaning" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 ---
 

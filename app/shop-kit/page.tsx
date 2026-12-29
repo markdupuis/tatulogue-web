@@ -9,23 +9,23 @@ import ShopKitClient from './ShopKitClient';
 // link, tagged src=shopkit-card / shopkit-poster (or a shop's own tag).
 // Every claim here is one the site already makes (About page, home page).
 
-const TITLE = 'Free Tattoo Shop Kit: Printable Counter Card & Poster | Tatulogue';
+const TITLE = 'Free Tattoo Shop Kit: Printable Counter Card & Poster | TATULOGUE';
 const DESCRIPTION =
-  'A free counter card and poster for tattoo artists and shops. Print it, put it by the till, and your clients scan straight into Tatulogue, the free tattoo app. No AI content.';
+  'A free counter card and poster for tattoo artists and shops. Print it, put it by the till, and your clients scan straight into TATULOGUE, the free tattoo app. No AI content.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: 'https://tatulogue.com/shop-kit' },
   openGraph: {
-    title: 'Free shop kit for tattoo artists | Tatulogue',
+    title: 'Free shop kit for tattoo artists | TATULOGUE',
     description: DESCRIPTION,
     url: 'https://tatulogue.com/shop-kit',
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
     images: [{ url: 'https://tatulogue.com/shop-kit/tatulogue-counter-card.png', width: 1200, height: 1800 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Free shop kit for tattoo artists | Tatulogue', description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: 'Free shop kit for tattoo artists | TATULOGUE', description: DESCRIPTION },
 };
 
 const FOR_CLIENTS = [
@@ -110,7 +110,7 @@ export default function ShopKitPage() {
         <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-12 sm:pt-40 sm:pb-16">
           <p className="text-xs tracking-[0.3em] font-medium mb-5 text-white/70">FREE SHOP KIT · FOR ARTISTS</p>
           <h1 className="font-display font-black leading-[0.95] tracking-[-0.035em] text-5xl sm:text-7xl max-w-4xl">
-            Put Tatulogue on your counter.
+            Put TATULOGUE on your counter.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/65 leading-relaxed">
             A counter card and a poster, free to print. Your clients scan the code, get the free tattoo app, and find
@@ -202,7 +202,7 @@ export default function ShopKitPage() {
             tag={{ medium: 'shop_kit', campaign: 'shop_kit_page' }}
             src="shop_kit_page"
             placement="shop_kit_end"
-            heading="Not on Tatulogue yet?"
+            heading="Not on TATULOGUE yet?"
             body="Make your profile before the cards go out, so the clients who scan can find you. Free on iPhone, Android and the web."
           />
         </div>

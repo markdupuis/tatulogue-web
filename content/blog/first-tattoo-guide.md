@@ -43,7 +43,7 @@ Look at healed work, not fresh shots. Fresh tattoos all look crisp; the bandage 
 
 This is also where Instagram lies to you. The algorithm rewards saturated fresh-out-the-chair shots, which means a lot of talented tattooers get buried while flashy accounts float up. We dug into [why Instagram is failing tattoo artists](/blog/instagram-failing-tattoo-artists), worth reading before you let a follower count make your decision.
 
-Watch how they communicate, too. Do they actually engage with your idea or just quote a price and ghost? A tattooer who asks questions about placement and flow is thinking about your skin. One who'll slap anything anywhere for the deposit is not. And steer clear of the scratcher working out of a kitchen: cheap permanent work is the most expensive thing you'll ever buy twice. If you're weighing platforms to find someone, [Tatulogue vs Booksy vs StyleSeat](/blog/tatulogue-vs-booksy-vs-styleseat) compares where serious artists actually live.
+Watch how they communicate, too. Do they actually engage with your idea or just quote a price and ghost? A tattooer who asks questions about placement and flow is thinking about your skin. One who'll slap anything anywhere for the deposit is not. And steer clear of the scratcher working out of a kitchen: cheap permanent work is the most expensive thing you'll ever buy twice. If you're weighing platforms to find someone, [TATULOGUE vs Booksy vs StyleSeat](/blog/tatulogue-vs-booksy-vs-styleseat) compares where serious artists actually live.
 
 ---
 
@@ -119,7 +119,7 @@ And ditch the idea that your first has to be a hidden, tiny, "starter" tattoo. P
 
 Three things to walk away with. One: the idea matters less than the artist and the execution; vet healed work, not fresh feeds. Two: show up fed, sober, rested, and ready to sit still; the day goes smooth when your body cooperates. Three: aftercare is unglamorous and you do it anyway, because a clean heal is half the tattoo.
 
-Your first won't be your last: almost nobody stops at one. The people walking around with collections they love didn't get lucky; they made smart calls at the booking stage and let good artists do good work. If you want to keep getting smarter before your next piece, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we break down styles, artists, and real healed work with zero content-farm filler.
+Your first won't be your last: almost nobody stops at one. The people walking around with collections they love didn't get lucky; they made smart calls at the booking stage and let good artists do good work. If you want to keep getting smarter before your next piece, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) is where we break down styles, artists, and real healed work with zero content-farm filler.
 
 ---
 

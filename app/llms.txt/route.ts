@@ -14,12 +14,12 @@ export function GET() {
   );
 
   const lines = [
-    '# Tatulogue',
+    '# TATULOGUE',
     '',
-    '> Tatulogue (tatulogue.com) is a social platform built for tattoo artists and collectors. Discover artists by style and location and share work.',
+    '> TATULOGUE (tatulogue.com) is alternative social media for People Over Profit, made for tattooers and tattoo culture. Discover artists by style and location and share work.',
     '',
     '## Key pages',
-    `- What is Tatulogue: ${SITE_URL}/blog/what-is-tatulogue`,
+    `- What is TATULOGUE: ${SITE_URL}/blog/what-is-tatulogue`,
     `- Blog: ${SITE_URL}/blog`,
     `- For tattoo artists (free portfolio app: upload work, tag styles, get found by style and location; no AI content): ${SITE_URL}/for-tattoo-artists`,
     `- App para tatuadores (the artists page in Spanish, for Mexico): ${SITE_URL}/app-para-tatuadores`,

@@ -244,7 +244,7 @@ export default function HealingTimeline({ appHref }: { appHref: string }) {
               data-app-cta="tool_heal_result"
               className="mt-5 inline-block rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/10 transition-colors"
             >
-              Planning your next piece? Find your artist in the Tatulogue app &rarr;
+              Planning your next piece? Find your artist in the TATULOGUE app &rarr;
             </a>
           </div>
         ) : (

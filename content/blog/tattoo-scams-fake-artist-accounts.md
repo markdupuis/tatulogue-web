@@ -95,9 +95,9 @@ If you're going to pay a deposit on a payment app at all, use the option that ca
 
 ---
 
-## How Tatulogue Verifies Artists
+## How TATULOGUE Verifies Artists
 
-We built artist verification because of exactly this. To get verified on Tatulogue, an artist uploads their government ID and their bloodborne pathogen certificate, and our team reviews them before the profile is approved.
+We built artist verification because of exactly this. To get verified on TATULOGUE, an artist uploads their government ID and their bloodborne pathogen certificate, and our team reviews them before the profile is approved.
 
 That does something useful. It means the person behind a verified profile is a real, credentialed artist, and that's the thing scammers can't fake with a stolen portfolio.
 
@@ -107,7 +107,7 @@ It does not make scams impossible. Someone can still clone an artist's Instagram
 
 Tattoo scams work because they copy something real, so the defense is checking against something they can't copy: the shop's own website, phone number and booking page. Don't pay off a DM. Confirm the artist is listed with the shop. Be suspicious of rush, and of a handle that's a character off. And if you find a fake account, tell the artist it's copying.
 
-If you want more honest, practical guides on booking and protecting yourself, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers it. And if verified artist profiles matter to you, check out the [Tatulogue Kickstarter](https://tatulogue.com), where we're building exactly that.
+If you want more honest, practical guides on booking and protecting yourself, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) covers it. And if verified artist profiles matter to you, check out the [TATULOGUE Kickstarter](https://tatulogue.com), where we're building exactly that.
 
 ---
 

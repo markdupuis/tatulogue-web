@@ -138,7 +138,7 @@ test('titles name the artist, handle and town; descriptions fit search results',
     const title = artistTitle(a);
     assert.match(title, new RegExp(`@${a.username.replace(/\./g, '\\.')}`));
     assert.ok(title.includes(`${a.city}, ${a.state}`), title);
-    assert.ok(title.endsWith('| Tatulogue'), title);
+    assert.ok(title.endsWith('| TATULOGUE'), title);
     const d = artistDescription(a);
     assert.ok(d.length <= MAX_DESCRIPTION, `${a.username}: ${d.length}`);
     assert.ok(d.includes(a.city), d);

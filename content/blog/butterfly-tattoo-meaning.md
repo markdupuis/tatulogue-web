@@ -4,7 +4,7 @@ seoTitle: "Butterfly Tattoo Meaning: Soul, Change and Memory"
 description: "Butterfly tattoo meaning runs from the Greek word for soul to Aztec warriors, Japanese folk belief and memorial monarchs. Here's what it says in each style."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [butterfly-tattoo, butterfly-tattoo-meaning, tattoo-meanings, tattoo-symbolism, fine-line, american-traditional]
 featured: false
@@ -131,7 +131,7 @@ Check how [tattoos age](/blog/how-tattoos-age) before you go micro, and read the
 
 The meaning lives in the style, so book someone who works in that style every week. Look for healed butterflies in their portfolio, not just fresh photos. Check if the wings are still symmetrical, if the fine lines held and if the color is still saturated.
 
-In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters. Then go through the work the artists near you have posted before you message anyone. <a href="https://tatulogue.com/app?src=blog_butterfly-tattoo-meaning" data-app-cta="post_inline">Get the Tatulogue app</a>.
+In the free TATULOGUE app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters. Then go through the work the artists near you have posted before you message anyone. <a href="https://tatulogue.com/app?src=blog_butterfly-tattoo-meaning" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 ---
 

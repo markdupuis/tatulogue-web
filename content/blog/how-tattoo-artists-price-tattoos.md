@@ -169,7 +169,7 @@ How tattoo artists price tattoos isn't a secret, it's just not one number. Flat 
 
 Ask which one you're on, what the clock covers and where the deposit goes. Then budget per session, not per dream.
 
-Still choosing who to book for that sleeve? Browse artists by style on [Tatulogue](https://app.tatulogue.com) and look at their healed work before you ask about rates.
+Still choosing who to book for that sleeve? Browse artists by style on [TATULOGUE](https://app.tatulogue.com) and look at their healed work before you ask about rates.
 
 ---
 

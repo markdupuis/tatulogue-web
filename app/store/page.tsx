@@ -6,14 +6,14 @@ import { SITE_URL } from '@/lib/authors';
 
 const STORE_URL = `${SITE_URL}/store`;
 const STORE_DESCRIPTION =
-  'Official Tatulogue merch: heavyweight tees and shop-day hoodies with the blackletter T, for tattoo artists and collectors. Printed on demand, shipped anywhere in the US.';
+  'Official TATULOGUE merch: heavyweight tees and shop-day hoodies with the blackletter T, for tattoo artists and collectors. Printed on demand, shipped anywhere in the US.';
 
 export const metadata: Metadata = {
   alternates: { canonical: STORE_URL },
-  title: 'Tattoo Streetwear & Merch: Tees and Hoodies | Tatulogue Store',
+  title: 'Tattoo Streetwear & Merch: Tees and Hoodies | TATULOGUE Store',
   description: STORE_DESCRIPTION,
   openGraph: {
-    title: 'Tatulogue Store — Made for the chair and the street',
+    title: 'TATULOGUE Store — Made for the chair and the street',
     description: STORE_DESCRIPTION,
     url: STORE_URL,
     images: [{ url: `${SITE_URL}/images/bg-enthusiasts.jpg`, width: 1200, height: 857 }],
@@ -82,7 +82,7 @@ function productSchema(product: Product) {
     name: product.name,
     description: product.description,
     ...(pictures.length ? { image: pictures } : {}),
-    brand: { '@type': 'Brand', name: 'Tatulogue' },
+    brand: { '@type': 'Brand', name: 'TATULOGUE' },
     url: `${STORE_URL}#${product.slug}`,
     offers: {
       '@type': 'AggregateOffer',

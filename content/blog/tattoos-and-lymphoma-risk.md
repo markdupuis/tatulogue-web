@@ -72,7 +72,7 @@ If anything changes that meaningfully, we'll cover it. For now, the honest summa
 
 Tattoos and lymphoma risk is a real research question, not a settled danger. The original study found a modest, statistically uncertain signal that its own reviewers pushed back on. Broader research on tattoos and skin cancer is genuinely mixed rather than pointing one direction. If you want the aftercare and safety fundamentals that actually matter for healing, the [tattoo aftercare guide](/blog/tattoo-aftercare-guide) and [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) cover the stuff within your control.
 
-If you want research like this covered honestly as it develops, without the clickbait spin, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) tracks it.
+If you want research like this covered honestly as it develops, without the clickbait spin, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) tracks it.
 
 ---
 

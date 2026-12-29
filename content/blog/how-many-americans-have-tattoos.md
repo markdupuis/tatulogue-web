@@ -177,7 +177,7 @@ Roughly a quarter to a third of US adults have a tattoo, depending on whether yo
 
 The bigger takeaways: the 30 to 49 group is the most tattooed in Pew's data, women lead men, lower-income adults are tattooed more than upper-income adults, and most people with ink don't regret it. In Pew's list, memory and meaning rank above appearance as a reason.
 
-Thinking about your next one? Pick the artist before the design. You can browse artists by style on [Tatulogue](https://app.tatulogue.com) and see who actually does the kind of work you want.
+Thinking about your next one? Pick the artist before the design. You can browse artists by style on [TATULOGUE](https://app.tatulogue.com) and see who actually does the kind of work you want.
 
 ---
 

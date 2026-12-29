@@ -141,7 +141,7 @@ One more thing. Watch for scams around big events. If someone messages you offer
 
 Fall is a good time to catch a convention. The calendar is full through November 22, with shows in Connecticut, Wisconsin, Virginia, Texas, Pennsylvania, Ohio, New York, Florida and Belgium. Pick the one that fits your travel and your budget, check the show's own site for the latest, and go in with an artist already in mind.
 
-We could only confirm shows through Rochester on November 22 for this guide, so December is empty for now. For more practical, honest tattoo guides and convention coverage, join the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com).
+We could only confirm shows through Rochester on November 22 for this guide, so December is empty for now. For more practical, honest tattoo guides and convention coverage, join the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com).
 
 ---
 

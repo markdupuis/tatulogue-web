@@ -133,7 +133,7 @@ This question exposes how an artist handles technical limits. The right answer i
 **"Is there anything about this design or placement that concerns you technically?"**
 Artists who understand their craft will have opinions here. They'll tell you the size needs to go up, or that a certain detail level won't survive a high-friction placement, or that they'd recommend simplifying the background. An artist who agrees to everything without pushback isn't necessarily the confident pro; they might be the one who doesn't know their limits yet.
 
-For finding artists who post actual healed work and build portfolios collectors can actually vet, [Tatulogue's artist directory](https://app.tatulogue.com) is a good starting point. Filter for the style you want and look at what they're posting: healed work signals a tattooer who stands behind their longevity, not just their freshies.
+For finding artists who post actual healed work and build portfolios collectors can actually vet, [TATULOGUE's artist directory](https://app.tatulogue.com) is a good starting point. Filter for the style you want and look at what they're posting: healed work signals a tattooer who stands behind their longevity, not just their freshies.
 
 Fine line carries its own set of overwork adjacencies: [here's the full breakdown on fine line risks and how to vet for longevity](/blog/fine-line-tattoos-complete-guide).
 
@@ -174,7 +174,7 @@ Understanding the difference between a tattooed piece that ages well and one tha
 
 The short version: ask for healed photos, specifically. Study them hard. Ask the questions that make a mediocre artist uncomfortable. If an artist's work looks incredible fresh but their healed gallery is thin or nonexistent, that tells you something.
 
-The best collectors aren't just people who find great artists; they're people who ask the right questions before they sit in the chair. If you want to keep building that eye, subscribe to the Tatulogue newsletter. We send healed portfolio breakdowns, artist vetting frameworks, and culture writing for collectors who take the long view.
+The best collectors aren't just people who find great artists; they're people who ask the right questions before they sit in the chair. If you want to keep building that eye, subscribe to the TATULOGUE newsletter. We send healed portfolio breakdowns, artist vetting frameworks, and culture writing for collectors who take the long view.
 
 ---
 

@@ -1,13 +1,13 @@
 ---
-title: "Tatulogue 1.0.13 + Updates: What's in It"
-description: "What's in Tatulogue 1.0.13: profile links, photo swiping, sign in with Apple, push notifications, plus follow back, tap to enlarge and Android ads."
+title: "TATULOGUE 1.0.13 + Updates: What's in It"
+description: "What's in TATULOGUE 1.0.13: profile links, photo swiping, sign in with Apple, push notifications, plus follow back, tap to enlarge and Android ads."
 date: 2026-10-13
 author: Mark Dupuis
 category: updates
 tags: [patch-notes, updates, push-notifications, profile, sign-in-with-apple]
 featured: false
 coverImage: "/images/blog/patch-notes-1-0-13.jpg"
-coverAlt: "Tatulogue Patch Notes 1.0.13 graphic on a dark background"
+coverAlt: "TATULOGUE Patch Notes 1.0.13 graphic on a dark background"
 readTime: 3
 ---
 
@@ -43,4 +43,4 @@ These apply automatically once you're on 1.0.13, so there's nothing extra to dow
 
 ---
 
-Got a bug to report or a feature you want to see next? [Send it our way](/contact), we read everything. And if you want to see it in action, [find us on Tatulogue](https://app.tatulogue.com).
+Got a bug to report or a feature you want to see next? [Send it our way](/contact), we read everything. And if you want to see it in action, [find us on TATULOGUE](https://app.tatulogue.com).

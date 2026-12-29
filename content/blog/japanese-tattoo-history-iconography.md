@@ -109,9 +109,9 @@ Red flags to watch for when vetting:
 
 What you want instead: an artist who talks about the body first. Who asks where the piece is going before they discuss what's in it. Who understands that a Japanese bodysuit is built over years with a coherent compositional logic, not assembled from disconnected flash over multiple sessions.
 
-Check the [Tatulogue style guide](/blog/tattoo-styles-guide-2026) for a broader breakdown of how Japanese work sits within the wider tattoo style landscape, useful context before you start hunting.
+Check the [TATULOGUE style guide](/blog/tattoo-styles-guide-2026) for a broader breakdown of how Japanese work sits within the wider tattoo style landscape, useful context before you start hunting.
 
-[Find Japanese tattoo specialists on Tatulogue](https://app.tatulogue.com): filter by style, browse real portfolio work, and see who's actually operating in the tradition.
+[Find Japanese tattoo specialists on TATULOGUE](https://app.tatulogue.com): filter by style, browse real portfolio work, and see who's actually operating in the tradition.
 
 ---
 
@@ -123,7 +123,7 @@ Expect the artist to ask about long-term plans. Are you building toward a sleeve
 
 Bring reference for the motifs you're drawn to, but hold it loosely. A traditional artist is going to adapt to your body, your existing work, and the compositional rules of the tradition. If you hand them a screenshot and say "exactly this," you're not doing a Japanese tattoo: you're doing a copy. Those are different things.
 
-Ask about their source material. Are they referencing historical woodblocks, prints, established masters? Or are they going off Pinterest? The answer tells you a lot. See the [artist vetting guide at Tatulogue](/blog/artist-spotlight-series) for the full checklist of what a real consultation should cover.
+Ask about their source material. Are they referencing historical woodblocks, prints, established masters? Or are they going off Pinterest? The answer tells you a lot. See the [artist vetting guide at TATULOGUE](/blog/artist-spotlight-series) for the full checklist of what a real consultation should cover.
 
 Discuss scale honestly. Japanese tattooing doesn't work small in the traditional sense. The linework is heavy, the fills are dense, the compositions are designed to read at bodysuit scale. Miniaturizing the style usually kills what makes it work. A good artist will tell you this directly.
 
@@ -135,7 +135,7 @@ Japanese tattoo history is the foundation for everything you see in the work. Wh
 
 That changes the conversation with your artist. It changes what you ask for and how you evaluate the work. The tradition is rigorous. The best practitioners take it seriously. Go in prepared.
 
-If you want to stay current on Japanese tattooing, artist spotlights, and style breakdowns, subscribe to the Tatulogue newsletter at tatulogue.com. And if you're supporting independent tattoo culture content, check out the Tatulogue Kickstarter.
+If you want to stay current on Japanese tattooing, artist spotlights, and style breakdowns, subscribe to the TATULOGUE newsletter at tatulogue.com. And if you're supporting independent tattoo culture content, check out the TATULOGUE Kickstarter.
 
 ---
 
@@ -159,7 +159,7 @@ It depends on what you mean by "better." Tebori produces a characteristically so
 
 **How do I know if an artist is actually trained in Japanese tattooing versus just using the aesthetic?**
 
-Look at how they talk about composition before they talk about imagery. A traditionally informed artist will ask about your body, your long-term plans, and what exists already before they discuss motifs. They should be able to speak to the symbolic weight of what they're proposing. If they can't explain why they'd pair specific elements together, or if the portfolio shows motifs used without regard for their traditional pairings and compositional logic, that's a surface-level approach. [Search for Japanese specialists on Tatulogue](https://app.tatulogue.com) and spend time in portfolios before you book.
+Look at how they talk about composition before they talk about imagery. A traditionally informed artist will ask about your body, your long-term plans, and what exists already before they discuss motifs. They should be able to speak to the symbolic weight of what they're proposing. If they can't explain why they'd pair specific elements together, or if the portfolio shows motifs used without regard for their traditional pairings and compositional logic, that's a surface-level approach. [Search for Japanese specialists on TATULOGUE](https://app.tatulogue.com) and spend time in portfolios before you book.
 
 ---
 

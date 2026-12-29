@@ -78,7 +78,7 @@ test('a Spanish post gets the banner in Spanish, keyed off its lang, not its slu
   }
   // English posts (no lang) keep the banner exactly as it was.
   assert.deepEqual(blogBannerText(undefined), {
-    label: 'Get the Tatulogue app',
+    label: 'Get the TATULOGUE app',
     title: 'Find your artist',
     sub: 'free app',
     button: 'Get the app',
@@ -176,8 +176,8 @@ test('the desktop card reads in Spanish on a Spanish post, and stays as it was i
   assert.equal(APP_CARD_TEXT.en.title, 'Get the app on your phone');
   assert.equal(APP_CARD_TEXT.en.sub, 'Point your camera at the code. Free on iPhone and Android.');
   assert.equal(APP_CARD_TEXT.en.web, 'Or join on the web');
-  assert.equal(APP_CARD_TEXT.en.label, 'Get the Tatulogue app');
-  assert.equal(APP_CARD_TEXT.en.qr, 'QR code: scan with your phone to get the Tatulogue app');
+  assert.equal(APP_CARD_TEXT.en.label, 'Get the TATULOGUE app');
+  assert.equal(APP_CARD_TEXT.en.qr, 'QR code: scan with your phone to get the TATULOGUE app');
   assert.equal(appCardSrc(), 'app_bar');
   assert.equal(appCardCampaign('en'), 'sticky_app_bar');
   assert.equal(appCardQrLink('https://tatulogue.com/app'), 'https://tatulogue.com/app?src=app_bar');

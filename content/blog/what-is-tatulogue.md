@@ -1,7 +1,7 @@
 ---
-title: "What Is Tatulogue? The Platform Built for Tattoo Artists and Enthusiasts"
-seoTitle: "What Is Tatulogue? The App for Tattoo Artists"
-description: "Tatulogue is a free alt social app for tattoo culture on iPhone, Android and web. Here's what it does, how artist verification works, and who it's for."
+title: "What Is TATULOGUE? The Platform Built for Tattoo Artists and Enthusiasts"
+seoTitle: "What Is TATULOGUE? The App for Tattoo Artists"
+description: "TATULOGUE is a free alt social app for tattoo culture on iPhone, Android and web. Here's what it does, how artist verification works, and who it's for."
 date: 2026-05-01
 dateModified: 2026-12-15
 author: Mark Dupuis
@@ -13,13 +13,13 @@ coverAlt: "Person doing a tattoo"
 readTime: 6
 ---
 
-> **TL;DR:** Tatulogue is an alt social app built for tattoo culture. You find artists by style and location, follow the ones you like, watch short video in Bangers, and read articles by topic. It's free to download on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app), and it runs in a browser at [app.tatulogue.com](https://app.tatulogue.com). Artists earn a Verified Artist badge after an admin reviews their documents.
+> **TL;DR:** TATULOGUE is an alt social app built for tattoo culture. You find artists by style and location, follow the ones you like, watch short video in Bangers, and read articles by topic. It's free to download on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app), and it runs in a browser at [app.tatulogue.com](https://app.tatulogue.com). Artists earn a Verified Artist badge after an admin reviews their documents.
 
 Picture a tattooer in your city with twelve years in. Detailed Japanese koi. Spotless linework. A portfolio that stays consistent piece to piece over a decade.
 
 Their Instagram posts barely move anymore. The work didn't get worse. The feed just stopped showing it to the people who'd actually sit for it.
 
-That's the gap Tatulogue was built for.
+That's the gap TATULOGUE was built for.
 
 ## The Problem: Instagram Wasn't Built for This
 
@@ -27,13 +27,13 @@ Instagram is built to keep people on Instagram. It serves what it thinks will pu
 
 Hashtags get you a pile of posts. They don't get you artists near you who actually work in the style you want. So collectors fall back on word of mouth, which works if you know the right people. If you don't, you're guessing.
 
-## What Tatulogue Is
+## What TATULOGUE Is
 
-Tatulogue is an alternative social media app made for tattoos and tattoo culture, with search built around style, location, and actual posted work. Not a generic social network with a tattoo tab bolted on. Built for one job: connecting collectors with their local tattooers.
+TATULOGUE is an alternative social media app made for tattoos and tattoo culture, with search built around style, location, and actual posted work. Not a generic social network with a tattoo tab bolted on. Built for one job: connecting collectors with their local tattooers.
 
 The [App Store version went live on August 20, 2026](/changelog/tatulogue-live-on-the-app-store), and the Android app followed on [Google Play](/changelog/tatulogue-live-on-google-play). Grab it from the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) for iPhone, from [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app) for Android, or [open the web app](https://app.tatulogue.com) in a browser.
 
-![Hand holding an iPhone showing the Tatulogue welcome screen with Sign Up and Log In buttons](/images/blog/what-is-tatulogue-1.jpg)
+![Hand holding an iPhone showing the TATULOGUE welcome screen with Sign Up and Log In buttons](/images/blog/what-is-tatulogue-1.jpg)
 
 ## What You Can Actually Do in the App
 
@@ -56,7 +56,7 @@ A badge only means something if there's a check behind it. Here's the check, ste
 
 1. **The certificate question comes first.** Artist signup asks if you have a valid bloodborne pathogen certificate. If you don't, the app points you to an Enthusiast account instead.
 2. **Upload three documents.** A government ID, your bloodborne pathogen certificate, and your tattoo license, each as an image or PDF. You can skip them at signup and add them later in Edit Profile, but you won't be verified until they're in.
-3. **An admin reviews them.** The documents go to private storage. A Tatulogue admin opens them from a review queue and approves or rejects the application.
+3. **An admin reviews them.** The documents go to private storage. A TATULOGUE admin opens them from a review queue and approves or rejects the application.
 4. **The badge shows up.** Approved artists get a Verified Artist badge on their profile, plus a verified mark in posts, search results, and messages.
 
 ![Tattoo artist in a white t-shirt seated in a chair in a tattoo studio](/images/blog/what-is-tatulogue-3.jpg)
@@ -73,13 +73,13 @@ The tattooer and the collector have different problems. The app is built around 
 
 ## How It's Different
 
-Plenty of apps treat tattooing as a scheduling problem. Tatulogue starts from the other end: finding the right artist, seeing real work, and having a place where the tattoo community actually hangs out.
+Plenty of apps treat tattooing as a scheduling problem. TATULOGUE starts from the other end: finding the right artist, seeing real work, and having a place where the tattoo community actually hangs out.
 
-It also has a standing rule of no AI content on the platform. Protect the art, protect the artist. The reasoning is in [why Tatulogue has no AI](/blog/tatulogue-no-vc-no-ai).
+It also has a standing rule of no AI content on the platform. Protect the art, protect the artist. The reasoning is in [why TATULOGUE has no AI](/blog/tatulogue-no-vc-no-ai).
 
 ## Getting Started
 
-Download Tatulogue from the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) or [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app), or [open it in your browser](https://app.tatulogue.com). Confirm you're 18 or older, choose Artist or Enthusiast, and sign up with email or Google. Artists, add your documents when you're ready and the verification steps above kick in.
+Download TATULOGUE from the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) or [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app), or [open it in your browser](https://app.tatulogue.com). Confirm you're 18 or older, choose Artist or Enthusiast, and sign up with email or Google. Artists, add your documents when you're ready and the verification steps above kick in.
 
 Collectors who want to know the style landscape before they search can start with the [tattoo styles guide](/blog/tattoo-styles-guide-2026). Artists can see the kind of people building on the platform in our [artist spotlight series](/blog/artist-spotlight-series).
 
@@ -87,28 +87,28 @@ Collectors who want to know the style landscape before they search can start wit
 
 ## Get the App
 
-Tatulogue is on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) for iPhone, on [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app) for Android, and at [app.tatulogue.com](https://app.tatulogue.com) on the web. Search your style, find the artist, follow the work.
+TATULOGUE is on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) for iPhone, on [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app) for Android, and at [app.tatulogue.com](https://app.tatulogue.com) on the web. Search your style, find the artist, follow the work.
 
 ---
 
 ## FAQ
 
-**What is Tatulogue?**
-Tatulogue is an alternative social media app made for tattoos and tattoo culture. You can discover artists by style and location, follow artists and collectors, watch short video in Bangers, and read and write articles by topic. It has a standing rule of no AI content on the platform.
+**What is TATULOGUE?**
+TATULOGUE is an alternative social media app made for tattoos and tattoo culture. You can discover artists by style and location, follow artists and collectors, watch short video in Bangers, and read and write articles by topic. It has a standing rule of no AI content on the platform.
 
-**Is Tatulogue free?**
+**Is TATULOGUE free?**
 It's free to download. The App Store lists it at a price of $0, and the Google Play listing shows a price of 0 USD. The Google Play listing is labeled "Contains ads."
 
-**Is Tatulogue on iPhone and Android?**
+**Is TATULOGUE on iPhone and Android?**
 Yes. It's on the App Store for iPhone (iOS 15.0 or later) and on Google Play for Android. There's also a web version at app.tatulogue.com.
 
-**How do I find a tattoo artist near me on Tatulogue?**
+**How do I find a tattoo artist near me on TATULOGUE?**
 Open Search, tap Artists Near Me, and either use your location or type a city, state, or zip code. Then set a radius and add styles in the advanced filters. You can also save a search as a preset to reuse later.
 
 **How does artist verification work?**
-Artists upload a government ID, a bloodborne pathogen certificate, and a tattoo license as images or PDFs. A Tatulogue admin reviews the documents and approves or rejects the application. Approved artists get a Verified Artist badge on their profile and in posts, search results, and messages.
+Artists upload a government ID, a bloodborne pathogen certificate, and a tattoo license as images or PDFs. A TATULOGUE admin reviews the documents and approves or rejects the application. Approved artists get a Verified Artist badge on their profile and in posts, search results, and messages.
 
-**Who is Tatulogue for?**
+**Who is TATULOGUE for?**
 It's for tattoo artists who want a place built for their work, and for collectors looking for the right artist. You have to be 18 or older to use it. When you sign up, you choose an Artist account or an Enthusiast account.
 
 ```json
@@ -118,15 +118,15 @@ It's for tattoo artists who want a place built for their work, and for collector
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is Tatulogue?",
+      "name": "What is TATULOGUE?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tatulogue is an alternative social media app made for tattoos and tattoo culture. You can discover artists by style and location, follow artists and collectors, watch short video in Bangers, and read and write articles by topic. It has a standing rule of no AI content on the platform."
+        "text": "TATULOGUE is an alternative social media app made for tattoos and tattoo culture. You can discover artists by style and location, follow artists and collectors, watch short video in Bangers, and read and write articles by topic. It has a standing rule of no AI content on the platform."
       }
     },
     {
       "@type": "Question",
-      "name": "Is Tatulogue free?",
+      "name": "Is TATULOGUE free?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It's free to download. The App Store lists it at a price of $0, and the Google Play listing shows a price of 0 USD. The Google Play listing is labeled \"Contains ads.\""
@@ -134,7 +134,7 @@ It's for tattoo artists who want a place built for their work, and for collector
     },
     {
       "@type": "Question",
-      "name": "Is Tatulogue on iPhone and Android?",
+      "name": "Is TATULOGUE on iPhone and Android?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. It's on the App Store for iPhone (iOS 15.0 or later) and on Google Play for Android. There's also a web version at app.tatulogue.com."
@@ -142,7 +142,7 @@ It's for tattoo artists who want a place built for their work, and for collector
     },
     {
       "@type": "Question",
-      "name": "How do I find a tattoo artist near me on Tatulogue?",
+      "name": "How do I find a tattoo artist near me on TATULOGUE?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Open Search, tap Artists Near Me, and either use your location or type a city, state, or zip code. Then set a radius and add styles in the advanced filters. You can also save a search as a preset to reuse later."
@@ -153,12 +153,12 @@ It's for tattoo artists who want a place built for their work, and for collector
       "name": "How does artist verification work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Artists upload a government ID, a bloodborne pathogen certificate, and a tattoo license as images or PDFs. A Tatulogue admin reviews the documents and approves or rejects the application. Approved artists get a Verified Artist badge on their profile and in posts, search results, and messages."
+        "text": "Artists upload a government ID, a bloodborne pathogen certificate, and a tattoo license as images or PDFs. A TATULOGUE admin reviews the documents and approves or rejects the application. Approved artists get a Verified Artist badge on their profile and in posts, search results, and messages."
       }
     },
     {
       "@type": "Question",
-      "name": "Who is Tatulogue for?",
+      "name": "Who is TATULOGUE for?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It's for tattoo artists who want a place built for their work, and for collectors looking for the right artist. You have to be 18 or older to use it. When you sign up, you choose an Artist account or an Enthusiast account."

@@ -33,13 +33,13 @@ test('webAppSrc always fits the database\'s rule', () => {
 
 test('tagWebAppLinks adds the post\'s src to every link into the web app', () => {
   const html = [
-    '<a href="https://app.tatulogue.com">Tatulogue</a>',
+    '<a href="https://app.tatulogue.com">TATULOGUE</a>',
     '<a href="https://app.tatulogue.com/?utm_source=tatulogue.com&amp;utm_medium=blog&amp;utm_campaign=post_inline_cta&amp;utm_content=how-to-apply-secondskin" data-app-cta="post_inline">browse</a>',
     '<a href="https://app.tatulogue.com/#/events">events</a>',
   ].join('\n');
   const out = tagWebAppLinks(html, 'blog_how-to-apply-secondskin').split('\n');
 
-  assert.equal(out[0], '<a href="https://app.tatulogue.com/?src=blog_how-to-apply-secondskin">Tatulogue</a>');
+  assert.equal(out[0], '<a href="https://app.tatulogue.com/?src=blog_how-to-apply-secondskin">TATULOGUE</a>');
   assert.equal(
     out[1],
     '<a href="https://app.tatulogue.com/?utm_source=tatulogue.com&amp;utm_medium=blog&amp;utm_campaign=post_inline_cta&amp;utm_content=how-to-apply-secondskin&amp;src=blog_how-to-apply-secondskin" data-app-cta="post_inline">browse</a>',

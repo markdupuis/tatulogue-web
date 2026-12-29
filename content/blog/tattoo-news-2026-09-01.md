@@ -36,8 +36,8 @@ If you're near London or Amsterdam this weekend, both cities have a major show r
 
 ---
 
-Want stories like this in your inbox as they trend? Sign up for the [Tatulogue newsletter](https://tatulogue.com).
+Want stories like this in your inbox as they trend? Sign up for the [TATULOGUE newsletter](https://tatulogue.com).
 
 ---
 
-**Disclaimer:** This roundup summarizes publicly reported information as of the publish date, with sources linked inline. Details on ongoing stories may change after publication. Tatulogue is reporting what's circulating and cited, not confirming or endorsing any claims made by the parties involved.
+**Disclaimer:** This roundup summarizes publicly reported information as of the publish date, with sources linked inline. Details on ongoing stories may change after publication. TATULOGUE is reporting what's circulating and cited, not confirming or endorsing any claims made by the parties involved.

@@ -5,9 +5,9 @@ import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/about' },
-  title: 'About | Tatulogue',
+  title: 'About | TATULOGUE',
   description:
-    'Tatulogue is a social platform that connects clients and enthusiasts with their local tattoo artists — find a tattooer by style and location, in one touch.',
+    'TATULOGUE is alternative social media for People Over Profit, made for tattooers and tattoo culture. Find a local tattooer by style and location, in one touch.',
 };
 
 const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';
@@ -128,7 +128,7 @@ export default function AboutPage() {
 
           <Section title="The fix">
             <p>
-              Tatulogue is a social platform built for one job: connecting clients and enthusiasts
+              TATULOGUE is an alternative social media app built for one job: connecting clients and enthusiasts
               with their local tattooers. Think a catalog for tattoos — with the artists at the heart
               of it. Not an afterthought, not content fuel for an algorithm. The whole point.
             </p>
@@ -161,7 +161,7 @@ export default function AboutPage() {
       <div className="max-w-3xl mx-auto px-6 py-12">
         <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-6 sm:p-8">
           <p className="text-white/70 text-[15px] leading-relaxed">
-            Tatulogue is built by people from inside the tattoo world and from product and marketing
+            TATULOGUE is built by people from inside the tattoo world and from product and marketing
             at scale — so it&apos;s credible to the artists who use it and built to actually grow.
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function AboutPage() {
             >
               <img
                 src={member.img}
-                alt={`Portrait of ${member.name}, ${member.role} of Tatulogue`}
+                alt={`Portrait of ${member.name}, ${member.role} of TATULOGUE`}
                 width={400}
                 height={400}
                 className="w-full aspect-square rounded-xl object-cover grayscale mb-5"
@@ -209,7 +209,7 @@ export default function AboutPage() {
             Built for artists. Made for finding them.
           </h2>
           <p className="text-white/50 text-sm leading-relaxed mb-6 max-w-md mx-auto">
-            Tatulogue is built and operated by TATULOGUE, LLC, organized in the State of Utah. Want
+            TATULOGUE is built and operated by TATULOGUE, LLC, organized in the State of Utah. Want
             in, or want to talk?
           </p>
           <Link
@@ -239,7 +239,7 @@ export default function AboutPage() {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

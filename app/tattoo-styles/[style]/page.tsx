@@ -39,14 +39,14 @@ export function generateStaticParams() {
 function describe(s: StyleRecord): string {
   const copy = styleCopy(s);
   const start = copy.artistFocus?.summary ?? `${copy.display} tattoos: what the style is, how it holds up and what to ask before you book.`;
-  return `${start} ${s.artists} verified artists on Tatulogue do it (${stylesCountedMonth()}).`;
+  return `${start} ${s.artists} verified artists on TATULOGUE do it (${stylesCountedMonth()}).`;
 }
 
 export function generateMetadata({ params }: { params: { style: string } }): Metadata {
   const s = getStyle(params.style);
   if (!s) return {};
   const copy = styleCopy(s);
-  const title = copy.artistFocus?.title ?? `${copy.display} Tattoos: What the Style Is & Who Does It | Tatulogue`;
+  const title = copy.artistFocus?.title ?? `${copy.display} Tattoos: What the Style Is & Who Does It | TATULOGUE`;
   const description = describe(s);
   return {
     title,
@@ -56,7 +56,7 @@ export function generateMetadata({ params }: { params: { style: string } }): Met
       title: copy.artistFocus?.heading ?? `${copy.display} tattoos`,
       description,
       url: styleUrl(s),
-      siteName: 'Tatulogue',
+      siteName: 'TATULOGUE',
       type: 'website',
     },
   };
@@ -131,7 +131,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <Link href={STYLES_PATH} className="hover:text-white">Tattoo styles</Link>
             <span className="mx-2">/</span>
@@ -151,7 +151,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
           </div>
           <p className="mt-3 text-sm text-white/45">
             Counted on <time dateTime={stylesCountedOnIso()}>{stylesCountedOnLong()}</time> from verified artist profiles in
-            the Tatulogue app.
+            the TATULOGUE app.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -261,10 +261,10 @@ export default function StylePage({ params }: { params: { style: string } }) {
           </p>
         </section>
 
-        {/* Who does it on Tatulogue */}
+        {/* Who does it on TATULOGUE */}
         <section aria-labelledby="who">
           <h2 id="who" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
-            {copy.display} artists on Tatulogue
+            {copy.display} artists on TATULOGUE
           </h2>
           <div className="grid gap-10 md:grid-cols-2">
             <div className="space-y-4 text-white/65 leading-relaxed">
@@ -339,13 +339,13 @@ export default function StylePage({ params }: { params: { style: string } }) {
           </h2>
           <div className="space-y-4 text-white/65 leading-relaxed">
             <p>
-              In Tatulogue, open Search, then Advanced Filters, and choose &ldquo;{s.name}&rdquo; under Tattoo Style. Type
+              In TATULOGUE, open Search, then Advanced Filters, and choose &ldquo;{s.name}&rdquo; under Tattoo Style. Type
               your city under Location and pick it from the list, or tap &ldquo;Artists Near Me&rdquo; to use your
               phone&apos;s location for that search, with a radius you set.
             </p>
             <p>
               Go through each artist&apos;s Portfolio and look for this style done more than once, with healed shots. The
-              &ldquo;Verified Artist&rdquo; badge means Tatulogue checked their documents; it doesn&apos;t grade the art.
+              &ldquo;Verified Artist&rdquo; badge means TATULOGUE checked their documents; it doesn&apos;t grade the art.
               Every profile has a Message button, so you can ask about your piece right in the app.{' '}
               {s.walkIns > 0
                 ? `${s.walkIns} of the ${s.artists} say they take walk-ins: turn on “Accepts Walk-ins” under Shop Availability in Advanced Filters.`
@@ -403,7 +403,7 @@ export default function StylePage({ params }: { params: { style: string } }) {
           </li>
         </ul>
         <p className="mt-6 text-xs text-white/40 max-w-3xl leading-relaxed">
-          How we count: verified artist profiles in the Tatulogue app that tag {s.name}, as of {stylesCountedOnLong()}.
+          How we count: verified artist profiles in the TATULOGUE app that tag {s.name}, as of {stylesCountedOnLong()}.
           Artists still waiting on verification aren&apos;t counted, though some may already show up in the app&apos;s
           search. Style tags are the artists&apos; own. Something off? Tell us on our{' '}
           <Link href="/contact" className="underline hover:text-white">

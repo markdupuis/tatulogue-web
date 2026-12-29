@@ -5,14 +5,14 @@ import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/sit
 import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
-  title: 'Changelog | Tatulogue',
-  description: 'Product updates, patch notes and app announcements from Tatulogue.',
+  title: 'Changelog | TATULOGUE',
+  description: 'Product updates, patch notes and app announcements from TATULOGUE.',
   alternates: { canonical: 'https://tatulogue.com/changelog' },
   openGraph: {
-    title: 'Tatulogue Changelog',
-    description: 'Product updates, patch notes and app announcements from Tatulogue.',
+    title: 'TATULOGUE Changelog',
+    description: 'Product updates, patch notes and app announcements from TATULOGUE.',
     url: 'https://tatulogue.com/changelog',
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
   },
 };
 
@@ -29,7 +29,7 @@ export default function ChangelogIndex() {
 
       <div className="max-w-3xl mx-auto px-6 pt-32 pb-20">
         <p className="text-xs tracking-[0.3em] font-medium mb-5 text-[#8ea4cf]">CHANGELOG</p>
-        <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-[1.1] mb-4">What&apos;s new in Tatulogue</h1>
+        <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-[1.1] mb-4">What&apos;s new in TATULOGUE</h1>
         <p className="text-zinc-400 text-lg leading-relaxed mb-12">
           Patch notes, release announcements and product updates. Looking for tattoo guides instead?{' '}
           <Link href="/blog" className="text-[#8ea4cf] hover:text-[#b9c6e6] transition-colors">Read our articles</Link>.

@@ -4,7 +4,7 @@ seoTitle: "Tatuaje de dragón: significado japonés, chino y europeo"
 description: "El significado de un tatuaje de dragón cambia con la cultura: agua, lluvia y poder en Japón y China; el monstruo en Europa. Garras, perla, carpa koi y estilos."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 lang: es-MX
 category: education
 tags: [tatuaje-de-dragon, significado-tatuaje-dragon, significado-de-los-tatuajes, tatuaje-japones, irezumi, espanol]
@@ -128,7 +128,7 @@ El tamaño lo es todo. Las escamas, garras, bigotes y la cara de un dragón nece
 
 Un dragón es un compromiso grande, así que busca a alguien que los dibuje todo el tiempo, en tu estilo. Para japonés, revisa espaldas completas y mangas en su portafolio, ya sanadas. Para tradicional, que las líneas sean gruesas y limpias. Para fine line, columnas sanadas, no solo fotos recién hechas.
 
-En la app gratis de Tatulogue buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_dragon_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale [esta página para tatuadores](/app-para-tatuadores).
+En la app gratis de TATULOGUE buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_dragon_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale [esta página para tatuadores](/app-para-tatuadores).
 
 Y antes de la cita, revisa [cuánto cuesta un tatuaje en México](/blog/cuanto-cuesta-un-tatuaje-en-mexico) y, cuando salgas, los [cuidados de un tatuaje nuevo](/blog/cuidados-de-un-tatuaje-nuevo).
 

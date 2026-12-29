@@ -4,7 +4,7 @@ seoTitle: "Sleeve Tattoo Guide: Planning, Hours and Cost"
 description: "A full sleeve tattoo takes about 15 to 40 hours over several sessions and often costs $2,500 to $8,000+. How to plan the flow, the sessions and the budget."
 date: 2026-12-15
 dateModified: 2026-12-15
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [sleeve-tattoo, half-sleeve, tattoo-planning, tattoo-cost, japanese-tattoo, tattoo-placement]
 featured: false
@@ -135,7 +135,7 @@ Our checklist for [vetting a tattoo artist](/blog/how-to-vet-a-tattoo-artist) co
 - **How many sessions, how long each, and how far apart?** Get a rough schedule.
 - **Hourly or day rate?** And what happens to the deposit if you have to move a session.
 
-In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick your style. Then go through each artist's Portfolio tab for finished sleeves, follow the ones whose arms you'd wear, and message them when you're ready to talk layout. <a href="https://tatulogue.com/app?src=blog_sleeve-tattoo-guide" data-app-cta="post_inline">Get the Tatulogue app</a>.
+In the free TATULOGUE app, open Search, tap Artists Near Me, set a radius and pick your style. Then go through each artist's Portfolio tab for finished sleeves, follow the ones whose arms you'd wear, and message them when you're ready to talk layout. <a href="https://tatulogue.com/app?src=blog_sleeve-tattoo-guide" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 ---
 

@@ -4,7 +4,7 @@ seoTitle: "Tattoo Artist Hourly Rate: What Shops Charge in 2026"
 description: "What tattoo artists charge per hour in 2026, from shops' own price pages: apprentice vs senior rates, how many hours your piece takes, and what the artist keeps."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [tattoo-cost, tattoo-hourly-rate, tattoo-pricing, tattoo-artists]
 featured: false
@@ -131,7 +131,7 @@ Ask all five and you'll know your real number before the stencil goes on.
 
 Expect $150 to $250 an hour at most US shops that print a rate, less with an apprentice, more with a senior or in-demand artist. The rate matters less than the hours and the hand. Pick the artist whose healed work you'd actually wear, then budget for their hours.
 
-Finding that artist is the harder part. On Tatulogue you can search by tattoo style and location, or tap Artists Near Me, see the work artists around you have posted, and see how each artist says to book, whether that's DM to Book, Email to Book or their website. It's free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=tattoo-artist-hourly-rate) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dtattoo-artist-hourly-rate).
+Finding that artist is the harder part. On TATULOGUE you can search by tattoo style and location, or tap Artists Near Me, see the work artists around you have posted, and see how each artist says to book, whether that's DM to Book, Email to Book or their website. It's free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=tattoo-artist-hourly-rate) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dtattoo-artist-hourly-rate).
 
 ---
 

@@ -184,7 +184,7 @@ export interface CityCopy {
 export const CITY_COPY: Record<string, CityCopy> = {
   'salt-lake-city': {
     lead:
-      'Salt Lake leans black and grey. Of the 15 verified tattoo artists on Tatulogue here, 12 list it, with realism, blackwork and neo traditional next in line.',
+      'Salt Lake leans black and grey. Of the 15 verified tattoo artists on TATULOGUE here, 12 list it, with realism, blackwork and neo traditional next in line.',
     styleTake: [
       'Black and grey is the house style here: 12 of 15 artists tag it. Realism (6), blackwork (5) and neo traditional (5) follow, so if you want a shaded piece that reads from across the room, you have options.',
       'There is also a script and filigree streak you don’t see everywhere: 3 artists tag calligraphy, 2 lettering and 4 ornamental. If you want words that actually look good on skin, start there.',
@@ -205,13 +205,13 @@ export const CITY_COPY: Record<string, CityCopy> = {
       },
     ],
     ageAnswer:
-      '18 on your own. Under 18, Utah law lets a shop or paid artist tattoo you only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. If you’re married or emancipated by a court, that rule doesn’t apply to you. The Tatulogue app itself is for people 18 and over.',
+      '18 on your own. Under 18, Utah law lets a shop or paid artist tattoo you only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. If you’re married or emancipated by a court, that rule doesn’t apply to you. The TATULOGUE app itself is for people 18 and over.',
     healing:
       'The Wasatch Front is dry, and winter air is drier. A fresh tattoo can tighten and flake faster here, so follow your artist’s aftercare to the letter: thin layers, clean hands, no picking.',
   },
   ogden: {
     lead:
-      'Ogden and the towns down I-15 to Layton have 12 verified tattoo artists on Tatulogue, and the mix runs classic: black and grey, illustrative and traditional lead, with more Japanese-style artists than anywhere else on these pages.',
+      'Ogden and the towns down I-15 to Layton have 12 verified tattoo artists on TATULOGUE, and the mix runs classic: black and grey, illustrative and traditional lead, with more Japanese-style artists than anywhere else on these pages.',
     styleTake: [
       'Black and grey and illustrative tie at the top: 8 of 12 artists tag each. Traditional (old school) is right behind at 6, and realism at 5.',
       '4 artists here tag Japanese (irezumi) and 4 tag neo traditional. For a city this size that’s a deep bench for bold, big-flow work: backpieces, sleeves, koi and dragons that need room to move.',
@@ -237,13 +237,13 @@ export const CITY_COPY: Record<string, CityCopy> = {
       },
     ],
     ageAnswer:
-      '18 on your own. Under 18, Utah law lets a shop or paid artist tattoo you only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. If you’re married or emancipated by a court, that rule doesn’t apply to you. The Tatulogue app itself is for people 18 and over.',
+      '18 on your own. Under 18, Utah law lets a shop or paid artist tattoo you only with a parent or legal guardian present, who shows proof of identity and of the relationship and signs written permission. If you’re married or emancipated by a court, that rule doesn’t apply to you. The TATULOGUE app itself is for people 18 and over.',
     healing:
       'Northern Utah air is dry, and winter air is drier. A fresh tattoo can tighten and flake faster here, so follow your artist’s aftercare to the letter: thin layers, clean hands, no picking.',
   },
   chicago: {
     lead:
-      'Chicago’s verified Tatulogue artists skew illustrative and anime, with realism, black and grey and surrealism close behind. Seven artists is a short list for a city this big, so treat this page as a starting point, not the whole scene.',
+      'Chicago’s verified TATULOGUE artists skew illustrative and anime, with realism, black and grey and surrealism close behind. Seven artists is a short list for a city this big, so treat this page as a starting point, not the whole scene.',
     styleTake: [
       'Illustrative and anime lead: 4 of 7 artists tag each. If you want a character piece, a pop-culture sleeve or something that looks drawn, this is the crowd for it.',
       'Realism, black and grey and surrealism each have 3 artists, and 2 tag micro-realism, so small detailed pieces are covered too. Small realism needs restraint to hold up, so ask to see healed work, not just fresh photos.',
@@ -273,12 +273,12 @@ export const CITY_COPY: Record<string, CityCopy> = {
       },
     ],
     ageAnswer:
-      '18, with no exception for a parent’s permission: tattooing anyone under 18 is prohibited in Chicago and illegal under Illinois law. The Tatulogue app itself is for people 18 and over.',
+      '18, with no exception for a parent’s permission: tattooing anyone under 18 is prohibited in Chicago and illegal under Illinois law. The TATULOGUE app itself is for people 18 and over.',
     healing: null,
   },
   'idaho-falls': {
     lead:
-      'Idaho Falls has 4 verified tattoo artists on Tatulogue so far, and 3 of them have work posted in the app. Black and grey and illustrative lead, with traditional, neo traditional and realism behind them.',
+      'Idaho Falls has 4 verified tattoo artists on TATULOGUE so far, and 3 of them have work posted in the app. Black and grey and illustrative lead, with traditional, neo traditional and realism behind them.',
     styleTake: [
       'Black and grey and illustrative lead: 3 of 4 artists tag each. Traditional (old school), neo traditional and realism come next, with 2 artists each.',
       'Four artists is a short list, but 3 of them have work up in the app, 36 posts between them, so you can judge real pieces before you message anyone.',
@@ -294,7 +294,7 @@ export const CITY_COPY: Record<string, CityCopy> = {
       },
     ],
     ageAnswer:
-      '18 on your own. At 14 to 17, Idaho law allows a tattoo only with a parent or legal guardian’s written, informed consent, signed in front of the artist or someone from the shop before the work starts. Under 14, it’s illegal even with a parent’s consent. The Tatulogue app itself is for people 18 and over.',
+      '18 on your own. At 14 to 17, Idaho law allows a tattoo only with a parent or legal guardian’s written, informed consent, signed in front of the artist or someone from the shop before the work starts. Under 14, it’s illegal even with a parent’s consent. The TATULOGUE app itself is for people 18 and over.',
     healing: null,
   },
 };
@@ -323,15 +323,15 @@ export function cityFaq(c: CityRecord): FaqItem[] {
   const top = topStyles(c, 3).map(s => `${styleWords(s.name)} (${s.artists})`);
   const items: FaqItem[] = [
     {
-      q: `How many tattoo artists in ${c.city} are on Tatulogue?`,
+      q: `How many tattoo artists in ${c.city} are on TATULOGUE?`,
       a: `${c.artists} verified tattoo artists in ${townList(c)}, as of ${countedMonth()}. ${c.artistsWithWork} of them have work posted in the app. Artists who are still waiting on verification aren’t counted here.`,
     },
     {
       q: `What tattoo styles do ${c.city} artists do?`,
-      a: `On Tatulogue, the most tagged styles among ${c.city} artists are ${top.join(', ')}. In all, they tag ${c.styles.length} different styles.`,
+      a: `On TATULOGUE, the most tagged styles among ${c.city} artists are ${top.join(', ')}. In all, they tag ${c.styles.length} different styles.`,
     },
     {
-      q: `How do I book a tattoo artist in ${c.city} on Tatulogue?`,
+      q: `How do I book a tattoo artist in ${c.city} on TATULOGUE?`,
       a: `Search “${c.city}” in the app and open an artist’s profile. The Message button starts a chat with them in the app. Some artists also show how they book: “DM to Book” means message them, “Email to Book” opens your email, and “Books Closed” means they aren’t taking new clients right now.`,
     },
     {
@@ -362,7 +362,7 @@ export function faqSchema(items: FaqItem[]) {
 
 export function breadcrumbSchema(c?: CityRecord) {
   const items = [
-    { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+    { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
     { '@type': 'ListItem', position: 2, name: 'Tattoo artists by city', item: INDEX_URL },
   ];
   if (c) items.push({ '@type': 'ListItem', position: 3, name: `${c.city}, ${c.state}`, item: cityUrl(c) });
@@ -378,7 +378,7 @@ export function cityPageSchema(c: CityRecord, description: string) {
     url: cityUrl(c),
     dateModified: countedOnIso(),
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
     about: {
       '@type': 'City',
       name: c.city,

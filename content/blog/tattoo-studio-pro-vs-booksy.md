@@ -4,7 +4,7 @@ seoTitle: "Tattoo Studio Pro vs Booksy for Tattoo Artists"
 description: "Tattoo Studio Pro vs Booksy, compared for tattooers: pricing per artist, deposits, consent forms, Booksy Boost's new-client fee, and which one fits your book."
 date: 2026-12-13
 dateModified: 2026-12-13
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [tattoo-booking, tattoo-studio-pro, booksy, tattoo-software, tattoo-artists]
 featured: false
@@ -62,7 +62,7 @@ The pricing is simple. Booksy's [pricing page](https://biz.booksy.com/en-us/pric
 
 [No-show protection](https://biz.booksy.com/en-us/features/no-show-protection) is the part tattooers usually care about. You can take a deposit at booking that's applied to the total at checkout, or keep a card on file and charge a fee for late cancels and ghosts.
 
-Booksy was built around salon-style services, so expect a service menu with set times. That fits flash days and walk-ins better than a back piece that takes four sittings. Our [Tatulogue vs Booksy vs StyleSeat](/blog/tatulogue-vs-booksy-vs-styleseat) breakdown goes deeper on that fit.
+Booksy was built around salon-style services, so expect a service menu with set times. That fits flash days and walk-ins better than a back piece that takes four sittings. Our [TATULOGUE vs Booksy vs StyleSeat](/blog/tatulogue-vs-booksy-vs-styleseat) breakdown goes deeper on that fit.
 
 ## Booksy Boost: what the new-client fee costs a tattooer
 
@@ -98,13 +98,13 @@ Quick gut check:
 
 Third-party reviews are thin for Tattoo Studio Pro so far. [Capterra](https://www.capterra.co.uk/software/1059627/tattoo-studio-pro) and [G2](https://www.g2.com/products/tattoo-studio-pro/reviews) showed no user reviews when we checked, so lean on the 30-day trial. Booksy has hundreds of reviews on [Capterra](https://www.capterra.com/p/142741/Booksy/reviews/), but mostly from salons and barbers, not tattooers.
 
-## Where Tatulogue fits
+## Where TATULOGUE fits
 
-Tatulogue isn't booking software and doesn't take deposits. It's where collectors find tattooers by style and see their actual work. Your profile says how clients book you, by DM or email, and the Links section of your profile holds a link to your booking page, so a Tattoo Studio Pro or Booksy link sits right next to your portfolio.
+TATULOGUE isn't booking software and doesn't take deposits. It's where collectors find tattooers by style and see their actual work. Your profile says how clients book you, by DM or email, and the Links section of your profile holds a link to your booking page, so a Tattoo Studio Pro or Booksy link sits right next to your portfolio.
 
 That's the gap both tools leave. Booking software runs the appointment. It doesn't help someone who wants fine line or black and grey near them find you in the first place, the way a style-first portfolio does. Our guide on [how to find a tattoo artist near me](/blog/how-to-find-a-tattoo-artist-near-me) shows that search from the collector's side.
 
-Tatulogue is free for artists and collectors. Set up your artist profile, post your work, and add your booking link. <a href="https://tatulogue.com/app?src=blog_studio_pro_vs_booksy" data-app-cta="post_inline">Get the Tatulogue app</a>.
+TATULOGUE is free for artists and collectors. Set up your artist profile, post your work, and add your booking link. <a href="https://tatulogue.com/app?src=blog_studio_pro_vs_booksy" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 ---
 

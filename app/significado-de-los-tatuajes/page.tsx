@@ -33,7 +33,7 @@ const posts = new Map(getAllPostMeta('blog').map(p => [p.slug, p]));
 // Only list guides whose post exists, so a half-added entry never links to a 404.
 const guides = MEANINGS_ES.filter(m => posts.has(m.slug));
 
-const TITLE = 'Significado de los tatuajes: mariposa, rosa y dragón | Tatulogue';
+const TITLE = 'Significado de los tatuajes: mariposa, rosa y dragón | TATULOGUE';
 const DESCRIPTION =
   'Qué significa un tatuaje de mariposa, de rosa o de dragón según cada cultura y cada estilo de tatuaje, con la fuente de cada dato. Para fans del tatuaje en México.';
 
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: 'Significado de los tatuajes, símbolo por símbolo',
     description: DESCRIPTION,
     url: MEANINGS_ES_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
     locale: 'es_MX',
   },
@@ -58,7 +58,7 @@ const breadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+    { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
     { '@type': 'ListItem', position: 2, name: 'Significado de los tatuajes', item: MEANINGS_ES_URL },
   ],
 };
@@ -106,7 +106,7 @@ export default function SignificadoDeLosTatuajesPage() {
           />
           <div className="relative max-w-5xl mx-auto px-6">
             <nav aria-label="Ruta" className="mb-6 text-xs text-white/45">
-              <Link href="/" className="hover:text-white">Tatulogue</Link>
+              <Link href="/" className="hover:text-white">TATULOGUE</Link>
               <span className="mx-2">/</span>
               <span className="text-white/70">Significado de los tatuajes</span>
             </nav>
@@ -208,7 +208,7 @@ export default function SignificadoDeLosTatuajesPage() {
             webHref={web}
             webLabel="Únete gratis en la web"
             heading="¿Ya tienes tu símbolo? Encuentra a tu tatuador."
-            body="Busca tatuadores por estilo y ubicación y mira su trabajo en Tatulogue. Gratis en iPhone y Android, y la app está en español."
+            body="Busca tatuadores por estilo y ubicación y mira su trabajo en TATULOGUE. Gratis en iPhone y Android, y la app está en español."
           />
         </div>
       </section>

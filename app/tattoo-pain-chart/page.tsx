@@ -26,7 +26,7 @@ const PAIN_URL = `${SITE_URL}${PAIN_PATH}`;
 const SRC = 'tool_pain';
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
-const TITLE = 'Tattoo Pain Chart: How Much Does a Tattoo Hurt by Body Part? | Tatulogue';
+const TITLE = 'Tattoo Pain Chart: How Much Does a Tattoo Hurt by Body Part? | TATULOGUE';
 const DESCRIPTION =
   'Free interactive tattoo pain chart. Tap a spot on the body to see how much it tends to hurt and why: bone, nerves or thin skin, with what five published pain charts say. No AI.';
 
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: 'Tattoo pain chart: tap a spot, see how much it hurts',
     description: DESCRIPTION,
     url: PAIN_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
 };
@@ -58,7 +58,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Tattoo pain chart', item: PAIN_URL },
     ],
   };
@@ -76,7 +76,7 @@ function pageSchema() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     dateModified: READ_ON,
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
   };
 }
 
@@ -112,7 +112,7 @@ export default function TattooPainChartPage() {
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <span className="text-white/70">Tattoo pain chart</span>
           </nav>
@@ -303,7 +303,7 @@ export default function TattooPainChartPage() {
               sit there. Ask them about the placement before you book.
             </p>
             <p>
-              In Tatulogue, open Search, then Advanced Filters, and pick a Tattoo Style. Type your city under Location
+              In TATULOGUE, open Search, then Advanced Filters, and pick a Tattoo Style. Type your city under Location
               and pick it from the list, or tap &ldquo;Artists Near Me&rdquo;. Go through each artist&apos;s Portfolio
               for work on the spot you want, then use the Message button on their profile to ask. To budget the piece,
               our{' '}
@@ -314,7 +314,7 @@ export default function TattooPainChartPage() {
             </p>
             <p>
               <a href={appHref} data-app-cta="tool_pain_find" className={`${ACCENT} font-semibold`}>
-                Find an artist in the Tatulogue app &rarr;
+                Find an artist in the TATULOGUE app &rarr;
               </a>
             </p>
           </div>

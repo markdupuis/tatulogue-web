@@ -126,7 +126,7 @@ So, what should you get for your first tattoo? Something you like looking at. It
 
 If it's a portrait, find a specialist and pay for it. If it's a trend or your partner's name, walk away. And if you can't decide, look at the flash and wannados from an artist you already love. The answer is often sitting on their wall.
 
-When you're ready to find that artist, you can browse artists by style on [Tatulogue](https://app.tatulogue.com) and see the work before you book.
+When you're ready to find that artist, you can browse artists by style on [TATULOGUE](https://app.tatulogue.com) and see the work before you book.
 
 ---
 

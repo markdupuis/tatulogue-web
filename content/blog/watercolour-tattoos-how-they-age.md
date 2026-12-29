@@ -27,7 +27,7 @@ Watercolour tattooing is a technique-first style, not just an aesthetic. The loo
 
 That's what creates the painted-on effect. It's also technically demanding work. The artist is controlling pigment density, blending on the skin, and building luminosity through layering rather than saturation. Done right, fresh watercolour work looks like nothing else. Done sloppy, it looks muddy straight off the table. There's very little room for error.
 
-For a broader look at how this style fits into the tattoo landscape, see the [Tatulogue styles guide](/blog/tattoo-styles-guide-2026).
+For a broader look at how this style fits into the tattoo landscape, see the [TATULOGUE styles guide](/blog/tattoo-styles-guide-2026).
 
 ---
 
@@ -85,7 +85,7 @@ Ask directly: *Do you have photos of healed watercolour work? Two years or older
 
 Also look at how they talk about the limitations. A good watercolour artist isn't going to oversell longevity. They'll probably lead with structure, mention touchup intervals, and flag which placement choices will fight against you. Someone who tells you watercolour holds just as well as trad is either misinformed or telling you what you want to hear.
 
-[Find artists who post healed watercolour work on Tatulogue](https://app.tatulogue.com).
+[Find artists who post healed watercolour work on TATULOGUE](https://app.tatulogue.com).
 
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Patch Notes 1.0.11: Your Feed, Your Inbox, Your Profile"
-description: "Patch notes for Tatulogue 1.0.11: infinite scroll, smoother Google sign-in, direct notification links, double-tap to like, NSFW tagging, new report options, @ mentions, profile grid swiping, bio links, and a real tablet layout."
+description: "Patch notes for TATULOGUE 1.0.11: infinite scroll, smoother Google sign-in, direct notification links, double-tap to like, NSFW tagging, new report options, @ mentions, profile grid swiping, bio links, and a real tablet layout."
 date: 2026-09-15
 author: Mark Dupuis
 category: updates
 tags: [patch-notes, updates, feed, notifications, profile]
 featured: true
 coverImage: "/images/blog/patch-notes-1-0-11.jpg"
-coverAlt: "Tatulogue Patch Notes 1.0.11 graphic on a dark background"
+coverAlt: "TATULOGUE Patch Notes 1.0.11 graphic on a dark background"
 readTime: 3
 ---
 
@@ -37,4 +37,4 @@ Your feed, your inbox, your profile: all got some love this round. Here's what c
 
 ---
 
-Got a bug to report or a feature you want to see next? [Send it our way](/contact), we read everything. And if you want more of what's actually shipping, not just marketing copy, [find us on Tatulogue](https://app.tatulogue.com).
+Got a bug to report or a feature you want to see next? [Send it our way](/contact), we read everything. And if you want more of what's actually shipping, not just marketing copy, [find us on TATULOGUE](https://app.tatulogue.com).

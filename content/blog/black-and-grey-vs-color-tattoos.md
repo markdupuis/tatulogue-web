@@ -102,7 +102,7 @@ Where they split is the refresh. Black and grey rarely needs intervention if it 
 
 The honest answer to black and grey vs color tattoos: there isn't a winner, there's a fit. Black and grey holds harder, reads on every skin tone, costs less in the chair, and asks less of you over time. Color hits harder fresh, suits the styles built around hue, and rewards you if you accept the maintenance and pick pigments your skin can actually hold. Choose the one the piece needs, not the one the fresh photo sold you.
 
-If you want to keep your eye sharp on what holds and what doesn't before you drop a deposit, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we track real healed work, honest style takes, and zero content-farm filler.
+If you want to keep your eye sharp on what holds and what doesn't before you drop a deposit, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) is where we track real healed work, honest style takes, and zero content-farm filler.
 
 ---
 

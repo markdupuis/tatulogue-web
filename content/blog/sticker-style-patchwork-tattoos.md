@@ -147,7 +147,7 @@ Plan the limb, not the next piece. Put anchors down first, leave gaps on purpose
 
 Flash is great for patchwork, custom is better for filling a tricky gap, and one artist versus many is a real trade-off between consistency and variety. Wear sunscreen. Then give the eight-year question an honest answer before you book.
 
-To see who is doing bold, readable work in the style you like, [browse artists by style on Tatulogue](https://app.tatulogue.com).
+To see who is doing bold, readable work in the style you like, [browse artists by style on TATULOGUE](https://app.tatulogue.com).
 
 ---
 

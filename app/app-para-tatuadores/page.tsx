@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: ES.ogTitle,
     description: ES.description,
     url: URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
     locale: 'es_MX',
     images: [{ url: `${SITE_URL}/images/bg-artists.jpg` }],
@@ -46,7 +46,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: ES.breadcrumb, item: URL },
     ],
   };

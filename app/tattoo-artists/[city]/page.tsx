@@ -53,10 +53,10 @@ function describe(c: CityRecord): string {
   // Longest wording first; use the first one that fits. Long town lists or
   // style names (Chicago's "black and grey") push the full form past the limit.
   const candidates = [
-    `${c.artists} verified tattoo artists in ${townList(c)} on Tatulogue (${countedMonth()}): ${top} and more. How to pick one, book, and what to know in ${c.stateName}.`,
-    `${c.artists} verified tattoo artists ${where} on Tatulogue: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
+    `${c.artists} verified tattoo artists in ${townList(c)} on TATULOGUE (${countedMonth()}): ${top} and more. How to pick one, book, and what to know in ${c.stateName}.`,
+    `${c.artists} verified tattoo artists ${where} on TATULOGUE: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
     `${c.artists} verified tattoo artists ${where}: ${top} and more. How to pick one, book, and ${c.stateName}’s rules.`,
-    `${c.artists} verified tattoo artists ${where}, ${c.state}, on Tatulogue. How to pick one, book, and ${c.stateName}’s rules.`,
+    `${c.artists} verified tattoo artists ${where}, ${c.state}, on TATULOGUE. How to pick one, book, and ${c.stateName}’s rules.`,
   ];
   return candidates.find(d => d.length <= MAX_DESCRIPTION) ?? candidates[candidates.length - 1];
 }
@@ -64,7 +64,7 @@ function describe(c: CityRecord): string {
 export function generateMetadata({ params }: { params: { city: string } }): Metadata {
   const c = getCity(params.city);
   if (!c) return {};
-  const title = `Tattoo Artists in ${c.city}, ${c.state}: Styles & Booking | Tatulogue`;
+  const title = `Tattoo Artists in ${c.city}, ${c.state}: Styles & Booking | TATULOGUE`;
   const description = describe(c);
   return {
     title,
@@ -74,7 +74,7 @@ export function generateMetadata({ params }: { params: { city: string } }): Meta
       title: `Tattoo artists in ${c.city}, ${c.stateName}`,
       description,
       url: cityUrl(c),
-      siteName: 'Tatulogue',
+      siteName: 'TATULOGUE',
       type: 'website',
     },
   };
@@ -156,7 +156,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <Link href={INDEX_PATH} className="hover:text-white">Tattoo artists by city</Link>
             <span className="mx-2">/</span>
@@ -178,7 +178,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
           </div>
           <p className="mt-3 text-sm text-white/45">
             Counted on <time dateTime={countedOnIso()}>{countedOnLong()}</time> from verified artist profiles in the
-            Tatulogue app.
+            TATULOGUE app.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -270,7 +270,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
             <li className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-5">
               <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">2. Search {c.city} in the app</p>
               <p className="text-white/65 text-sm leading-relaxed">
-                In Tatulogue, open Search and type &ldquo;{c.city}&rdquo;. To narrow it, open Advanced Filters, type{' '}
+                In TATULOGUE, open Search and type &ldquo;{c.city}&rdquo;. To narrow it, open Advanced Filters, type{' '}
                 {c.city} under Location, pick it from the list, then choose a Tattoo Style.
                 {neighbours ? <> Search {neighbours} the same way.</> : null} Already in town? &ldquo;Artists Near
                 Me&rdquo; uses your phone&apos;s location for that search only, with a radius you set.
@@ -280,7 +280,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
               <p className="text-[#F5AF19] text-sm font-semibold mb-1.5">3. Judge the work, not the follower count</p>
               <p className="text-white/65 text-sm leading-relaxed">
                 Go through each artist&apos;s Portfolio. Look for your style done more than once, clean lines, and healed
-                shots, not just fresh photos under ring lights. The &ldquo;Verified Artist&rdquo; badge means Tatulogue
+                shots, not just fresh photos under ring lights. The &ldquo;Verified Artist&rdquo; badge means TATULOGUE
                 checked their documents; it doesn&apos;t grade the art. Then run through{' '}
                 <Link href="/blog/how-to-vet-a-tattoo-artist" className={ACCENT}>
                   how to vet a tattoo artist
@@ -398,7 +398,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
           <section aria-labelledby="featured">
             <h2 id="featured" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
               Tattoo artists in {c.city}
-              {neighbours ? ' and next door' : ''} with a page on Tatulogue
+              {neighbours ? ' and next door' : ''} with a page on TATULOGUE
             </h2>
             <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
               Each one has a page with their styles, shop and town, and a way to see their work in the app. Busiest
@@ -482,7 +482,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
           </li>
         </ul>
         <p className="mt-6 text-xs text-white/40 max-w-3xl leading-relaxed">
-          How we count: verified artist profiles in the Tatulogue app whose shop is in {townList(c)}, as of{' '}
+          How we count: verified artist profiles in the TATULOGUE app whose shop is in {townList(c)}, as of{' '}
           {countedOnLong()}. Artists still waiting on verification aren&apos;t counted, though some may already show up
           in the app&apos;s search. Style tags are the artists&apos; own. Something off? Tell us on our{' '}
           <Link href="/contact" className="underline hover:text-white">

@@ -134,7 +134,7 @@ And know that the worst of it passes once the needle stops. The real work starts
 
 The pain is real, it's predictable, and it's temporary. A tattoo pain chart doesn't exist to talk you out of the ribs: it exists so you walk in knowing the ribs are a sit, the outer thigh is a breeze, and your tolerance is yours to learn. Nervous first-timer? Start somewhere padded, find out how you handle a needle, then build from there. The spot you love is worth the hour you sweat through.
 
-If you want more straight talk on placement, healing, and how work actually holds up over time, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we keep it honest: real collector experience, no content-farm filler.
+If you want more straight talk on placement, healing, and how work actually holds up over time, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) is where we keep it honest: real collector experience, no content-farm filler.
 
 ---
 

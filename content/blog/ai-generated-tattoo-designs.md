@@ -20,7 +20,7 @@ Someone walks into a consultation with a phone out, an AI generated tattoo desig
 
 That scene is playing out in shops more and more. The image looks finished, confident, even impressive at first glance. But a picture generated from a text prompt was never built for skin. It was built to look good on a screen for half a second before you scroll past it, and that's a completely different job than surviving twenty years on a forearm.
 
-This isn't an anti-technology rant. It's about understanding why an AI generated tattoo design and an actual tattoo are two different objects that happen to look similar in a thumbnail. It's also part of [why Tatulogue built this platform without VC money or AI shortcuts](/blog/tatulogue-no-vc-no-ai) in the first place: the craft doesn't need a generator standing in for the artist.
+This isn't an anti-technology rant. It's about understanding why an AI generated tattoo design and an actual tattoo are two different objects that happen to look similar in a thumbnail. It's also part of [why TATULOGUE built this platform without VC money or AI shortcuts](/blog/tatulogue-no-vc-no-ai) in the first place: the craft doesn't need a generator standing in for the artist.
 
 ---
 
@@ -82,7 +82,7 @@ If you're set on something highly specific, sketch it yourself even if you can't
 
 Here's the actual takeaway: an AI generated tattoo design is a mockup of a mockup, built by a system that has never seen a tattoo heal. It can spark an idea. It cannot replace the years an artist spent learning how ink actually behaves in skin. Bring the feeling, bring the references, let the person holding the machine do what they've trained to do.
 
-If you want more breakdowns like this dropped straight to you, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers exactly this kind of stuff: what's actually happening in tattoo culture, not just what shows up in your feed. And if you're new here, check out the [Tatulogue Kickstarter](https://tatulogue.com) to see what we're building for collectors and artists alike.
+If you want more breakdowns like this dropped straight to you, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) covers exactly this kind of stuff: what's actually happening in tattoo culture, not just what shows up in your feed. And if you're new here, check out the [TATULOGUE Kickstarter](https://tatulogue.com) to see what we're building for collectors and artists alike.
 
 ---
 

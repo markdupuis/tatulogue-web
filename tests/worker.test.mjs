@@ -180,7 +180,7 @@ test('/get/:code on desktop: the code, a QR code that reopens the same link on a
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('cache-control'), 'private, no-store');
   const html = await res.text();
-  assert.ok(html.includes(qrSvg('https://tatulogue.com/get/inkmaster?via=qr', 'QR code: scan with your phone to get the Tatulogue app')));
+  assert.ok(html.includes(qrSvg('https://tatulogue.com/get/inkmaster?via=qr', 'QR code: scan with your phone to get the TATULOGUE app')));
   assert.match(html, /<p class="code" id="code">inkmaster<\/p>/);
   assert.match(html, /data-code="inkmaster">Copy code</);
   assert.match(html, /Sign up with email \(not Google or Apple\) in the app or on the web, and put this code under &ldquo;Referred by&rdquo;/);
@@ -215,7 +215,7 @@ test('a code typed with capitals shows and sends on the code as stored', async (
 
 test('a code that is not an affiliate gets the invite page with no code to type', async () => {
   const html = await (await get('/get/nobody', UA.iphone)).text();
-  assert.match(html, /You’re invited to Tatulogue/);
+  assert.match(html, /You’re invited to TATULOGUE/);
   assert.doesNotMatch(html, /class="code"/);
   assert.doesNotMatch(html, /Referred by/);
   assert.match(html, />Continue to the App Store</);
@@ -230,11 +230,11 @@ test('if the lookup fails, the code from the link is shown in lower case', async
 test('an affiliate’s admin label is never shown; a display_name, if one is ever added, is', async () => {
   const plain = await (await get('/get/inkmaster', UA.iphone)).text();
   assert.doesNotMatch(plain, /Team outreach/);
-  assert.match(plain, /<h1>You’re invited to Tatulogue<\/h1>/);
+  assert.match(plain, /<h1>You’re invited to TATULOGUE<\/h1>/);
 
   answerLookup = affiliatesAnswer([{ code: 'inkmaster', name: 'Team outreach', display_name: 'Ink <Master> Studio' }]);
   const named = await (await get('/get/inkmaster', UA.iphone)).text();
-  assert.match(named, /<h1>Ink &lt;Master&gt; Studio invited you to Tatulogue<\/h1>/);
+  assert.match(named, /<h1>Ink &lt;Master&gt; Studio invited you to TATULOGUE<\/h1>/);
   assert.doesNotMatch(named, /Team outreach/);
 });
 
@@ -242,7 +242,7 @@ test('invite links get a link preview with the code, for crawlers that claim a p
   for (const ua of [CRAWLER.imessage, CRAWLER.whatsapp, CRAWLER.googlePhone]) {
     logged = [];
     const { tags, html } = await page('/get/inkmaster', ua);
-    assert.equal(tags['og:title'], 'You’re invited to Tatulogue');
+    assert.equal(tags['og:title'], 'You’re invited to TATULOGUE');
     assert.match(tags['og:description'], /with invite code inkmaster\./);
     assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
     assert.equal(clicks()[0].raw_payload.bot, true);
@@ -421,7 +421,7 @@ test('/app on desktop: QR page that encodes the same smart link, marked as a sca
   const res = await get('/app?src=hoodie', UA.desktop);
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=hoodie&via=qr', 'QR code: scan with your phone to get the Tatulogue app')));
+  assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=hoodie&via=qr', 'QR code: scan with your phone to get the TATULOGUE app')));
   assert.match(html, /utm_campaign=smart_link_hoodie/);
   // The web app credits a sign-up from this page's web link to this src.
   assert.match(html, /href="https:\/\/app\.tatulogue\.com\/\?[^"]*&amp;src=smart_link_hoodie"/);
@@ -514,9 +514,9 @@ test('a shared post link on desktop: its own QR page, and the scan counts under 
   assert.equal(res.headers.get('cache-control'), 'private, no-store');
   const html = await res.text();
   assert.match(html, /<h1>Someone shared a post with you<\/h1>/);
-  assert.match(html, /<title>A post shared with you on Tatulogue<\/title>/);
+  assert.match(html, /<title>A post shared with you on TATULOGUE<\/title>/);
   assert.match(html, /name="robots" content="noindex"/);
-  assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=share_post&via=qr', 'QR code: scan with your phone to get the Tatulogue app')));
+  assert.ok(html.includes(qrSvg('https://tatulogue.com/app?src=share_post&via=qr', 'QR code: scan with your phone to get the TATULOGUE app')));
   assert.match(html, /utm_campaign=smart_link_share_post/);
   // The id from the address is not echoed on the page.
   assert.doesNotMatch(html, /0a5405ad/);
@@ -590,12 +590,12 @@ const page = async (path, ua) => {
 test('a shared post link: branded card and general wording, in the first HTML, with no lookup', async () => {
   for (const ua of Object.values(CRAWLER)) {
     const { tags, head } = await page(POST, ua);
-    assert.equal(tags['og:title'], 'A post shared with you on Tatulogue');
-    assert.equal(tags['og:description'], 'See it on Tatulogue, the free app made for tattooers and tattoo culture. Get the app free, or join on the web.');
+    assert.equal(tags['og:title'], 'A post shared with you on TATULOGUE');
+    assert.equal(tags['og:description'], 'See it on TATULOGUE, the free app made for tattooers and tattoo culture. Get the app free, or join on the web.');
     assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
     assert.equal(tags['og:image:width'], '1200');
     assert.equal(tags['og:image:height'], '630');
-    assert.equal(tags['og:site_name'], 'Tatulogue');
+    assert.equal(tags['og:site_name'], 'TATULOGUE');
     assert.equal(tags['twitter:card'], 'summary_large_image');
     assert.equal(tags['twitter:image'], tags['og:image']);
     assert.equal(tags['twitter:title'], tags['og:title']);
@@ -644,13 +644,13 @@ test('phones are still redirected at once, with no preview lookup', async () => 
 test('a shared profile link shows the public avatar, name and bio', async () => {
   answerLookup = () => json([SAM]);
   const { tags, html } = await page('/@ink.by_sam', CRAWLER.whatsapp);
-  assert.equal(tags['og:title'], 'Sam Ink (@ink.by_sam) on Tatulogue');
+  assert.equal(tags['og:title'], 'Sam Ink (@ink.by_sam) on TATULOGUE');
   assert.equal(tags['og:description'], 'Fine line and blackwork. Books open.');
   assert.equal(tags['og:image'], AVATAR);
-  assert.equal(tags['og:image:alt'], 'Sam Ink on Tatulogue');
+  assert.equal(tags['og:image:alt'], 'Sam Ink on TATULOGUE');
   assert.equal(tags['og:image:width'], undefined);
   assert.equal(tags['twitter:card'], 'summary');
-  assert.match(html, /<title>Sam Ink \(@ink\.by_sam\) on Tatulogue<\/title>/);
+  assert.match(html, /<title>Sam Ink \(@ink\.by_sam\) on TATULOGUE<\/title>/);
   // Only the public profile view, only public fields, matched exactly.
   const [l] = lookups;
   const q = new URL(l.url);
@@ -673,8 +673,8 @@ test('a profile link looks the name up in lower case, also with %40 and a traili
 test('a profile with no display name, bio or avatar: handle, standard wording and the card', async () => {
   answerLookup = () => json([{ username: 'newbie', display_name: null, bio: '  ', avatar: null, user_type: 'canvas' }]);
   const { tags } = await page('/@newbie', CRAWLER.twitter);
-  assert.equal(tags['og:title'], '@newbie on Tatulogue');
-  assert.equal(tags['og:description'], 'On Tatulogue, the free app made for tattooers and tattoo culture.');
+  assert.equal(tags['og:title'], '@newbie on TATULOGUE');
+  assert.equal(tags['og:description'], 'On TATULOGUE, the free app made for tattooers and tattoo culture.');
   assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
   assert.equal(tags['twitter:card'], 'summary_large_image');
 });
@@ -682,12 +682,12 @@ test('a profile with no display name, bio or avatar: handle, standard wording an
 test('an artist with no bio gets the artist line', async () => {
   answerLookup = () => json([{ ...SAM, bio: null }]);
   const { tags } = await page('/@ink.by_sam', CRAWLER.whatsapp);
-  assert.equal(tags['og:description'], 'Tattoo artist on Tatulogue. See their work in the free app made for tattooers and tattoo culture.');
+  assert.equal(tags['og:description'], 'Tattoo artist on TATULOGUE. See their work in the free app made for tattooers and tattoo culture.');
 });
 
 test('an unknown username gets the general wording and never repeats the address', async () => {
   const { tags, html } = await page('/@made.up_name', CRAWLER.imessage);
-  assert.equal(tags['og:title'], 'A profile shared with you on Tatulogue');
+  assert.equal(tags['og:title'], 'A profile shared with you on TATULOGUE');
   assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
   assert.doesNotMatch(html, /made\.up_name/);
 });
@@ -707,7 +707,7 @@ test('only unsigned image files on media.tatulogue.com are shown; anything else 
     answerLookup = () => json([{ ...SAM, avatar }]);
     const { tags } = await page('/@ink.by_sam', CRAWLER.whatsapp);
     assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg', avatar);
-    assert.equal(tags['og:title'], 'Sam Ink (@ink.by_sam) on Tatulogue');
+    assert.equal(tags['og:title'], 'Sam Ink (@ink.by_sam) on TATULOGUE');
   }
 });
 
@@ -717,7 +717,7 @@ test('profile text is escaped and cut to one short line', async () => {
   const { tags, html } = await page('/@ink.by_sam', CRAWLER.whatsapp);
   assert.doesNotMatch(html, /<script>alert/);
   assert.doesNotMatch(html, /<b>Ink/);
-  assert.equal(tags['og:title'], 'Sam "the" <b>Ink</b> (@ink.by_sam) on Tatulogue');
+  assert.equal(tags['og:title'], 'Sam "the" <b>Ink</b> (@ink.by_sam) on TATULOGUE');
   assert.ok(tags['og:description'].length <= 160);
   assert.ok(tags['og:description'].endsWith('…'));
 });
@@ -726,7 +726,7 @@ test('a broken or failed profile lookup gets the general preview', async () => {
   for (const answer of [() => json({ oops: true }), () => new Response('not json', { status: 200 }), () => json(null), () => json({ message: 'down' }, 503), async () => { throw new Error('network'); }]) {
     answerLookup = answer;
     const { tags } = await page('/@ink.by_sam', CRAWLER.whatsapp);
-    assert.equal(tags['og:title'], 'A profile shared with you on Tatulogue');
+    assert.equal(tags['og:title'], 'A profile shared with you on TATULOGUE');
     assert.equal(tags['og:image'], 'https://tatulogue.com/images/share/share-card.jpg');
   }
 });
@@ -738,7 +738,7 @@ test('a slow lookup gives up after 1.5 seconds and serves the general preview', 
   const { tags } = await page('/@ink.by_sam', CRAWLER.whatsapp);
   const took = Date.now() - started;
   assert.ok(took >= 1400 && took < 3000, `${took} ms`);
-  assert.equal(tags['og:title'], 'A profile shared with you on Tatulogue');
+  assert.equal(tags['og:title'], 'A profile shared with you on TATULOGUE');
 });
 
 test('people on a computer get the same tags, and the page body is unchanged', async () => {
@@ -929,7 +929,7 @@ test('switch on: /app on any iPhone or iPad leads with the web app, the App Stor
     assert.equal(res.headers.get('cache-control'), 'private, no-store');
     const html = await res.text();
     assert.match(html, /<html lang="en">/);
-    assert.match(html, /<h1>Join Tatulogue free<\/h1>/);
+    assert.match(html, /<h1>Join TATULOGUE free<\/h1>/);
     assert.match(html, />Join free on the web &rarr;<\/a>/);
     assert.match(html, />Or get the iPhone app on the App Store<\/a>/);
     assert.ok(html.indexOf('id="web"') < html.indexOf('id="store"'), 'the web app comes first');
@@ -959,7 +959,7 @@ test('switch on: an App Store badge on a Spanish page gives the page in Spanish,
   const res = await getOn('/app?src=blog_banner_es&cc=mx', UA.iphone);
   const html = await res.text();
   assert.match(html, /<html lang="es-MX">/);
-  assert.match(html, /<h1>Únete gratis a Tatulogue<\/h1>/);
+  assert.match(html, /<h1>Únete gratis a TATULOGUE<\/h1>/);
   assert.match(html, />Únete gratis en la web &rarr;<\/a>/);
   assert.match(html, />O descarga la app para iPhone en el App Store<\/a>/);
   assert.equal(new URL(hrefOf(html, 'web')).searchParams.get('src'), 'smart_link_blog_banner_es');

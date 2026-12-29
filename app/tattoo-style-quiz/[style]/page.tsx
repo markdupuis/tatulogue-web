@@ -44,7 +44,7 @@ export function generateMetadata({ params }: { params: { style: string } }): Met
       title: meta.ogTitle,
       description: meta.description,
       url: meta.url,
-      siteName: 'Tatulogue',
+      siteName: 'TATULOGUE',
       type: 'website',
       images: [{ url: meta.image, ...SHARE_CARD, alt: meta.imageAlt }],
     },
@@ -62,7 +62,7 @@ function breadcrumbSchema(slug: string, name: string) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Tattoo style quiz', item: QUIZ_URL },
       { '@type': 'ListItem', position: 3, name, item: `${QUIZ_URL}/${slug}` },
     ],
@@ -98,7 +98,7 @@ export default function QuizResultPage({ params }: { params: { style: string } }
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <Link href={QUIZ_PATH} className="hover:text-white">Tattoo style quiz</Link>
             <span className="mx-2">/</span>
@@ -131,7 +131,7 @@ export default function QuizResultPage({ params }: { params: { style: string } }
           </h2>
           <div className="space-y-4 text-white/65 leading-relaxed">
             <p>
-              {s.artists} of the {STYLE_TOTALS.verified_artists} verified artists in the Tatulogue app tag{' '}
+              {s.artists} of the {STYLE_TOTALS.verified_artists} verified artists in the TATULOGUE app tag{' '}
               {copy.inSentence} (counted <time dateTime={stylesCountedOnIso()}>{stylesCountedOnLong()}</time>). Our{' '}
               <Link href={stylePath(s)} className={`${ACCENT} font-semibold`}>
                 {copy.display} page
@@ -139,7 +139,7 @@ export default function QuizResultPage({ params }: { params: { style: string } }
               covers what the style is, how it holds up and what to ask before you book.
             </p>
             <p>
-              In Tatulogue, open Search, then Advanced Filters, and choose &ldquo;{s.name}&rdquo; under Tattoo Style. Add
+              In TATULOGUE, open Search, then Advanced Filters, and choose &ldquo;{s.name}&rdquo; under Tattoo Style. Add
               your city, go through each artist&apos;s Portfolio for healed work, and use the Message button on their profile
               to ask about your piece.
             </p>

@@ -172,7 +172,7 @@ Tipping a tattoo artist is a gesture, and the artists who spoke on the record tr
 
 If you are heading to your first session, our [first tattoo guide](/blog/first-tattoo-guide) covers the rest of the checklist. Decide your number before you walk in. Bring cash if you can, and ask the shop how it handles tips. Tell your artist if something is off before you leave the chair.
 
-And if you are still choosing who to book, you can browse artists by style on [Tatulogue](https://app.tatulogue.com).
+And if you are still choosing who to book, you can browse artists by style on [TATULOGUE](https://app.tatulogue.com).
 
 ---
 

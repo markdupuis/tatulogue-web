@@ -1,13 +1,13 @@
 ---
 title: "Patch Notes 1.0.12: Bug Fixes and Improvements"
-description: "Patch notes for Tatulogue 1.0.12: a photo upload crash fix, NSFW tagging that saves, Google sign-in fixes, tag search, smoother liking, feed scrolling, bio links, and more."
+description: "Patch notes for TATULOGUE 1.0.12: a photo upload crash fix, NSFW tagging that saves, Google sign-in fixes, tag search, smoother liking, feed scrolling, bio links, and more."
 date: 2026-09-18
 author: Mark Dupuis
 category: updates
 tags: [patch-notes, updates, bug-fixes, feed, profile]
 featured: true
 coverImage: "/images/blog/patch-notes-1-0-12.jpg"
-coverAlt: "Tatulogue Patch Notes 1.0.12 graphic on a dark background"
+coverAlt: "TATULOGUE Patch Notes 1.0.12 graphic on a dark background"
 readTime: 2
 ---
 
@@ -37,4 +37,4 @@ Release 1.0.12 is all about the small things that get in your way. Here's what c
 
 ---
 
-Got a bug to report or a feature you want to see next? [Send it our way](/contact), we read everything. And if you want to see it in action, [find us on Tatulogue](https://app.tatulogue.com).
+Got a bug to report or a feature you want to see next? [Send it our way](/contact), we read everything. And if you want to see it in action, [find us on TATULOGUE](https://app.tatulogue.com).

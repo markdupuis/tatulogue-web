@@ -489,7 +489,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               </div>
               <h2 className="font-display font-black text-3xl sm:text-5xl tracking-[-0.03em] leading-[0.95]">Want in on the business?</h2>
               <p className="mt-5 text-white/55">
-                Interested in investing in Tatulogue? Tell us a little about you and we&apos;ll be in touch.
+                Interested in investing in TATULOGUE? Tell us a little about you and we&apos;ll be in touch.
               </p>
             </div>
 
@@ -576,7 +576,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
               <a href="/terms" className="hover:text-white transition-colors">Terms</a>
             </nav>
           </div>
-          <p className="mt-10 text-xs text-white/30">© 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.</p>
+          <p className="mt-10 text-xs text-white/30">© 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.</p>
         </div>
       </footer>
 

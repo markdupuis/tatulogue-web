@@ -13,7 +13,7 @@ const SECTION_DIRS: Record<Section, string> = {
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const SITE_TITLE_SUFFIX = ' | Tatulogue';
+const SITE_TITLE_SUFFIX = ' | TATULOGUE';
 const MAX_TITLE_WITH_SUFFIX = 60;
 
 export interface PostMeta {
@@ -95,7 +95,7 @@ function buildMeta(slug: string, section: Section, data: Record<string, unknown>
     date: toIso(data.date) ?? new Date().toISOString(),
     dateModified: toIso(data.dateModified),
     noindexAfterDays: data.noindexAfterDays as number | undefined,
-    author: (data.author as string) ?? 'Tatulogue Team',
+    author: (data.author as string) ?? 'TATULOGUE Team',
     category: ((data.category as PostMeta['category']) ?? 'education'),
     tags: (data.tags as string[]) ?? [],
     coverImage: data.coverImage as string | undefined,
@@ -179,7 +179,7 @@ export function wasUpdated(meta: PostMeta): boolean {
 
 // Title tag: use seoTitle when set, and keep the brand suffix only while the
 // whole thing fits in 60 characters. Posts without a seoTitle keep their
-// previous "<title> | Tatulogue" behavior.
+// previous "<title> | TATULOGUE" behavior.
 export function metaTitle(meta: PostMeta): string {
   if (!meta.seoTitle) return `${meta.title}${SITE_TITLE_SUFFIX}`;
   const withSuffix = `${meta.seoTitle}${SITE_TITLE_SUFFIX}`;
@@ -191,5 +191,5 @@ export const CATEGORY_LABELS: Record<string, string> = {
   spotlight: 'Artist Spotlight',
   trends: 'Trends',
   updates: 'Updates',
-  about: 'About Tatulogue',
+  about: 'About TATULOGUE',
 };

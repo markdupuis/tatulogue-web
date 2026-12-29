@@ -276,7 +276,7 @@ function desktopPage({ title, intro, qrLink, webHref, docTitle = title, head = '
       <a class="web" href="${escapeHtml(webHref)}">Join free on the web &rarr;</a>
     </div>
     <div class="qr">
-      <div class="code">${qrSvg(qrLink, 'QR code: scan with your phone to get the Tatulogue app')}</div>
+      <div class="code">${qrSvg(qrLink, 'QR code: scan with your phone to get the TATULOGUE app')}</div>
       <p>Point your phone&rsquo;s camera here</p>
     </div>
   </main>
@@ -330,17 +330,17 @@ const spanishLink = (url) => ['mx', 'es'].includes((url.searchParams.get('cc') |
 const IPHONE_TEXT = {
   en: {
     lang: 'en',
-    title: 'Join Tatulogue free',
+    title: 'Join TATULOGUE free',
     intro: 'Made for tattooers and tattoo culture. Sign up on the web in a minute, right in your browser.',
-    shared: 'It\u2019s on Tatulogue, made for tattooers and tattoo culture. Sign up free on the web in a minute, right in your browser.',
+    shared: 'It\u2019s on TATULOGUE, made for tattooers and tattoo culture. Sign up free on the web in a minute, right in your browser.',
     web: 'Join free on the web',
     store: 'Or get the iPhone app on the App Store',
   },
   es: {
     lang: 'es-MX',
-    title: '\u00danete gratis a Tatulogue',
+    title: '\u00danete gratis a TATULOGUE',
     intro: 'Hecha para tatuadores y amantes del tatuaje. Reg\u00edstrate en la web en un minuto, desde tu navegador.',
-    shared: 'Est\u00e1 en Tatulogue, hecha para tatuadores y amantes del tatuaje. Reg\u00edstrate gratis en la web en un minuto, desde tu navegador.',
+    shared: 'Est\u00e1 en TATULOGUE, hecha para tatuadores y amantes del tatuaje. Reg\u00edstrate gratis en la web en un minuto, desde tu navegador.',
     web: '\u00danete gratis en la web',
     store: 'O descarga la app para iPhone en el App Store',
   },
@@ -404,7 +404,7 @@ function iphonePage({ url, src, title }) {
 // has been counted under its src. &store=android does the same for Google
 // Play, with the smart link's utm-only referrer.
 const APP_PAGE = {
-  title: 'Get Tatulogue on your phone',
+  title: 'Get TATULOGUE on your phone',
   intro: 'Scan the code with your phone to get the free app, made for tattooers and tattoo culture. Or join right here on the web.',
 };
 
@@ -433,7 +433,7 @@ const SHARE_CARD = {
   path: '/images/share/share-card.jpg',
   width: 1200,
   height: 630,
-  alt: 'Tatulogue, the free app made for tattooers and tattoo culture',
+  alt: 'TATULOGUE, the free app made for tattooers and tattoo culture',
 };
 
 const APP_LINE = 'the free app made for tattooers and tattoo culture';
@@ -503,13 +503,13 @@ async function profilePreview(username) {
   const name = oneLine(user.display_name, 60);
   const fallbackDescription =
     user.user_type === 'artist'
-      ? `Tattoo artist on Tatulogue. See their work in ${APP_LINE}.`
-      : `On Tatulogue, ${APP_LINE}.`;
+      ? `Tattoo artist on TATULOGUE. See their work in ${APP_LINE}.`
+      : `On TATULOGUE, ${APP_LINE}.`;
   return {
-    title: name && name !== handle ? `${name} (${handle}) on Tatulogue` : `${handle} on Tatulogue`,
+    title: name && name !== handle ? `${name} (${handle}) on TATULOGUE` : `${handle} on TATULOGUE`,
     description: oneLine(user.bio, 160) || fallbackDescription,
     image: publicImage(user.avatar),
-    imageAlt: `${name || handle} on Tatulogue`,
+    imageAlt: `${name || handle} on TATULOGUE`,
     // An avatar is a small square: a thumbnail card suits it better.
     card: 'summary',
   };
@@ -526,7 +526,7 @@ export function previewTags(preview, url) {
   const tags = [
     ['name', 'description', preview.description],
     ['property', 'og:type', 'website'],
-    ['property', 'og:site_name', 'Tatulogue'],
+    ['property', 'og:site_name', 'TATULOGUE'],
     ['property', 'og:title', preview.title],
     ['property', 'og:description', preview.description],
     ['property', 'og:image', image.url],
@@ -551,11 +551,11 @@ const SHARED_LINKS = [
     src: 'share_post',
     page: {
       title: 'Someone shared a post with you',
-      intro: 'It\u2019s on Tatulogue, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
+      intro: 'It\u2019s on TATULOGUE, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
     },
     fallback: {
-      title: 'A post shared with you on Tatulogue',
-      description: `See it on Tatulogue, ${APP_LINE}. Get the app free, or join on the web.`,
+      title: 'A post shared with you on TATULOGUE',
+      description: `See it on TATULOGUE, ${APP_LINE}. Get the app free, or join on the web.`,
     },
     // No lookup: posts can't be read without signing in, so a post link always
     // gets the branded card and this wording.
@@ -567,11 +567,11 @@ const SHARED_LINKS = [
     src: 'share_profile',
     page: {
       title: 'Someone shared a profile with you',
-      intro: 'It\u2019s on Tatulogue, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
+      intro: 'It\u2019s on TATULOGUE, the free app made for tattooers and tattoo culture. Scan the code with your phone to get the app, or join right here on the web.',
     },
     fallback: {
-      title: 'A profile shared with you on Tatulogue',
-      description: `See it on Tatulogue, ${APP_LINE}. Get the app free, or join on the web.`,
+      title: 'A profile shared with you on TATULOGUE',
+      description: `See it on TATULOGUE, ${APP_LINE}. Get the app free, or join on the web.`,
     },
     lookup: (pathname) => profilePreview(pathname.replace(/^\/(?:@|%40)/i, '').replace(/\/$/, '')),
   },
@@ -671,7 +671,7 @@ function sharePage(url, src, page, preview) {
 // shop the visitor knows (several shop codes carry a team member's first
 // name, others say "Team outreach" or "Merch"), so it is never shown. If a
 // display_name column is ever added to affiliates, the page shows it as
-// "<display_name> invited you to Tatulogue"; until then the code itself is
+// "<display_name> invited you to TATULOGUE"; until then the code itself is
 // what tells the visitor whose invite it is.
 //
 // The store buttons go through /get/<code>/store?to=ios|android, which counts
@@ -701,15 +701,15 @@ export async function inviteFor(rawCode) {
 }
 
 const inviteTitle = (invite) =>
-  invite.inviter ? `${invite.inviter} invited you to Tatulogue` : 'You’re invited to Tatulogue';
+  invite.inviter ? `${invite.inviter} invited you to TATULOGUE` : 'You’re invited to TATULOGUE';
 
 function invitePreview(invite) {
   return {
     title: inviteTitle(invite),
     description:
       invite.known === false
-        ? `Join Tatulogue, ${INVITE_LINE}. Get the app free, or join on the web.`
-        : `Join Tatulogue, ${INVITE_LINE}, with invite code ${invite.code}. Get the app free, or join on the web.`,
+        ? `Join TATULOGUE, ${INVITE_LINE}. Get the app free, or join on the web.`
+        : `Join TATULOGUE, ${INVITE_LINE}, with invite code ${invite.code}. Get the app free, or join on the web.`,
   };
 }
 
@@ -780,7 +780,7 @@ export function invitePage({ invite, platform, url, via, webFirst = IPHONE_WEB_F
   const qr = phone
     ? ''
     : `<div class="qr">
-      <div class="qrcode">${qrSvg(`${url.origin}/get/${invite.code}?via=qr`, 'QR code: scan with your phone to get the Tatulogue app')}</div>
+      <div class="qrcode">${qrSvg(`${url.origin}/get/${invite.code}?via=qr`, 'QR code: scan with your phone to get the TATULOGUE app')}</div>
       <p>Point your phone&rsquo;s camera here</p>
     </div>`;
 

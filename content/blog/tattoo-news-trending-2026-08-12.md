@@ -51,8 +51,8 @@ Nico Winter, a tattoo artist in Ottawa, posted a video asking if anyone wanted t
 
 ---
 
-Want stories like this in your inbox as they trend? Sign up for the [Tatulogue newsletter](https://tatulogue.com): same no-hype approach to what's actually moving in tattoo culture, covered in [our trends breakdowns](/blog/tattoo-trends-2026) too.
+Want stories like this in your inbox as they trend? Sign up for the [TATULOGUE newsletter](https://tatulogue.com): same no-hype approach to what's actually moving in tattoo culture, covered in [our trends breakdowns](/blog/tattoo-trends-2026) too.
 
 ---
 
-**Disclaimer:** This roundup summarizes publicly reported and publicly posted information as of the publish date, with sources linked inline. Details on ongoing stories may change after publication. Tatulogue is reporting what's circulating and cited, not confirming or endorsing any claims made by the parties involved.
+**Disclaimer:** This roundup summarizes publicly reported and publicly posted information as of the publish date, with sources linked inline. Details on ongoing stories may change after publication. TATULOGUE is reporting what's circulating and cited, not confirming or endorsing any claims made by the parties involved.

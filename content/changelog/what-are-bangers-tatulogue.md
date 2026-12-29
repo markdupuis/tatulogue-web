@@ -1,23 +1,23 @@
 ---
-title: "What Are Bangers? Tatulogue's Short-Form Video Feed"
-description: "Tatulogue has a dedicated space for short-form video called Bangers. Here's what it is and why it exists."
+title: "What Are Bangers? TATULOGUE's Short-Form Video Feed"
+description: "TATULOGUE has a dedicated space for short-form video called Bangers. Here's what it is and why it exists."
 date: 2026-08-25
 author: Mark Dupuis
 category: updates
 tags: [tatulogue, bangers, short-form-video, app-features, tattoo-artists]
 featured: false
 coverImage: "/images/blog/what-are-bangers-tatulogue.jpg"
-coverAlt: "Tatulogue brand graphic reading Introducing Bangers"
+coverAlt: "TATULOGUE brand graphic reading Introducing Bangers"
 readTime: 3
 ---
 
-Short-form video is where a lot of tattoo culture already lives: process clips, timelapses, shop life, whatever an artist or collector wants to put out there. Tatulogue has a dedicated space for it. We call it Bangers.
+Short-form video is where a lot of tattoo culture already lives: process clips, timelapses, shop life, whatever an artist or collector wants to put out there. TATULOGUE has a dedicated space for it. We call it Bangers.
 
 ---
 
 ## What Bangers Is
 
-Bangers is Tatulogue's short-form video feed, built specifically for tattoo content. Instead of video getting mixed into a general feed alongside photos and text posts, Bangers gives it its own space, so artists and content creators have somewhere built for exactly that format.
+Bangers is TATULOGUE's short-form video feed, built specifically for tattoo content. Instead of video getting mixed into a general feed alongside photos and text posts, Bangers gives it its own space, so artists and content creators have somewhere built for exactly that format.
 
 ![A tattoo artist filming a tattoo session with a video camera set up in studio](/images/blog/tattoo-video-filming-process.jpg)
 

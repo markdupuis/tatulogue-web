@@ -49,7 +49,7 @@ const ES = {
     spotlight: 'Artistas',
     trends: 'Tendencias',
     updates: 'Novedades',
-    about: 'Sobre Tatulogue',
+    about: 'Sobre TATULOGUE',
   } as Record<string, string>,
   articles: 'ARTÍCULOS',
   readTime: (n: number) => `${n} min de lectura`,
@@ -61,7 +61,7 @@ const ES = {
   related: 'Más artículos',
   ctaHeading: '¿Buscas a tu próximo tatuador?',
   ctaBody:
-    'Busca tatuadores por estilo y ubicación, mira su trabajo y guarda tus ideas en Tatulogue. Gratis en iPhone y Android, y la app está en español.',
+    'Busca tatuadores por estilo y ubicación, mira su trabajo y guarda tus ideas en TATULOGUE. Gratis en iPhone y Android, y la app está en español.',
   cta: {
     downloadOn: 'Descárgala en el',
     getItOn: 'Disponible en',
@@ -140,9 +140,9 @@ export default function PostPage({ post }: { post: Post }) {
       : { '@type': 'Organization', name: post.author, url: SITE_URL },
     publisher: {
       '@type': 'Organization',
-      name: 'Tatulogue',
+      name: 'TATULOGUE',
       url: SITE_URL,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.svg` },
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/qr-logo.png` },
     },
     datePublished: post.date,
     dateModified: lastModifiedIso(post),
@@ -305,13 +305,13 @@ export default function PostPage({ post }: { post: Post }) {
             tag={{ medium: isChangelog ? 'changelog' : 'blog', campaign: 'post_end_cta', content: post.slug }}
             src={pageSrc}
             placement={isChangelog ? 'changelog_end' : 'post_end'}
-            heading={isChangelog ? 'Get the latest Tatulogue' : es ? ES.ctaHeading : 'Ready to find your next tattoo artist?'}
+            heading={isChangelog ? 'Get the latest TATULOGUE' : es ? ES.ctaHeading : 'Ready to find your next tattoo artist?'}
             body={
               isChangelog
                 ? 'Update or install the free app on iPhone and Android, or join on the web.'
                 : es
                   ? ES.ctaBody
-                  : 'Discover artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android.'
+                  : 'Discover artists by style and location, browse portfolios, and save the work you like on TATULOGUE. Free on iPhone and Android.'
             }
             {...(es ? { labels: ES.cta, webLabel: ES.webLabel, appStoreCountry: 'mx' } : {})}
           />

@@ -4,7 +4,7 @@ seoTitle: "Charging for Tattoo Draw Time: Design Fees Explained"
 description: "Charging for tattoo draw time, done right: how shops bill drawing through deposits or design fees, what real shop policies say, and how to explain it."
 date: 2026-12-13
 dateModified: 2026-12-13
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [tattoo-pricing, tattoo-design-fee, tattoo-deposits, tattoo-artists, custom-tattoo]
 featured: false
@@ -116,7 +116,7 @@ If you're the client, this is your checklist too. Ask what the deposit covers an
 
 Drawing is real work, and charging for it is normal. Deposit, design fee or folded into the hour, they all work, as long as the client knows before they pay. Write down the amount, what it comes off, the cancel rule, the revision limit and who owns the drawing.
 
-Then make it easy to find. On Tatulogue, artists set how clients book them right on their profile (DM, email, or a link to your booking site), so the policy is one tap from your portfolio. Collectors use Artists Near Me to find tattooers by style. It's free. <a href="https://tatulogue.com/app?src=blog_draw_time" data-app-cta="post_inline">Get the Tatulogue app</a> and set up your artist profile.
+Then make it easy to find. On TATULOGUE, artists set how clients book them right on their profile (DM, email, or a link to your booking site), so the policy is one tap from your portfolio. Collectors use Artists Near Me to find tattooers by style. It's free. <a href="https://tatulogue.com/app?src=blog_draw_time" data-app-cta="post_inline">Get the TATULOGUE app</a> and set up your artist profile.
 
 ---
 

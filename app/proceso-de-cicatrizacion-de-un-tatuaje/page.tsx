@@ -35,7 +35,7 @@ const SRC = 'es_cicatrizacion_tatuaje_mx';
 const APP_HREF = `/app?src=${SRC}&cc=mx`;
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
-const TITLE = 'Proceso de cicatrización de un tatuaje día por día | Tatulogue';
+const TITLE = 'Proceso de cicatrización de un tatuaje día por día | TATULOGUE';
 const DESCRIPTION =
   'Gratis: elige el día que te tatuaste y ve qué es normal, qué hacer, qué evitar y cuándo ir al médico, día por día. Con fuentes de Mayo Clinic, la FDA, KidsHealth, la Secretaría de Salud del Edomex y más.';
 
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     title: 'Cicatrización de un tatuaje: qué es normal en tu día',
     description: DESCRIPTION,
     url: HEAL_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
     locale: 'es_MX',
   },
@@ -67,7 +67,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Proceso de cicatrización de un tatuaje', item: HEAL_URL },
     ],
   };
@@ -85,7 +85,7 @@ function pageSchema() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' },
     dateModified: READ_ON,
     inLanguage: 'es-MX',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
     citation: citedSources().map(id => ({
       '@type': 'WebPage',
       name: SOURCES[id].title,
@@ -136,7 +136,7 @@ export default function ProcesoDeCicatrizacionPage() {
           />
           <div className="relative max-w-5xl mx-auto px-6">
             <nav aria-label="Ruta" className="mb-6 text-xs text-white/45">
-              <Link href="/" className="hover:text-white">Tatulogue</Link>
+              <Link href="/" className="hover:text-white">TATULOGUE</Link>
               <span className="mx-2">/</span>
               <span className="text-white/70">Proceso de cicatrización de un tatuaje</span>
             </nav>
@@ -297,7 +297,7 @@ export default function ProcesoDeCicatrizacionPage() {
             </h2>
             <div className="space-y-4 text-white/65 leading-relaxed">
               <p>
-                En Tatulogue buscas tatuadores por estilo y ubicación y ves su trabajo. La
+                En TATULOGUE buscas tatuadores por estilo y ubicación y ves su trabajo. La
                 app es gratis y está en español. La comunidad en México apenas empieza, así que si tu tatuador todavía
                 no está, pásale{' '}
                 <Link href="/app-para-tatuadores" className={ACCENT}>
@@ -319,7 +319,7 @@ export default function ProcesoDeCicatrizacionPage() {
               </p>
               <p>
                 <a href={APP_HREF} data-app-cta="es_cicatrizacion_buscar" className={`${ACCENT} font-semibold`}>
-                  Busca a tu tatuador en la app de Tatulogue &rarr;
+                  Busca a tu tatuador en la app de TATULOGUE &rarr;
                 </a>
               </p>
             </div>
@@ -386,7 +386,7 @@ export default function ProcesoDeCicatrizacionPage() {
               webHref={web}
               webLabel="Únete gratis en la web"
               heading={<>¿Ya está sanando? Busca a tu próximo tatuador.</>}
-              body="Busca tatuadores por estilo y ubicación y mira su trabajo en Tatulogue. Gratis en iPhone y Android, y la app está en español."
+              body="Busca tatuadores por estilo y ubicación y mira su trabajo en TATULOGUE. Gratis en iPhone y Android, y la app está en español."
             />
           </div>
         </section>

@@ -116,7 +116,7 @@ Trad isn't the safe choice because it's boring. It's the safe choice because it 
 
 Two things to take with you. One, if you want a piece that holds, trad and neo trad are the smartest bets on skin, full stop. Two, vet on healed work and flash, not fresh booking photos.
 
-If you're building a collection and want honest takes on what holds and what doesn't, no content-farm filler, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we track the real stuff. Bold always holds. Now go find someone who can prove it on you.
+If you're building a collection and want honest takes on what holds and what doesn't, no content-farm filler, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) is where we track the real stuff. Bold always holds. Now go find someone who can prove it on you.
 
 ---
 

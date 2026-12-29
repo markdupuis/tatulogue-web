@@ -137,7 +137,7 @@ Knowing the style is step one. Finding someone who works in it, not someone who'
 
 Ask for style-specific work, healed. [Certified Tattoo Studios' longevity guide](https://certifiedtattoo.com/blog/fine-line-tattoos-tips-for-longevity) says a top artist will happily show healed tattoos, because that's what reveals how a piece lasts. Fresh photos only show day one. Our guide on [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) covers red flags in more detail. When the quote comes back, our [tattoo cost calculator](/tattoo-cost-calculator) gives you a range to compare it with.
 
-Browse artists by style and location on [Tatulogue](https://app.tatulogue.com), and look for the healed portfolio work, not just the fresh shots.
+Browse artists by style and location on [TATULOGUE](https://app.tatulogue.com), and look for the healed portfolio work, not just the fresh shots.
 
 ---
 

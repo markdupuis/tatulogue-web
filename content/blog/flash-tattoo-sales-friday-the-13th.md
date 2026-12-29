@@ -172,7 +172,7 @@ The [FDA](https://www.fda.gov/cosmetics/cosmetic-products/tattoos-permanent-make
 
 Friday the 13th flash is a real deal when it matches what you want: small, simple, already drawn, from an artist whose work you like. Do the math on the tip, ask about size and placement rules, and expect a wait.
 
-Skip it for custom work, a big piece or fussy placement. Book a regular appointment for those, where the artist has time to draw for you and you are not one of hundreds in the queue. Check each shop's own page for 2026 details, since policies change year to year. To find an artist whose style fits, browse artists by style on [Tatulogue](https://app.tatulogue.com).
+Skip it for custom work, a big piece or fussy placement. Book a regular appointment for those, where the artist has time to draw for you and you are not one of hundreds in the queue. Check each shop's own page for 2026 details, since policies change year to year. To find an artist whose style fits, browse artists by style on [TATULOGUE](https://app.tatulogue.com).
 
 ---
 

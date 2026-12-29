@@ -24,7 +24,7 @@ import StyleQuiz from './StyleQuiz';
 const SRC = QUIZ_SRC;
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
-const TITLE = 'Which Tattoo Style Suits You? Free 7-Question Quiz | Tatulogue';
+const TITLE = 'Which Tattoo Style Suits You? Free 7-Question Quiz | TATULOGUE';
 const DESCRIPTION = `Seven quick questions about lines, colour, size and vibe, and you get the tattoo style that fits you, with what it is and how to find an artist who does it. Free, no sign-up, no AI.`;
 
 export const metadata: Metadata = {
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     title: 'Which tattoo style suits you? Take the quiz',
     description: DESCRIPTION,
     url: QUIZ_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
-    images: [{ url: `${SITE_URL}${QUIZ_SHARE_IMAGE}`, ...SHARE_CARD, alt: 'Which tattoo style suits you? A free quiz from Tatulogue' }],
+    images: [{ url: `${SITE_URL}${QUIZ_SHARE_IMAGE}`, ...SHARE_CARD, alt: 'Which tattoo style suits you? A free quiz from TATULOGUE' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -52,7 +52,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Tattoo style quiz', item: QUIZ_URL },
     ],
   };
@@ -69,7 +69,7 @@ function pageSchema() {
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
   };
 }
 
@@ -96,7 +96,7 @@ export default function TattooStyleQuizPage() {
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <span className="text-white/70">Tattoo style quiz</span>
           </nav>
@@ -122,7 +122,7 @@ export default function TattooStyleQuizPage() {
             The {styles.length} styles you can get
           </h2>
           <p className="text-white/65 leading-relaxed max-w-3xl mb-6">
-            Each result is a style with its own page on Tatulogue: what it is, how it holds up, what to ask an artist,
+            Each result is a style with its own page on TATULOGUE: what it is, how it holds up, what to ask an artist,
             and how many verified artists in the app do it.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -166,7 +166,7 @@ export default function TattooStyleQuizPage() {
             </p>
             <p>
               <a href={appHref} data-app-cta="tool_quiz_find" className={`${ACCENT} font-semibold`}>
-                Find artists by style in the Tatulogue app &rarr;
+                Find artists by style in the TATULOGUE app &rarr;
               </a>
             </p>
           </div>

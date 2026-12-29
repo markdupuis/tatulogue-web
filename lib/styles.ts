@@ -211,7 +211,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'black and grey',
     alsoCalled: ['black and gray', 'black and grey realism'],
     lead:
-      'Black and grey is the most tagged style on Tatulogue: 72 of the 119 verified artists in the app list it. Here is what it is, what to ask before you book, and how to find someone who does it well.',
+      'Black and grey is the most tagged style on TATULOGUE: 72 of the 119 verified artists in the app list it. Here is what it is, what to ask before you book, and how to find someone who does it well.',
     whatItIs: [
       {
         text:
@@ -225,7 +225,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'It isn’t one look. On Tatulogue, the artists who tag black and grey most often also tag realism (32) and illustrative (32), then neo traditional (21), so you’ll find soft photo-style shading and bolder drawn work under the same tag.',
+          'It isn’t one look. On TATULOGUE, the artists who tag black and grey most often also tag realism (32) and illustrative (32), then neo traditional (21), so you’ll find soft photo-style shading and bolder drawn work under the same tag.',
       },
     ],
     aging: [
@@ -254,7 +254,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'illustrative',
     alsoCalled: ['illustration tattoo', 'etching style', 'engraving style'],
     lead:
-      'Illustrative is the second most tagged style on Tatulogue: 59 of the 119 verified artists list it. It is the tattoo that looks drawn, not photographed. Here is what that means and how to pick an artist.',
+      'Illustrative is the second most tagged style on TATULOGUE: 59 of the 119 verified artists list it. It is the tattoo that looks drawn, not photographed. Here is what that means and how to pick an artist.',
     whatItIs: [
       {
         text:
@@ -268,7 +268,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'It overlaps with almost everything. On Tatulogue, illustrative artists most often also tag black and grey (32), neo traditional (28) and traditional (21), so ask each artist which way their illustrative work leans.',
+          'It overlaps with almost everything. On TATULOGUE, illustrative artists most often also tag black and grey (32), neo traditional (28) and traditional (21), so ask each artist which way their illustrative work leans.',
       },
     ],
     aging: [
@@ -291,7 +291,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'neo traditional',
     alsoCalled: ['neo-traditional', 'neo trad'],
     lead:
-      '43 of the 119 verified artists on Tatulogue tag neo traditional, level with traditional itself. It keeps the bold outline of old school work and adds richer color, shading and detail inside it.',
+      '43 of the 119 verified artists on TATULOGUE tag neo traditional, level with traditional itself. It keeps the bold outline of old school work and adds richer color, shading and detail inside it.',
     whatItIs: [
       {
         text:
@@ -305,7 +305,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'On Tatulogue, neo traditional artists most often also tag illustrative (28), traditional (22) and black and grey (21).',
+          'On TATULOGUE, neo traditional artists most often also tag illustrative (28), traditional (22) and black and grey (21).',
       },
     ],
     aging: [
@@ -332,7 +332,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'traditional (old school)',
     alsoCalled: ['American traditional', 'old school', 'sailor tattoos'],
     lead:
-      '43 of the 119 verified artists on Tatulogue tag traditional (old school), and 20 of them say they take walk-ins, more than for any other style on these pages. Bold lines, a short palette, built to last.',
+      '43 of the 119 verified artists on TATULOGUE tag traditional (old school), and 20 of them say they take walk-ins, more than for any other style on these pages. Bold lines, a short palette, built to last.',
     whatItIs: [
       {
         text:
@@ -345,7 +345,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'On Tatulogue, traditional artists most often also tag neo traditional (22), illustrative (21) and black and grey (20).',
+          'On TATULOGUE, traditional artists most often also tag neo traditional (22), illustrative (21) and black and grey (20).',
       },
     ],
     aging: [
@@ -372,7 +372,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'realism',
     alsoCalled: ['realistic tattoos', 'photorealism', 'photorealistic tattoos'],
     lead:
-      '39 of the 119 verified artists on Tatulogue tag realism, and 32 of them also tag black and grey. It is the style where the artist’s skill shows most, so it pays to look hard before you book.',
+      '39 of the 119 verified artists on TATULOGUE tag realism, and 32 of them also tag black and grey. It is the style where the artist’s skill shows most, so it pays to look hard before you book.',
     whatItIs: [
       {
         text:
@@ -386,7 +386,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'On Tatulogue, realism artists most often also tag black and grey (32), portrait (14) and illustrative (13). Micro-realism, the same idea at a small size, is its own tag in the app.',
+          'On TATULOGUE, realism artists most often also tag black and grey (32), portrait (14) and illustrative (13). Micro-realism, the same idea at a small size, is its own tag in the app.',
       },
     ],
     aging: [
@@ -415,7 +415,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'blackwork',
     alsoCalled: ['black work', 'blackout tattoos', 'solid black tattoos'],
     lead:
-      '30 of the 119 verified artists on Tatulogue tag blackwork. Solid black, bold shapes and bare skin left on purpose. Here is what it is, how it holds up and what to ask before you book.',
+      '30 of the 119 verified artists on TATULOGUE tag blackwork. Solid black, bold shapes and bare skin left on purpose. Here is what it is, how it holds up and what to ask before you book.',
     whatItIs: [
       {
         text:
@@ -434,7 +434,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'On Tatulogue, blackwork artists most often also tag black and grey (18), illustrative (16) and traditional (13).',
+          'On TATULOGUE, blackwork artists most often also tag black and grey (18), illustrative (16) and traditional (13).',
       },
     ],
     aging: [
@@ -463,7 +463,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'fine line',
     alsoCalled: ['fine line tattoo artist', 'single needle tattoos', 'fineline tattoos'],
     lead:
-      '29 of the 119 verified artists on Tatulogue tag fine line. It is the style where healed work tells you the most, so this page is about finding an artist who does it well, and what to ask first.',
+      '29 of the 119 verified artists on TATULOGUE tag fine line. It is the style where healed work tells you the most, so this page is about finding an artist who does it well, and what to ask first.',
     whatItIs: [
       {
         text:
@@ -472,11 +472,11 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'Our fine line guide goes deep on how it ages, where it holds and what it costs. This page is the short version, plus who does it on Tatulogue.',
+          'Our fine line guide goes deep on how it ages, where it holds and what it costs. This page is the short version, plus who does it on TATULOGUE.',
       },
       {
         text:
-          'On Tatulogue, fine line artists most often also tag black and grey (20), illustrative (16) and neo traditional (9).',
+          'On TATULOGUE, fine line artists most often also tag black and grey (20), illustrative (16) and neo traditional (9).',
       },
     ],
     aging: [
@@ -503,7 +503,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     suits: 'you want delicate script, botanicals or small line drawings, and you’re fine with sun care and the odd touch-up.',
     thinkTwice: 'you want it tiny and packed with detail, or on a spot that moves and rubs all day.',
     artistFocus: {
-      title: 'Fine Line Tattoo Artists: How to Find One Who Does It Well | Tatulogue',
+      title: 'Fine Line Tattoo Artists: How to Find One Who Does It Well | TATULOGUE',
       heading: 'Fine line tattoo artists',
       summary: 'How to find a fine line tattoo artist: what to look for in healed work and what to ask before you book.',
     },
@@ -513,7 +513,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
     inSentence: 'portrait',
     alsoCalled: ['portrait tattoos', 'memorial portrait tattoos', 'pet portrait tattoos'],
     lead:
-      '22 of the 119 verified artists on Tatulogue tag portrait, and 17 of them also tag black and grey. A face has nowhere to hide, so here is what to look for and what to ask before you book.',
+      '22 of the 119 verified artists on TATULOGUE tag portrait, and 17 of them also tag black and grey. A face has nowhere to hide, so here is what to look for and what to ask before you book.',
     whatItIs: [
       {
         text:
@@ -532,7 +532,7 @@ export const STYLE_COPY: Record<string, StyleCopy> = {
       },
       {
         text:
-          'On Tatulogue, portrait artists most often also tag black and grey (17), realism (14) and neo traditional (8).',
+          'On TATULOGUE, portrait artists most often also tag black and grey (17), realism (14) and neo traditional (8).',
       },
     ],
     aging: [
@@ -581,12 +581,12 @@ export function styleFaq(s: StyleRecord): FaqItem[] {
   const name = copy.inSentence;
   return [
     {
-      q: `How many ${name} tattoo artists are on Tatulogue?`,
+      q: `How many ${name} tattoo artists are on TATULOGUE?`,
       a: `${s.artists} of the ${STYLE_TOTALS.verified_artists} verified tattoo artists in the app tag ${name}, as of ${stylesCountedMonth()}, across ${s.regions} US states and Canadian provinces. ${s.artistsWithWork} of them have work posted. Artists waiting on verification aren’t counted.`,
     },
     {
       q: `How do I find a ${name} tattoo artist near me?`,
-      a: `In the Tatulogue app, open Search, then Advanced Filters, and choose “${s.name}” under Tattoo Style. Type your city under Location, or tap “Artists Near Me” and set a radius. Open a profile to see their Portfolio, and use the Message button to ask about your piece.`,
+      a: `In the TATULOGUE app, open Search, then Advanced Filters, and choose “${s.name}” under Tattoo Style. Type your city under Location, or tap “Artists Near Me” and set a radius. Open a profile to see their Portfolio, and use the Message button to ask about your piece.`,
     },
     {
       q: `Do ${name} artists take walk-ins?`,
@@ -601,7 +601,7 @@ export function styleFaq(s: StyleRecord): FaqItem[] {
 
 export function styleBreadcrumbSchema(s?: StyleRecord) {
   const items = [
-    { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+    { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
     { '@type': 'ListItem', position: 2, name: 'Tattoo styles', item: STYLES_URL },
   ];
   if (s) items.push({ '@type': 'ListItem', position: 3, name: `${styleCopy(s).display} tattoos`, item: styleUrl(s) });
@@ -617,6 +617,6 @@ export function stylePageSchema(s: StyleRecord, description: string) {
     url: styleUrl(s),
     dateModified: stylesCountedOnIso(),
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
   };
 }

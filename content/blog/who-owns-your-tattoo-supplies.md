@@ -40,13 +40,13 @@ None of this makes any individual brand under Nexus or Body Art Alliance bad, pl
 
 ## What Buying Independent Actually Looks Like
 
-This is exactly why we built Tatulogue the way we did. We turned down venture capital and corporate money on purpose, our [operator agreement only allows investment from inside the tattoo industry](/blog/tatulogue-no-vc-no-ai), from tattooers and independent supply companies. You can see [who's actually invested](/investors), real names, real shops, not a fund.
+This is exactly why we built TATULOGUE the way we did. We turned down venture capital and corporate money on purpose, our [operator agreement only allows investment from inside the tattoo industry](/blog/tatulogue-no-vc-no-ai), from tattooers and independent supply companies. You can see [who's actually invested](/investors), real names, real shops, not a fund.
 
 Buying independent doesn't mean boycotting every brand that's part of a bigger group, that's not realistic for most shops. It means knowing which of your purchases stay in your community and which ones don't, and making that choice deliberately instead of by accident. If you run a shop or supply company and want to be part of the alternative, [reach out](/contact), that's the whole point of building this outside the usual money.
 
 ---
 
-Want more of this kind of digging into how the tattoo industry actually works, not just style guides and placement advice? The [Tatulogue newsletter](https://tatulogue.com) covers both.
+Want more of this kind of digging into how the tattoo industry actually works, not just style guides and placement advice? The [TATULOGUE newsletter](https://tatulogue.com) covers both.
 
 ```json
 {

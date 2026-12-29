@@ -30,19 +30,19 @@ const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
 const styles = getStyles();
 const SRC = styleSrc('index');
 
-const DESCRIPTION = `Tattoo styles explained, with how many verified Tatulogue artists do each: ${styles
+const DESCRIPTION = `Tattoo styles explained, with how many verified TATULOGUE artists do each: ${styles
   .map(s => `${styleCopy(s).inSentence} (${s.artists})`)
   .join(', ')}. What each looks like and what to ask before you book. Counted ${stylesCountedMonth()}.`;
 
 export const metadata: Metadata = {
-  title: 'Tattoo Styles Explained: Find an Artist by Style | Tatulogue',
+  title: 'Tattoo Styles Explained: Find an Artist by Style | TATULOGUE',
   description: DESCRIPTION,
   alternates: { canonical: STYLES_URL },
   openGraph: {
     title: 'Tattoo styles, and the artists who do them',
     description: DESCRIPTION,
     url: STYLES_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
 };
@@ -86,7 +86,7 @@ export default function TattooStylesPage() {
             Find a tattoo artist by style
           </h1>
           <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Pick the style first, then the artist. Every verified artist on Tatulogue tags the styles they do, from a list
+            Pick the style first, then the artist. Every verified artist on TATULOGUE tags the styles they do, from a list
             of {STYLE_TOTALS.style_tags_in_app} in the app. A style gets its own page here once at least {STYLE_THRESHOLD}{' '}
             of our {STYLE_TOTALS.verified_artists} verified artists tag it.
           </p>
@@ -181,7 +181,7 @@ export default function TattooStylesPage() {
               <Link href="/blog/tattoo-styles-guide-2026" className={ACCENT}>
                 tattoo styles guide
               </Link>
-              , which covers ten styles and how each tends to age. Then look at a lot of healed work. In Tatulogue, open
+              , which covers ten styles and how each tends to age. Then look at a lot of healed work. In TATULOGUE, open
               Search, then Advanced Filters, and choose a Tattoo Style. Add your city under Location, or tap &ldquo;Artists
               Near Me&rdquo; and set a radius.
             </p>
@@ -205,7 +205,7 @@ export default function TattooStylesPage() {
         </section>
 
         <p className="text-xs text-white/40 max-w-3xl leading-relaxed">
-          How we count: verified artist profiles in the Tatulogue app and the style tags they picked, as of{' '}
+          How we count: verified artist profiles in the TATULOGUE app and the style tags they picked, as of{' '}
           {stylesCountedOnLong()}. Artists still waiting on verification aren&apos;t counted. Tattoo artists can sign up in
           the app and send their documents for verification there.
         </p>
@@ -219,7 +219,7 @@ export default function TattooStylesPage() {
             placement={SRC}
             qrSrc={SRC}
             heading="Search artists by style."
-            body="Tatulogue lets you find tattoo artists by style and location, see their work, follow the ones you like and message them. Free on iPhone and Android."
+            body="TATULOGUE lets you find tattoo artists by style and location, see their work, follow the ones you like and message them. Free on iPhone and Android."
           />
         </div>
       </section>

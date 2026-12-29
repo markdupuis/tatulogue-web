@@ -5,8 +5,8 @@ import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/delete-account' },
-  title: 'Delete Your Account | Tatulogue',
-  description: 'How to request deletion of your Tatulogue account and data.',
+  title: 'Delete Your Account | TATULOGUE',
+  description: 'How to request deletion of your TATULOGUE account and data.',
 };
 
 export default function DeleteAccountPage() {
@@ -46,7 +46,7 @@ export default function DeleteAccountPage() {
         <div className="space-y-10 text-white/70 leading-relaxed text-sm">
           <Section title="Delete from within the app (fastest)">
             <ol className="list-decimal pl-5 space-y-1">
-              <li>Open Tatulogue and sign in.</li>
+              <li>Open TATULOGUE and sign in.</li>
               <li>Go to your <strong className="text-white/80">Profile</strong> tab.</li>
               <li>Scroll to the bottom and select <strong className="text-white/80">Delete Account</strong>, then confirm.</li>
             </ol>
@@ -86,7 +86,7 @@ export default function DeleteAccountPage() {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

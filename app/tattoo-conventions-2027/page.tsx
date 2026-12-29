@@ -38,14 +38,14 @@ const lastChecked = new Intl.DateTimeFormat('en-US', {
 const DESCRIPTION = `${conventions.length} tattoo conventions and expos for ${CONVENTION_YEAR} in the US, Canada and Mexico, by month: dates, cities and venues, each checked on the organizer's own site.`;
 
 export const metadata: Metadata = {
-  title: `Tattoo Conventions ${CONVENTION_YEAR}: Dates by Month, US & Canada | Tatulogue`,
+  title: `Tattoo Conventions ${CONVENTION_YEAR}: Dates by Month, US & Canada | TATULOGUE`,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: `Tattoo Conventions ${CONVENTION_YEAR}: every show by month`,
     description: DESCRIPTION,
     url: PAGE_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
 };
@@ -54,7 +54,7 @@ const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: 'https://tatulogue.com' },
+    { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: 'https://tatulogue.com' },
     { '@type': 'ListItem', position: 2, name: `Tattoo conventions ${CONVENTION_YEAR}`, item: PAGE_URL },
   ],
 };
@@ -198,7 +198,7 @@ export default function TattooConventionsPage() {
             src={`conventions_${CONVENTION_YEAR}`}
             placement={`conventions_${CONVENTION_YEAR}`}
             heading="Find the artists before the convention."
-            body="Tatulogue lets you find tattoo artists by style and location, see their work, and follow the ones you like. Free on iPhone and Android."
+            body="TATULOGUE lets you find tattoo artists by style and location, see their work, and follow the ones you like. Free on iPhone and Android."
           />
         </div>
       </section>
