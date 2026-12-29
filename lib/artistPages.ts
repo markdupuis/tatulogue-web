@@ -77,3 +77,9 @@ export function listName(a: DirectoryArtist): string {
   const curated = a.curatedSlug ? ARTISTS[a.curatedSlug] : undefined;
   return curated && curated.enabled !== false ? curated.name : displayName(a);
 }
+
+/** Shown in place of a profile picture when an artist has none. */
+export function initials(name: string): string {
+  const letters = name.replace(/^@/, '').match(/\p{L}|\p{N}/gu) || [];
+  return letters.slice(0, 2).join('').toUpperCase();
+}

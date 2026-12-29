@@ -6,7 +6,7 @@ import InlineStyle from '@/components/site/InlineStyle';
 import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import { smartLinkUrl, webAppUrl } from '@/lib/appLinks';
 import { CONVENTION_YEAR } from '@/lib/conventions';
-import { artistPath, cityDirectoryArtists, listName } from '@/lib/artistPages';
+import { artistPath, cityDirectoryArtists, initials, listName } from '@/lib/artistPages';
 import {
   INDEX_PATH,
   artistsInCityItself,
@@ -86,6 +86,57 @@ function Stat({ value, label }: { value: string | number; label: string }) {
       <p className="font-display text-2xl sm:text-3xl font-black tracking-tight">{value}</p>
       <p className="text-xs sm:text-sm text-white/55 leading-snug">{label}</p>
     </div>
+  );
+}
+
+/**
+ * One artist: their profile picture (the same one their TATULOGUE page shows),
+ * name, shop, town and styles. No tattoo photos: those stay in the app.
+ */
+function ArtistCard({
+  href,
+  name,
+  avatar,
+  where,
+  styles,
+}: {
+  href: string;
+  name: string;
+  avatar?: string | null;
+  where: string;
+  styles: string[];
+}) {
+  return (
+    <li>
+      <Link
+        href={href}
+        className="flex h-full items-center gap-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 hover:border-white/25 transition-colors"
+      >
+        {avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={avatar}
+            alt=""
+            width={56}
+            height={56}
+            loading="lazy"
+            className="h-14 w-14 shrink-0 rounded-full object-cover bg-[#0c0c14]"
+          />
+        ) : (
+          <span
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0c0c14] border border-white/10 font-display font-black text-white/80"
+            aria-hidden
+          >
+            {initials(name)}
+          </span>
+        )}
+        <span className="min-w-0">
+          <span className="block font-semibold text-white break-words">{name}</span>
+          <span className="block text-sm text-white/55">{where}</span>
+          {styles.length > 0 && <span className="block text-sm text-white/45">{styles.slice(0, 3).join(', ')}</span>}
+        </span>
+      </Link>
+    </li>
   );
 }
 
@@ -195,6 +246,41 @@ export default function CityPage({ params }: { params: { city: string } }) {
       </section>
 
       <div className="max-w-5xl mx-auto px-6 py-14 space-y-16">
+        {/* Every verified artist in the area with a page on this site */}
+        {(listed.length > 0 || artistPages.length > 0) && (
+          <section aria-labelledby="featured">
+            <h2 id="featured" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
+              Meet the tattoo artists in {c.city}
+              {neighbours ? ' and next door' : ''}
+            </h2>
+            <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
+              Each one has a page with their styles, shop and town, and a way to see their work in the app. Busiest
+              first, by posts in the app.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {listed.map(a => (
+                <ArtistCard
+                  key={a.slug}
+                  href={artistPath(a)}
+                  name={listName(a)}
+                  avatar={a.avatar}
+                  where={`${a.shop ? `${a.shop}, ` : ''}${a.city}`}
+                  styles={a.styles}
+                />
+              ))}
+              {artistPages.map(a => (
+                <ArtistCard
+                  key={a.slug}
+                  href={`/artists/${a.slug}`}
+                  name={a.name}
+                  where={`${a.shopName}, ${a.address.city}`}
+                  styles={a.specialties}
+                />
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Where */}
         <section aria-labelledby="where">
           <h2 id="where" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
@@ -390,46 +476,6 @@ export default function CityPage({ params }: { params: { city: string } }) {
               </Link>
               .
             </p>
-          </section>
-        )}
-
-        {/* Every verified artist in the area with a page on this site */}
-        {(listed.length > 0 || artistPages.length > 0) && (
-          <section aria-labelledby="featured">
-            <h2 id="featured" className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
-              Tattoo artists in {c.city}
-              {neighbours ? ' and next door' : ''} with a page on TATULOGUE
-            </h2>
-            <p className="text-white/60 leading-relaxed max-w-3xl mb-6">
-              Each one has a page with their styles, shop and town, and a way to see their work in the app. Busiest
-              first, by posts in the app.
-            </p>
-            <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2 text-sm">
-              {listed.map(a => (
-                <li key={a.slug} className="text-white/70">
-                  <Link href={artistPath(a)} className={ACCENT}>
-                    {listName(a)}
-                  </Link>
-                  <span className="text-white/45">
-                    {' '}
-                    · {a.shop ? `${a.shop}, ` : ''}
-                    {a.city}
-                    {a.styles.length > 0 ? ` · ${a.styles.slice(0, 3).join(', ')}` : ''}
-                  </span>
-                </li>
-              ))}
-              {artistPages.map(a => (
-                <li key={a.slug} className="text-white/70">
-                  <Link href={`/artists/${a.slug}`} className={ACCENT}>
-                    {a.name}
-                  </Link>
-                  <span className="text-white/45">
-                    {' '}
-                    · {a.shopName}, {a.address.city} · {a.specialties.slice(0, 3).join(', ')}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </section>
         )}
 

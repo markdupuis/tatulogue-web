@@ -336,6 +336,11 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
           <p className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-white">
             So we have a commitment to give back <span className="tl-text-grad-blue">50% of all profits</span> back to the tattoo community.
           </p>
+          <p>
+            <a href="/alternative-social-media" className="text-base font-semibold text-white hover:text-[#9db8d4] transition-colors">
+              See how alternative social media apps compare &rarr;
+            </a>
+          </p>
         </div>
       </section>
 
@@ -559,6 +564,7 @@ export default function HomeClient({ qrSvg }: { qrSvg: string }) {
             <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
               <a href="/blog" className="hover:text-white transition-colors">Articles</a>
               <a href="/for-tattoo-artists" className="hover:text-white transition-colors">For tattoo artists</a>
+              <a href="/alternative-social-media" className="hover:text-white transition-colors">Alternative social media</a>
               <a href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</a>
               <a href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</a>
               <a href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</a>
