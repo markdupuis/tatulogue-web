@@ -3,7 +3,7 @@
 // The controls the outreach lists share (Instagram Artists and Alt Influencers):
 // filter pills, and the cells that save in place.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { isIsoDate } from '../../lib/admin/instagramArtists';
 
 export const SOLID = 'bg-violet-600 text-white';
@@ -55,36 +55,70 @@ export function Choice<V extends string>({
   );
 }
 
-/** A text cell that saves when it loses focus or on Enter. */
+/**
+ * What a click on a row does to its open state: a click on the row opens or
+ * closes it, a click into a text box only opens it (so it never shuts while
+ * someone types), and the row's links, buttons, checkbox and date keep their
+ * own jobs. Selecting text to copy changes nothing.
+ */
+export function openAfterRowClick(e: MouseEvent<HTMLElement>, isOpen: boolean): boolean {
+  const target = e.target as HTMLElement;
+  if (target.closest('textarea')) return true;
+  if (target.closest('a, button, input, select, label')) return isOpen;
+  if (window.getSelection()?.toString()) return isOpen;
+  return !isOpen;
+}
+
+/**
+ * A text cell that saves when it loses focus or on Enter (Shift+Enter starts a
+ * new line). One line tall until its row is open, then as tall as its text. It never gets
+ * wider, which would push Notes off the side of the screen.
+ */
 export function TextCell({
   value,
   placeholder,
   label,
+  expanded,
   onSave,
 }: {
   value: string | null;
   placeholder: string;
   label: string;
+  expanded: boolean;
   onSave: (v: string) => void;
 }) {
   const [draft, setDraft] = useState(value ?? '');
+  const box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => setDraft(value ?? ''), [value]);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    el.style.height = '';
+    if (expanded) el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+    else el.scrollTop = 0;
+  }, [draft, expanded]);
   const commit = () => {
     if (draft.trim() !== (value ?? '').trim()) onSave(draft);
   };
   return (
-    <input
-      type="text"
+    <textarea
+      ref={box}
+      rows={1}
       value={draft}
       aria-label={label}
       placeholder={placeholder}
       onChange={(e) => setDraft(e.target.value)}
       onBlur={commit}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+        if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+          e.preventDefault();
+          e.currentTarget.blur();
+        }
         if (e.key === 'Escape') setDraft(value ?? '');
       }}
-      className={`${FIELD} min-w-[10rem]`}
+      className={`${FIELD} block min-w-[10rem] resize-none ${
+        expanded ? 'overflow-y-auto break-words' : 'overflow-hidden whitespace-pre'
+      }`}
     />
   );
 }
