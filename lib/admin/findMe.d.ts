@@ -36,3 +36,5 @@ export function setInstagramSent(
   artistId: string,
   sent: boolean
 ): Promise<{ ok: true; instagram_sent_at: string | null } | { ok: false; error: string }>;
+export function downloadFindMeBlob(blob: Blob, username: string): void;
+export function downloadFindMeImage(imageUrl: string, username: string): Promise<void>;
