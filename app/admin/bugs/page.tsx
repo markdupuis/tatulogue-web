@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import AdminShell from '../../../components/admin/AdminShell';
+import ReporterMessageModal from '../../../components/admin/ReporterMessageModal';
 import SortControl from '../../../components/admin/SortControl';
 import TableFilterButton from '../../../components/admin/TableFilterButton';
 import {
@@ -13,6 +14,7 @@ import {
   type BugReportEdits,
   type NewReport,
 } from '../../../lib/admin/queries';
+import { supabase } from '../../../lib/supabase';
 import type {
   BugReport,
   Priority,
@@ -131,6 +133,8 @@ export default function BugsPage() {
   const [newReport, setNewReport] = useState<NewReport>(EMPTY_NEW_REPORT);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
+  const [myId, setMyId] = useState<string | null>(null);
+  const [messaging, setMessaging] = useState<BugReport | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -138,6 +142,9 @@ export default function BugsPage() {
       if (!active) return;
       setReports(data);
       setLoading(false);
+    });
+    supabase.auth.getSession().then(({ data }) => {
+      if (active) setMyId(data.session?.user.id ?? null);
     });
     return () => {
       active = false;
@@ -447,9 +454,22 @@ export default function BugsPage() {
                             >
                               {r.report_type === 'bug' ? 'Bug' : 'Feature'}
                             </span>
-                            {r.reporter_username && (
-                              <span className="text-xs text-white/25">@{r.reporter_username}</span>
-                            )}
+                            {r.reporter_username &&
+                              (myId && r.reporter_id !== myId ? (
+                                <button
+                                  type="button"
+                                  title={`Message @${r.reporter_username}`}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setMessaging(r);
+                                  }}
+                                  className="text-xs text-violet-400 hover:underline"
+                                >
+                                  @{r.reporter_username}
+                                </button>
+                              ) : (
+                                <span className="text-xs text-white/25">@{r.reporter_username}</span>
+                              ))}
                             <span className="text-xs text-white/20">
                               {new Date(r.created_at).toLocaleDateString()}
                             </span>
@@ -613,6 +633,10 @@ export default function BugsPage() {
           <p className="mt-10 text-center text-xs text-white/20">
             {filtered.length} of {reports.length} reports
           </p>
+
+          {messaging && (
+            <ReporterMessageModal report={messaging} onClose={() => setMessaging(null)} />
+          )}
         </>
       )}
     </AdminShell>
