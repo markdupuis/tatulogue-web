@@ -89,6 +89,7 @@ export function SiteFooter() {
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/50">
             <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
             <Link href="/for-tattoo-artists" className="hover:text-white transition-colors">For tattoo artists</Link>
+            <Link href="/alternative-social-media" className="hover:text-white transition-colors">Alternative social media</Link>
             <Link href="/tattoo-conventions-2027" className="hover:text-white transition-colors">Conventions 2027</Link>
             <Link href="/tattoo-artists" className="hover:text-white transition-colors">Artists by city</Link>
             <Link href="/tattoo-styles" className="hover:text-white transition-colors">Artists by style</Link>

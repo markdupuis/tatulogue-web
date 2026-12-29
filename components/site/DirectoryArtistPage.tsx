@@ -18,6 +18,7 @@ import {
   artistsNear,
   directoryCountedOn,
   displayName,
+  initials,
   listName,
   placeLine,
   type DirectoryArtist,
@@ -55,11 +56,6 @@ const PAGE_STYLES = `
   .tl-chip { border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); }
   .tl-chip-link:hover { border-color: rgba(255,255,255,0.6); }
 `;
-
-function initials(name: string): string {
-  const letters = name.replace(/^@/, '').match(/\p{L}|\p{N}/gu) || [];
-  return letters.slice(0, 2).join('').toUpperCase();
-}
 
 function longDate(iso: string): string {
   return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(

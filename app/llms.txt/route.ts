@@ -20,6 +20,7 @@ export function GET() {
     '',
     '## Key pages',
     `- What is TATULOGUE: ${SITE_URL}/blog/what-is-tatulogue`,
+    `- Alternative social media (who owns Bluesky, Mastodon, Pixelfed, Cara and TATULOGUE, and who pays for them, with sources): ${SITE_URL}/alternative-social-media`,
     `- Blog: ${SITE_URL}/blog`,
     `- For tattoo artists (free portfolio app: upload work, tag styles, get found by style and location; no AI content): ${SITE_URL}/for-tattoo-artists`,
     `- App para tatuadores (the artists page in Spanish, for Mexico): ${SITE_URL}/app-para-tatuadores`,

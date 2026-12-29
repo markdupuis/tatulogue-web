@@ -120,6 +120,12 @@ const STATIC_ROUTES: StaticRoute[] = [
     priority: 0.8,
   },
   {
+    path: '/alternative-social-media',
+    sources: ['app/alternative-social-media/page.tsx', 'lib/altSocial.js'],
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  },
+  {
     path: '/for-tattoo-artists',
     sources: ['app/for-tattoo-artists/page.tsx', 'components/site/ForArtists.tsx', 'lib/forArtists.js'],
     changeFrequency: 'monthly',
