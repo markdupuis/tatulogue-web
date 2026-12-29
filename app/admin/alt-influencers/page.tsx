@@ -65,7 +65,7 @@ const DETAIL_FIELDS: Array<[keyof AltInfluencer, string]> = [
   ['why_they_could_pivot', 'Why they could move'],
   ['dm_draft', 'DM draft'],
   ['what_was_confirmed', 'What was confirmed'],
-  ['on_tatulogue_or_admin_portal', 'On Tatulogue or the admin portal'],
+  ['on_tatulogue_or_admin_portal', 'On TATULOGUE or the admin portal'],
   ['source', 'Source'],
   ['instagram_link', 'Instagram link'],
 ];
@@ -85,7 +85,7 @@ const ADD_FIELDS: Array<[keyof AltInfluencer, string, string]> = [
   ['dm_draft', 'DM draft', 'What to send'],
   ['source', 'Source (where you found them)', 'https://…'],
   ['what_was_confirmed', 'What was confirmed', ''],
-  ['on_tatulogue_or_admin_portal', 'On Tatulogue or the admin portal', 'No match (checked …)'],
+  ['on_tatulogue_or_admin_portal', 'On TATULOGUE or the admin portal', 'No match (checked …)'],
 ];
 
 function whereOf(r: AltInfluencer): string {

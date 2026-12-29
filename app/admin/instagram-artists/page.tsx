@@ -62,7 +62,7 @@ const DETAIL_FIELDS: Array<[keyof InstagramArtist, string]> = [
   ['why_they_fit', 'Why they fit'],
   ['dm_draft', 'DM draft'],
   ['what_was_confirmed', 'What was confirmed'],
-  ['on_tatulogue_or_admin_portal', 'On Tatulogue or the admin portal'],
+  ['on_tatulogue_or_admin_portal', 'On TATULOGUE or the admin portal'],
   ['source', 'Source'],
   ['instagram_link', 'Instagram link'],
 ];
@@ -81,7 +81,7 @@ const ADD_FIELDS: Array<[keyof InstagramArtist, string, string]> = [
   ['dm_draft', 'DM draft', 'English, draft 1 or 2'],
   ['source', 'Source (where you found them)', 'https://…'],
   ['what_was_confirmed', 'What was confirmed', ''],
-  ['on_tatulogue_or_admin_portal', 'On Tatulogue or the admin portal', 'No match (checked …)'],
+  ['on_tatulogue_or_admin_portal', 'On TATULOGUE or the admin portal', 'No match (checked …)'],
 ];
 
 function whereOf(r: InstagramArtist): string {
