@@ -11,9 +11,9 @@ const sources = (dir) =>
 
 test('titles and descriptions carry the home page headline', () => {
   const brand = read('lib/brand.ts');
-  assert.match(brand, /'TATULOGUE \| Alternative social media for People Over Profit'/);
-  assert.match(brand, /'Alternative social media for People Over Profit\.'/);
-  assert.match(read('app/HomeClient.tsx'), /Alternative social media for <span[^>]*>People Over Profit<\/span>\./);
+  assert.match(brand, /'TATULOGUE \| ALTERNATIVE SOCIAL MEDIA'/);
+  assert.match(brand, /'ALTERNATIVE SOCIAL MEDIA'/);
+  assert.match(read('app/HomeClient.tsx'), /ALTERNATIVE <span[^>]*>SOCIAL MEDIA<\/span>/);
   assert.match(read('app/layout.tsx'), /title: BRAND_TITLE,\n  description: BRAND_DESCRIPTION/);
 });
 

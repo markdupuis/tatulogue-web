@@ -375,7 +375,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
                 Follow <span className="tl-text-grad-blue">{firstName}</span> on TATULOGUE
               </>
             }
-            body="Find artists by style and location. Alternative social media for People Over Profit, made for tattooers and tattoo culture. Free on iPhone and Android."
+            body="Find artists by style and location. ALTERNATIVE SOCIAL MEDIA made for tattooers and tattoo culture. Free on iPhone and Android."
             webHref={ctaUrl}
             webLabel={artist.ctaLabel}
           />

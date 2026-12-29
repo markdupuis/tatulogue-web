@@ -147,7 +147,7 @@ export default function BlogIndex() {
             TATULOGUE
           </p>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[0.95] mb-5 max-w-4xl">
-            Alternative social media for
+            ALTERNATIVE{' '}
             <br />
             <span
               style={{
@@ -158,7 +158,7 @@ export default function BlogIndex() {
                 color: 'transparent',
               }}
             >
-              People Over Profit.
+              SOCIAL MEDIA
             </span>
           </h1>
           <p className="text-white/60 text-base sm:text-lg max-w-xl leading-relaxed">
