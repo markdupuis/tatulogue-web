@@ -5,8 +5,8 @@ import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/privacy' },
-  title: 'Privacy Policy | Tatulogue',
-  description: 'Privacy Policy for Tatulogue — how we collect, use, and protect your information.',
+  title: 'Privacy Policy | TATULOGUE',
+  description: 'Privacy Policy for TATULOGUE — how we collect, use, and protect your information.',
 };
 
 export default function PrivacyPage() {
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

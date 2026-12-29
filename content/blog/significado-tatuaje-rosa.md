@@ -4,7 +4,7 @@ seoTitle: "Tatuaje de rosa: significado de amor, pérdida y secreto"
 description: "Qué significa un tatuaje de rosa: de Afrodita y la Virgen de Guadalupe a la guerra de las Rosas y el flash tradicional. Por color, por combinación y por estilo."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 lang: es-MX
 category: education
 tags: [tatuaje-de-rosa, significado-tatuaje-rosa, significado-de-los-tatuajes, tradicional-americano, black-and-grey, espanol]
@@ -138,7 +138,7 @@ Piensa hacia dónde mira la flor. Una rosa de frente funciona en lugares planos,
 
 Cualquier tatuador puede dibujar una rosa. No cualquiera puede dibujar la tuya. Una rosa tradicional necesita una línea segura y gruesa. Una rosa black and grey necesita un sombreado liso que siga liso en diez años. Una rosa fine line necesita una sola aguja con pulso firme.
 
-Busca rosas ya sanadas en su portafolio, no solo recién hechas. En la app gratis de Tatulogue buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_rosa_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale [esta página para tatuadores](/app-para-tatuadores).
+Busca rosas ya sanadas en su portafolio, no solo recién hechas. En la app gratis de TATULOGUE buscas tatuadores por estilo y ubicación y ves el trabajo que han subido antes de escribirles. La app está en español: <a href="/app?src=es_significado_rosa_mx&amp;cc=mx" data-app-cta="post_inline">descárgala aquí</a>. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale [esta página para tatuadores](/app-para-tatuadores).
 
 Y antes de la cita, revisa [cuánto cuesta un tatuaje en México](/blog/cuanto-cuesta-un-tatuaje-en-mexico) y, cuando salgas, los [cuidados de un tatuaje nuevo](/blog/cuidados-de-un-tatuaje-nuevo).
 

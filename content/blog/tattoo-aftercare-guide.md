@@ -12,7 +12,7 @@ coverImage: "/images/blog/tattoo-aftercare-guide.jpg"
 coverAlt: "Tattoo artist wrapping a fresh tattoo on a client's arm"
 ---
 
-> **TL;DR:** This is the main Tatulogue aftercare guide. Keep the wrap on as long as your artist says, wash gently with mild fragrance-free soap, moisturize lightly, leave scabs alone, stay out of the sun and standing water, and call a doctor if you get fever, spreading redness, pus, or pain that keeps climbing. Where the health sources disagree, we say so.
+> **TL;DR:** This is the main TATULOGUE aftercare guide. Keep the wrap on as long as your artist says, wash gently with mild fragrance-free soap, moisturize lightly, leave scabs alone, stay out of the sun and standing water, and call a doctor if you get fever, spreading redness, pus, or pain that keeps climbing. Where the health sources disagree, we say so.
 
 You walked out of the shop with a fresh wrap on your arm and your phone's already blowing up. Your aunt's texting you to use petroleum jelly. Your roommate swears by coconut oil. Somebody on Reddit says to leave it completely dry. Your coworker is sending a 12-step routine they found on TikTok.
 

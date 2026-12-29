@@ -4,7 +4,7 @@ seoTitle: "How to Become a Tattoo Artist: The Real US Path"
 description: "How to become a tattoo artist in the US: build a portfolio, land an apprenticeship, get bloodborne pathogens training and meet your state's licensing rules."
 date: 2026-12-15
 dateModified: 2026-12-15
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [how-to-become-a-tattoo-artist, tattoo-apprenticeship, bloodborne-pathogens, tattoo-license, tattoo-portfolio, tattoo-artists]
 featured: false
@@ -119,13 +119,13 @@ Instagram is where most artists start, and it's also where a lot of them get bur
 
 ---
 
-## Where Tatulogue fits
+## Where TATULOGUE fits
 
-Tatulogue is a free app built for tattoo artists and the people who get tattooed. You can use it at both ends of this path.
+TATULOGUE is a free app built for tattoo artists and the people who get tattooed. You can use it at both ends of this path.
 
 **Before you're licensed:** join free as a fan. Open Search, tap Artists Near Me, set a radius and pick the style you want to learn. Go through each artist's Portfolio tab, follow the shops whose work you'd want to learn from, and show up to their door knowing exactly why you picked them.
 
-**Once you're tattooing:** sign up as an artist. The app asks for a bloodborne pathogen certificate to register as a tattoo artist, and verifies artists with three documents: a government ID, that certificate and a tattoo license. You pick up to five styles, so people searching for your style near them can find your work. <a href="https://tatulogue.com/app?src=blog_how-to-become-a-tattoo-artist" data-app-cta="post_inline">Get the Tatulogue app</a>.
+**Once you're tattooing:** sign up as an artist. The app asks for a bloodborne pathogen certificate to register as a tattoo artist, and verifies artists with three documents: a government ID, that certificate and a tattoo license. You pick up to five styles, so people searching for your style near them can find your work. <a href="https://tatulogue.com/app?src=blog_how-to-become-a-tattoo-artist" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 ---
 

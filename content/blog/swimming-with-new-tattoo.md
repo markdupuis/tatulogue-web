@@ -123,7 +123,7 @@ If you're unsure, give it another two weeks. There's no downside to waiting. The
 
 Once it's healed, the beach is back on, but the sun is next. Mayo Clinic says keep the tattoo out of the sun until it heals, and Cleveland Clinic says not to put sunscreen on it until then either. After that, the American Academy of Dermatology recommends a broad-spectrum, water-resistant sunscreen with SPF 30 or more.
 
-And if you're planning your next piece with a summer trip coming: [talk to your artist through Tatulogue](https://app.tatulogue.com) and time the appointment for after the trip, or at least six to eight weeks before it. Don't put yourself in this situation.
+And if you're planning your next piece with a summer trip coming: [talk to your artist through TATULOGUE](https://app.tatulogue.com) and time the appointment for after the trip, or at least six to eight weeks before it. Don't put yourself in this situation.
 
 ---
 
@@ -154,7 +154,7 @@ We couldn't find a medical source that says so. Mayo Clinic, Cleveland Clinic, t
 
 The bottom line: fresh ink and soaking don't mix until the skin has closed. About two weeks is the shortest wait anyone gives, two months is when Cleveland Clinic says the top layer typically heals, and 4 to 6 weeks is our floor for a pool, the sea or a hot tub. The piece cost you money, time and some pain. Don't risk it for a pool day.
 
-For everything else about keeping a new tattoo in good shape, [the full aftercare guide](/blog/tattoo-aftercare-guide) covers the complete process from wrap removal through long-term care. And if you're hunting the right artist for your next piece, [Tatulogue's artist directory](https://app.tatulogue.com) is the place to start.
+For everything else about keeping a new tattoo in good shape, [the full aftercare guide](/blog/tattoo-aftercare-guide) covers the complete process from wrap removal through long-term care. And if you're hunting the right artist for your next piece, [TATULOGUE's artist directory](https://app.tatulogue.com) is the place to start.
 
 ---
 

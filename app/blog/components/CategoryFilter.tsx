@@ -9,7 +9,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   spotlight: 'Artist Spotlight',
   trends: 'Trends',
   updates: 'Updates',
-  about: 'About Tatulogue',
+  about: 'About TATULOGUE',
 };
 
 const BLUE_GRADIENT = 'linear-gradient(135deg, #2B5876, #4E4376)';

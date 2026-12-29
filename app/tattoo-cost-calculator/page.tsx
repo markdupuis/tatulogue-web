@@ -30,7 +30,7 @@ const SRC = 'tool_cost';
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 
-const TITLE = 'Tattoo Cost Calculator: Estimate Your Tattoo Price (2026) | Tatulogue';
+const TITLE = 'Tattoo Cost Calculator: Estimate Your Tattoo Price (2026) | TATULOGUE';
 const DESCRIPTION =
   'Free tattoo cost calculator. Pick size, placement, style, colour and detail to see a typical price range, built only from shop price pages and guides we read and link. No AI.';
 
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: 'Tattoo cost calculator',
     description: DESCRIPTION,
     url: COST_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
 };
@@ -58,7 +58,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Tattoo cost calculator', item: COST_URL },
     ],
   };
@@ -76,7 +76,7 @@ function pageSchema() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     dateModified: READ_ON,
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
   };
 }
 
@@ -108,7 +108,7 @@ export default function TattooCostCalculatorPage() {
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <span className="text-white/70">Tattoo cost calculator</span>
           </nav>
@@ -274,7 +274,7 @@ export default function TattooCostCalculatorPage() {
               minimum is.
             </p>
             <p>
-              In Tatulogue, open Search, then Advanced Filters, and pick a Tattoo Style. Type your city under Location
+              In TATULOGUE, open Search, then Advanced Filters, and pick a Tattoo Style. Type your city under Location
               and pick it from the list, or tap &ldquo;Artists Near Me&rdquo;. Go through each artist&apos;s Portfolio,
               then use the Message button on their profile to ask for a quote. Before you pay a deposit, our checklist
               on{' '}
@@ -289,7 +289,7 @@ export default function TattooCostCalculatorPage() {
             </p>
             <p>
               <a href={appHref} data-app-cta="tool_cost_find" className={`${ACCENT} font-semibold`}>
-                Find an artist in the Tatulogue app &rarr;
+                Find an artist in the TATULOGUE app &rarr;
               </a>
             </p>
           </div>

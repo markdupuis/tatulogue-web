@@ -4,7 +4,7 @@ seoTitle: "Anime Tattoos: Styles, Ideas, Cost and Finding an Artist"
 description: "Anime tattoos done right: manga panels, color vs black and grey, how they age, cost, fan art rules and finding an artist who tattoos anime."
 date: 2026-12-15
 dateModified: 2026-12-15
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [anime-tattoos, manga-tattoos, anime-tattoo-ideas, new-school, tattoo-styles, find-a-tattoo-artist]
 featured: false
@@ -109,9 +109,9 @@ Search by style, then judge by healed work. You want an artist whose feed is ful
 
 [Certified Tattoo Studios](https://certifiedtattoo.com/blog/how-to-choose-the-best-custom-tattoo-artists-for-your-custom-tattoo) has the right line on it: "Fresh ink always looks sharp, but the healed work is the ultimate test of their craftsmanship." And: "Specialization matters—just like you wouldn't hire a pastry chef to grill a steak."
 
-Anime is one of the style tags artists pick in the Tatulogue app. When we counted on 13 December 2026, 19 of the app's 119 verified artists tagged Anime, and 59 tagged Illustrative, a close cousin. See every style and its count on our [tattoo styles page](/tattoo-styles).
+Anime is one of the style tags artists pick in the TATULOGUE app. When we counted on 13 December 2026, 19 of the app's 119 verified artists tagged Anime, and 59 tagged Illustrative, a close cousin. See every style and its count on our [tattoo styles page](/tattoo-styles).
 
-In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick Anime as your style. Go through each artist's Portfolio tab for faces you'd actually wear, follow the ones who get it, and message them with your idea and references when you're ready. <a href="https://tatulogue.com/app?src=blog_anime-tattoos" data-app-cta="post_inline">Get the Tatulogue app</a>.
+In the free TATULOGUE app, open Search, tap Artists Near Me, set a radius and pick Anime as your style. Go through each artist's Portfolio tab for faces you'd actually wear, follow the ones who get it, and message them with your idea and references when you're ready. <a href="https://tatulogue.com/app?src=blog_anime-tattoos" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 No anime artists close by? Widen the radius, or pick Illustrative or New School as your style instead.
 
@@ -147,7 +147,7 @@ Either works. Color matches the show and looks brightest fresh, but light and pa
 
 ### How do I find a good anime tattoo artist near me?
 
-Search for artists who tag Anime, Illustrative or New School, then judge their healed anime pieces, especially faces and eyes. In the Tatulogue app you can filter Artists Near Me by the Anime style and browse each artist's Portfolio tab before you message them.
+Search for artists who tag Anime, Illustrative or New School, then judge their healed anime pieces, especially faces and eyes. In the TATULOGUE app you can filter Artists Near Me by the Anime style and browse each artist's Portfolio tab before you message them.
 
 ```json
 {
@@ -191,7 +191,7 @@ Search for artists who tag Anime, Illustrative or New School, then judge their h
       "name": "How do I find a good anime tattoo artist near me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Search for artists who tag Anime, Illustrative or New School, then judge their healed anime pieces, especially faces and eyes. In the Tatulogue app you can filter Artists Near Me by the Anime style and browse each artist's Portfolio tab before you message them."
+        "text": "Search for artists who tag Anime, Illustrative or New School, then judge their healed anime pieces, especially faces and eyes. In the TATULOGUE app you can filter Artists Near Me by the Anime style and browse each artist's Portfolio tab before you message them."
       }
     }
   ]

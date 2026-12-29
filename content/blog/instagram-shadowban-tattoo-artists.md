@@ -108,11 +108,11 @@ That's straight from Instagram's [Recommendation eligibility](https://help.insta
 
 One catch. Instagram says eligibility for recommendations doesn't guarantee your content will be recommended. A clean Account Status means you're allowed in the game, not that you'll win.
 
-## Where Tatulogue fits
+## Where TATULOGUE fits
 
-Tatulogue is 18+, so you won't get banned for posted body parts. It's in our [terms](/terms): the platform is for users 18 and older. Chest pieces, thigh pieces, back pieces: post the work where it lives on the body.
+TATULOGUE is 18+, so you won't get banned for posted body parts. It's in our [terms](/terms): the platform is for users 18 and older. Chest pieces, thigh pieces, back pieces: post the work where it lives on the body.
 
-We built Tatulogue as a place for tattoo artists and collectors to show and find work by style and location. If you want the full rundown on how it works, read [what is Tatulogue](/blog/what-is-tatulogue), or go straight to our [page for tattoo artists](/for-tattoo-artists).
+We built TATULOGUE as a place for tattoo artists and collectors to show and find work by style and location. If you want the full rundown on how it works, read [what is TATULOGUE](/blog/what-is-tatulogue), or go straight to our [page for tattoo artists](/for-tattoo-artists).
 
 ---
 
@@ -120,7 +120,7 @@ We built Tatulogue as a place for tattoo artists and collectors to show and find
 
 The Instagram shadowban has a real name: not eligible for recommendation. For tattoo accounts, the usual causes are skin read as suggestive, dead hashtags, engagement bait, bots, reposts and strikes. Check Account Status, fix what's flagged, appeal what's wrong, and stop guessing.
 
-And if you want a place where your chest piece doesn't need a crop to get seen, download Tatulogue from the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) or [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app), or [open it in your browser](https://app.tatulogue.com).
+And if you want a place where your chest piece doesn't need a crop to get seen, download TATULOGUE from the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876) or [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app), or [open it in your browser](https://app.tatulogue.com).
 
 ---
 
@@ -142,9 +142,9 @@ Common causes are content read as sexually suggestive, engagement bait, visible 
 
 Instagram says some hashtags aren't searchable if the text or the content tied to them consistently breaks its rules. Posting with those tags won't get you found through them. Instagram reviews these hashtags periodically and may make them searchable again.
 
-### Can I post chest and thigh tattoos on Tatulogue?
+### Can I post chest and thigh tattoos on TATULOGUE?
 
-Tatulogue is 18+, so you won't get banned for posted body parts. The terms say the platform is intended for users 18 and older.
+TATULOGUE is 18+, so you won't get banned for posted body parts. The terms say the platform is intended for users 18 and older.
 
 ```json
 {
@@ -185,10 +185,10 @@ Tatulogue is 18+, so you won't get banned for posted body parts. The terms say t
     },
     {
       "@type": "Question",
-      "name": "Can I post chest and thigh tattoos on Tatulogue?",
+      "name": "Can I post chest and thigh tattoos on TATULOGUE?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tatulogue is 18+, so you won't get banned for posted body parts. The terms say the platform is intended for users 18 and older."
+        "text": "TATULOGUE is 18+, so you won't get banned for posted body parts. The terms say the platform is intended for users 18 and older."
       }
     }
   ]

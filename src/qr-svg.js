@@ -22,7 +22,7 @@ const round = (v) => Number(v.toFixed(2));
  * @param {string} [label] accessible name
  * @returns {string} an <svg> element that fills its box
  */
-export function qrSvg(link, label = 'QR code to get the Tatulogue app') {
+export function qrSvg(link, label = 'QR code to get the TATULOGUE app') {
   const qr = QRCodeCore.create(link, { errorCorrectionLevel: 'H' });
   const n = qr.modules.size;
   const size = n + QUIET_ZONE * 2;

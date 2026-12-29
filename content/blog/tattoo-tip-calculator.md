@@ -4,7 +4,7 @@ seoTitle: "Tattoo Tip Calculator: Tip Chart for Every Price"
 description: "Tattoo tip calculator: a chart of 15, 18, 20 and 25% tips from $50 to $5,000, plus the math for deposits, multi-session pieces, small tattoos and cash vs card."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [tattoo-tipping, tattoo-tip-calculator, tattoo-cost, tattoo-etiquette]
 featured: false
@@ -146,7 +146,7 @@ Keep that in mind when you pick your percentage. The price on the receipt isn't 
 
 Pick your percentage before you walk in. Twenty percent is the safe middle. Go to 25% or round up on small pieces. Work it off the full price, deposit included, and bring cash or ask how the shop takes tips.
 
-And if you're still looking for the artist to tip, Tatulogue lets you search by tattoo style and location, or tap Artists Near Me, and see the work artists around you have posted. Artist profiles can show how each one books, whether that's DM to Book, Email to Book, their website, or Books Closed. It's free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=tattoo-tip-calculator) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dtattoo-tip-calculator).
+And if you're still looking for the artist to tip, TATULOGUE lets you search by tattoo style and location, or tap Artists Near Me, and see the work artists around you have posted. Artist profiles can show how each one books, whether that's DM to Book, Email to Book, their website, or Books Closed. It's free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=tattoo-tip-calculator) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dtattoo-tip-calculator).
 
 ---
 

@@ -5,9 +5,9 @@ import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/contact' },
-  title: 'Contact | Tatulogue',
+  title: 'Contact | TATULOGUE',
   description:
-    'Get in touch with Tatulogue. Reach the team at TATULOGUE, LLC for support, account help, press, and legal or privacy questions.',
+    'Get in touch with TATULOGUE. Reach the team at TATULOGUE, LLC for support, account help, press, and legal or privacy questions.',
 };
 
 export default function ContactPage() {
@@ -96,7 +96,7 @@ export default function ContactPage() {
 
           <Section title="Investing">
             <p>
-              Interested in investing in Tatulogue? Fill out the{' '}
+              Interested in investing in TATULOGUE? Fill out the{' '}
               <Link href="/#invest" className="text-violet-400 hover:text-violet-300">
                 form on our home page
               </Link>
@@ -123,7 +123,7 @@ export default function ContactPage() {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

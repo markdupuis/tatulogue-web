@@ -3,7 +3,7 @@ title: "Nearly 10,000 New Yorkers Entered a Lottery for a Trash Tattoo"
 seoTitle: "NYC Trash Tattoo Lottery: The Designs, the Shop, the Odds"
 description: "New York City gave away 31 free NYC trash tattoos at a Bushwick shop. Here's what the designs were, who drew them, and why so many people wanted one."
 date: 2026-12-21
-author: Tatulogue Team
+author: TATULOGUE Team
 category: trends
 tags: [nyc-trash-tattoo, flash-tattoos, tattoo-news, bushwick, tattoo-culture]
 featured: false
@@ -87,7 +87,7 @@ Planning to stack a bunch of small ones? Read up on [sticker-style and patchwork
 
 New York got a rat. Chicago could do a dibs chair. Every town has its own version of the trash can.
 
-Tell us yours. Post it on [Tatulogue](https://app.tatulogue.com), and if you're an artist, draw the sheet. We want to see it.
+Tell us yours. Post it on [TATULOGUE](https://app.tatulogue.com), and if you're an artist, draw the sheet. We want to see it.
 
 ---
 

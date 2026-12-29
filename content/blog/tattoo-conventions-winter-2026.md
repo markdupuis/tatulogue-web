@@ -140,7 +140,7 @@ Treat the floor as a place to meet artists and see work, and make the big decisi
 
 Winter is a good time to see a lot of work in one room. The calendar is thin in December, then fills fast from mid-January. Pick one show per weekend, check the organizer's page the week before, and go in with an artist already in mind. Keep any big piece off the floor until you've slept on it.
 
-If you want to scout artists before you travel, browse by style on [Tatulogue](https://app.tatulogue.com). We checked these dates on Oct 12, 2026, and shows do change dates, venues and prices, so confirm on the official site before you buy anything. Then go enjoy the noise.
+If you want to scout artists before you travel, browse by style on [TATULOGUE](https://app.tatulogue.com). We checked these dates on Oct 12, 2026, and shows do change dates, venues and prices, so confirm on the official site before you buy anything. Then go enjoy the noise.
 
 ---
 

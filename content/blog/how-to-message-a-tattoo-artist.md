@@ -4,7 +4,7 @@ seoTitle: "How to Message a Tattoo Artist for a Quote (Template)"
 description: "What to send in your first message to a tattoo artist: idea, size, placement, references, budget and dates. Plus etiquette, reply times and a template."
 date: 2026-12-15
 dateModified: 2026-12-15
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [how-to-message-a-tattoo-artist, tattoo-booking, tattoo-quote, tattoo-inquiry, tattoo-etiquette, find-a-tattoo-artist]
 featured: false
@@ -141,7 +141,7 @@ Bring ID to the appointment. Age rules differ by state and shop: Club Tattoo in 
 
 The message is only as good as the artist you send it to. Find someone whose healed work is in your style, near enough to get to, then send the note above.
 
-In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick your style. Check each artist's Portfolio tab, follow the ones you like, then tap Message on their profile and paste in your inquiry. You can attach your references and a photo of the spot right in the chat. <a href="https://tatulogue.com/app?src=blog_how-to-message-a-tattoo-artist" data-app-cta="post_inline">Get the Tatulogue app</a>.
+In the free TATULOGUE app, open Search, tap Artists Near Me, set a radius and pick your style. Check each artist's Portfolio tab, follow the ones you like, then tap Message on their profile and paste in your inquiry. You can attach your references and a photo of the spot right in the chat. <a href="https://tatulogue.com/app?src=blog_how-to-message-a-tattoo-artist" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 If an artist's profile says they book through a form or their shop, use that instead. Their process wins. More ways to build a shortlist are in [how to find a tattoo artist near you](/blog/how-to-find-a-tattoo-artist-near-me).
 

@@ -18,7 +18,7 @@ export const AUTHORS: Record<string, Author> = {
     jobTitle: 'Contributor',
     focus: 'Tattoo Industry',
     credentials: 'Tattoo-industry veteran. CEO of SecondSkin Tattoo Aftercare.',
-    bio: 'Eric Marshall is a tattoo-industry veteran and the CEO of SecondSkin Tattoo Aftercare. He writes about aftercare, healing and tattoo styles for Tatulogue.',
+    bio: 'Eric Marshall is a tattoo-industry veteran and the CEO of SecondSkin Tattoo Aftercare. He writes about aftercare, healing and tattoo styles for TATULOGUE.',
     image: '/images/team-eric.jpg',
   },
   'charlie-padilla': {
@@ -27,7 +27,7 @@ export const AUTHORS: Record<string, Author> = {
     jobTitle: 'Founder',
     focus: 'Strategy · Marketing · Product Direction · Partnerships',
     credentials: 'Ex-Pinterest, Ex-Reddit, Ex-AdRoll. Marketing & business consulting, sales.',
-    bio: 'Charlie Padilla is the founder of Tatulogue. He previously worked at Pinterest, Reddit and AdRoll, with a background in marketing, business consulting and sales. He leads strategy, marketing, product direction and partnerships.',
+    bio: 'Charlie Padilla is the founder of TATULOGUE. He previously worked at Pinterest, Reddit and AdRoll, with a background in marketing, business consulting and sales. He leads strategy, marketing, product direction and partnerships.',
     image: '/images/team-charlie.jpg',
   },
   'mark-dupuis': {
@@ -36,7 +36,7 @@ export const AUTHORS: Record<string, Author> = {
     jobTitle: 'Co-Founder and Head of Product',
     focus: 'Head of Product',
     credentials: 'SaaS founder, Director of Product, founder & CEO of multiple companies.',
-    bio: 'Mark Dupuis is a co-founder of Tatulogue and its Head of Product. He is a SaaS founder with experience as a Director of Product, and has founded and run multiple companies.',
+    bio: 'Mark Dupuis is a co-founder of TATULOGUE and its Head of Product. He is a SaaS founder with experience as a Director of Product, and has founded and run multiple companies.',
     image: '/images/team-mark.jpg',
   },
 };
@@ -56,6 +56,6 @@ export function authorPersonSchema(author: Author): Record<string, unknown> {
     jobTitle: author.jobTitle,
     url: authorUrl(author),
     image: `${SITE_URL}${author.image}`,
-    worksFor: { '@type': 'Organization', name: 'Tatulogue', url: SITE_URL },
+    worksFor: { '@type': 'Organization', name: 'TATULOGUE', url: SITE_URL },
   };
 }

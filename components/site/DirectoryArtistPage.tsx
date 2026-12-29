@@ -102,7 +102,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <Link href={DIRECTORY_PATH} className="hover:text-white">Verified artists</Link>
             {city && (
@@ -200,7 +200,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
                 <p key={i}>{line}</p>
               ))}
             </div>
-            <p className="mt-3 text-xs text-white/40">In their own words, from their Tatulogue profile.</p>
+            <p className="mt-3 text-xs text-white/40">In their own words, from their TATULOGUE profile.</p>
           </section>
         )}
 
@@ -226,7 +226,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
           ) : (
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 sm:p-8 max-w-3xl">
               <p className="text-white/75 leading-relaxed">
-                {postsLine} On Tatulogue, an artist&apos;s portfolio is for signed-in members: get the free app to go
+                {postsLine} On TATULOGUE, an artist&apos;s portfolio is for signed-in members: get the free app to go
                 through it, follow {name.startsWith('@') ? 'them' : name} and send a message to ask about a piece.
               </p>
               <a
@@ -303,7 +303,7 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
             placement={src}
             qrSrc={src}
             webHref={web}
-            heading={<>Follow {name} on Tatulogue.</>}
+            heading={<>Follow {name} on TATULOGUE.</>}
             body={`Go through ${name.startsWith('@') ? 'their' : `${name}’s`} portfolio, follow them, and message them to book. Find more artists in ${a.city} by style. Free on iPhone and Android.`}
           />
         </div>
@@ -311,9 +311,9 @@ export default function DirectoryArtistPage({ artist: a }: { artist: DirectoryAr
 
       <section className="max-w-5xl mx-auto px-6 py-10">
         <p className="text-xs text-white/40 max-w-3xl leading-relaxed">
-          This page shows what {name} shares on their public Tatulogue profile, as of{' '}
+          This page shows what {name} shares on their public TATULOGUE profile, as of{' '}
           <time dateTime={countedOn}>{longDate(countedOn)}</time>. The &ldquo;Verified Artist&rdquo; badge means
-          Tatulogue checked their documents; it doesn&apos;t grade the art. Is this you? Change your profile in the app
+          TATULOGUE checked their documents; it doesn&apos;t grade the art. Is this you? Change your profile in the app
           and this page follows at its next update, or ask us to take it down on our{' '}
           <Link href="/contact" className="underline hover:text-white">
             contact page

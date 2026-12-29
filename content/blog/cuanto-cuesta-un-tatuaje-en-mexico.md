@@ -4,7 +4,7 @@ seoTitle: "¿Cuánto cuesta un tatuaje en México? Precios 2026"
 description: "Cuánto cuesta un tatuaje en México en 2026: precios en pesos por tamaño, color y zona, cobro por hora, anticipo y propina, con fuentes de estudios mexicanos."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 lang: es-MX
 category: education
 tags: [precio-tatuaje, cuanto-cuesta-un-tatuaje, tatuajes-mexico, anticipo, espanol]
@@ -163,7 +163,7 @@ Y cuando salgas del estudio, lo que pagaste depende de cómo lo cuides. Aquí va
 
 ¿Todavía no decides el diseño? En [significado de los tatuajes](/significado-de-los-tatuajes) te contamos qué quiere decir una mariposa, una rosa o un dragón según la cultura y el estilo, con la fuente de cada dato.
 
-¿Ya sabes qué te quieres hacer pero no quién? En Tatulogue buscas tatuadores por estilo y ubicación, ves su trabajo y guardas en carpetas las publicaciones que te inspiran. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza.
+¿Ya sabes qué te quieres hacer pero no quién? En TATULOGUE buscas tatuadores por estilo y ubicación, ves su trabajo y guardas en carpetas las publicaciones que te inspiran. La app es gratis y está en español: [descárgala aquí](/app?src=es_precio_tatuaje_mx&cc=mx). La comunidad en México apenas empieza.
 
 ---
 

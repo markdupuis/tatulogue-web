@@ -163,7 +163,7 @@ test('the page is marked Spanish, canonical, and paired with the English chart b
 });
 
 test('the search phrases people in Mexico use are in the title, h1 and description', () => {
-  assert.match(page, /const TITLE = '¿Dónde duele más tatuarse\? Mapa del dolor del tatuaje por zona \| Tatulogue';/);
+  assert.match(page, /const TITLE = '¿Dónde duele más tatuarse\? Mapa del dolor del tatuaje por zona \| TATULOGUE';/);
   assert.match(page, /¿Dónde duele más tatuarse\? Mapa del dolor por zona\s*<\/h1>/);
   const desc = /const DESCRIPTION =\s*'([^']+)'/.exec(page)[1];
   assert.match(desc, /Mapa del dolor del tatuaje/);

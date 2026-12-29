@@ -1,14 +1,14 @@
 ---
 title: "How to Search for a Tattoo Artist by Style, Location, and Content"
 seoTitle: "How to Search for a Tattoo Artist by Style and Location"
-description: "No more endless scrolling or hoping for a good recommendation. Here's how Tatulogue's search actually works: by style, location, and content."
+description: "No more endless scrolling or hoping for a good recommendation. Here's how TATULOGUE's search actually works: by style, location, and content."
 date: 2026-08-25
 author: Mark Dupuis
 category: education
 tags: [tatulogue, search, find-a-tattoo-artist, tattoo-styles, app-features]
 featured: false
 coverImage: "/images/blog/search-tattoo-artists-by-style-location.jpg"
-coverAlt: "Tatulogue brand graphic reading Find Your Artist"
+coverAlt: "TATULOGUE brand graphic reading Find Your Artist"
 readTime: 4
 ---
 
@@ -20,9 +20,9 @@ Finding a tattoo artist usually means scrolling Instagram hashtags, digging thro
 
 Instagram's discovery tools weren't built for this. Hashtags surface whatever's popular that week, not what's near you or in the style you actually want. Shop websites are inconsistent, some have portfolios, some don't. And word of mouth only covers the artists your friends happen to know.
 
-## How Search Works on Tatulogue
+## How Search Works on TATULOGUE
 
-Tatulogue's search is built around the three things that actually matter when you're looking for a tattoo artist: style, location, and content.
+TATULOGUE's search is built around the three things that actually matter when you're looking for a tattoo artist: style, location, and content.
 
 - **Style**: filter by tags like neo-traditional, fine line, black and grey, and more, instead of hoping the right hashtag surfaces the right work.
 - **Location**: search artists near you, set a location radius, or search by city, state, or zip if you're planning to travel for the right artist.

@@ -28,14 +28,14 @@ const ACCENT = 'text-white underline decoration-white/30 underline-offset-4 hove
 const SRC = 'artist_index';
 
 const count = getDirectory().artists.length;
-const title = 'Verified Tattoo Artists by State | Tatulogue';
-const description = `${count} verified tattoo artists in the US and Canada, by state and city, with their styles and shop. Find one near you and see their work on Tatulogue.`;
+const title = 'Verified Tattoo Artists by State | TATULOGUE';
+const description = `${count} verified tattoo artists in the US and Canada, by state and city, with their styles and shop. Find one near you and see their work on TATULOGUE.`;
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: DIRECTORY_URL },
-  openGraph: { title, description, url: DIRECTORY_URL, siteName: 'Tatulogue', type: 'website' },
+  openGraph: { title, description, url: DIRECTORY_URL, siteName: 'TATULOGUE', type: 'website' },
   twitter: { card: 'summary_large_image', title, description },
 };
 
@@ -52,7 +52,7 @@ export default function ArtistsIndexPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Verified tattoo artists', item: DIRECTORY_URL },
     ],
   };
@@ -69,10 +69,10 @@ export default function ArtistsIndexPage() {
         <div className="relative max-w-5xl mx-auto px-6">
           <p className="text-xs tracking-[0.3em] font-medium mb-5 text-white/70">VERIFIED TATTOO ARTISTS</p>
           <h1 className="font-display text-4xl md:text-6xl font-black tracking-tight leading-[1] mb-5 max-w-4xl">
-            Tattoo artists on Tatulogue, by state
+            Tattoo artists on TATULOGUE, by state
           </h1>
           <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed">
-            {count} artists whose documents Tatulogue checked, each with their styles, city and shop. Pick one to see
+            {count} artists whose documents TATULOGUE checked, each with their styles, city and shop. Pick one to see
             their page, or browse by{' '}
             <Link href={INDEX_PATH} className={ACCENT}>
               city
@@ -129,7 +129,7 @@ export default function ArtistsIndexPage() {
           ))}
         </div>
         <p className="mt-12 text-xs text-white/40 max-w-3xl leading-relaxed">
-          Artists whose verification passed in the Tatulogue app, as of{' '}
+          Artists whose verification passed in the TATULOGUE app, as of{' '}
           <time dateTime={directoryCountedOn()}>{longDate(directoryCountedOn())}</time>. Each page shows only what the
           artist shares on their public profile. Is your page wrong, or do you want it taken down? Tell us on our{' '}
           <Link href="/contact" className="underline hover:text-white">

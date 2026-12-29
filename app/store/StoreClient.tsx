@@ -376,7 +376,7 @@ function StoreFooter() {
             <a href="/terms" className="hover:text-white transition-colors">Terms</a>
           </nav>
         </div>
-        <p className="mt-10 text-xs text-white/30">© 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.</p>
+        <p className="mt-10 text-xs text-white/30">© 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.</p>
       </div>
     </footer>
   );
@@ -561,7 +561,7 @@ function ValuesTicker() {
     </ul>
   );
   return (
-    <section aria-label="What Tatulogue stands for" className="border-y border-white/[0.08] bg-[#0b0b12] overflow-hidden py-5">
+    <section aria-label="What TATULOGUE stands for" className="border-y border-white/[0.08] bg-[#0b0b12] overflow-hidden py-5">
       <div className="tl-marquee flex w-max">
         {row(false)}
         {row(true)}
@@ -670,7 +670,7 @@ function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p
           <h2 className="font-display font-black tracking-[-0.035em] leading-[0.95] text-4xl sm:text-6xl">Wear the T.</h2>
         </div>
         <p className="max-w-sm text-sm sm:text-base text-white/50 leading-relaxed">
-          The blackletter T from the Tatulogue mark, made for convention floors, flights between guest
+          The blackletter T from the TATULOGUE mark, made for convention floors, flights between guest
           spots, and everything after the session.
         </p>
       </div>
@@ -703,7 +703,7 @@ function ProductGrid({ products, onSelect }: { products: Product[]; onSelect: (p
 const PILLARS = [
   {
     title: 'No AI content.',
-    body: 'Tatulogue runs on a rule of no AI content. Protect the art, protect the artist.',
+    body: 'TATULOGUE runs on a rule of no AI content. Protect the art, protect the artist.',
   },
   {
     title: 'People Over Profit.',
@@ -726,7 +726,7 @@ function BrandStory() {
             More than a logo on a shirt.
           </h2>
           <p className="mt-6 max-w-md text-white/55 leading-relaxed">
-            Tatulogue is the alternative social media for tattooers and tattoo culture. The shirt is how
+            TATULOGUE is the alternative social media for tattooers and tattoo culture. The shirt is how
             you rep it on the street.
           </p>
         </div>
@@ -763,7 +763,7 @@ function GetTheApp() {
             Rep it on the street. Find your artist in the app.
           </h2>
           <p className="mt-6 max-w-lg text-white/60 leading-relaxed">
-            Tatulogue is the free social app for tattoo culture. Find artists by style and location,
+            TATULOGUE is the free social app for tattoo culture. Find artists by style and location,
             follow the work, and watch Bangers, short tattoo videos. No AI content.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
@@ -806,7 +806,7 @@ function GetTheApp() {
         <div className="relative md:col-span-5 min-h-[280px] sm:min-h-[340px]">
           <img
             src="/phone.png"
-            alt="Hand holding a phone open to the Tatulogue sign-up screen"
+            alt="Hand holding a phone open to the TATULOGUE sign-up screen"
             loading="lazy"
             className="absolute bottom-0 right-0 h-full max-h-[460px] w-auto object-contain object-right-bottom"
           />

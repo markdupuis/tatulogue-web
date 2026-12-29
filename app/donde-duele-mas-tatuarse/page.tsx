@@ -37,7 +37,7 @@ const SRC = 'es_dolor_tatuaje_mx';
 const APP_HREF = `/app?src=${SRC}&cc=mx`;
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
-const TITLE = '¿Dónde duele más tatuarse? Mapa del dolor del tatuaje por zona | Tatulogue';
+const TITLE = '¿Dónde duele más tatuarse? Mapa del dolor del tatuaje por zona | TATULOGUE';
 const DESCRIPTION =
   'Mapa del dolor del tatuaje, gratis: toca una zona del cuerpo y mira qué tanto suele doler y por qué, de las zonas que más duelen a las menos dolorosas. Con cinco tablas de dolor publicadas. Sin IA.';
 
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title: 'Mapa del dolor del tatuaje: toca una zona y ve cuánto duele',
     description: DESCRIPTION,
     url: PAIN_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
     locale: 'es_MX',
   },
@@ -63,7 +63,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Dónde duele más tatuarse', item: PAIN_URL },
     ],
   };
@@ -81,7 +81,7 @@ function pageSchema() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'MXN' },
     dateModified: READ_ON,
     inLanguage: 'es-MX',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
   };
 }
 
@@ -126,7 +126,7 @@ export default function DondeDueleMasTatuarsePage() {
           />
           <div className="relative max-w-5xl mx-auto px-6">
             <nav aria-label="Ruta" className="mb-6 text-xs text-white/45">
-              <Link href="/" className="hover:text-white">Tatulogue</Link>
+              <Link href="/" className="hover:text-white">TATULOGUE</Link>
               <span className="mx-2">/</span>
               <span className="text-white/70">Dónde duele más tatuarse</span>
             </nav>
@@ -320,7 +320,7 @@ export default function DondeDueleMasTatuarsePage() {
                 a quedar el diseño ahí. Pregúntale por la zona antes de agendar tu cita.
               </p>
               <p>
-                En Tatulogue buscas tatuadores por estilo y ubicación y ves su trabajo. La app es gratis y está en
+                En TATULOGUE buscas tatuadores por estilo y ubicación y ves su trabajo. La app es gratis y está en
                 español. La comunidad en México apenas empieza, así que si tu tatuador todavía no está, pásale{' '}
                 <Link href="/app-para-tatuadores" className={ACCENT}>
                   esta página para tatuadores
@@ -337,7 +337,7 @@ export default function DondeDueleMasTatuarsePage() {
               </p>
               <p>
                 <a href={APP_HREF} data-app-cta="es_dolor_buscar" className={`${ACCENT} font-semibold`}>
-                  Busca a tu tatuador en la app de Tatulogue &rarr;
+                  Busca a tu tatuador en la app de TATULOGUE &rarr;
                 </a>
               </p>
             </div>
@@ -399,7 +399,7 @@ export default function DondeDueleMasTatuarsePage() {
               webHref={web}
               webLabel="Únete gratis en la web"
               heading={<>¿Ya sabes la zona? Busca a tu tatuador.</>}
-              body="Busca tatuadores por estilo y ubicación y mira su trabajo en Tatulogue. Gratis en iPhone y Android, y la app está en español."
+              body="Busca tatuadores por estilo y ubicación y mira su trabajo en TATULOGUE. Gratis en iPhone y Android, y la app está en español."
             />
           </div>
         </section>

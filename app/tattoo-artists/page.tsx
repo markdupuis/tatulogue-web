@@ -32,14 +32,14 @@ const DESCRIPTION = `Verified tattoo artists by city: ${cities
   .join(', ')}. The styles they do and how to book them. Counted ${countedMonth()}.`;
 
 export const metadata: Metadata = {
-  title: 'Tattoo Artists by City: Verified Artists & Styles | Tatulogue',
+  title: 'Tattoo Artists by City: Verified Artists & Styles | TATULOGUE',
   description: DESCRIPTION,
   alternates: { canonical: INDEX_URL },
   openGraph: {
     title: 'Tattoo artists by city',
     description: DESCRIPTION,
     url: INDEX_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
 };
@@ -81,7 +81,7 @@ export default function TattooArtistsByCityPage() {
             Find a tattoo artist in your city
           </h1>
           <p className="text-white/70 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Tatulogue has {TOTALS.verified_artists} verified tattoo artists across {TOTALS.us_states} US states and{' '}
+            TATULOGUE has {TOTALS.verified_artists} verified tattoo artists across {TOTALS.us_states} US states and{' '}
             {TOTALS.canadian_provinces} Canadian provinces. A city gets its own page here once at least{' '}
             {COUNT_THRESHOLD} verified artists work in it or right next to it, so every page has real work to show.
           </p>
@@ -121,7 +121,7 @@ export default function TattooArtistsByCityPage() {
           <div className="space-y-4 text-white/65 leading-relaxed">
             <p>
               You can search any city in the app. These pages only cover the cities with enough verified artists to be
-              worth a page. In Tatulogue, open Search and type your city, or tap &ldquo;Artists Near Me&rdquo; and set a
+              worth a page. In TATULOGUE, open Search and type your city, or tap &ldquo;Artists Near Me&rdquo; and set a
               radius. Pick a Tattoo Style to cut the list down to people who do what you want, or start from{' '}
               <Link href="/tattoo-styles" className={ACCENT}>
                 tattoo artists by style
@@ -152,7 +152,7 @@ export default function TattooArtistsByCityPage() {
         </section>
 
         <p className="text-xs text-white/40 max-w-3xl leading-relaxed">
-          How we count: verified artist profiles in the Tatulogue app, by the shop city on their profile, as of{' '}
+          How we count: verified artist profiles in the TATULOGUE app, by the shop city on their profile, as of{' '}
           {countedOnLong()}. Artists still waiting on verification aren&apos;t counted. Tattoo artists can sign up in the
           app and send their documents for verification there.
         </p>
@@ -166,7 +166,7 @@ export default function TattooArtistsByCityPage() {
             placement={SRC}
             qrSrc={SRC}
             heading="Search any city by style."
-            body="Tatulogue lets you find tattoo artists by style and location, see their work, follow the ones you like and message them. Free on iPhone and Android."
+            body="TATULOGUE lets you find tattoo artists by style and location, see their work, follow the ones you like and message them. Free on iPhone and Android."
           />
         </div>
       </section>

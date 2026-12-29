@@ -12,7 +12,7 @@ coverAlt: "Close-up of a tattooed arm holding a smartphone"
 readTime: 8
 ---
 
-> **TL;DR:** Instagram reach for creators has collapsed: organic posts now hit as little as 1–3% of followers, and tattoo artists are feeling it harder than most. The platform optimizes for video, virality, and ad spend. Not for connecting the right collector with the right artist. Tatulogue is built specifically for that connection: style-searchable, findable by location, and designed around how the tattoo industry actually works.
+> **TL;DR:** Instagram reach for creators has collapsed: organic posts now hit as little as 1–3% of followers, and tattoo artists are feeling it harder than most. The platform optimizes for video, virality, and ad spend. Not for connecting the right collector with the right artist. TATULOGUE is built specifically for that connection: style-searchable, findable by location, and designed around how the tattoo industry actually works.
 
 ---
 
@@ -77,25 +77,25 @@ It connects people by intent, not by entertainment. Collectors who are actively 
 
 ---
 
-## What Tatulogue Does Differently
+## What TATULOGUE Does Differently
 
-[Tatulogue](https://app.tatulogue.com) is built around the artist-collector connection, not around engagement metrics. The differences are structural.
+[TATULOGUE](https://app.tatulogue.com) is built around the artist-collector connection, not around engagement metrics. The differences are structural.
 
 Artists get a proper portfolio: every piece style-tagged, so a collector filtering for Japanese sees your Japanese pieces, not your walk-in flash. Healed work goes up the same way fresh work does, and a healed shot of a piece you posted years ago is some of the strongest proof on your profile. Collectors searching for specific work actually find it.
 
-Discovery is intent-driven. Someone on Tatulogue isn't passively scrolling for entertainment. They're hunting their next piece, vetting artists, or trying to understand styles before committing. That's a different kind of attention than Instagram gives you, and it converts differently.
+Discovery is intent-driven. Someone on TATULOGUE isn't passively scrolling for entertainment. They're hunting their next piece, vetting artists, or trying to understand styles before committing. That's a different kind of attention than Instagram gives you, and it converts differently.
 
-The platform is built around what comes before the booking: how artists get found and how collectors reach out. Your profile says how you take bookings, and the conversation happens directly with you. That's the core of what an Instagram tattoo artist is actually trying to do when they post. Tatulogue makes it the main thing, not a workaround.
+The platform is built around what comes before the booking: how artists get found and how collectors reach out. Your profile says how you take bookings, and the conversation happens directly with you. That's the core of what an Instagram tattoo artist is actually trying to do when they post. TATULOGUE makes it the main thing, not a workaround.
 
-You can read more about how the platform works in [what Tatulogue is and why it was built](/blog/what-is-tatulogue). The short version: a social platform designed around tattoo culture specifics, not a general platform that tattooers have tried to squeeze into a booking tool.
+You can read more about how the platform works in [what TATULOGUE is and why it was built](/blog/what-is-tatulogue). The short version: a social platform designed around tattoo culture specifics, not a general platform that tattooers have tried to squeeze into a booking tool.
 
 We also run an [artist spotlight series](/blog/artist-spotlight-series), if you're on the platform, it's worth knowing how that works.
 
 ---
 
-## How to Get Set Up on Tatulogue
+## How to Get Set Up on TATULOGUE
 
-Getting your portfolio on Tatulogue doesn't require rebuilding everything. Here's how it works (our [page for tattoo artists](/for-tattoo-artists) has the short version):
+Getting your portfolio on TATULOGUE doesn't require rebuilding everything. Here's how it works (our [page for tattoo artists](/for-tattoo-artists) has the short version):
 
 **1. Claim your artist profile at [app.tatulogue.com](https://app.tatulogue.com)**
 Set your location, your styles, your booking status. This is the information collectors are searching for: it needs to be accurate.
@@ -110,19 +110,19 @@ If you've been shooting healed pieces, post them, and say in the caption that it
 Pick how you take bookings (DM to Book, Email to Book, or Books Closed), mark whether you take walk-ins, add your shop hours, and if you guest spot, add the trip in Travel Mode. Put rough availability in your bio. Even "booking 3–4 months out, custom and flash" tells collectors what they need to know before they reach out.
 
 **5. Keep posting to Instagram if you want to: just stop depending on it**
-Tatulogue doesn't ask you to abandon platforms you've built. Make it the place collectors find you and reach you, while Instagram stays what it's become: a top-of-funnel awareness tool you can't rely on.
+TATULOGUE doesn't ask you to abandon platforms you've built. Make it the place collectors find you and reach you, while Instagram stays what it's become: a top-of-funnel awareness tool you can't rely on.
 
 The platform is free to get started. The goal is to give artists a place where good work and the right collectors find each other without the algorithm deciding who sees what.
 
 ---
 
-## Join the Artists Who Are Already on Tatulogue
+## Join the Artists Who Are Already on TATULOGUE
 
-If your waitlist has thinned out, if your reach has dropped, if you're spending hours on content strategy for a platform that doesn't convert: that's the problem Tatulogue was built to fix.
+If your waitlist has thinned out, if your reach has dropped, if you're spending hours on content strategy for a platform that doesn't convert: that's the problem TATULOGUE was built to fix.
 
 The artists getting the most out of it right now are the ones who treat it as their actual portfolio home, not a secondary link in a bio. Set it up properly, tag it well, keep the healed work current.
 
-**[Get your artist profile on Tatulogue →](https://app.tatulogue.com)**
+**[Get your artist profile on TATULOGUE →](https://app.tatulogue.com)**
 
 ---
 
@@ -137,10 +137,10 @@ Reels boost reach on Instagram, but short-form video isn't how tattoo portfolios
 **Why can't collectors just find good tattoo artists through hashtags?**
 Hashtag search on Instagram has no geographic filter that works well and no style-precision filter. Searching `#blackworktattoo` returns millions of posts from artists and collectors and studios across the entire world. Finding a local artist who specializes in exactly what you want requires luck and a lot of scrolling. Intent-based platforms where artists tag their work properly solve this by design.
 
-**Does Tatulogue replace Instagram, or does it work alongside it?**
-It's designed to work as your primary portfolio and the place collectors reach you, while Instagram stays a top-of-funnel tool if you want to keep it. Most artists aren't going to delete their Instagram presence: it's still where a large audience lives. But depending on it for client acquisition is the problem. Tatulogue handles the conversion side: the collector with intent, the search that produces relevant results, the direct line to the artist.
+**Does TATULOGUE replace Instagram, or does it work alongside it?**
+It's designed to work as your primary portfolio and the place collectors reach you, while Instagram stays a top-of-funnel tool if you want to keep it. Most artists aren't going to delete their Instagram presence: it's still where a large audience lives. But depending on it for client acquisition is the problem. TATULOGUE handles the conversion side: the collector with intent, the search that produces relevant results, the direct line to the artist.
 
-**What kind of tattoo artists benefit most from Tatulogue?**
+**What kind of tattoo artists benefit most from TATULOGUE?**
 Artists who do custom work in specific styles, Japanese, blackwork, trad, fine line portraiture, geometric, benefit most because they need collectors who are searching for exactly that. Walk-in flash and scratch-ticket artists have an easier time with any platform. The more specialized and custom your work is, the harder Instagram's style-blind discovery makes it to reach the right people, and the more a style-tagged portfolio environment helps.
 
 ---
@@ -176,15 +176,15 @@ Artists who do custom work in specific styles, Japanese, blackwork, trad, fine l
     },
     {
       "@type": "Question",
-      "name": "Does Tatulogue replace Instagram, or does it work alongside it?",
+      "name": "Does TATULOGUE replace Instagram, or does it work alongside it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It's designed to work as your primary portfolio and the place collectors reach you, while Instagram stays a top-of-funnel tool if you want to keep it. Most artists aren't going to delete their Instagram presence: it's still where a large audience lives. But depending on it for client acquisition is the problem. Tatulogue handles the conversion side: the collector with intent, the search that produces relevant results, the direct line to the artist."
+        "text": "It's designed to work as your primary portfolio and the place collectors reach you, while Instagram stays a top-of-funnel tool if you want to keep it. Most artists aren't going to delete their Instagram presence: it's still where a large audience lives. But depending on it for client acquisition is the problem. TATULOGUE handles the conversion side: the collector with intent, the search that produces relevant results, the direct line to the artist."
       }
     },
     {
       "@type": "Question",
-      "name": "What kind of tattoo artists benefit most from Tatulogue?",
+      "name": "What kind of tattoo artists benefit most from TATULOGUE?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Artists who do custom work in specific styles, Japanese, blackwork, trad, fine line portraiture, geometric, benefit most because they need collectors who are searching for exactly that. Walk-in flash and scratch-ticket artists have an easier time with any platform. The more specialized and custom your work is, the harder Instagram's style-blind discovery makes it to reach the right people, and the more a style-tagged portfolio environment helps."

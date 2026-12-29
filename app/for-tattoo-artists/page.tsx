@@ -5,7 +5,7 @@ import { FONT_LINK, SITE_STYLES, SiteHeader, SiteFooter } from '@/components/sit
 import { faqSchema, jsonLd } from '@/lib/cities';
 import { EN, ES_PATH, SITE_URL } from '@/lib/forArtists';
 
-// "For tattoo artists": why and how an artist joins Tatulogue, from the
+// "For tattoo artists": why and how an artist joins TATULOGUE, from the
 // owner's own pitch to artists, kept to what the app does today (see
 // lib/forArtists.js). The Spanish page is /app-para-tatuadores; the two name
 // each other with hreflang.
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: EN.ogTitle,
     description: EN.description,
     url: URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
     images: [{ url: `${SITE_URL}/images/bg-artists.jpg` }],
   },
@@ -36,7 +36,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: EN.breadcrumb, item: URL },
     ],
   };

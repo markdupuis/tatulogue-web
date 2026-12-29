@@ -1,7 +1,7 @@
 {
   "counted_on": "2026-12-13",
   "threshold": 4,
-  "rule": "A city gets a page when at least 4 artists who passed Tatulogue's verification list a shop in it or in the towns next to it (same metro, about 20 miles or less, Crystal Lake aside), and at least 3 of them have work posted in the app. Counts are verified artist profiles only: pending and rejected sign-ups are left out.",
+  "rule": "A city gets a page when at least 4 artists who passed TATULOGUE's verification list a shop in it or in the towns next to it (same metro, about 20 miles or less, Crystal Lake aside), and at least 3 of them have work posted in the app. Counts are verified artist profiles only: pending and rejected sign-ups are left out.",
   "totals": {
     "verified_artists": 119,
     "us_states": 32,

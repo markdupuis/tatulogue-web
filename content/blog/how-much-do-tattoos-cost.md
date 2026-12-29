@@ -291,7 +291,7 @@ Tattoo pricing isn't mysterious once you break it apart. Small work hits the sho
 
 Budget for the artist you actually want, not the quote that makes the math easy. The collectors with the best work didn't find a deal: they saved up and booked right the first time.
 
-Once you know your budget, the next job is finding the artist worth it. On Tatulogue you pick a style, tap Artists Near Me, and see the work the tattoo artists around you have actually posted. It's free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=how-much-do-tattoos-cost) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dhow-much-do-tattoos-cost). New here? Start with [what Tatulogue is](/blog/what-is-tatulogue).
+Once you know your budget, the next job is finding the artist worth it. On TATULOGUE you pick a style, tap Artists Near Me, and see the work the tattoo artists around you have actually posted. It's free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=how-much-do-tattoos-cost) and [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dhow-much-do-tattoos-cost). New here? Start with [what TATULOGUE is](/blog/what-is-tatulogue).
 
 ---
 

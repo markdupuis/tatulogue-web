@@ -260,7 +260,7 @@ export default function LineaDeTiempo({ appHref }: { appHref: string }) {
               data-app-cta="es_cicatrizacion_resultado"
               className="mt-5 inline-block rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/10 transition-colors"
             >
-              ¿Pensando en tu próxima pieza? Busca a tu tatuador en la app de Tatulogue &rarr;
+              ¿Pensando en tu próxima pieza? Busca a tu tatuador en la app de TATULOGUE &rarr;
             </a>
           </div>
         ) : (

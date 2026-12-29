@@ -108,7 +108,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="mt-10 text-xs text-white/30">
-          &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+          &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
         </p>
       </div>
     </footer>

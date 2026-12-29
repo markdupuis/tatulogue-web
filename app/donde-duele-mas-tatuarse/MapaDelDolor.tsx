@@ -216,7 +216,7 @@ export default function MapaDelDolor({ appHref }: { appHref: string }) {
             data-app-cta="es_dolor_resultado"
             className="mt-5 inline-block rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/10 transition-colors"
           >
-            ¿Piensas tatuarte {spot.en}? Busca a tu tatuador en la app de Tatulogue &rarr;
+            ¿Piensas tatuarte {spot.en}? Busca a tu tatuador en la app de TATULOGUE &rarr;
           </a>
         </div>
       </div>

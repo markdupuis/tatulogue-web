@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Order Placed | Tatulogue',
-  description: 'Your Tatulogue merch order has been placed.',
+  title: 'Order Placed | TATULOGUE',
+  description: 'Your TATULOGUE merch order has been placed.',
   robots: { index: false },
 };
 
@@ -76,7 +76,7 @@ export default function ThanksPage() {
               href="/"
               className="rounded-full border border-white/20 hover:border-[#F5AF19] hover:text-[#F5AF19] hover:bg-white/5 px-7 py-3.5 font-medium transition-colors"
             >
-              Tatulogue home
+              TATULOGUE home
             </a>
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function ThanksPage() {
               <a href="/terms" className="hover:text-white transition-colors">Terms</a>
             </nav>
           </div>
-          <p className="mt-10 text-xs text-white/30">© 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.</p>
+          <p className="mt-10 text-xs text-white/30">© 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.</p>
         </div>
       </footer>
     </main>

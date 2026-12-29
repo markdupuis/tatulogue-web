@@ -116,7 +116,7 @@ We aren't running a fresh versus healed photo comparison in this post. No stock 
 
 Think Tank says an artist who can explain why a design should be adjusted, resized or moved is usually a good sign. Magnum Tattoo Supplies suggests asking about their process and how they keep lines sharp and clear. Art N Soul suggests asking how long they've specialized in fine line and what share of their current work it is.
 
-If they have no healed work at all, that isn't automatic disqualification for a newer artist. But it's information, and you're the one paying for the experiment. Our guide on [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) covers the wider checklist, and you can browse artists by style on [Tatulogue](https://app.tatulogue.com) and run these checks on whatever you find.
+If they have no healed work at all, that isn't automatic disqualification for a newer artist. But it's information, and you're the one paying for the experiment. Our guide on [how to vet a tattoo artist](/blog/how-to-vet-a-tattoo-artist) covers the wider checklist, and you can browse artists by style on [TATULOGUE](https://app.tatulogue.com) and run these checks on whatever you find.
 
 ![Black-and-white photo of a gloved tattoo artist working on a fine-line symbol design along a forearm](/images/blog/fine-line-tattoos-complete-guide-3.jpg)
 

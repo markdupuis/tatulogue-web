@@ -8,13 +8,13 @@ import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/blog' },
-  title: 'Articles — Tattoo Education, Artist Spotlights & Trends | Tatulogue',
+  title: 'Articles — Tattoo Education, Artist Spotlights & Trends | TATULOGUE',
   description:
     'In-depth guides on tattoo styles, aftercare, artist spotlights, and the latest trends in the tattoo community.',
   openGraph: {
     title: 'Articles',
     description:
-      'Tattoo education, artist spotlights, trends and stories from the Tatulogue community.',
+      'Tattoo education, artist spotlights, trends and stories from the TATULOGUE community.',
     url: 'https://tatulogue.com/blog',
   },
 };
@@ -250,7 +250,7 @@ export default function BlogIndex() {
               src="blog_index"
               placement="blog_index"
               heading="The articles are just the start."
-              body="Find artists by style and location, browse portfolios, and follow your tattoo journey on Tatulogue. Free on iPhone and Android."
+              body="Find artists by style and location, browse portfolios, and save the work you like on TATULOGUE. Free on iPhone and Android."
             />
           </div>
         </section>
@@ -280,7 +280,7 @@ export default function BlogIndex() {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

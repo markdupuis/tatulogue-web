@@ -5,8 +5,8 @@ import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/child-safety' },
-  title: 'Child Safety Standards | Tatulogue',
-  description: "Tatulogue's standards and policies against child sexual abuse and exploitation (CSAE).",
+  title: 'Child Safety Standards | TATULOGUE',
+  description: "TATULOGUE's standards and policies against child sexual abuse and exploitation (CSAE).",
 };
 
 export default function ChildSafetyPage() {
@@ -44,7 +44,7 @@ export default function ChildSafetyPage() {
         <p className="text-white/40 text-sm mb-1">TATULOGUE, LLC | State of Utah</p>
         <p className="text-white/30 text-xs mb-4">Last updated: August 25, 2026</p>
         <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 mb-12 text-sm text-yellow-200/70">
-          Tatulogue is an 18+ platform. We have zero tolerance for child sexual abuse and exploitation (CSAE) in any form.
+          TATULOGUE is an 18+ platform. We have zero tolerance for child sexual abuse and exploitation (CSAE) in any form.
         </div>
 
         <div className="space-y-10 text-white/70 leading-relaxed text-sm">
@@ -53,7 +53,7 @@ export default function ChildSafetyPage() {
           </Section>
 
           <Section title="2. Zero Tolerance for CSAE">
-            <p>Tatulogue strictly prohibits child sexual abuse and exploitation (CSAE) in any form, including, without limitation:</p>
+            <p>TATULOGUE strictly prohibits child sexual abuse and exploitation (CSAE) in any form, including, without limitation:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Content that sexualizes, exploits, endangers, or otherwise harms minors;</li>
               <li>Grooming, solicitation, or any attempt to contact or exploit minors through the Platform;</li>
@@ -67,7 +67,7 @@ export default function ChildSafetyPage() {
           </Section>
 
           <Section title="4. Reporting">
-            <p>If you encounter content or behavior on Tatulogue that violates these standards, report it immediately to <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>. We review all reports promptly.</p>
+            <p>If you encounter content or behavior on TATULOGUE that violates these standards, report it immediately to <a href="mailto:charlie@tatulogue.com" className="text-violet-400 hover:text-violet-300">charlie@tatulogue.com</a>. We review all reports promptly.</p>
           </Section>
 
           <Section title="5. Related Policies">
@@ -102,7 +102,7 @@ export default function ChildSafetyPage() {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

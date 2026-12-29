@@ -23,7 +23,7 @@ const symbolList =
 const DESCRIPTION = `Tattoo meanings, symbol by symbol: what a ${symbolList} tattoo means across cultures and tattoo styles, with sources for every claim.`;
 
 export const metadata: Metadata = {
-  title: 'Tattoo Meanings: What Your Tattoo Symbol Says | Tatulogue',
+  title: 'Tattoo Meanings: What Your Tattoo Symbol Says | TATULOGUE',
   description: DESCRIPTION,
   alternates: {
     canonical: MEANINGS_URL,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: 'Tattoo meanings, symbol by symbol',
     description: DESCRIPTION,
     url: MEANINGS_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
 };
@@ -42,7 +42,7 @@ const breadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+    { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
     { '@type': 'ListItem', position: 2, name: 'Tattoo meanings', item: MEANINGS_URL },
   ],
 };
@@ -173,7 +173,7 @@ export default function TattooMeaningsPage() {
             placement={SRC}
             qrSrc={SRC}
             heading="Found your symbol? Find your artist."
-            body="Tatulogue lets you find tattoo artists by style and location, see their work, follow the ones you like and message them. Free on iPhone and Android."
+            body="TATULOGUE lets you find tattoo artists by style and location, see their work, follow the ones you like and message them. Free on iPhone and Android."
           />
         </div>
       </section>

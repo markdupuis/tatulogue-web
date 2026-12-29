@@ -402,14 +402,14 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
       <>
         <div aria-hidden className="h-24" style={{ backgroundColor: '#07070d' }} />
         <aside
-          aria-label="Join Tatulogue free"
+          aria-label="Join TATULOGUE free"
           style={{ ...font, paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
           className={`fixed inset-x-0 bottom-0 z-40 px-3 transition-all duration-500 ease-out ${slide}`}
         >
           <div className="flex items-center gap-3 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/95 p-2.5 pl-3 text-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.9)] backdrop-blur-xl">
             <img src="/images/qr-logo.png" alt="" width={40} height={40} className="h-10 w-10 flex-shrink-0 rounded-[10px]" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold leading-tight">Tatulogue is free</p>
+              <p className="text-sm font-semibold leading-tight">TATULOGUE is free</p>
               <p className="truncate text-xs text-white/55">
                 On the web &middot;{' '}
                 <a href={appStoreUrl(barSrc)} data-app-cta="app_bar" className="underline underline-offset-2">
@@ -446,14 +446,14 @@ export default function AppBar({ qrSvg, qrSvgEs }: { qrSvg: string; qrSvgEs: str
     <>
       <div aria-hidden className="h-24" style={{ backgroundColor: '#07070d' }} />
       <aside
-        aria-label="Get the Tatulogue app"
+        aria-label="Get the TATULOGUE app"
         style={{ ...font, paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
         className={`fixed inset-x-0 bottom-0 z-40 px-3 transition-all duration-500 ease-out ${slide}`}
       >
         <div className="flex items-center gap-3 rounded-2xl border border-white/[0.1] bg-[#0c0c14]/95 p-2.5 pl-3 text-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <img src="/images/qr-logo.png" alt="" width={40} height={40} className="h-10 w-10 flex-shrink-0 rounded-[10px]" />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold leading-tight">Tatulogue is free</p>
+            <p className="text-sm font-semibold leading-tight">TATULOGUE is free</p>
             <p className="truncate text-xs text-white/55">
               {platform === 'ios' ? 'On the App Store' : 'On Google Play'} &middot; No AI. Real artists.
             </p>

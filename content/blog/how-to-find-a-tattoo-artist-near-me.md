@@ -4,7 +4,7 @@ seoTitle: "How to Find a Tattoo Artist Near Me (Who Does Your Style)"
 description: "How to find a tattoo artist near you: start with style, then search by place. Instagram, conventions, guest spots, asking around, license lookups and style search."
 date: 2026-12-13
 dateModified: 2026-12-13
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [find-a-tattoo-artist, tattoo-artist-near-me, tattoo-styles, guest-spots, tattoo-conventions, booking]
 featured: false
@@ -13,7 +13,7 @@ coverAlt: "Tattoo artist with a black and grey sleeve setting up a coil machine 
 readTime: 9
 ---
 
-> **TL;DR:** To find a tattoo artist near you, pick the style first, then search by place. Look for healed work in that style, not just the closest shop. Use Instagram location tags, shop websites and Google reviews, ask people whose tattoos you like, hit a convention, and watch for guest spots. Check the shop's license with your state. Or search by style and location on Tatulogue and skip the hashtag roulette.
+> **TL;DR:** To find a tattoo artist near you, pick the style first, then search by place. Look for healed work in that style, not just the closest shop. Use Instagram location tags, shop websites and Google reviews, ask people whose tattoos you like, hit a convention, and watch for guest spots. Check the shop's license with your state. Or search by style and location on TATULOGUE and skip the hashtag roulette.
 
 ---
 
@@ -103,9 +103,9 @@ Rules differ a lot between states and even cities. If you can't find a lookup, c
 
 ## Search tattoo artists by style and location in one place
 
-This whole process is a lot of tabs. Instagram for the work, maps for the shop, a state site for the license, a convention calendar, and a notes app full of handles. Tatulogue was built to make the first part one search: style and place, together.
+This whole process is a lot of tabs. Instagram for the work, maps for the shop, a state site for the license, a convention calendar, and a notes app full of handles. TATULOGUE was built to make the first part one search: style and place, together.
 
-On [Tatulogue](https://tatulogue.com), you search artists near you and filter by style tags like fine line, black and grey and neo trad. You can set a location radius or search a different city if you're planning a trip, and browse the work people have posted instead of profiles alone. We walk through it in [how to search for a tattoo artist by style and location](/blog/search-tattoo-artists-by-style-location).
+On [TATULOGUE](https://tatulogue.com), you search artists near you and filter by style tags like fine line, black and grey and neo trad. You can set a location radius or search a different city if you're planning a trip, and browse the work people have posted instead of profiles alone. We walk through it in [how to search for a tattoo artist by style and location](/blog/search-tattoo-artists-by-style-location).
 
 A few things that help when you're hunting:
 
@@ -123,7 +123,7 @@ Finding a tattoo artist near you starts with the style, not the map. Build a sho
 
 Bottom line: closest isn't best. Best within reach is.
 
-If you want to cut the tab count, get Tatulogue free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=how-to-find-a-tattoo-artist-near-me) or [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dhow-to-find-a-tattoo-artist-near-me), search your style, and see who's working near you.
+If you want to cut the tab count, get TATULOGUE free on the [App Store](https://apps.apple.com/us/app/tatulogue/id6794140876?utm_source=tatulogue_blog&utm_medium=blog&utm_campaign=how-to-find-a-tattoo-artist-near-me) or [Google Play](https://play.google.com/store/apps/details?id=com.tatulogue.app&referrer=utm_source%3Dtatulogue_blog%26utm_medium%3Dblog%26utm_campaign%3Dhow-to-find-a-tattoo-artist-near-me), search your style, and see who's working near you.
 
 ---
 

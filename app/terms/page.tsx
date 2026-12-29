@@ -5,8 +5,8 @@ import InlineStyle from '@/components/site/InlineStyle';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://tatulogue.com/terms' },
-  title: 'Terms of Service | Tatulogue',
-  description: 'Terms of Service for the Tatulogue platform.',
+  title: 'Terms of Service | TATULOGUE',
+  description: 'Terms of Service for the TATULOGUE platform.',
 };
 
 export default function TermsPage() {
@@ -185,7 +185,7 @@ export default function TermsPage() {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            &copy; 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            &copy; 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

@@ -112,7 +112,7 @@ The point is to verify, not to assume.
 
 Micro realism is a legitimate craft, and the artists who are good at it earn the waiting list they have, even if we can't tell you how long it is. The honest trade-off is that tiny detail has the least margin for the skin to be skin. Pick an artist who shows healed work, give the design room to breathe, and expect to maintain it.
 
-If you want honest takes on what holds and what doesn't, plus more on [fine line work](/blog/fine-line-tattoos-complete-guide) and the styles behind the trends, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) is where we keep tracking it.
+If you want honest takes on what holds and what doesn't, plus more on [fine line work](/blog/fine-line-tattoos-complete-guide) and the styles behind the trends, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) is where we keep tracking it.
 
 ---
 

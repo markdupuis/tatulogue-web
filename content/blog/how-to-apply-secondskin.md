@@ -106,7 +106,7 @@ Most bandage problems come from the same shortcuts. Each one breaks the seal or 
 
 Clean, dry, an inch of margin, crack the wave, smooth it, pull the clear layer, smooth again. Change it only inside 36 hours if plasma builds up, and leave it on for up to seven days total. Take it off slow and wet.
 
-If you're still looking for the artist who'll put the piece under that bandage, you can <a href="https://app.tatulogue.com/?utm_source=tatulogue.com&amp;utm_medium=blog&amp;utm_campaign=post_inline_cta&amp;utm_content=how-to-apply-secondskin" data-app-cta="post_inline">browse artists by style on Tatulogue</a>.
+If you're still looking for the artist who'll put the piece under that bandage, you can <a href="https://app.tatulogue.com/?utm_source=tatulogue.com&amp;utm_medium=blog&amp;utm_campaign=post_inline_cta&amp;utm_content=how-to-apply-secondskin" data-app-cta="post_inline">browse artists by style on TATULOGUE</a>.
 
 ---
 

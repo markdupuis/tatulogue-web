@@ -40,7 +40,7 @@ function directoryMetadata(slug: string): Metadata {
   const url = artistUrl(a);
   const image = a.avatar
     ? { url: a.avatar, alt: title }
-    : { url: `https://tatulogue.com${SHARE_CARD}`, width: 1200, height: 630, alt: 'Tatulogue' };
+    : { url: `https://tatulogue.com${SHARE_CARD}`, width: 1200, height: 630, alt: 'TATULOGUE' };
   return {
     title: { absolute: title },
     description,
@@ -48,7 +48,7 @@ function directoryMetadata(slug: string): Metadata {
     // A page with no bio and no posts stays live and linked, but out of search
     // until the artist adds one (isIndexable in lib/artistDirectory.js).
     ...(isIndexable(a) ? {} : { robots: { index: false, follow: true } }),
-    openGraph: { title, description, url, siteName: 'Tatulogue', type: 'profile', images: [image] },
+    openGraph: { title, description, url, siteName: 'TATULOGUE', type: 'profile', images: [image] },
     twitter: { card: a.avatar ? 'summary' : 'summary_large_image', title, description, images: [image.url] },
   };
 }
@@ -57,7 +57,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!isCurated(params.slug)) return directoryMetadata(params.slug);
   const artist = ARTISTS[params.slug];
   if (!artist || artist.enabled === false) return {};
-  const title = `${artist.name} at ${artist.shopName} | Tatulogue`;
+  const title = `${artist.name} at ${artist.shopName} | TATULOGUE`;
   const description = `${artist.tagline}. ${artist.specialties.join(', ')}. Follow ${artist.name} on TATULOGUE.`;
   return {
     title,
@@ -67,7 +67,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       title,
       description,
       url: `https://tatulogue.com/artists/${artist.slug}`,
-      siteName: 'Tatulogue',
+      siteName: 'TATULOGUE',
       type: 'profile',
       images: [{ url: `https://tatulogue.com${artist.ogImage}`, width: 1200, height: 630 }],
     },
@@ -399,7 +399,7 @@ export default function ArtistPage({ params }: { params: { slug: string } }) {
             </nav>
           </div>
           <p className="mt-10 text-xs text-white/30">
-            © 2026 Tatulogue. Tattoo culture, education, and the artists shaping it.
+            © 2026 TATULOGUE. Tattoo culture, education, and the artists shaping it.
           </p>
         </div>
       </footer>

@@ -134,7 +134,7 @@ Stick and poke is not the villain. The kitchen table is.
 
 Hand-poke is a real craft with real artists, and licensed shops do it. What the doctors and health officials warn about is the DIY version: unknown needles, ink not meant for skin, no inspection, no recourse.
 
-If the dotted, handmade look is what you want, put the same effort into finding the artist that you would for any permanent piece. Check the license. Ask about single-use needles and ink. Look at healed work, not just fresh posts. When you are ready, you can browse artists by style on [Tatulogue](https://app.tatulogue.com).
+If the dotted, handmade look is what you want, put the same effort into finding the artist that you would for any permanent piece. Check the license. Ask about single-use needles and ink. Look at healed work, not just fresh posts. When you are ready, you can browse artists by style on [TATULOGUE](https://app.tatulogue.com).
 
 ---
 

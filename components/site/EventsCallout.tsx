@@ -1,4 +1,4 @@
-// "See every confirmed 2027 convention in the Tatulogue app": one compact
+// "See every confirmed 2027 convention in the TATULOGUE app": one compact
 // call-out, server-rendered, no client JavaScript, fixed in the page flow
 // (nothing loads into it later, so nothing below it moves).
 //
@@ -16,7 +16,7 @@ const ENERGY_GRADIENT = 'linear-gradient(135deg, #F12711, #F5AF19)';
 export default function EventsCallout({ href, className = '' }: { href: string; className?: string }) {
   return (
     <aside
-      aria-label="Tattoo conventions in the Tatulogue app"
+      aria-label="Tattoo conventions in the TATULOGUE app"
       className={`not-prose rounded-2xl border border-white/[0.1] p-5 sm:p-6 ${className}`}
       style={{ background: 'linear-gradient(135deg, rgba(43,88,118,0.28), rgba(78,67,118,0.22))' }}
     >
@@ -24,7 +24,7 @@ export default function EventsCallout({ href, className = '' }: { href: string; 
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9db8d4] mb-1.5">Events, in the app</p>
           <p className="font-display text-lg sm:text-xl font-bold leading-snug text-white">
-            See every confirmed 2027 convention in the Tatulogue app
+            See every confirmed 2027 convention in the TATULOGUE app
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-white/60">
             Dates, city and venue, with a link to tickets and info. Free on iPhone and Android.

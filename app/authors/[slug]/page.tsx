@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const author = AUTHORS[params.slug];
   if (!author) return {};
-  const title = `${author.name}, ${author.jobTitle} | Tatulogue`;
+  const title = `${author.name}, ${author.jobTitle} | TATULOGUE`;
   return {
     title,
     description: author.bio,
@@ -23,7 +23,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       description: author.bio,
       type: 'profile',
       url: authorUrl(author),
-      siteName: 'Tatulogue',
+      siteName: 'TATULOGUE',
       images: [{ url: `${SITE_URL}${author.image}` }],
     },
   };
@@ -62,7 +62,7 @@ export default function AuthorPage({ params }: { params: { slug: string } }) {
           <div>
             <p className="text-xs tracking-[0.3em] font-medium mb-3 text-[#8ea4cf]">AUTHOR</p>
             <h1 className="text-4xl font-black tracking-tight leading-tight">{author.name}</h1>
-            <p className="text-zinc-400 mt-1">{author.jobTitle}, Tatulogue</p>
+            <p className="text-zinc-400 mt-1">{author.jobTitle}, TATULOGUE</p>
           </div>
         </div>
 

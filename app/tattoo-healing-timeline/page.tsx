@@ -17,7 +17,7 @@ const HEAL_URL = `${SITE_URL}${HEAL_PATH}`;
 const SRC = 'tool_heal';
 const ACCENT = 'text-[#9db8d4] hover:text-white transition-colors';
 
-const TITLE = 'Tattoo Healing Timeline: What’s Normal Day by Day | Tatulogue';
+const TITLE = 'Tattoo Healing Timeline: What’s Normal Day by Day | TATULOGUE';
 const DESCRIPTION =
   'Free tattoo healing timeline. Pick the day you got tattooed and see what’s normal now, what to do, what to avoid and when to see a doctor. Sourced from the AAD, Cleveland Clinic, Mayo Clinic, FDA and NHS.';
 
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: 'Tattoo healing timeline: what’s normal on your day',
     description: DESCRIPTION,
     url: HEAL_URL,
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
 };
@@ -49,7 +49,7 @@ function breadcrumbSchema() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tatulogue', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'TATULOGUE', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Tattoo healing timeline', item: HEAL_URL },
     ],
   };
@@ -67,7 +67,7 @@ function pageSchema() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     dateModified: READ_ON,
     inLanguage: 'en-US',
-    isPartOf: { '@type': 'WebSite', name: 'Tatulogue', url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'TATULOGUE', url: SITE_URL },
     citation: citedSources().map(id => ({
       '@type': 'WebPage',
       name: SOURCES[id].title,
@@ -107,7 +107,7 @@ export default function TattooHealingTimelinePage() {
         />
         <div className="relative max-w-5xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/45">
-            <Link href="/" className="hover:text-white">Tatulogue</Link>
+            <Link href="/" className="hover:text-white">TATULOGUE</Link>
             <span className="mx-2">/</span>
             <span className="text-white/70">Tattoo healing timeline</span>
           </nav>
@@ -262,7 +262,7 @@ export default function TattooHealingTimelinePage() {
           </h2>
           <div className="space-y-4 text-white/65 leading-relaxed">
             <p>
-              In Tatulogue, open Search, then Advanced Filters, and pick a Tattoo Style. Type your city under Location
+              In TATULOGUE, open Search, then Advanced Filters, and pick a Tattoo Style. Type your city under Location
               and pick it from the list, or tap &ldquo;Artists Near Me&rdquo;. Go through each artist&apos;s Portfolio,
               then use the Message button on their profile to ask about your idea. To budget it, our{' '}
               <Link href="/tattoo-cost-calculator" className={ACCENT}>
@@ -276,7 +276,7 @@ export default function TattooHealingTimelinePage() {
             </p>
             <p>
               <a href={appHref} data-app-cta="tool_heal_find" className={`${ACCENT} font-semibold`}>
-                Find an artist in the Tatulogue app &rarr;
+                Find an artist in the TATULOGUE app &rarr;
               </a>
             </p>
           </div>

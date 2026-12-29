@@ -4,7 +4,7 @@ seoTitle: "Dragon Tattoo Meaning: Japanese, Chinese, European"
 description: "Dragon tattoo meaning flips with the culture: water, rain and power in Japan and China, the monster in Europe. Claws, pearls, koi and styles explained."
 date: 2026-12-14
 dateModified: 2026-12-14
-author: Tatulogue Team
+author: TATULOGUE Team
 category: education
 tags: [dragon-tattoo, dragon-tattoo-meaning, tattoo-meanings, japanese-tattoo, tattoo-symbolism, irezumi]
 featured: false
@@ -127,7 +127,7 @@ Size is everything. A dragon's scales, claws, whiskers and face need room. Shrin
 
 Dragons are big commitments, so book someone who draws them all the time, in your style. For Japanese work, look at full back pieces and sleeves in their portfolio, healed. For trad, check that the lines are heavy and clean. For fine line, check healed spines, not just fresh photos.
 
-In the free Tatulogue app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters, then go through the work artists near you have posted. <a href="https://tatulogue.com/app?src=blog_dragon-tattoo-meaning" data-app-cta="post_inline">Get the Tatulogue app</a>.
+In the free TATULOGUE app, open Search, tap Artists Near Me, set a radius and pick a style in the advanced filters, then go through the work artists near you have posted. <a href="https://tatulogue.com/app?src=blog_dragon-tattoo-meaning" data-app-cta="post_inline">Get the TATULOGUE app</a>.
 
 ---
 

@@ -117,7 +117,7 @@ For a nostalgia piece, that means don't just copy the sticker. Ask yourself whet
 
 Nostalgia tattoos aren't a problem. The 70s through early-2000s look is a fair thing to want on your body, and artists say plenty of people do. The trouble starts when the design is too small, too thin or too borrowed. Pick bold, leave space, check healed work, and ask where tribal work comes from.
 
-If you want honest, practical reads on what's moving in tattooing without the noise, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers it.
+If you want honest, practical reads on what's moving in tattooing without the noise, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) covers it.
 
 ---
 

@@ -49,7 +49,7 @@ Second-skin isn't a failure if it's not for you. It's one aftercare option among
 
 ---
 
-If you're weighing your options before your next session, <a href="https://app.tatulogue.com/?utm_source=tatulogue.com&amp;utm_medium=blog&amp;utm_campaign=post_inline_cta&amp;utm_content=second-skin-bandage-when-not-to-use" data-app-cta="post_inline">browse artists on Tatulogue</a> who can walk you through the aftercare that actually fits your skin, not just what's fastest to apply.
+If you're weighing your options before your next session, <a href="https://app.tatulogue.com/?utm_source=tatulogue.com&amp;utm_medium=blog&amp;utm_campaign=post_inline_cta&amp;utm_content=second-skin-bandage-when-not-to-use" data-app-cta="post_inline">browse artists on TATULOGUE</a> who can walk you through the aftercare that actually fits your skin, not just what's fastest to apply.
 
 ---
 

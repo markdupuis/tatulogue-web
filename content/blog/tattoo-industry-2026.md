@@ -111,7 +111,7 @@ We'll update this when real numbers show up. Until then, we'd rather tell you wh
 
 Here's where it lands. The industry doesn't look like it's in a documented recession. It looks like a fast-growing trade that got crowded and hit a plateau, with some artists getting squeezed hard. The official numbers say still growing but slower. The private estimates say flat. The shop owners say tough. All three can be true.
 
-If you want more honest, practical reads on tattoo culture and the business behind it, the [Tatulogue newsletter at tatulogue.com](https://tatulogue.com) covers it. And if you want to know why we built Tatulogue the way we did, read [why we won't take VC money](/blog/tatulogue-no-vc-no-ai).
+If you want more honest, practical reads on tattoo culture and the business behind it, the [TATULOGUE newsletter at tatulogue.com](https://tatulogue.com) covers it. And if you want to know why we built TATULOGUE the way we did, read [why we won't take VC money](/blog/tatulogue-no-vc-no-ai).
 
 ---
 

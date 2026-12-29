@@ -3,26 +3,29 @@ import './globals.css';
 import AppBar from '@/components/site/AppBar';
 import { APP_STORE_ID, IPHONE_WEB_FIRST, SMART_LINK_URL } from '@/lib/appLinks';
 import { APP_CARD_TEXT, appCardQrLink } from '@/lib/blogBanner';
+import { BRAND_DESCRIPTION, BRAND_TITLE } from '@/lib/brand';
 import { qrSvg } from '@/lib/qrSvg';
 
 export const metadata: Metadata = {
-  title: 'Tatulogue | Your tattoo journey starts here',
-  description:
-    'Tatulogue connects tattoo artists with enthusiasts. Discover artists by style, build your portfolio, and find the right canvas — all in one place.',
+  title: BRAND_TITLE,
+  description: BRAND_DESCRIPTION,
+  applicationName: 'TATULOGUE',
+  // Google shows this icon beside the site in search results; it wants a square
+  // one, 48px or larger, linked from the home page.
+  icons: { icon: '/images/qr-logo.png', apple: '/images/qr-logo.png' },
   openGraph: {
-    title: 'Tatulogue | Your tattoo journey starts here',
-    description:
-      'Tatulogue connects tattoo artists with enthusiasts. Discover artists by style, build your portfolio, and find the right canvas — all in one place.',
+    title: BRAND_TITLE,
+    description: BRAND_DESCRIPTION,
     url: 'https://tatulogue.com',
-    siteName: 'Tatulogue',
+    siteName: 'TATULOGUE',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tatulogue | Your tattoo journey starts here',
-    description: 'Discover tattoo artists. Share your vision. The right place. The right artist.',
+    title: BRAND_TITLE,
+    description: BRAND_DESCRIPTION,
   },
-  // iPhone Safari: Apple's Smart App Banner ("Tatulogue - Get / Open") at the top of every page.
+  // iPhone Safari: Apple's Smart App Banner ("TATULOGUE - Get / Open") at the top of every page.
   // Left out while IPHONE_WEB_FIRST (lib/appStoreLink.js) sends iPhones to the web app first;
   // the site's own app bar takes its place.
   ...(IPHONE_WEB_FIRST ? {} : { itunes: { appId: APP_STORE_ID } }),
