@@ -17,6 +17,7 @@ import {
   SOLID,
   TH,
   TextCell,
+  openAfterRowClick,
   todayIso,
   type SaveState,
 } from '../../../components/admin/OutreachCells';
@@ -419,7 +420,13 @@ export default function InstagramArtistsPage() {
                     const isOpen = Boolean(open[r.id]);
                     return (
                       <Fragment key={r.id}>
-                        <tr className={`border-b border-white/5 align-top hover:bg-white/[0.02] ${r.archived_at ? 'opacity-50' : ''}`}>
+                        <tr
+                          onClick={(e) => {
+                            const next = openAfterRowClick(e, isOpen);
+                            if (next !== isOpen) setOpen((o) => ({ ...o, [r.id]: next }));
+                          }}
+                          className={`cursor-pointer border-b border-white/5 align-top hover:bg-white/[0.02] ${r.archived_at ? 'opacity-50' : ''}`}
+                        >
                           <td className="px-3 py-3">
                             <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${PRIORITY_BADGE[r.priority] ?? ''}`}>
                               {r.priority}
@@ -472,7 +479,7 @@ export default function InstagramArtistsPage() {
                             />
                           </td>
                           <td className="px-3 py-3">
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-col items-start gap-1.5">
                               <DateCell
                                 value={r.dm_sent_on}
                                 label={`DM sent on, @${r.instagram_handle}`}
@@ -492,6 +499,7 @@ export default function InstagramArtistsPage() {
                           <td className="px-3 py-3">
                             <TextCell
                               value={r.answer}
+                              expanded={isOpen}
                               label={`Answer, @${r.instagram_handle}`}
                               placeholder="Their answer"
                               onSave={(v) => edit(r, 'answer', v)}
@@ -500,6 +508,7 @@ export default function InstagramArtistsPage() {
                           <td className="px-3 py-3">
                             <TextCell
                               value={r.notes}
+                              expanded={isOpen}
                               label={`Notes, @${r.instagram_handle}`}
                               placeholder="Notes"
                               onSave={(v) => edit(r, 'notes', v)}
