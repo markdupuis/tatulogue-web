@@ -7,7 +7,7 @@ import RangeButtons, { type Range } from './RangeButtons';
 
 // New accounts by where they came from, split by platform (web app, iPhone,
 // Android), from the signup_source_counts view. Website pages, invite links
-// and answers to "How did you hear about Tatulogue?" are kept in groups of
+// and answers to "How did you hear about TATULOGUE?" are kept in groups of
 // their own; the grouping, names and sums are in lib/admin/signupSources.js.
 
 const TH = 'px-2 py-3 font-medium sm:px-4';
@@ -38,8 +38,8 @@ export default function SignupSources({ rows }: { rows: SignupSourceStat[] | nul
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-2xl text-sm text-white/60">
-          New accounts in the web app, the iPhone app and the Android app, by the link that brought them or, with no
-          link, their answer to &ldquo;How did you hear about Tatulogue?&rdquo; Weeks start on Monday (UTC).
+          New accounts in the web app, the iPhone app and the Android app, by the link that brought them and their answer
+          to &ldquo;How did you hear about TATULOGUE?&rdquo; Weeks start on Monday (UTC).
         </p>
         <RangeButtons label="Range for sign-ups by source" range={range} onChange={setRange} />
       </div>

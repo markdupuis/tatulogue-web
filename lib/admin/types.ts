@@ -112,6 +112,8 @@ export interface SignupSourceStat {
   src: string;
   platform: 'web' | 'ios' | 'android';
   signups: number;
+  /** How many of these accounts are also in the answer rows. Missing before Tat-logue migration 20261229071000. */
+  also_counted?: number;
 }
 
 export interface ScreenVisitStat {
