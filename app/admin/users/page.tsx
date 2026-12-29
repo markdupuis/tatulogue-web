@@ -32,7 +32,7 @@ import {
   setManualAffiliate,
   setUserBanned,
 } from '../../../lib/admin/queries';
-import { FIND_ME_STATUS, findMeStatus } from '../../../lib/admin/findMe';
+import { FIND_ME_STATUS, downloadFindMeImage, findMeStatus } from '../../../lib/admin/findMe';
 import type { FilterRule, TableColumn } from '../../../lib/admin/table-controls';
 import type { AdminUser, AffiliateOption, FindMeRow } from '../../../lib/admin/types';
 import { useTableControls } from '../../../lib/admin/useTableControls';
@@ -190,22 +190,51 @@ function BanControl({ user, status, onToggle }: { user: AdminUser; status: BanSt
 }
 
 function FindMeCell({ user, onOpen }: { user: AdminUser; onOpen: () => void }) {
+  const [download, setDownload] = useState<'idle' | 'busy' | 'failed'>('idle');
   const status = findMeStatus(user);
   if (!status || !user.username) return <span className="text-white/25">—</span>;
   const image = user.find_me?.image_url;
   const color =
     status === FIND_ME_STATUS.sent ? 'text-emerald-400' : status === FIND_ME_STATUS.notSent ? 'text-amber-300' : 'text-white/50';
+  async function handleDownload() {
+    if (!image || !user.username) return;
+    setDownload('busy');
+    try {
+      await downloadFindMeImage(image, user.username);
+      setDownload('idle');
+    } catch {
+      setDownload('failed');
+    }
+  }
+
   return (
-    <button type="button" onClick={onOpen} className="group flex items-center gap-2 text-left">
+    <div className="flex items-center gap-4">
+      <button type="button" onClick={onOpen} className="group flex items-center gap-2 text-left">
+        {image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={image} alt="" loading="lazy" className="h-12 w-[38px] shrink-0 rounded object-cover" />
+        )}
+        <span>
+          <span className={`block text-xs ${color}`}>{status}</span>
+          <span className="block text-xs text-violet-300 group-hover:underline">{image ? 'Open' : 'Make image'}</span>
+        </span>
+      </button>
       {image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" loading="lazy" className="h-12 w-[38px] shrink-0 rounded object-cover" />
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={download === 'busy'}
+          aria-label={`Download image for @${user.username}`}
+          className={`rounded-lg border px-3 py-1.5 text-xs transition-colors disabled:opacity-50 ${
+            download === 'failed'
+              ? 'border-red-400/40 text-red-400'
+              : 'border-white/15 text-white/70 hover:border-white/30 hover:text-white'
+          }`}
+        >
+          {download === 'busy' ? 'Downloading…' : download === 'failed' ? 'Failed, try again' : 'Download'}
+        </button>
       )}
-      <span>
-        <span className={`block text-xs ${color}`}>{status}</span>
-        <span className="block text-xs text-violet-300 group-hover:underline">{image ? 'Open' : 'Make image'}</span>
-      </span>
-    </button>
+    </div>
   );
 }
 

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'reac
 import { supabase } from '../../lib/supabase';
 import {
   buildCaption,
+  downloadFindMeBlob,
   fetchInstagramHandle,
   fetchTattooChoices,
   saveFindMeImage,
@@ -163,12 +164,7 @@ export default function FindMeModal({ user, row, onChange, onClose }: FindMeModa
     }
 
     window.open('https://www.instagram.com/', '_blank', 'noopener');
-    const url = URL.createObjectURL(file);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = file.name;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    downloadFindMeBlob(saved, username);
     setNote(
       `The image is in your downloads${(await copied) ? ' and the caption is copied' : ''}. In Instagram, press Create, choose the image and paste the caption.`
     );
@@ -289,6 +285,14 @@ export default function FindMeModal({ user, row, onChange, onClose }: FindMeModa
               <div className="flex flex-wrap gap-3">
                 <button type="button" disabled={!saved || busy} onClick={handlePost} className={PRIMARY}>
                   Post to Instagram
+                </button>
+                <button
+                  type="button"
+                  disabled={!saved}
+                  onClick={() => saved && downloadFindMeBlob(saved, username)}
+                  className={SECONDARY}
+                >
+                  Download
                 </button>
                 <button type="button" disabled={busy} onClick={() => handleSent(!row.instagram_sent_at)} className={SECONDARY}>
                   {row.instagram_sent_at ? 'Mark as not sent' : 'Mark as sent'}
