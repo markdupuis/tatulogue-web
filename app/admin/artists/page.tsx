@@ -55,9 +55,11 @@ const STATUS_BADGE: Record<VerificationStatus, string> = {
   rejected: 'text-red-300 bg-red-400/10 border-red-400/20',
 };
 
-const DOC_LABELS: { key: keyof ArtistDocPaths; label: string }[] = [
+// Artists need an ID and a BBP certificate. The license is optional, so an
+// artist without one must not look like they have a document missing.
+const DOC_LABELS: { key: keyof ArtistDocPaths; label: string; optional?: boolean }[] = [
   { key: 'id_doc', label: 'ID' },
-  { key: 'license_doc', label: 'License' },
+  { key: 'license_doc', label: 'License', optional: true },
   { key: 'certificate_doc', label: 'BBP Cert' },
 ];
 
@@ -505,7 +507,7 @@ export default function ArtistApprovalsPage() {
                                 {!docs ? (
                                   <span className="text-xs text-white/30">Loading…</span>
                                 ) : (
-                                  DOC_LABELS.map(({ key, label }) => {
+                                  DOC_LABELS.map(({ key, label, optional }) => {
                                     const path = docs[key];
                                     return (
                                       <button
@@ -520,7 +522,7 @@ export default function ArtistApprovalsPage() {
                                         }`}
                                       >
                                         {label}
-                                        {path ? ' 👁' : ' (none)'}
+                                        {path ? ' 👁' : optional ? ' (optional)' : ' (none)'}
                                       </button>
                                     );
                                   })
